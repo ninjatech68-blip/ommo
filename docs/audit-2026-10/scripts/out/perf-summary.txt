@@ -1,0 +1,135 @@
+| Config | Page | LCP med (min-max) s | FCP s | SI s | TBT ms (pre-FCP blocking) | CLS load | CLS scroll | KB | Req | LCP element |
+| desktop fast4g | / | 5.84 (4.82-6.77) | 4.60 | 4.29 | 35 (3974) | 0.000 | 0.020 | 2174 | 8 | video.hero__video.is-ready /assets/media/hero-1080.9690e07129.webm |
+| desktop fast4g | /what-we-do/ | 1.87 (1.80-4.66) | 1.87 | 1.68 | 0 (1539) | 0.006 | 0.022 | 148 | 7 | p.lead "Campaign, event, media and marketing operations for life sci" |
+| desktop fast4g | /what-we-do/campaign-operations/ | 4.04 (3.19-4.16) | 4.04 | 6.75 | 0 (385) | 0.000 | 0.000 | 150 | 7 | p.lead "We brief, build, check and release HCP and patient campaigns" |
+| desktop fast4g | /eventops/ | 2.02 (1.14-6.81) | 2.02 | 2.10 | 0 (1204) | 0.000 | 0.000 | 149 | 7 | p.lead "We run the operations behind webinars, virtual and hybrid ev" |
+| desktop fast4g | /how-we-work/ | 3.56 (1.40-3.95) | 3.56 | 7.38 | 2021 (3024) | 0.000 | 0.000 | 196 | 10 | p.xp__lede "Every program runs through the same nine stages, on your pla" |
+| desktop fast4g | /case-studies/ | 3.70 (2.81-4.40) | 3.70 | 2.73 | 11 (2787) | 0.000 | 0.000 | 150 | 7 | p.lead "Programs we ran across launch, whitespace and mature brands." |
+| desktop fast4g | /case-studies/oncology-co-commercialized-launch/ | 3.13 (1.94-4.19) | 3.13 | 3.05 | 0 (1401) | 0.000 | 0.000 | 147 | 7 | h1 "75,000 customer profiles unified for a co-commercialized onc" |
+| desktop fast4g | /contact/ | 5.25 (2.56-6.22) | 5.25 | 3.32 | 0 (4277) | 0.000 | 0.000 | 147 | 7 | p.lead "Tell us about your brands, channels, media or events. A prac" |
+| desktop slow4g | / | 6.15 (5.56-6.25) | 3.85 | 5.28 | 174 (769) | 0.000 | 0.026 | 148 | 8 | video.hero__video.is-ready /assets/media/hero-1080.9690e07129.webm |
+| desktop slow4g | /what-we-do/ | 4.06 (3.99-8.49) | 4.06 | 2.69 | 594 (1206) | 0.006 | 0.021 | 148 | 7 | p.lead "Campaign, event, media and marketing operations for life sci" |
+| desktop slow4g | /what-we-do/campaign-operations/ | 3.09 (2.80-5.00) | 3.09 | 4.63 | 101 (357) | 0.001 | 0.000 | 150 | 7 | p.lead "We brief, build, check and release HCP and patient campaigns" |
+| desktop slow4g | /eventops/ | 5.44 (5.10-5.67) | 5.44 | 3.48 | 1169 (1421) | 0.043 | 0.000 | 149 | 7 | p.lead "We run the operations behind webinars, virtual and hybrid ev" |
+| desktop slow4g | /how-we-work/ | 4.53 (4.19-5.78) | 4.53 | 3.86 | 5436 (5567) | 0.000 | 0.000 | 196 | 10 | p.xp__lede "Every program runs through the same nine stages, on your pla" |
+| desktop slow4g | /case-studies/ | 2.87 (2.08-4.76) | 2.87 | 4.30 | 538 (706) | 0.010 | 0.000 | 150 | 7 | p.lead "Programs we ran across launch, whitespace and mature brands." |
+| desktop slow4g | /case-studies/oncology-co-commercialized-launch/ | 3.52 (2.87-5.00) | 3.52 | 3.61 | 550 (741) | 0.000 | 0.000 | 147 | 7 | h1 "75,000 customer profiles unified for a co-commercialized onc" |
+| desktop slow4g | /contact/ | 2.38 (2.35-2.44) | 2.30 | 2.14 | 102 (134) | 0.005 | 0.000 | 147 | 7 | p "We would like to measure how this site is used so we can imp" |
+| mobile fast4g | / | 1.47 (1.09-2.88) | 1.47 | 0.99 | 0 (21) | 0.000 | 0.000 | 148 | 7 | p.lead "We plan, run and measure omnichannel campaigns, events and m" |
+| mobile fast4g | /what-we-do/ | 1.52 (1.42-3.09) | 1.52 | 1.11 | 21 (378) | 0.000 | 0.000 | 148 | 7 | p.lead "Campaign, event, media and marketing operations for life sci" |
+| mobile fast4g | /what-we-do/campaign-operations/ | 1.52 (1.40-1.82) | 1.52 | 2.14 | 0 (959) | 0.000 | 0.000 | 150 | 7 | p.lead "We brief, build, check and release HCP and patient campaigns" |
+| mobile fast4g | /eventops/ | 1.88 (1.48-2.74) | 1.88 | 1.47 | 0 (1648) | 0.000 | 0.000 | 149 | 7 | p.lead "We run the operations behind webinars, virtual and hybrid ev" |
+| mobile fast4g | /how-we-work/ | 3.02 (1.76-3.06) | 3.02 | 2.85 | 0 (2023) | 0.000 | 0.000 | 196 | 10 | p.xp__lede "Every program runs through the same nine stages, on your pla" |
+| mobile fast4g | /case-studies/ | 2.76 (1.68-3.10) | 2.76 | 2.29 | 0 (2152) | 0.000 | 0.000 | 150 | 7 | p.lead "Programs we ran across launch, whitespace and mature brands." |
+| mobile fast4g | /case-studies/oncology-co-commercialized-launch/ | 1.44 (0.88-1.62) | 1.44 | 1.55 | 0 (135) | 0.000 | 0.000 | 147 | 7 | h1 "75,000 customer profiles unified for a co-commercialized onc" |
+| mobile fast4g | /contact/ | 2.54 (1.04-2.66) | 2.54 | 1.92 | 0 (1750) | 0.000 | 0.000 | 147 | 7 | p.lead "Tell us about your brands, channels, media or events. A prac" |
+| mobile slow4g | / | 3.20 (2.60-3.72) | 3.20 | 3.12 | 536 (667) | 0.000 | 0.000 | 148 | 7 | p.lead "We plan, run and measure omnichannel campaigns, events and m" |
+| mobile slow4g | /what-we-do/ | 5.01 (3.08-5.91) | 5.01 | 4.78 | 534 (806) | 0.000 | 0.000 | 148 | 7 | p.lead "Campaign, event, media and marketing operations for life sci" |
+| mobile slow4g | /what-we-do/campaign-operations/ | 4.75 (4.35-4.84) | 4.75 | 7.16 | 831 (1026) | 0.000 | 0.000 | 150 | 7 | p.lead "We brief, build, check and release HCP and patient campaigns" |
+| mobile slow4g | /eventops/ | 4.74 (4.04-5.62) | 4.74 | 4.16 | 922 (1006) | 0.000 | 0.000 | 149 | 7 | p.lead "We run the operations behind webinars, virtual and hybrid ev" |
+| mobile slow4g | /how-we-work/ | 4.38 (3.92-4.92) | 4.38 | 5.20 | 1587 (1677) | 0.000 | 0.000 | 196 | 10 | p.xp__lede "Every program runs through the same nine stages, on your pla" |
+| mobile slow4g | /case-studies/ | 5.58 (5.38-6.82) | 5.58 | 4.36 | 391 (2303) | 0.000 | 0.000 | 150 | 7 | p.lead "Programs we ran across launch, whitespace and mature brands." |
+| mobile slow4g | /case-studies/oncology-co-commercialized-launch/ | 4.66 (4.54-5.77) | 4.66 | 5.83 | 853 (1279) | 0.000 | 0.000 | 147 | 7 | h1 "75,000 customer profiles unified for a co-commercialized onc" |
+| mobile slow4g | /contact/ | 5.59 (4.47-28.85) | 5.59 | 5.22 | 480 (662) | 0.000 | 0.000 | 147 | 7 | p.lead "Tell us about your brands, channels, media or events. A prac" |
+
+Interactions (run 0):
+desktop|fast4g|/ menuOpen=med 192 [616,192,120,232,152] worst 616(pointerdown in73/proc9/pres534) ; offerClick=med 56 [56,40,40,56,64] worst 64(pointerdown in13/proc0/pres51) ; sessionWorst={"d":616,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=15
+desktop|fast4g|/what-we-do/ menuOpen=med 88 [328,160,88,56,88] worst 328(pointerdown in27/proc9/pres292) ; offerClick=med 16 [16,0,16,32,40] worst 40(pointerdown in11/proc0/pres29) ; sessionWorst={"d":328,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=14
+desktop|fast4g|/what-we-do/campaign-operations/ menuOpen=med 40 [88,40,40,32,80] worst 88(pointerdown in6/proc0/pres82) ; sessionWorst={"d":88,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|fast4g|/eventops/ menuOpen=med 24 [48,24,24,48,24] worst 48(pointerdown in5/proc3/pres41) ; sessionWorst={"d":48,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|fast4g|/how-we-work/ menuOpen=med 56 [88,56,56,24,104] worst 104(pointerdown in18/proc0/pres86) ; sessionWorst={"d":104,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|fast4g|/case-studies/ menuOpen=med 152 [272,144,152,256,144] worst 272(pointerdown in25/proc5/pres242) ; sessionWorst={"d":272,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|fast4g|/case-studies/oncology-co-commercialized-launch/ menuOpen=med 56 [192,24,48,72,56] worst 192(pointerdown in8/proc1/pres183) ; sessionWorst={"d":192,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|fast4g|/contact/ menuOpen=med 88 [200,64,48,104,88] worst 200(pointerdown in138/proc1/pres61) ; submitInvalid=med 40 [288,40,40] worst 288(pointerdown in5/proc2/pres281) ; submitValid=med 352 [352] worst 352(pointerdown in15/proc2/pres335) ; submitOutcome="success panel shown (mocked 200)" ; sessionWorst={"d":352,"ev":"pointerdown","target":"span"} ; sessionInteractions=3
+desktop|slow4g|/ menuOpen=med 144 [128,136,352,144,232] worst 352(pointerdown in17/proc5/pres330) ; offerClick=med 32 [48,24,32,32,24] worst 48(pointerdown in17/proc0/pres31) ; sessionWorst={"d":352,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=15
+desktop|slow4g|/what-we-do/ menuOpen=med 96 [368,64,64,96,160] worst 368(pointerdown in24/proc10/pres334) ; offerClick=med 40 [40,40,0,32,48] worst 48(pointerdown in28/proc1/pres19) ; sessionWorst={"d":368,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=14
+desktop|slow4g|/what-we-do/campaign-operations/ menuOpen=med 152 [368,168,96,152,120] worst 368(pointerdown in28/proc16/pres324) ; sessionWorst={"d":368,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|slow4g|/eventops/ menuOpen=med 48 [32,48,72,24,192] worst 192(pointerdown in14/proc10/pres168) ; sessionWorst={"d":192,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|slow4g|/how-we-work/ menuOpen=med 144 [648,80,144,184,128] worst 648(pointerdown in50/proc22/pres577) ; sessionWorst={"d":648,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|slow4g|/case-studies/ menuOpen=med 72 [184,32,88,24,72] worst 184(pointerdown in3/proc1/pres180) ; sessionWorst={"d":184,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|slow4g|/case-studies/oncology-co-commercialized-launch/ menuOpen=med 40 [232,40,24,48,24] worst 232(pointerdown in17/proc8/pres207) ; sessionWorst={"d":232,"ev":"pointerdown","target":"button.nav__btn"} ; sessionInteractions=10
+desktop|slow4g|/contact/ menuOpen=med 24 [56,24,24,24,24] worst 56(pointerdown in5/proc2/pres49) ; submitInvalid=med 40 [56,24,40] worst 56(pointerdown in3/proc1/pres53) ; submitValid=med 56 [56] worst 56(pointerdown in6/proc5/pres45) ; submitOutcome="success panel shown (mocked 200)" ; sessionWorst={"d":56,"ev":"pointerdown","target":"span"} ; sessionInteractions=3
+mobile|fast4g|/ menuOpen=med 88 [168,88,56,56,96] worst 168(click in32/proc105/pres32) ; sessionWorst={"d":168,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|fast4g|/what-we-do/ menuOpen=med 96 [312,96,72,72,168] worst 312(click in74/proc207/pres31) ; sessionWorst={"d":312,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|fast4g|/what-we-do/campaign-operations/ menuOpen=med 88 [88,104,64,64,120] worst 120(click in23/proc71/pres26) ; sessionWorst={"d":120,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|fast4g|/eventops/ menuOpen=med 72 [40,88,88,72,48] worst 88(click in19/proc36/pres33) ; sessionWorst={"d":96,"ev":"keydown","target":"button.icon-btn"} ; sessionInteractions=10
+mobile|fast4g|/how-we-work/ menuOpen=med 120 [184,120,304,120,72] worst 304(pointerdown in15/proc4/pres285) ; sessionWorst={"d":304,"ev":"pointerdown","target":"path"} ; sessionInteractions=10
+mobile|fast4g|/case-studies/ menuOpen=med 120 [224,88,96,136,120] worst 224(click in25/proc150/pres50) ; sessionWorst={"d":224,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|fast4g|/case-studies/oncology-co-commercialized-launch/ menuOpen=med 72 [176,72,32,40,80] worst 176(click in47/proc98/pres32) ; sessionWorst={"d":176,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|fast4g|/contact/ menuOpen=med 56 [40,56,72,40,80] worst 80(click in11/proc38/pres31) ; submitInvalid=med 48 [72,40,48] worst 72(pointerdown in10/proc5/pres57) ; submitValid=med 72 [72] worst 72(pointerdown in5/proc8/pres59) ; submitOutcome="success panel shown (mocked 200)" ; sessionWorst={"d":72,"ev":"pointerdown","target":"span"} ; sessionInteractions=3
+mobile|slow4g|/ menuOpen=med 120 [312,120,152,88,104] worst 312(click in69/proc201/pres42) ; sessionWorst={"d":312,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|slow4g|/what-we-do/ menuOpen=med 56 [80,48,56,48,696] worst 696(click in95/proc414/pres187) ; sessionWorst={"d":696,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|slow4g|/what-we-do/campaign-operations/ menuOpen=med 184 [296,88,88,184,256] worst 296(click in153/proc110/pres33) ; sessionWorst={"d":304,"ev":"keydown","target":"button.icon-btn"} ; sessionInteractions=10
+mobile|slow4g|/eventops/ menuOpen=med 144 [528,144,168,104,112] worst 528(click in137/proc359/pres31) ; sessionWorst={"d":528,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|slow4g|/how-we-work/ menuOpen=med 328 [512,104,392,328,144] worst 512(pointerdown in32/proc16/pres464) ; sessionWorst={"d":616,"ev":"keydown","target":"button.icon-btn"} ; sessionInteractions=10
+mobile|slow4g|/case-studies/ menuOpen=med 336 [640,336,208,104,672] worst 672(click in106/proc500/pres66) ; sessionWorst={"d":672,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|slow4g|/case-studies/oncology-co-commercialized-launch/ menuOpen=med 368 [912,368,304,368,304] worst 912(click in67/proc725/pres120) ; sessionWorst={"d":912,"ev":"click","target":"path"} ; sessionInteractions=10
+mobile|slow4g|/contact/ menuOpen=med 304 [296,296,360,304,688] worst 688(click in209/proc376/pres103) ; submitInvalid=med 208 [1040,168,208] worst 1040(pointerdown in126/proc77/pres837) ; submitValid=med 160 [160] worst 160(pointerdown in19/proc1/pres140) ; submitOutcome="success panel shown (mocked 200)" ; sessionWorst={"d":160,"ev":"pointerdown","target":"span"} ; sessionInteractions=3
+
+Scroll frames + shifts:
+desktop|fast4g|/ {"frames":188,"over50":12,"p95":50.899999999999636} scrollLT 10 longest 279 shiftsLoad [] shiftsScroll [{"t":10949,"v":0.003,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":11042,"v":0.0064,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":11697,"v":0.0016,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":12215,"v":0.0051,"input":false,"src":["span.of
+desktop|fast4g|/what-we-do/ {"frames":219,"over50":7,"p95":33.399999999999636} scrollLT 6 longest 89 shiftsLoad [] shiftsScroll [{"t":9527,"v":0.0033,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":9579,"v":0.0064,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":9927,"v":0.0016,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":10182,"v":0.0064,"input":false,"src":["span.offe
+desktop|fast4g|/what-we-do/campaign-operations/ {"frames":184,"over50":4,"p95":18.100000000000364} scrollLT 1 longest 72 shiftsLoad [{"t":5938,"v":0.0011,"src":["figcaption","nav.nav","strong"]}] shiftsScroll []
+desktop|fast4g|/eventops/ {"frames":196,"over50":0,"p95":17.5} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+desktop|fast4g|/how-we-work/ {"frames":239,"over50":0,"p95":18.19999999999891} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+desktop|fast4g|/case-studies/ {"frames":195,"over50":0,"p95":16.900000000001455} scrollLT 0 longest 0 shiftsLoad [{"t":4335,"v":0.0103,"src":["section.band","div.phero__meta","nav.nav"]}] shiftsScroll []
+desktop|fast4g|/case-studies/oncology-co-commercialized-launch/ {"frames":137,"over50":7,"p95":50.80000000000109} scrollLT 3 longest 357 shiftsLoad [] shiftsScroll []
+desktop|fast4g|/contact/ {"frames":115,"over50":0,"p95":18.30000000000109} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+desktop|slow4g|/ {"frames":231,"over50":4,"p95":33.399999999999636} scrollLT 3 longest 91 shiftsLoad [] shiftsScroll [{"t":10559,"v":0.005,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":10579,"v":0.0057,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":10925,"v":0.0017,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":10969,"v":0.0062,"input":false,"src":["span.of
+desktop|slow4g|/what-we-do/ {"frames":219,"over50":4,"p95":33.399999999999636} scrollLT 6 longest 156 shiftsLoad [{"t":12207,"v":0.0065,"src":["div","div.offer__track","#text"]}] shiftsScroll [{"t":16019,"v":0.0041,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":16173,"v":0.0042,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":16420,"v":0.002,"input":false,"src":["span.offer__label","span.offer__num"]},{"t":16614,"v":0.0034,"input":false,"src":["span.of
+desktop|slow4g|/what-we-do/campaign-operations/ {"frames":189,"over50":2,"p95":17.399999999999636} scrollLT 2 longest 112 shiftsLoad [{"t":6276,"v":0.0015,"src":["figcaption","nav.nav","#text"]}] shiftsScroll []
+desktop|slow4g|/eventops/ {"frames":199,"over50":0,"p95":16.80000000000109} scrollLT 0 longest 0 shiftsLoad [{"t":6714,"v":0.0434,"src":["section#why.band","div.phero__media","p.lead"]}] shiftsScroll []
+desktop|slow4g|/how-we-work/ {"frames":230,"over50":3,"p95":16.899999999999636} scrollLT 2 longest 120 shiftsLoad [] shiftsScroll []
+desktop|slow4g|/case-studies/ {"frames":199,"over50":0,"p95":16.799999999999272} scrollLT 0 longest 0 shiftsLoad [{"t":3717,"v":0.0103,"src":["section.band","div.phero__meta","nav.nav"]}] shiftsScroll []
+desktop|slow4g|/case-studies/oncology-co-commercialized-launch/ {"frames":159,"over50":0,"p95":16.80000000000109} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+desktop|slow4g|/contact/ {"frames":127,"over50":0,"p95":16.800000000000182} scrollLT 0 longest 0 shiftsLoad [{"t":2436,"v":0.0048,"src":["div.contact__other","ol.next-steps","nav.nav"]}] shiftsScroll []
+mobile|fast4g|/ {"frames":258,"over50":1,"p95":17} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|fast4g|/what-we-do/ {"frames":293,"over50":0,"p95":16.80000000000109} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|fast4g|/what-we-do/campaign-operations/ {"frames":275,"over50":0,"p95":16.899999999999636} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|fast4g|/eventops/ {"frames":278,"over50":0,"p95":16.80000000000109} scrollLT 0 longest 0 shiftsLoad [{"t":1527,"v":0.0249,"src":["section#why.band","p.lead","div.actions.phero__actions"]}] shiftsScroll []
+mobile|fast4g|/how-we-work/ {"frames":266,"over50":0,"p95":16.80000000000109} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|fast4g|/case-studies/ {"frames":276,"over50":0,"p95":16.899999999999636} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|fast4g|/case-studies/oncology-co-commercialized-launch/ {"frames":219,"over50":1,"p95":16.80000000000109} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|fast4g|/contact/ {"frames":174,"over50":0,"p95":16.800000000000182} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/ {"frames":260,"over50":0,"p95":16.80000000000109} scrollLT 1 longest 57 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/what-we-do/ {"frames":286,"over50":2,"p95":17.900000000001455} scrollLT 1 longest 52 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/what-we-do/campaign-operations/ {"frames":276,"over50":1,"p95":19.100000000000364} scrollLT 3 longest 85 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/eventops/ {"frames":271,"over50":1,"p95":31.299999999999272} scrollLT 2 longest 61 shiftsLoad [{"t":7944,"v":0.0249,"src":["section#why.band","p.lead","div.actions.phero__actions"]}] shiftsScroll []
+mobile|slow4g|/how-we-work/ {"frames":266,"over50":4,"p95":17.5} scrollLT 3 longest 75 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/case-studies/ {"frames":261,"over50":5,"p95":33.30000000000109} scrollLT 3 longest 87 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/case-studies/oncology-co-commercialized-launch/ {"frames":222,"over50":0,"p95":16.899999999999636} scrollLT 0 longest 0 shiftsLoad [] shiftsScroll []
+mobile|slow4g|/contact/ {"frames":129,"over50":12,"p95":83.39999999999418} scrollLT 12 longest 255 shiftsLoad [{"t":29657,"v":0.0012,"src":["#text","#text","#text"]}] shiftsScroll []
+
+Bytes by type (run 0):
+desktop|fast4g|/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Media:1/2026KB Document:br,Stylesheet:br,Script:br /assets/media/hero-1080.9690e07129.webm 206 2074256
+desktop|fast4g|/what-we-do/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|fast4g|/what-we-do/campaign-operations/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|fast4g|/eventops/ Document:1/10KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|fast4g|/how-we-work/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:4/61KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|fast4g|/case-studies/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|fast4g|/case-studies/oncology-co-commercialized-launch/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|fast4g|/contact/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Media:1/0KB Document:br,Stylesheet:br,Script:br /assets/media/hero-1080.9690e07129.webm 206 undefined
+desktop|slow4g|/what-we-do/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/what-we-do/campaign-operations/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/eventops/ Document:1/10KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/how-we-work/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:4/61KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/case-studies/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/case-studies/oncology-co-commercialized-launch/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+desktop|slow4g|/contact/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/what-we-do/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/what-we-do/campaign-operations/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/eventops/ Document:1/10KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/how-we-work/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:4/61KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/case-studies/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/case-studies/oncology-co-commercialized-launch/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|fast4g|/contact/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/what-we-do/ Document:1/9KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/what-we-do/campaign-operations/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/eventops/ Document:1/10KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/how-we-work/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:4/61KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/case-studies/ Document:1/11KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/case-studies/oncology-co-commercialized-launch/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 
+mobile|slow4g|/contact/ Document:1/8KB Font:2/82KB Stylesheet:1/21KB Script:1/16KB Image:1/13KB Other:1/7KB Document:br,Stylesheet:br,Script:br 

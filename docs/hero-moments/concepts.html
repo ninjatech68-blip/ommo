@@ -1,0 +1,162 @@
+<title>Hero Concepts, Round Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Layout: three full-bleed hero comps stacked, each at real hero proportions, with a two-line rationale under it. */
+:root { --bg: #EEF1F5; --surface: #FFFFFF; --ink: #0B1630; --text: #3D4A63; --muted: #5B6780; --line: #DCE2EC; --brand: #004E9D;
+  --display: "Outfit", "Segoe UI", system-ui, sans-serif; --body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --cyan: #00BEEF; --blue: #0B4EA2; --mag: #E3127A; --navy: #050B1F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #0B1120; --surface: #121A2E; --ink: #EEF2F9; --text: #C3CDE0; --muted: #A2AFC7; --line: #263252; --brand: #7FB7F0; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #0B1120; --surface: #121A2E; --ink: #EEF2F9; --text: #C3CDE0; --muted: #A2AFC7; --line: #263252; --brand: #7FB7F0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--body); padding-inline: 20px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding-block: 48px 96px; display: grid; gap: 64px; }
+.col { max-width: 720px; }
+h1, h2 { font-family: var(--display); color: var(--ink); margin: 0; font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.45rem; }
+p { margin: 0; text-wrap: pretty; }
+.eyebrow { font-weight: 700; font-size: .875rem; color: var(--brand); }
+.stack { display: grid; gap: 14px; }
+.concept { display: grid; gap: 16px; }
+.concept__head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px 32px; font-size: .9375rem; }
+.why b { color: var(--ink); }
+
+/* hero comps use the site's own fixed colours */
+.comp { position: relative; overflow: hidden; border-radius: 14px; background: #fff; color: #0B1630; min-height: 560px; display: grid; box-shadow: 0 1px 0 rgba(11,22,48,.06); }
+.nav { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 22px 48px; font: 600 13px/1 var(--body); color: #3D4A63; }
+.nav .logo { display: flex; align-items: center; gap: 8px; font: 600 15px/1 var(--display); color: #0B4EA2; }
+.nav .logo i { display: block; width: 18px; height: 18px; background: linear-gradient(90deg, var(--cyan) 0 62%, var(--blue) 62%); clip-path: polygon(0 0, 100% 0, 100% 100%, 76% 100%, 76% 28%, 0 28%); }
+.nav nav { display: flex; gap: 22px; } @media (max-width: 860px) { .nav nav { display: none; } }
+.nav .cta { background: #D4006F; color: #fff; padding: 10px 14px; border-radius: 6px; }
+.copy { position: relative; z-index: 2; padding: 120px 48px 56px; display: grid; gap: 18px; align-content: end; max-width: 620px; }
+.k { font: 700 13px/1 var(--body); color: #0B4EA2; }
+.copy h3 { margin: 0; font: 500 clamp(2rem, 1.3rem + 2.6vw, 3.4rem)/1.04 var(--display); letter-spacing: -0.03em; color: #0B1630; text-wrap: balance; }
+.copy p { font-size: 16px; line-height: 1.55; color: #3D4A63; max-width: 46ch; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.b1 { background: #D4006F; color: #fff; font: 700 14px/1 var(--body); padding: 14px 18px; border-radius: 6px; }
+.b2 { color: #0B4EA2; border: 1.5px solid #0B4EA2; font: 700 14px/1 var(--body); padding: 13px 17px; border-radius: 6px; }
+
+/* ---- A: brand architecture ---- */
+.cA .arch { position: absolute; inset: 0; z-index: 1; }
+.cA .bar { position: absolute; box-shadow: 0 30px 50px -30px rgba(5,11,31,.35); }
+.cA .b-c1 { background: var(--cyan); left: 52%; right: -4%; top: 16%; height: 15%; }
+.cA .b-b1 { background: var(--blue); right: 9%; top: 16%; width: 9%; height: 15%; }
+.cA .b-m1 { background: var(--mag); right: 9%; top: 31%; width: 9%; bottom: -6%; }
+.cA .b-c2 { background: var(--cyan); left: 62%; right: 31%; top: 40%; height: 15%; opacity: .96; }
+.cA .b-b2 { background: var(--blue); right: 22%; top: 40%; width: 9%; height: 15%; }
+.cA .b-m2 { background: var(--mag); right: 22%; top: 55%; width: 9%; bottom: -6%; }
+.cA .b-ghost { background: #F1F4F8; left: 58%; right: 34%; top: 64%; bottom: -6%; box-shadow: none; }
+.cA .rule { position: absolute; left: 52%; right: 0; top: 88%; height: 1px; background: #E2E7EF; }
+.cA .cap { position: absolute; right: 48px; bottom: 20px; font-size: 12px; color: #5B6780; z-index: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .cA .bar { animation: slideA 1100ms cubic-bezier(.2,.7,.2,1) both; }
+  .cA .b-b1 { animation-delay: 80ms; } .cA .b-m1 { animation-delay: 160ms; } .cA .b-c2 { animation-delay: 240ms; } .cA .b-b2 { animation-delay: 320ms; } .cA .b-m2 { animation-delay: 400ms; }
+}
+@keyframes slideA { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---- B: editorial statement ---- */
+.cB { background: #FBFBFC; }
+.cB .copy { max-width: none; padding: 120px 48px 52px; align-content: center; }
+.cB .big { font: 300 clamp(2.6rem, 1.4rem + 5vw, 6.2rem)/.98 var(--display); letter-spacing: -0.045em; color: #0B1630; margin: 0; }
+.cB .big b { font-weight: 500; position: relative; white-space: nowrap; }
+.cB .big b::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .1em; background: var(--mag); }
+.cB .big .soft { color: #8D99B3; }
+.cB .row { display: grid; gap: 24px; align-items: end; }
+@media (min-width: 900px) { .cB .row { grid-template-columns: minmax(0, 1fr) auto; } }
+.cB .corner { position: absolute; right: 48px; top: 96px; width: 120px; height: 120px; }
+.cB .corner i { position: absolute; display: block; }
+.cB .corner i:nth-child(1) { left: 0; top: 0; width: 80px; height: 22px; background: var(--cyan); }
+.cB .corner i:nth-child(2) { left: 80px; top: 0; width: 26px; height: 22px; background: var(--blue); }
+.cB .corner i:nth-child(3) { left: 80px; top: 22px; width: 26px; height: 90px; background: var(--mag); }
+
+/* ---- C: what we run ---- */
+.cC { background: #fff; }
+.cC .grid { display: grid; min-height: 560px; }
+@media (min-width: 900px) { .cC .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.cC .index { position: relative; padding: 120px 48px 56px 24px; display: grid; align-content: center; }
+.cC .frame { position: absolute; right: 48px; top: 104px; width: 64%; height: 70%; pointer-events: none; }
+.cC .frame i { position: absolute; display: block; }
+.cC .frame i:nth-child(1) { right: 26px; top: 0; left: 0; height: 10px; background: var(--cyan); }
+.cC .frame i:nth-child(2) { right: 0; top: 0; width: 26px; height: 10px; background: var(--blue); }
+.cC .frame i:nth-child(3) { right: 0; top: 10px; width: 10px; bottom: 0; background: var(--mag); }
+.cC ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; position: relative; z-index: 1; }
+.cC li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 12px 40px 12px 0; border-bottom: 1px solid #EEF1F6; }
+.cC li span { font: 400 clamp(1.25rem, .9rem + 1.2vw, 1.9rem)/1.2 var(--display); letter-spacing: -0.02em; color: #C3CBD8; transition: color 600ms ease; }
+.cC li small { font: 700 12px/1 var(--body); color: #C3CBD8; transition: color 600ms ease; }
+.cC li.is-on span { color: #0B1630; } .cC li.is-on small { color: #0B4EA2; }
+.cC li.is-on.pt small { color: #E3127A; }
+.cC .cap { position: absolute; right: 48px; bottom: 20px; font-size: 12px; color: #5B6780; }
+
+.decide { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 8px; padding: 22px 24px; display: grid; gap: 10px; }
+.decide b { color: var(--ink); }
+</style>
+
+<div class="wrap">
+  <header class="stack col">
+    <p class="eyebrow">Hero graphic · concept round two</p>
+    <h1>Three ownable directions</h1>
+    <p>No devices, no diagrams. Each direction is built from something only Indegene has: its geometry, its voice, or the range of work it runs. Shown at real hero size with the live headline and buttons.</p>
+  </header>
+
+  <section class="concept" aria-labelledby="a-h">
+    <div class="concept__head"><h2 id="a-h">A · Brand architecture</h2></div>
+    <div class="comp cA" role="img" aria-label="Concept A: the headline on the left; on the right, large cyan, blue and magenta bars taken from the Indegene mark's geometry, cropped and layered like architecture.">
+      <div class="nav"><span class="logo"><i></i>Omnichannel</span><nav><span>What we do</span><span>EventOps</span><span>AI &amp; Cortex</span><span>How we work</span></nav><span class="cta">Talk to an expert</span></div>
+      <div class="arch" aria-hidden="true"><span class="bar b-c1"></span><span class="bar b-b1"></span><span class="bar b-m1"></span><span class="bar b-c2"></span><span class="bar b-b2"></span><span class="bar b-m2"></span><span class="b-ghost bar"></span><span class="rule"></span></div>
+      <div class="copy"><span class="k">Omnichannel Campaign Operations</span><h3>We run the operations behind life sciences campaigns and events.</h3><p>For HCP and patient audiences: strategy, content, activation, events, virtual engagement and measurement.</p><div class="acts"><span class="b1">Talk to an expert</span><span class="b2">See how we work</span></div></div>
+    </div>
+    <div class="why"><p><b>Why it’s ownable:</b> it is Indegene’s own visual language at architectural scale, the way IBM, Google and Mastercard extend their marks into brand patterns. Recognisable at a glance, impossible for a competitor to borrow.</p><p><b>Premium through:</b> scale, cropping, exact colour and one soft shadow. The bars glide in once on load, then hold. The logo itself is never altered; confirm the pattern with Indegene’s brand team.</p></div>
+  </section>
+
+  <section class="concept" aria-labelledby="b-h">
+    <div class="concept__head"><h2 id="b-h">B · Editorial statement</h2></div>
+    <div class="comp cB" role="img" aria-label="Concept B: a very large, light-weight headline spanning the hero, with one word underlined by a magenta bar and the brand's corner bars at top right.">
+      <div class="nav"><span class="logo"><i></i>Omnichannel</span><nav><span>What we do</span><span>EventOps</span><span>AI &amp; Cortex</span><span>How we work</span></nav><span class="cta">Talk to an expert</span></div>
+      <div class="corner" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="copy"><span class="k">Omnichannel Campaign Operations</span>
+        <p class="big">Every campaign, <span class="soft">every event,</span><br><b>run well.</b></p>
+        <div class="row"><p>For HCP and patient audiences: strategy, content, activation, events, virtual engagement and measurement. One accountable team, in the platforms you already use.</p><div class="acts"><span class="b1">Talk to an expert</span><span class="b2">See how we work</span></div></div>
+      </div>
+    </div>
+    <div class="why"><p><b>Why it’s ownable:</b> confidence is the graphic. One brand gesture, a magenta bar from the mark, carries the emphasis. It reads like a flagship brand, not a vendor.</p><p><b>Premium through:</b> a light display weight at very large size, generous space and nothing else. Needs the headline to change to a short, ownable line; options can be tested.</p></div>
+  </section>
+
+  <section class="concept" aria-labelledby="c-h">
+    <div class="concept__head"><h2 id="c-h">C · What we run</h2></div>
+    <div class="comp cC" role="img" aria-label="Concept C: the headline on the left; on the right, a typographic index of programs the practice runs, each tagged HCP or Patient, with one line highlighted at a time, framed by the brand's corner bars.">
+      <div class="nav"><span class="logo"><i></i>Omnichannel</span><nav><span>What we do</span><span>EventOps</span><span>AI &amp; Cortex</span><span>How we work</span></nav><span class="cta">Talk to an expert</span></div>
+      <div class="grid">
+        <div class="copy"><span class="k">Omnichannel Campaign Operations</span><h3>We run the operations behind life sciences campaigns and events.</h3><p>For HCP and patient audiences, in the platforms you already use.</p><div class="acts"><span class="b1">Talk to an expert</span><span class="b2">See how we work</span></div></div>
+        <div class="index">
+          <div class="frame" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ul>
+            <li><span>Brand launch campaigns</span><small>HCP</small></li>
+            <li class="is-on"><span>Speaker programs</span><small>HCP</small></li>
+            <li class="pt"><span>Patient support journeys</span><small>Patient</small></li>
+            <li><span>Congress follow-up</span><small>HCP</small></li>
+            <li class="pt"><span>Disease awareness</span><small>Patient</small></li>
+            <li><span>Virtual rep outreach</span><small>HCP</small></li>
+          </ul>
+          <span class="cap">One line lights at a time, every few seconds.</span>
+        </div>
+      </div>
+    </div>
+    <div class="why"><p><b>Why it’s ownable:</b> it shows the breadth of real work, HCP and patient side by side, in Indegene’s own type and colours. Nobody else’s index reads like this.</p><p><b>Premium through:</b> large, quiet type and a slow, single highlight, like a departures board in a fine hotel. Clicking a line could later lead to the matching service.</p></div>
+  </section>
+
+  <section class="decide col" aria-labelledby="d-h">
+    <h2 id="d-h">Which direction?</h2>
+    <p><b>My recommendation: A, brand architecture.</b> It is the most ownable and the most premium at a glance, and it keeps the current headline. If you prefer a quieter, more confident brand, B. If you want to show breadth, C.</p>
+    <p>Tell me which to develop, or what to combine; I will refine only that one to final quality before building.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var items = document.querySelectorAll(".cC li"), i = 1;
+  setInterval(function () { items.forEach(function (li) { li.classList.remove("is-on"); }); i = (i + 1) % items.length; items[i].classList.add("is-on"); }, 2600);
+})();
+</script>

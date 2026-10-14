@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "strategy",
+    "name": "Strategy",
+    "title": "Strategy and Operating Design",
+    "summary": "Shape commercial direction through strategic planning, audience architecture, channel role design and measurement logic.",
+    "points": [
+      {
+        "name": "Operating brief",
+        "text": "Define the commercial brief, decision criteria and channel role before execution begins."
+      },
+      {
+        "name": "Audience priorities",
+        "text": "Focus teams on the audiences, behaviors and moments that matter most."
+      },
+      {
+        "name": "Investment focus",
+        "text": "Prevent spend and effort from drifting across low-value activity."
+      }
+    ],
+    "services": [
+      "omnichannel-strategy-orchestration"
+    ],
+    "stages": [
+      "brief",
+      "audience"
+    ]
+  },
+  {
+    "slug": "planning",
+    "name": "Planning",
+    "title": "Planning and Program Design",
+    "summary": "Program design that sequences milestones, approvals and handoffs across channels, markets and teams.",
+    "points": [
+      {
+        "name": "Delivery design",
+        "text": "Turn strategy into a delivery-ready plan across channels, markets and teams."
+      },
+      {
+        "name": "Workflow planning",
+        "text": "Sequence milestones, approvals and handoffs before execution risk compounds."
+      },
+      {
+        "name": "Launch readiness",
+        "text": "Clarify what must happen first, what can run in parallel and where risk sits."
+      }
+    ],
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "campaign-operations"
+    ],
+    "stages": [
+      "journey",
+      "content"
+    ]
+  },
+  {
+    "slug": "orchestration",
+    "name": "Orchestration",
+    "title": "Orchestration and Workflow Control",
+    "summary": "Set the operating rhythm, roles and routing that keep cross-functional execution aligned.",
+    "points": [
+      {
+        "name": "Operating rhythm",
+        "text": "Set the governance cadence that keeps cross-functional execution aligned."
+      },
+      {
+        "name": "Roles and routing",
+        "text": "Define ownership, decision paths and escalation logic before delivery slips."
+      },
+      {
+        "name": "Execution control",
+        "text": "Reduce rescue escalations, side conversations and spreadsheet-led coordination."
+      }
+    ],
+    "services": [
+      "campaign-operations",
+      "marketing-operations"
+    ],
+    "stages": [
+      "platform"
+    ]
+  },
+  {
+    "slug": "execution",
+    "name": "Execution",
+    "title": "Execution and Activation",
+    "summary": "Campaign and event activation across every channel, released with the controls enterprise teams expect.",
+    "points": [
+      {
+        "name": "Release discipline",
+        "text": "Move approved work into market with the controls expected in enterprise environments."
+      },
+      {
+        "name": "Channel activation",
+        "text": "Activate assets and channels without losing campaign intent across markets."
+      },
+      {
+        "name": "Launch assurance",
+        "text": "Reduce avoidable defects, rollback risk and launch-day confusion."
+      }
+    ],
+    "services": [
+      "campaign-operations",
+      "event-operations",
+      "omnichannel-activation"
+    ],
+    "stages": [
+      "build",
+      "deploy",
+      "field"
+    ]
+  },
+  {
+    "slug": "measurement",
+    "name": "Measurement",
+    "title": "Measurement and Performance Visibility",
+    "summary": "One view of delivery, audience response and commercial results, built into reporting from the start.",
+    "points": [
+      {
+        "name": "Performance reporting",
+        "text": "Build reporting that supports omnichannel execution as an enterprise capability."
+      },
+      {
+        "name": "Outcome visibility",
+        "text": "Connect delivery, audience response and commercial performance in one view."
+      },
+      {
+        "name": "Decision cadence",
+        "text": "Help stakeholders spend less time debating data and more time acting on it."
+      }
+    ],
+    "services": [
+      "omnichannel-strategy-orchestration"
+    ],
+    "stages": [
+      "measure"
+    ]
+  },
+  {
+    "slug": "analytics",
+    "name": "Analytics",
+    "title": "Analytics and Optimization",
+    "summary": "Insight on what is changing engagement and impact, fed back into the next plan.",
+    "points": [
+      {
+        "name": "Performance analysis",
+        "text": "Use analytics to isolate what is changing engagement, response and business impact."
+      },
+      {
+        "name": "Decision support",
+        "text": "Feed insight back into planning, orchestration and execution with confidence."
+      },
+      {
+        "name": "Optimization priorities",
+        "text": "Focus improvement on the audiences, channels and moments that matter most."
+      }
+    ],
+    "services": [
+      "omnichannel-strategy-orchestration"
+    ],
+    "stages": [
+      "measure"
+    ]
+  }
+]

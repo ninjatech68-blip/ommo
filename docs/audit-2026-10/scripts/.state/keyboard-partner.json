@@ -1,0 +1,59 @@
+[
+ {
+  "surface": "partner",
+  "p": "/partner/",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-username. \"\"",
+   "input#p-password. \"\"",
+   "button.btn \"Sign in\"",
+   "a. \"Request access\""
+  ]
+ },
+ {
+  "surface": "partner",
+  "p": "/partner/",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-username. \"\"",
+   "input#p-password. \"\"",
+   "button.btn \"Sign in\"",
+   "a. \"Request access\""
+  ]
+ },
+ {
+  "surface": "partner",
+  "p": "/partner/",
+  "vp": "320x256",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-username. \"\"",
+   "input#p-password. \"\"",
+   "button.btn \"Sign in\"",
+   "a. \"Request access\""
+  ]
+ }
+]

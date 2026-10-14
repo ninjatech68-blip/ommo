@@ -1,0 +1,1459 @@
+<section class="oap-section oap-rounded oap-dark-pills oap-noimg-mode oap-freeze oap-has-sub" data-theme="light" style="width:100%;box-sizing:border-box;background:var(--color-background);color:var(--color-text-primary);font-family:var(--font-body);padding:clamp(44px, 5vw, 68px) clamp(30px, 5vw, 60px)"><style>
+        .oap-shell { margin: 0 auto; }
+        /* beats globals.css h2 { font-size: 1.75rem !important } */
+        .oap-heading { font-size: var(--font-section-heading) !important; }
+        @media (max-width: 639px) {
+          .oap-heading { font-size: var(--font-section-heading-mobile) !important; }
+        }
+        .oap-eyebrow {
+          font-family: var(--font-body);
+          font-weight: 700;
+          font-size: 12px;
+          letter-spacing: 0.16em;
+          text-transform: none;
+          color: var(--color-icon);
+          margin: 0 0 12px;
+        }
+        .oap-sub {
+          font-family: var(--font-body);
+          font-size: var(--font-body-md);
+          line-height: 1.7;
+          color: var(--color-text-secondary);
+          opacity: 0.78;
+          margin: 16px 0 0;
+          max-width: 80ch;
+        }
+        .oap-sr {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          clip-path: inset(50%);
+          white-space: nowrap;
+          border: 0;
+        }
+
+        /* ── accordion row ──────────────────────────────────────────── */
+        .oap-row {
+          display: flex;
+          align-items: stretch;
+          gap: 16px;
+          min-height: clamp(520px, 46vw, 620px);
+          margin-top: clamp(28px, 3.2vw, 44px);
+        }
+        .oap-item {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          /* square corners throughout, same decision the mono cards made */
+          border-radius: 0;
+          overflow: hidden;
+          transition: flex-grow .6s cubic-bezier(0.22, 1, 0.36, 1),
+                      flex-basis .6s cubic-bezier(0.22, 1, 0.36, 1),
+                      background-color .5s ease,
+                      box-shadow .5s ease;
+        }
+        .oap-item-open {
+          flex: 1 1 60%;
+          background: var(--color-surface, #f8f8f8);
+          padding: clamp(22px, 2.2vw, 32px);
+        }
+        /* White pill on a white section: the layered shadow is what separates
+           the plane, so there is no border to fight it. */
+        .oap-item-closed {
+          flex: 0 0 clamp(88px, 7vw, 104px);
+          background: var(--color-background-card, #ffffff);
+          box-shadow: 0 1px 2px rgba(15, 10, 25, 0.05), 0 8px 24px rgba(15, 10, 25, 0.10);
+        }
+        .oap-item-closed:hover { box-shadow: 0 2px 4px rgba(15, 10, 25, 0.06), 0 14px 34px rgba(15, 10, 25, 0.14); }
+
+        /* The trigger heading is a structural wrapper only (WAI-ARIA accordion
+           pattern): it must not inherit the globals h3 type ramp. */
+        .oap-h {
+          margin: 0;
+          font-size: inherit !important;
+          font-weight: inherit;
+          line-height: inherit;
+          display: flex;
+          min-width: 0;
+        }
+        .oap-item-closed .oap-h { flex: 1 1 auto; min-height: 0; }
+        .oap-trigger {
+          font: inherit;
+          color: inherit;
+          background: transparent;
+          border: 0;
+          padding: 0;
+          margin: 0;
+          text-align: left;
+        }
+        .oap-trigger:focus-visible {
+          outline: 2px solid var(--color-icon);
+          outline-offset: 3px;
+        }
+        .oap-item-closed .oap-trigger:focus-visible {
+          outline: 2px solid var(--color-icon);
+          outline-offset: -4px;
+        }
+
+        /* ── collapsed pill ─────────────────────────────────────────── */
+        .oap-pill {
+          display: flex;
+          flex: 1 1 auto;
+          flex-direction: column;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          width: 100%;
+          min-height: 0;
+          padding: 18px 10px;
+          cursor: pointer;
+          color: var(--color-text-primary);
+        }
+        .oap-pill-title {
+          writing-mode: vertical-rl;
+          transform: rotate(180deg);
+          font-family: var(--font-display);
+          font-weight: 600;
+          /* Sized against the LONGEST group name in the 2026-09-02 taxonomy,
+             "Technology & Operational Accelerators" (37 chars).
+
+             Vertical budget = row height - 136px of fixed furniture
+             (18px padding top and bottom, the 44px chip, the 24px "+", and
+             two 16px flex gaps). Row height is clamp(520px, 46vw, 620px).
+
+             The saving grace is that the type ceiling and the row-height
+             floor never co-occur: 1.5vw only reaches 20px at vw >= 1333px,
+             where 46vw has already pushed the row to 613px+.
+
+               vw     font   row   budget   need@0.55em   slack
+               1024   18px   520   384px    366px         +18px
+               1200   18px   552   416px    366px         +50px
+               1333   20px   613   477px    407px         +70px
+               1920   20px   620   484px    407px         +77px
+
+             So the ceiling clears everywhere, even on a pessimistic 0.55em
+             per-character estimate. One size for all four pills, because they
+             stand side by side and a per-item step-down would read as a bug. */
+          font-size: clamp(18px, 1.5vw, 20px);
+          letter-spacing: -0.01em;
+          white-space: nowrap;
+          /* safety net only — on the arithmetic above nothing clips; this just
+             guarantees an ellipsis rather than an overflow if a future label
+             runs longer than 37 characters. */
+          overflow: hidden;
+          text-overflow: ellipsis;
+          min-height: 0;
+          color: var(--color-text-primary);
+        }
+        /* the accent word steps down slightly so the lead word leads */
+        .oap-pill-accent {
+          font-size: 0.85em;
+          color: var(--color-text-secondary);
+          opacity: 0.7;
+        }
+        .oap-pill-plus {
+          flex: 0 0 auto;
+          display: inline-flex;
+          color: var(--color-icon);
+        }
+
+        /* ── numeral chips ──────────────────────────────────────────── */
+        .oap-chip {
+          flex: 0 0 auto;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border-radius: 0;
+          font-family: var(--font-display);
+          font-weight: 800;
+          /* The numeral steps up with the bigger pill title, but the 44px BOX
+             deliberately does not: every pixel of chip height comes straight
+             out of the rotated title's vertical budget above. */
+          font-size: 17px;
+          letter-spacing: -0.01em;
+        }
+        /* brand-gradient chip with a white numeral, on open and closed alike —
+           the gradient plane reads against both the grey panel and the white
+           pill, so the chip no longer swaps surfaces per state */
+        .oap-chip-open,
+        .oap-chip-closed {
+          background-image: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+          color: var(--color-icon-on-dark, #ffffff);
+        }
+
+        /* ── expanded panel ─────────────────────────────────────────── */
+        .oap-open-head {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          width: 100%;
+          /* the open panel's own header does not collapse the panel */
+          cursor: default;
+        }
+        .oap-open-title {
+          font-family: var(--font-display);
+          font-weight: 800;
+          font-size: clamp(24px, 2.4vw, 32px);
+          line-height: 1.15;
+          letter-spacing: -0.01em;
+          color: var(--color-text-primary);
+          min-width: 0;
+        }
+        .oap-open-accent {
+          background-image: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          -webkit-text-fill-color: transparent;
+        }
+        .oap-open-desc {
+          font-family: var(--font-body);
+          font-size: 13px;
+          line-height: 1.55;
+          color: var(--color-text-secondary);
+          opacity: 0.8;
+          margin: 12px 0 18px;
+          max-width: 78ch;
+        }
+
+        /* THE GROUP DESCRIPTION IS OPTIONAL, AND ITS MARGINS WERE THE ONLY
+           THING HOLDING THE CARD GRID OFF THE PANEL HEAD (12px above it,
+           18px below). A group that carries no description makes the grid the
+           panel body's first child, so it takes that separation over — the
+           head keeps its air either way, and a group WITH a description is
+           untouched because its grid is no longer first. */
+        .oap-cards:first-child {
+          margin-top: 18px;
+        }
+
+        /* ── offering cards ─────────────────────────────────────────── */
+        .oap-cards {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          /* one value for both axes so the lattice reads evenly */
+          gap: 16px;
+        }
+        .oap-overlay-mode .oap-cards {
+          gap: 20px;
+        }
+        .oap-cards-overlay {
+          /* Keep horizontal and vertical spacing visually even for image cards. */
+          gap: 20px;
+        }
+        .oap-cards-single {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 560px;
+        }
+        /* [ 110px square photo | content ] — the image column is sized by the
+           thumb plus its inset (auto), and the body carries the padding. Cards
+           in a row still stretch to equal height; the photo does not. */
+        .oap-card {
+          position: relative;
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          align-items: stretch;
+          box-sizing: border-box;
+          /* 110 square + 16 inset top and bottom */
+          min-height: 142px;
+          padding: 0;
+          border-radius: 0;
+          /* No border and no drop shadow: the white plane on the grey panel
+             is all the definition the card needs. */
+          border: 0;
+          background: var(--color-background-card, #ffffff);
+          overflow: hidden;
+          text-decoration: none;
+          color: inherit;
+          transform: translateY(0);
+          transition: transform .28s ease, box-shadow .28s ease;
+        }
+        .oap-card-noimg { grid-template-columns: minmax(0, 1fr); }
+        /* Fixed square on every card: identical dimensions whether the title
+           runs one line or three. align-self centres it in the stretched card
+           instead of letting it stretch with the row. */
+        .oap-card-thumb {
+          display: block;
+          align-self: center;
+          flex: none;
+          width: 110px;
+          height: 110px;
+          aspect-ratio: 1 / 1;
+          margin: 16px 0 16px 16px;
+          object-fit: cover;
+          /* square corners */
+          border-radius: 0;
+          background: var(--color-surface, #f8f8f8);
+          transform: scale(1);
+          transition: transform .45s ease;
+        }
+        .oap-card-body {
+          display: block;
+          min-width: 0;
+          padding: 26px 44px 26px 24px;
+          /* NOTHING ON A CARD IS EVER TRUNCATED. Every line of card copy —
+             category, title, description, kicker — wraps in full; the only
+             overflow net is a break for an unbreakable word, so a long token
+             can never push the card wider than its column. */
+          overflow-wrap: break-word;
+        }
+        .oap-card:focus-visible {
+          outline: 2px solid var(--color-icon);
+          outline-offset: 2px;
+        }
+        /* hierarchy rhythm: category row → 8 → title → 6 → desc → 6 → kicker.
+           DESCRIPTION SITS ABOVE THE KICKER (see the card body in the JSX):
+           the kicker is the closing CTA line, so it is the last line of copy.
+           The two carry the SAME 6px top margin (4px on the dense tile), so
+           the rhythm is identical whichever of them a card happens to carry
+           and nothing here had to be retuned for the order.
+           The 18px line glyph that used to lead this row was dropped once the
+           photo landed: a thumbnail and an icon 8px apart were two competing
+           visual anchors, and the eyebrow reads cleaner on its own. */
+        .oap-card-top {
+          display: block;
+          margin-bottom: 8px;
+          min-width: 0;
+        }
+        /* The category eyebrow WRAPS rather than ellipsizing: a clipped
+           "STRA..." is a broken word on the card, and the narrow widths where
+           that used to happen hide the whole row instead (see the 1024-1279
+           block below), so nothing here ever needs a nowrap net. */
+        .oap-card-category {
+          display: block;
+          font-family: var(--font-body);
+          font-weight: 700;
+          font-size: 10px;
+          letter-spacing: 0.14em;
+          text-transform: none;
+          color: var(--color-icon);
+        }
+        /* NO LINE CLAMPS ON CARD COPY. Title, kicker and description were each
+           capped at 1-2 lines and ellipsized, which cut sentences mid-word on
+           every group. They are plain blocks now: whatever copy the card
+           carries, it renders whole. The panel's height budget is paid for by
+           the flexible image band underneath and, on short viewports, by the
+           tiers further down that drop a WHOLE line of copy — never half of
+           one. */
+        .oap-card-title {
+          display: block;
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 1.28;
+          letter-spacing: -0.01em;
+          color: var(--color-text-primary);
+        }
+        /* THE DESCRIPTION AND THE KICKER ARE ONE TEXT STYLE, NOT TWO.
+           They are the card's two body lines, one after the other under the
+           title, and the description used to be set a step smaller and a step
+           paler (12px/1.4 at opacity 0.62 against the kicker's 12px/1.35 at
+           0.82, and at 400 against its 500) — which read on the page as a
+           footnote hung under a caption rather than as the card's sentence.
+           They now share ONE declaration, at every density tier below as
+           well, so size, weight, line-height and colour cannot drift apart
+           again: whichever of the two lines a card carries, it is the same
+           text. Declared in RENDER order (description, then kicker) so the
+           block reads the way the card is built, and both keep the same 6px
+           top margin, so a card with one, both or neither keeps the identical
+           rhythm under its title. */
+        .oap-card-desc,
+        .oap-card-kicker {
+          display: block;
+          margin-top: 6px;
+          font-family: var(--font-body);
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 1.35;
+          color: var(--color-text-secondary);
+          opacity: 0.82;
+        }
+        .oap-card-arrow {
+          position: absolute;
+          top: 17px;
+          right: 15px;
+          display: inline-flex;
+          color: var(--color-icon);
+          transition: transform .28s ease;
+        }
+        .oap-card:hover .oap-card-arrow { transform: translate(3px, -3px); }
+
+        /* ── overlay image card variant (v4-style) ─────────────────── */
+        .oap-card-overlay {
+          grid-template-columns: minmax(0, 1fr);
+          min-height: 292px;
+          border: 0;
+          background-color: #dbe3ef;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          box-shadow: 0 1px 2px rgba(15, 10, 25, 0.05), 0 8px 24px rgba(15, 10, 25, 0.10);
+          border-radius: 8px;
+        }
+        @media (min-width: 1024px) {
+          .oap-card-overlay {
+            width: 100%;
+            justify-self: stretch;
+          }
+        }
+        .oap-card-overlay .oap-card-thumb {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          margin: 0;
+          align-self: stretch;
+          object-fit: cover;
+          border-radius: 8px;
+        }
+        .oap-card-overlay::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.08) 44%, rgba(0,0,0,0.78) 68%, rgba(0,0,0,0.96) 88%, rgba(0,0,0,1) 100%);
+          z-index: 1;
+        }
+        .oap-card-body-overlay {
+          position: relative;
+          z-index: 2;
+          margin-top: auto;
+          padding: 52px 18px 16px;
+          color: #ffffff;
+        }
+        .oap-card-overlay .oap-card-title {
+          color: #ffffff;
+          font-family: var(--font-heading);
+          font-weight: 900 !important;
+          font-size: clamp(22px, 1.6vw, 28px);
+          line-height: 1.06;
+          letter-spacing: -0.02em;
+          text-shadow: 0 2px 12px rgba(0, 0, 0, 0.58);
+        }
+        /* Same no-truncation rule on the overlay treatment: the card is
+           min-height, not fixed height, so a longer sentence grows the card
+           instead of being sliced. */
+        /* Same one-text-style rule on the dark overlay: the two lines shared
+           everything but a 0.88/0.90 white, which was a difference with no
+           reason behind it. One value now. */
+        .oap-card-overlay .oap-card-desc,
+        .oap-card-overlay .oap-card-kicker {
+          color: rgba(255,255,255,0.9);
+          opacity: 1;
+        }
+        .oap-card-category-pill {
+          position: absolute;
+          top: 7px;
+          left: 7px;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background-image: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+          color: #ffffff;
+          font-family: var(--font-body);
+          font-weight: 700;
+          font-size: 7px;
+          letter-spacing: 0.14em;
+          text-transform: none;
+          max-width: calc(100% - 14px);
+          /* Wraps rather than ellipsizing, like every other line of card copy.
+             At 7px the longest category in the taxonomy is under a third of
+             the badge's max-width, so in practice it stays on one line and the
+             overlay cards render exactly as before — this only removes the
+             possibility of a clipped label. */
+          overflow-wrap: break-word;
+        }
+        .oap-card-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 10px;
+          font-family: var(--font-body);
+          font-size: 12px;
+          font-weight: 700;
+          color: #ffffff;
+        }
+        .oap-card-overlay .oap-card-arrow { display: none; }
+
+        /* ── rounded variant ────────────────────────────────────────── */
+        .oap-rounded .oap-item {
+          border-radius: 12px;
+        }
+        .oap-rounded .oap-item-open {
+          border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        .oap-rounded .oap-pill {
+          border-radius: 12px;
+        }
+        .oap-rounded .oap-chip {
+          border-radius: 10px;
+        }
+        .oap-rounded .oap-card {
+          border-radius: 12px;
+        }
+        .oap-rounded .oap-card:hover {
+          transform: translateY(-4px);
+        }
+        .oap-rounded .oap-card-thumb {
+          border-radius: 10px;
+        }
+        .oap-rounded .oap-card:hover .oap-card-thumb {
+          transform: scale(1.035);
+        }
+        .oap-rounded .oap-card .oap-card-cta {
+          transition: transform .28s ease;
+        }
+        .oap-rounded .oap-card:hover .oap-card-cta {
+          transform: translateX(2px);
+        }
+        .oap-rounded .oap-card-overlay,
+        .oap-rounded .oap-card-overlay .oap-card-thumb,
+        .oap-rounded .oap-card-overlay::before {
+          border-radius: 12px;
+        }
+
+        /* ── compact mode (v10) ───────────────────────────────────── */
+        .oap-compact .oap-eyebrow { font-size: 10px; }
+        .oap-compact .oap-sub { font-size: var(--font-body-sm); }
+        .oap-compact .oap-pill-title {
+          font-size: clamp(14px, 1.2vw, 16px);
+        }
+        .oap-compact .oap-chip {
+          width: 36px;
+          height: 36px;
+          font-size: 14px;
+        }
+        .oap-compact .oap-open-title {
+          font-size: clamp(19px, 1.9vw, 26px);
+        }
+        .oap-compact .oap-open-desc {
+          font-size: 11px;
+          margin: 10px 0 14px;
+        }
+        .oap-compact .oap-cards {
+          gap: 13px;
+        }
+        .oap-compact .oap-card {
+          min-height: 108px;
+        }
+        .oap-compact .oap-card-thumb {
+          width: 88px;
+          height: 88px;
+          margin: 10px 0 10px 10px;
+        }
+        .oap-compact .oap-card-body {
+          padding: 15px 32px 15px 15px;
+        }
+        .oap-compact .oap-card-title { font-size: 13px; }
+        .oap-compact .oap-card-kicker,
+        .oap-compact .oap-card-desc,
+        .oap-compact .oap-card-cta { font-size: 10px; }
+        .oap-compact .oap-card-overlay {
+          min-height: 234px;
+        }
+        .oap-compact .oap-card-body-overlay {
+          padding: 42px 14px 13px;
+        }
+        .oap-compact .oap-card-overlay .oap-card-title {
+          font-size: clamp(18px, 1.3vw, 22px);
+        }
+        .oap-compact .oap-card-category-pill {
+          top: 6px;
+          left: 6px;
+          padding: 3px 7px;
+          font-size: 6px;
+        }
+        @media (min-width: 1024px) {
+          .oap-compact .oap-card-overlay {
+            width: 100%;
+          }
+        }
+
+        /* ── dark pillars variant (opt-in: darkPills) ───────────────── */
+        /* Only the COLLAPSED plane flips: the pill becomes a brand-blue
+           pillar carrying white type, which is the contrast the client's
+           reference asks for. The open panel keeps its light grey ground and
+           the offering tiles keep their white — 10-12px copy on a navy plane
+           is exactly what that reference does NOT do. The chip BOX is
+           untouched (same 44px square open and closed); the CLOSED chip's
+           fill changes in the rule directly below — the open one keeps the
+           gradient — and every chip's top inset is set in the alignment rule
+           after that. */
+        .oap-dark-pills .oap-item-closed {
+          background: #0047AB;
+        }
+        /* NUMERAL CHIPS, dark-pillar scope only — the two states split:
+             CLOSED  flat. A gradient chip floating on a solid blue pillar
+                     read as a sticker stuck on the panel, so the collapsed
+                     chip inverts its pillar instead: white plane, blue
+                     numeral. The background SHORTHAND is doing real work
+                     here — it resets the gradient background-image the base
+                     .oap-chip-open/.oap-chip-closed rule sets.
+             OPEN    keeps the brand gradient. It sits on the light panel,
+                     where the gradient reads as the accent it is, and it
+                     marks WHICH panel is selected. Restated rather than left
+                     to the base rule so the pair is legible in one place; no
+                     shorthand here, so nothing resets. */
+        .oap-dark-pills .oap-chip-closed {
+          background: var(--color-background-card, #ffffff);
+          color: #0047AB;
+        }
+        .oap-dark-pills .oap-chip-open {
+          background-image: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+          color: var(--color-icon-on-dark, #ffffff);
+        }
+        .oap-dark-pills .oap-pill,
+        .oap-dark-pills .oap-pill-title {
+          color: var(--color-icon-on-dark, #ffffff);
+        }
+        /* the accent word still steps back, now by opacity alone */
+        .oap-dark-pills .oap-pill-accent {
+          color: var(--color-icon-on-dark, #ffffff);
+          opacity: 0.62;
+        }
+        .oap-dark-pills .oap-pill-plus {
+          color: var(--color-icon-on-dark, #ffffff);
+        }
+        /* ── ONE CHIP LINE across all four panels ────────────────────
+           The two states measure their chip from different rulers, so the
+           closed 01 sat higher than the open 02:
+             OPEN    item padding clamp(22px, 2.2vw, 32px), and the chip is
+                     CENTRED in a head whose height the title sets — so a
+                     title that wraps (it does below ~1300px) pushed the chip
+                     down again by half a line.
+             CLOSED  no item padding at all; the pill button carries 18px.
+           Fix is two-part, and both parts are needed: pin the open chip to
+           the panel's padding edge so wrapping stops moving it, then give the
+           pill the same top inset. Every chip then starts at
+           border + clamp(22px, 2.2vw, 32px) from the row's top edge:
+             1024  22.5px    1440  31.7px    1920  32px (the clamp ceiling)
+           The rounded variant puts a 1px border on the OPEN panel only, which
+           the pill has to repay, hence the +1px below. Cost to the rotated
+           pill title's vertical budget is 4.5px at 1024 and 14px at 1920,
+           against the +18px / +77px of slack the .oap-pill-title table
+           records — it still clears, and the ellipsis net covers the rest. */
+        @media (min-width: 1024px) {
+          .oap-dark-pills .oap-open-head .oap-chip {
+            align-self: flex-start;
+          }
+          .oap-dark-pills .oap-pill {
+            padding-top: clamp(22px, 2.2vw, 32px);
+          }
+          .oap-rounded.oap-dark-pills .oap-pill {
+            padding-top: calc(clamp(22px, 2.2vw, 32px) + 1px);
+          }
+        }
+        /* ── NARROWER PILLARS, WIDER OPEN PANEL (dark-pillar scope) ─────
+           The three collapsed pillars step down about a fifth, from
+           clamp(88px, 7vw, 104px) to clamp(72px, 5.6vw, 84px):
+             1024  88 -> 72     1366  95.6 -> 76.5
+             1440  100.8 -> 80.6   1920  104 -> 84
+           Every pixel goes to the open panel (flex 1 1 60% takes the rest),
+           so its card grid gains 48-60px and titles wrap less.
+           WIDTH IS THE ONLY AXIS THIS TOUCHES. The rotated title's budget is
+           vertical (row height less the chip, the plus and the gaps), so the
+           .oap-pill-title table above is unchanged. Across the pillar, the
+           narrowest box is 72px less 10px padding each side = 52px, which
+           still holds the 44px chip, the 24px plus and the title's ~24px
+           line box. Desktop only: the vertical accordion below 1024px sets
+           its own flex and is untouched. Scoped to darkPills so every other
+           consumer keeps the original pill width. */
+        @media (min-width: 1024px) {
+          .oap-dark-pills .oap-item-closed {
+            flex: 0 0 clamp(72px, 5.6vw, 84px);
+          }
+        }
+        /* the blue outline disappears against the blue pillar */
+        .oap-dark-pills .oap-item-closed .oap-trigger:focus-visible {
+          outline: 2px solid var(--color-icon-on-dark, #ffffff);
+          outline-offset: -4px;
+        }
+
+        /* ── text-only tiles + one panel image (opt-in: hideCardImages) ── */
+        /* The tile loses its 110px square and becomes a CARD: narrower than
+           the panel, lifted off the grey ground by the same layered elevation
+           the collapsed pills use. It HUGS ITS COPY — the card is content plus
+           its insets and nothing more, and the height the panel has spare goes
+           to the image band underneath rather than into empty card. Cards that
+           share a row still match each other exactly (see the grid-auto-rows
+           note in the panel-body block below).
+           Scoped to the variant class so the default photo tile is untouched. */
+        .oap-noimg-mode .oap-card {
+          min-height: 96px;
+          box-shadow: 0 1px 2px rgba(15, 10, 25, 0.05), 0 8px 24px rgba(15, 10, 25, 0.10);
+        }
+        .oap-noimg-mode .oap-card:hover {
+          box-shadow: 0 2px 4px rgba(15, 10, 25, 0.06), 0 14px 34px rgba(15, 10, 25, 0.14);
+        }
+        .oap-noimg-mode .oap-card-body {
+          /* VERTICAL AIR IS WHAT MAKES IT A CARD. At 1.9vw the copy block sits
+             in ~27px of space top and bottom at 1440 and 30px from 1580 up,
+             which takes a four-card row from a 5:1 strip to ~2.2:1. The right
+             inset is the widest of the four: the corner arrow sits there, and
+             the copy must clear it rather than ellipsize into it. */
+          padding: clamp(20px, 1.9vw, 30px) clamp(32px, 2.2vw, 38px)
+                   clamp(20px, 1.9vw, 30px) clamp(16px, 1.3vw, 20px);
+        }
+        /* Type steps down with the box: without the 110px square setting the
+           card's height, a 16px title and two 12px lines are the only things
+           holding the tile open, and the panel image needs that height back. */
+        .oap-noimg-mode .oap-card-title { font-size: 15px; }
+        .oap-noimg-mode .oap-card-kicker,
+        .oap-noimg-mode .oap-card-desc { font-size: 11px; }
+        /* AIR BETWEEN THE CARDS, both axes from one value so the lattice
+           reads evenly: 20px at 1024, 23px at 1440, 28px from 1750 up. The
+           16px the default tile grid uses was read as cramped once the cards
+           stopped being full-width bars. Unscoped by breakpoint on purpose —
+           the same rhythm holds on phone, tablet and desktop. */
+        .oap-noimg-mode .oap-cards {
+          gap: clamp(20px, 1.6vw, 28px);
+        }
+
+        /* ── CARD ROW GEOMETRY, desktop ─────────────────────────────
+           THE CARD MUST BE WIDE ENOUGH TO READ. Everything here is derived
+           from one number: the text column inside a card is its width minus
+           ~52px of inset, and the category eyebrow ("Strategy & Consulting",
+           10px, 0.14em tracking) needs ~155px of that before it ellipsizes.
+           So a card under ~210px wide truncates every line it carries, which
+           is what four columns did to the open panel at 1280-1600.
+
+           TWO COLUMNS is therefore the default at every desktop width, not a
+           column count chosen per breakpoint. The panel it divides runs
+           ~360px at 1024 to ~1190px at 1920, so a card is:
+             1024   ~174px    1440   ~354px    1920   ~582px
+           Only the seven-card group splits three ways, and only from 1280 up
+           where that still leaves ~197-390px per card — below 1280 it stays
+           on two columns and takes the extra row instead.
+
+           A ONE-card group keeps a single column, capped near the top of the
+           card range rather than left to fill the panel: wide enough that no
+           line truncates, narrow enough that it is still a card and not the
+           full-width slab this pass exists to remove. A two- or three-card
+           group uses auto-fit, whose collapsing empty tracks keep those
+           counts filling their row at any width.
+
+           ORDER IS LOAD-BEARING in this block. Every selector here is one
+           class deep on .oap-noimg-mode, so they all carry the SAME
+           specificity: the single-card and few-card rules must stay AFTER the
+           generic .oap-cards rule, and the dense override must live in a
+           LATER query, or the generic column count silently wins and the
+           one-card panel renders its card at a quarter width.
+           Desktop only — these selectors also outweigh the single-column
+           mobile rule, so they MUST stay inside these queries. */
+        @media (min-width: 1024px) {
+          .oap-noimg-mode .oap-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .oap-noimg-mode .oap-cards-few {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+          }
+          .oap-noimg-mode .oap-cards-single {
+            grid-template-columns: minmax(0, 1fr);
+            /* ~307px at 1280, ~346px at 1440, 365px from 1520 up — a third
+               narrower than the 34vw it carried, and about a third of the
+               panel rather than two thirds. The floor is what the COPY needs
+               rather than a round number: the text column is the card less
+               ~50px of inset, and at 240px that leaves ~194px against a
+               ~145px category eyebrow and a title that wraps to its two-line
+               clamp — so nothing truncates mid-word at any width, and from
+               1280 up (~258px of text column) the eyebrow, title and kicker
+               all sit on one line each. */
+            max-width: min(100%, clamp(240px, 24vw, 365px));
+          }
+          /* A CARD HAS A FLOOR, AND THE FLOOR IS A PROPORTION, NOT A NUMBER
+             PULLED OUT OF THE AIR. min-height:0 lived here — the card was
+             exactly its copy plus its insets — and on a three-column grid that
+             produced a squat tile: a card carrying a one-line category, a
+             two-line title and a one-line kicker closed ~84px under a ~250px
+             width, so the three lines ran edge to edge with no air beneath
+             them and the row read as a list item rather than a card.
+
+             106px is the reference proportion — content, its padding rhythm
+             and breathing room under the kicker, ~1:2.4 against a ~250px card
+             and ~1:3 against the ~310px one it was measured from. Copy always
+             wins: this is a FLOOR, so a card whose lines need more than 106px
+             (every four-card tile, and the description-carrying tile in the
+             seven-card group) takes what it needs and its row grows with it.
+             Nothing is centred — the body still starts at the top inset, so
+             the extra height lands under the kicker where the reference puts
+             it, and every card in a row shares the row's height either way.
+
+             The floor steps down on short viewports in the two tiers further
+             down, for the same reason the insets do: on a 768-tall screen the
+             pinned panel body is ~393px, and a floor that does not step would
+             be spending height the copy needs. It is inert at those sizes on
+             every group but the sparse rows of the seven-card one. */
+          .oap-noimg-mode .oap-cards .oap-card {
+            min-height: 106px;
+          }
+          /* NOTHING ON A CARD IS HIDDEN, ON ANY GROUP, AT ANY VIEWPORT.
+             Three rules used to live here and in the two blocks that followed:
+             the seven-card group's DESCRIPTION went at every desktop width,
+             its CATEGORY and KICKER went from 1024 up, and every group's
+             category row went again between 1024 and 1279. All four lines are
+             document copy — "CONTENT", "Explore content supply chain with
+             Agentic AOR", "Journeys instrumented at every exit..." — so a
+             visitor on an ordinary 1440x900 laptop was reading a card the
+             brief does not describe.
+             They are gone. The height they were buying is paid for instead by
+             the DENSE TILE SCALE further down (a smaller type ramp, tighter
+             insets and one more column for the seven-card group), by the image
+             band, which is free to flex all the way to zero on that group, and
+             — only if a viewport still cannot hold the copy — by that one
+             grid becoming internally scrollable. Reachable beats hidden. */
+        }
+        /* VERY WIDE PANELS (>= 1700px): two columns of a ~970-1190px panel is
+           a ~580px card, which is a strip again however much vertical air it
+           carries. Four columns puts such a panel on ~222-277px per card —
+           over the ~210px readable floor — and turns the four-card group into
+           one row of proper cards.
+
+           MEASURED FROM THE PANEL, NOT FROM THE VIEWPORT. repeat(4) was a bet
+           that a 1700px viewport means a ~1190px panel, and on the home page
+           it does not: that tree pins --page-max-width to 1200px, so the open
+           panel is ~774px at 1920 and repeat(4) put its cards on ~172px —
+           under the readable floor, with four-line titles. auto-fit against a
+           260px minimum asks the PANEL how many cards fit instead: four on a
+           genuinely wide panel exactly as before, two on the capped one. */
+        @media (min-width: 1700px) {
+          .oap-noimg-mode .oap-cards {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+          }
+          /* SAME TRAP AS THE 1024 BLOCK: the generic .oap-cards rule above
+             matches the one-card and few-card grids too (they carry both
+             classes) and would beat their 1024 rules on source order, so both
+             are restated here, after it. The seven-card group's own column
+             rule lives in the dense block below, which is later still. */
+          .oap-noimg-mode .oap-cards-few {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+          }
+          .oap-noimg-mode .oap-cards-single {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        /* ── card INSETS step down on SHORT VIEWPORTS ────────────────
+           A short viewport is a straight subtraction: on the home tree the
+           panel body is ~590px at 1080 tall, ~507px at 900, ~414px at 800 and
+           ~393px at 768, and what has to fit inside it is (rows x copy) +
+           gaps, with the image band taking whatever is left.
+
+           WHAT THESE TIERS SPEND IS AIR, NEVER A LINE OF COPY. They used to
+           drop the category row below 900px of height and the kicker below
+           800 — which is why a 1440x900 laptop, the single most common
+           desktop there is, showed a card with no eyebrow. Both hides are
+           gone. Vertical inset is the only thing these tiers take now, and it
+           is enough: a four-card group is 2 rows of ~136px at 1440x900
+           (295px of a 466px budget), ~130px at 1280x800 (281px of 375px) and
+           ~113px at 1024x768 (247px of 355px). The seven-card group has its
+           own scale in the dense block below and is not touched here.
+
+           The right inset is 32px in both tiers, not the 26px they carried:
+           the corner arrow sits at right:15px and is 16px wide, so a 26px
+           inset ran the category line underneath it. That never showed while
+           the category was hidden; it would have shown the moment it came
+           back. */
+        @media (min-width: 1024px) and (max-height: 899px) {
+          .oap-noimg-mode .oap-cards .oap-card-body {
+            padding: 22px 32px 22px 14px;
+          }
+          .oap-noimg-mode .oap-cards .oap-card {
+            min-height: 98px;
+          }
+        }
+        @media (min-width: 1024px) and (max-height: 799px) {
+          .oap-noimg-mode .oap-cards .oap-card-body {
+            padding: 18px 32px 18px 14px;
+          }
+          .oap-noimg-mode .oap-cards .oap-card-title {
+            font-size: 14px;
+          }
+          .oap-noimg-mode .oap-cards .oap-card {
+            min-height: 90px;
+          }
+        }
+        /* NARROW DESKTOP (1024-1279): the cards are the narrowest they get
+           here, so every line of copy wraps two or three deep and the row
+           count is the same as anywhere else. A tighter inset is the cheapest
+           height to find and it costs no line of copy. Same 32px right inset,
+           for the same arrow-clearance reason as the tiers above. */
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          .oap-noimg-mode .oap-cards .oap-card-body {
+            padding: 16px 32px 16px 14px;
+          }
+        }
+        /* The open panel body is the flex column that distributes the panel's
+           height: the description and the card grid are both natural-height,
+           and the image band — bounded between a floor and a ceiling — is the
+           only thing that flexes, which is how a one-card group and a
+           seven-card group both close flush on the panel's bottom edge.
+           :not([hidden]) is load-bearing — a bare display:flex here would beat
+           the UA [hidden] rule and un-hide the three collapsed panel bodies. */
+        .oap-panel-body:not([hidden]) {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          flex: 1 1 auto;
+        }
+        /* THE CARD GRID IS EXACTLY AS TALL AS ITS COPY, at every width. The
+           gap it carries above the band is the same value as the gap between
+           the cards themselves, so the panel reads on one spacing rhythm. */
+        .oap-panel-body .oap-cards {
+          flex: 0 0 auto;
+          margin-bottom: clamp(20px, 1.6vw, 28px);
+        }
+        @media (min-width: 1024px) {
+          .oap-panel-body .oap-cards {
+            /* NEITHER GROW NOR SHRINK — this is the no-clip invariant, and it
+               is a flex declaration rather than a comment because of a trap:
+               .oap-card is overflow:hidden, which ZEROES a grid item's
+               automatic minimum size, so a shrinkable grid does not push back
+               when it runs out of room — its rows quietly drop under their
+               copy and the card slices the last line of description in half.
+               flex: 0 0 auto means the grid is always its max-content height
+               and the copy is always whole; the image band below carries the
+               give instead (it can shrink under its flex-basis, and an image
+               losing 20px of crop is invisible where a sliced sentence is
+               not). What the band cannot absorb, the viewport-height tiers
+               above take out of the COPY — a hidden line, never half a line. */
+            flex: 0 0 auto;
+            /* EQUAL ROWS THAT HUG THE TALLEST CARD. In a grid whose own
+               height is indefinite — which it now is, because the flex item
+               no longer stretches — 1fr rows all resolve to the max-content
+               of the tallest row. So every card in the group is the same
+               height, that height is set by the copy rather than by the
+               panel, and a two-line title in one card lifts its whole row
+               instead of leaving a ragged edge.
+               THE SEVEN-CARD GROUP OPTS OUT of this one declaration (see the
+               dense block below): 1fr rows are only safe while the grid's own
+               height is indefinite, and that grid is allowed to shrink and
+               scroll, which makes its height definite — at which point 1fr
+               would divide the shrunken height between the rows and the cards
+               would slice their copy instead of scrolling it. */
+            grid-auto-rows: 1fr;
+          }
+        }
+
+        /* ══ THE SEVEN-CARD (DENSE) GROUP ══════════════════════════════
+           Launch & Commercialization carries seven offerings where every
+           other group carries one or four, and it is the group whose copy was
+           being hidden. Everything it needs is here, in ONE block placed after
+           every generic rule it has to beat (the column rules at 1024 and
+           1700, the panel-body flex rules directly above, the short-viewport
+           inset tiers): each selector is .oap-noimg-mode + .oap-cards-dense +
+           optionally one more class, so it outweighs or ties-and-follows all
+           of them.
+
+           1. A TIGHTER TILE, not a shorter one. The type ramp steps down
+              (category 9.5px, title 13.5px, kicker 11px, description 10.5px,
+              line-height 1.25-1.3) and the insets come in to 10/12px, which
+              buys back far more than the three hidden lines cost — and unlike
+              them it costs no document copy at all.
+           2. THREE COLUMNS AT EVERY DESKTOP WIDTH, so the seven offerings are
+              three rows of 3-3-1 rather than the four-wide strip they were
+              (and rather than the two-wide grid with dead space to its right
+              that the pre-pass build showed below 1280). The open panel runs
+              ~583px at 1024, ~774-809px from 1280 to 1920 on the home tree
+              (which pins --page-max-width to 1200px) and ~1190px on an
+              uncapped consumer, so a third of it is a ~188px card at the
+              floor and a ~390px card at the ceiling — both above the ~170px
+              this tighter ramp needs to set its lines, and one explicit count
+              serves every panel width with no percentage track sizing
+              involved. The ladder below 1024 is untouched: the vertical
+              accordion's own rules take the dense grid to two columns at
+              tablet and one on phones, so the count steps 3 -> 2 -> 1.
+           3. THE BAND MAY GO TO ZERO on this group. It already flexes; the
+              flex-shrink bump on .oap-panel-media below makes it give way
+              first and completely, before the grid gives up a single pixel —
+              and below 1181px it is not in the layout at all, which is where
+              the tightest budget in the file (1024x768) gets its slack.
+              Measured, with the 106px card floor in place: three rows and two
+              gaps are ~355px against a ~554px budget at 1920x1080, ~473px at
+              1440x900, ~339px against ~382px at 1280x800 and ~340px against
+              ~363px at 1024x768. Every one fits whole.
+           4. AND IF THAT IS STILL NOT ENOUGH the grid SCROLLS rather than
+              clips (flex: 0 1 auto + overflow-y). None of the four viewports
+              above reaches it: on this tree it engages only below ~745px of
+              viewport height at 1024-1279 and below ~758px above that, which
+              is a desktop window shorter than any of them. Everywhere else
+              the content fits, no scrollbar is created and the panel looks
+              exactly as it does without the rule. Reachable beats hidden.
+
+           THE NEGATIVE MARGIN IS NOT DECORATION. overflow-y makes this grid a
+           scroll container, and a scroll container clips its children's box
+           shadows at its padding box — the cards would lose the elevation
+           that separates them from the grey panel. -12px of margin on each
+           side plus 12px of padding gives the shadows room while leaving the
+           CONTENT box exactly the width it had (border-box + auto width), so
+           the column arithmetic above is unchanged. The bottom margin repays
+           the same 12px so the gap to the band is what the panel rhythm
+           wants. */
+        @media (min-width: 1024px) {
+          .oap-noimg-mode .oap-cards-dense {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            /* rows keep their content height even when the grid is shrunk */
+            grid-auto-rows: auto;
+            /* the band gives way first; this only shrinks after it is at 0 */
+            flex: 0 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            margin: 0 -12px calc(clamp(12px, 1.1vw, 18px) - 12px);
+            padding: 12px;
+          }
+          /* ONE CARD LINE ACROSS ALL FOUR PANELS. Every other group's grid
+             takes its 18px separation from the panel head out of the
+             :first-child rule far above; this one's shorthand above resets
+             that to zero, and 12px of it comes back as scroll padding, so the
+             remaining 6px is declared here — the cards start at the same y
+             whichever panel is open, which matters more than usual when the
+             scrub is swapping them under a pinned section. Only when the grid
+             IS the first child: a consumer that passes a group description
+             keeps that paragraph's own bottom margin as the separation. */
+          .oap-noimg-mode .oap-cards-dense:first-child {
+            margin-top: 6px;
+          }
+          /* Visible only while the grid actually overflows — an element with
+             overflow-y:auto and content that fits creates no scrollbar and
+             takes no width for one. */
+          .oap-noimg-mode .oap-cards-dense::-webkit-scrollbar {
+            width: 6px;
+          }
+          .oap-noimg-mode .oap-cards-dense::-webkit-scrollbar-thumb {
+            background: rgba(15, 10, 25, 0.22);
+            border-radius: 3px;
+          }
+          .oap-noimg-mode .oap-cards-dense::-webkit-scrollbar-track {
+            background: transparent;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-body {
+            padding: 10px 26px 10px 12px;
+          }
+          /* The corner arrow moves in with the inset it has to clear: at
+             right:8px it ends 24px from the card's edge, inside the 26px the
+             copy leaves it, so the category line runs clear of it instead of
+             underneath it. */
+          .oap-noimg-mode .oap-cards-dense .oap-card-arrow {
+            top: 8px;
+            right: 8px;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-top {
+            margin-bottom: 4px;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-category {
+            font-size: 9.5px;
+            letter-spacing: 0.1em;
+            line-height: 1.25;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-title {
+            font-size: 13.5px;
+            line-height: 1.25;
+          }
+          /* ONE STEP FOR BOTH BODY LINES. The description used to take a
+             half-step further down than the kicker here (10.5px against
+             11px), which is the tier the home page's Patient Services tile
+             actually renders in — the seven-card group — so that half-step
+             was the whole of the "the description is smaller" report. Both
+             lines sit on the kicker's 11px/1.3 now.
+             HEIGHT COST, measured on the home tree (--page-max-width 1200):
+             the dense card's text column is ~212px at 1440, where the
+             description's 69 characters set two lines either way, so the tile
+             grows by 2 x (11 - 10.5) x 1.3 = ~1.3px — its row goes ~119.3px
+             to ~120.6px, and the three-row grid ~355px to ~356px against the
+             ~473px budget at 1440x900 and ~554px at 1920x1080. Nothing in the
+             ladder moves: the 106px floor is far below either number, the
+             image band absorbs the pixel before the grid sees it, and no
+             viewport is pushed into the dense grid's scroll fallback. */
+          .oap-noimg-mode .oap-cards-dense .oap-card-desc,
+          .oap-noimg-mode .oap-cards-dense .oap-card-kicker {
+            margin-top: 4px;
+            font-size: 11px;
+            line-height: 1.3;
+          }
+        }
+        /* NARROW DESKTOP (1024-1279): the column count is the same three, but
+           a third of a ~583px panel is a ~188px card against a ~393px panel
+           body — the narrowest tile and the shortest budget in the file at the
+           same time, which is the one place the copy wraps deep enough to
+           matter. One more half-step down the ramp is what closes it: ~340px
+           of grid against ~369px of budget at 1024x768. It is the LAST step —
+           below this the copy would stop being readable — so a viewport
+           shorter than ~740px at this width takes the scroll instead. */
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          .oap-noimg-mode .oap-cards-dense {
+            gap: 10px;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-body {
+            padding: 8px 24px 8px 10px;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-arrow {
+            top: 6px;
+            right: 6px;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-category {
+            font-size: 9px;
+          }
+          .oap-noimg-mode .oap-cards-dense .oap-card-title {
+            font-size: 13px;
+            line-height: 1.22;
+          }
+          /* Both body lines take the narrow-desktop half-step together, for
+             the same reason as the tier above. The description gains 0.5px
+             here (10 -> 10.5) and loses 0.02 of line-height (1.3 -> 1.28):
+             its 69 characters set three lines in this ~160px text column at
+             either size, so the tile grows ~1.3px and the three-row grid goes
+             ~340px to ~341px against the ~363px the panel body has at
+             1024x768 — still ~22px of slack, so no scrollbar appears. */
+          .oap-noimg-mode .oap-cards-dense .oap-card-desc,
+          .oap-noimg-mode .oap-cards-dense .oap-card-kicker {
+            font-size: 10.5px;
+            line-height: 1.28;
+          }
+        }
+        /* ── KICKER: ONE BLANK LINE UNDER THE TITLE, BRAND-GRADIENT CTA ──
+           The home copy (2026-09-15) gives every card the same closing CTA
+           line, "Explore now", set as label + straight arrow in the same
+           recipe as the featured strip's Watch CTA.
+             SPACING  margin-top is exactly ONE line box of the kicker itself.
+                      1lh resolves to its own computed line-height at every
+                      tier (11px x 1.35 base, 11px x 1.3 dense, 10.5px x 1.28
+                      narrow dense), which is the height a second copy line
+                      would take. 1.3em is the fallback where lh is missing.
+             COLOUR   the brand gradient clipped to the label text; the arrow
+                      strokes a matching SVG gradient defined once per section
+                      (see the defs svg in the markup). The gradient replaces
+                      the muted token and its opacity.
+             HEIGHT   a flex row whose height is still the label line box: the
+                      14px arrow takes -1px block margins, so at the narrow
+                      dense tier (10.5px x 1.28, ~13.4px) it cannot grow the
+                      row, and the pinned height budget is unchanged.
+           FOUR CLASSES DEEP ON PURPOSE: the dense and narrow-desktop tiers
+           above set the kicker at three, so this wins at every breakpoint
+           wherever it sits in the file. Size and line-height still come from
+           those tiers. Unscoped by width, so phone and tablet cards carry the
+           same blank line (the vertical accordion is never pinned, so it
+           costs no budget there).
+           Text-card mode only: the photo and overlay tiles are untouched. */
+        .oap-noimg-mode .oap-cards .oap-card-body .oap-card-kicker {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 1.3em;
+          margin-top: 1lh;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          opacity: 1;
+        }
+        .oap-noimg-mode .oap-card-kicker-label {
+          white-space: nowrap;
+          background-image: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+        }
+        .oap-noimg-mode .oap-card-kicker svg {
+          flex-shrink: 0;
+          margin-block: -1px;
+          transition: transform .28s ease;
+        }
+        .oap-noimg-mode .oap-card:hover .oap-card-kicker svg,
+        .oap-noimg-mode .oap-card:focus-visible .oap-card-kicker svg {
+          transform: translateX(2px);
+        }
+        /* A MODERATE BAND, FLUSH TO THE PANEL'S BOTTOM EDGE, on every panel.
+           It is bounded on BOTH sides rather than simply taking whatever is
+           left: an unbounded band grew to ~330-420px on the sparse panels and
+           dominated them. Between the floor and the ceiling it flexes, which
+           is what absorbs the difference between a one-card group and a
+           seven-card one without any panel showing a dead grey slab.
+
+           EVERY HEIGHT IN THIS BLOCK IS THE OLD ONE x 0.7. The band read as a
+           photographic slab under the cards rather than a strip closing the
+           panel, so the whole ladder — the mobile fixed height, the desktop
+           floor, the desktop ceiling and both short-viewport tiers — comes
+           down by 30% in one consistent step, which keeps the four panels'
+           bands in the same proportion to each other as before:
+             mobile height   150/20vh/240   ->  105/14vh/168
+             floor           150/16vh/220   ->  105/11.2vh/154
+             ceiling         200/30vh/320   ->  140/21vh/224
+             floor  <900h    120/14vh/200   ->   84/9.8vh/140
+             ceiling <900h   190/28vh/280   ->  133/19.6vh/196
+             floor  <800h    110/14vh/200   ->   77/9.8vh/140
+             ceiling <800h   180/28vh/240   ->  126/19.6vh/168
+           The crop is unaffected: the band is far wider than it is tall at
+           every one of these values, so object-fit:cover still scales the
+           source by WIDTH and overflows vertically, and object-position's Y
+           term still picks the same relative slice of the photo it picked
+           before — "center 28%" is 28% down the source whether the window is
+           240px or 168px. A shallower window shows a NARROWER band around
+           that same point, never a different one, so the faces the tree aimed
+           at (28% on the strategy panel, 18% on the physician-phone panel the
+           commercialize group carries) stay in frame with less sky and less
+           foreground around them, which is the intent of a shorter strip.
+
+           The one-card group is the panel with the most to give the band, so
+           it is the one that sits on the CEILING at every desktop viewport
+           (the other three land between the floor and the ceiling); scaling
+           the ceiling by the same 0.7 is what keeps its leftover from turning
+           back into the dead grey gap this bounding exists to prevent — what
+           the shorter ceiling does not take now shows as a little more space
+           above the strip on that panel alone, and the margin-top:auto below
+           keeps the strip itself flush to the panel's bottom edge. */
+        .oap-panel-media {
+          display: block;
+          flex: 0 0 auto;
+          height: clamp(105px, 14vh, 168px);
+          /* Below 1024px there is no leftover to absorb (nothing is pinned,
+             so the panel is exactly as tall as its content) and this
+             collapses to 0. Above it, this is what keeps the band on the
+             panel's bottom edge if the cards leave more than the ceiling. */
+          margin-top: auto;
+          overflow: hidden;
+          border-radius: 0;
+          background: var(--color-surface, #f8f8f8);
+        }
+        @media (min-width: 1024px) {
+          .oap-panel-media {
+            /* The floor is a flex-BASIS, not a min-height: the band settles
+               there when the panel has nothing spare, grows to the ceiling
+               when it does, and — the part a min-height could not do — gives
+               way below it rather than forcing the card grid to shrink and
+               slice its copy. */
+            flex-grow: 1;
+            /* SHRINKS FIRST, AND COMPLETELY. Flex distributes a deficit in
+               proportion to basis x shrink-factor, so a factor of 1 on both
+               children would have taken ~70% of any shortfall out of the CARD
+               GRID (its basis is its content, which is the larger number) and
+               only ~30% out of the band. 60 inverts that: the band absorbs
+               essentially all of it, freezes when it reaches its 0 minimum,
+               and only the remainder — if any — reaches the grid, which then
+               scrolls rather than clips. An image losing its last pixel is a
+               cost this component has always been willing to pay; a sentence
+               losing its last line is not. */
+            flex-shrink: 60;
+            /* Longhand deliberately: a clamp() inside the flex SHORTHAND is
+               one parse quirk away from dropping the whole declaration, and
+               the failure mode is silent and total — the band would fall back
+               to height:auto with a height:100% image inside it and render at
+               zero. */
+            flex-basis: clamp(105px, 11.2vh, 154px);
+            height: auto;
+            min-height: 0;
+            max-height: clamp(140px, 21vh, 224px);
+          }
+        }
+        /* The floor steps down with the panel, and it is deliberately set
+           BELOW what each height tier actually leaves over, so the floor never
+           becomes the thing that squeezes the cards — if it did, the grid
+           would have to give way, and on the seven-card group that now means
+           a scrollbar where none is needed. */
+        @media (min-width: 1024px) and (max-height: 899px) {
+          .oap-panel-media {
+            flex-basis: clamp(84px, 9.8vh, 140px);
+            max-height: clamp(133px, 19.6vh, 196px);
+          }
+        }
+        @media (min-width: 1024px) and (max-height: 799px) {
+          .oap-panel-media {
+            flex-basis: clamp(77px, 9.8vh, 140px);
+            max-height: clamp(126px, 19.6vh, 168px);
+          }
+        }
+        /* ── NO PANEL PHOTO BELOW 1181px ─────────────────────────────
+           The strip is a DESKTOP band. On a tablet it is the widest, tallest
+           thing in the panel and the cards read as a caption under it, which
+           is the opposite of the hierarchy this widget wants — and on iPad
+           LANDSCAPE the horizontal accordion is already running (that layout
+           switches at 1024px, and 1024x768 is exactly an iPad in landscape),
+           so a max-width:1023px rule would have missed the very case it was
+           asked to cover. 1180px is the cutoff: it clears both iPad
+           orientations (768x1024 and 1024x768) and the ~970px window the
+           screenshot came from, and it sits below every real laptop width, so
+           no desktop loses the band.
+
+           display:none, not a removed element: the <img> stays in the server
+           markup with its alt text, so nothing changes for a crawler or for a
+           visitor who resizes up to a desktop width. The height it gives back
+           goes straight into the card budget — at 1024x768 the seven-card
+           group needs ~340px of a ~363px panel body, and what used to be a
+           ~23px sliver of photograph is now simply the panel closing. */
+        @media (max-width: 1180px) {
+          .oap-panel-media {
+            display: none;
+          }
+        }
+        .oap-panel-img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .oap-rounded .oap-panel-media { border-radius: 12px; }
+
+        /* ── the image is a FULL-WIDTH BAND under the cards ─────────────
+           There is no desktop grid here any more: the panel body is one flex
+           column at every width — description, card grid at the full panel
+           width, then the image band closing the panel. A side-by-side image
+           column was tried and rejected: it left the panel's bottom empty,
+           which is the space this band now owns.
+
+           Note what that does to the CROP: a wide short band scales by WIDTH
+           and overflows vertically, the exact opposite of a tall column, so
+           object-position's Y term is the one that does the work and every X
+           value in the page tree is inert. The tree carries "center 28%" /
+           "center 18%" for that reason. Every group keeps its image at every
+           desktop viewport now — the seven-card group used to drop its band
+           below 1000px of viewport height, which was the single biggest
+           inconsistency between one open panel and the next. */
+
+        /* ── scroll-freeze variant (opt-in: freezeScroll) ───────────── */
+        /* The row height is FIXED (not just floored) while the section can be
+           pinned, so swapping the open panel can never resize the pinned box
+           and make the pin-spacer jump mid-scrub. Desktop only — the vertical
+           accordion below 1024px is never pinned.
+
+           It is also VIEWPORT-DERIVED, which the old width-based
+           clamp(520px, 46vw, 620px) was not: at 1366x768 that returned 620px
+           for a viewport with ~690px of usable height, so a pinned section
+           ~840px tall lost ~150px off the top and bottom edges. The 236px
+           subtrahend is the section's own furniture above and below the row,
+           measured at its worst case:
+             2 x section padding clamp(44px, 5vw, 68px)   136px
+             h2 at clamp(30px, 3.8vw, 36px) x 1.1          40px
+             row margin-top clamp(28px, 3.2vw, 44px)       44px
+                                                          ----
+                                                          220px  + 16px slack
+           A SUBTITLE, when the consumer passes one, is furniture this budget
+           has to pay for as well: .oap-sub is 16px of margin plus one ~27px
+           line of bodyMd at 1.7 (the home page's string is 79 characters
+           against an 80ch measure, so it is a single line at every desktop
+           width). The .oap-has-sub rule below subtracts 284px instead of 236
+           — 48px covers that line with slack — which SHORTENS the row by the
+           same amount the subtitle added, so the pinned section still closes
+           inside one viewport. It is affordable now only because the cards in
+           that build carry no description: that is ~50px a row back inside
+           the panel, more than the 48px the row gives up.
+           vh, never dvh/svh, and a hard px ceiling so a 10000px-tall crawler
+           viewport cannot produce an absurd row.
+
+           THE CEILING MOVED 760 -> 700, which SHORTENS the section on tall
+           screens. Nothing in the panel wants that height any more: the cards
+           are as tall as their copy and the band is bounded, so on a 1080p
+           screen a 760px row was ~120px that could only appear as dead grey
+           between the two. 700 - 44 (head) - 50 (description) - 64 (panel
+           padding) leaves ~542px of panel body against ~330px of four-card
+           grid and a ~212px band, which closes exactly. It only binds above
+           ~936px of viewport height; every shorter screen is still
+           100vh - 236 and unchanged. */
+        @media (min-width: 1024px) {
+          .oap-freeze .oap-row {
+            height: clamp(440px, calc(100vh - 236px), 700px);
+          }
+          /* Same clamp, one subtitle line heavier. The floor is unchanged:
+             440px is the panel's own minimum, not a share of the viewport,
+             and the tiers above tighten the card INSETS on short screens —
+             they no longer thin the copy, so what pays for a short viewport is
+             the image band, which flexes to nothing on the densest group and
+             is not rendered at all below 1181px. */
+          .oap-freeze.oap-has-sub .oap-row {
+            height: clamp(440px, calc(100vh - 284px), 700px);
+          }
+        }
+        @media (max-width: 1023px) {
+          /* Stacked layout: the band would be a fixed strip under the cards,
+             with the cards at their natural height (nothing is pinned here, so
+             there is no leftover to distribute). Same 0.7 step as the desktop
+             ladder — 180/34vw/240 -> 126/23.8vw/168, a 126px strip on a 412px
+             phone and a 168px one from 706px up.
+             INERT AS IT STANDS, and kept deliberately: the 1180px rule above
+             takes the strip out of the layout at every width this query
+             covers, so this is the geometry that comes back the moment that
+             one display:none is lifted — the strip does not have to be
+             re-derived to restore it on tablet or phone. */
+          .oap-panel-media {
+            flex: 0 0 auto;
+            height: clamp(126px, 23.8vw, 168px);
+            min-height: 0;
+          }
+        }
+
+        /* ── below 1024px — the accordion turns vertical ────────────── */
+        @media (max-width: 1023px) {
+          .oap-row {
+            flex-direction: column;
+            min-height: 0;
+            gap: 12px;
+          }
+          .oap-item-open { flex: 0 0 auto; padding: 20px; }
+          .oap-item-closed { flex: 0 0 auto; }
+          .oap-item-closed .oap-h { flex: 1 1 auto; }
+          .oap-pill {
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+          }
+          .oap-pill-title {
+            writing-mode: horizontal-tb;
+            transform: none;
+            font-size: 19px;
+          }
+          .oap-pill-plus { margin-left: auto; }
+          .oap-chip { width: 38px; height: 38px; }
+          /* One card per row below the desktop board: two columns here would
+             leave under 180px of text beside the 110px square. The square
+             itself is unchanged. */
+          .oap-cards { grid-template-columns: minmax(0, 1fr); }
+        }
+        /* TABLET, text-card mode only (640-1023px): the open panel is full
+           width in the vertical accordion, so the cards pair up two-up rather
+           than running as full-width bars — the same card row the desktop
+           panel shows, at tablet scale. The photo-tile default keeps its one
+           card per row (a 110px square plus copy needs the whole width). */
+        @media (min-width: 640px) and (max-width: 1023px) {
+          .oap-noimg-mode .oap-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .oap-noimg-mode .oap-cards-single {
+            grid-template-columns: minmax(0, 1fr);
+            /* Same third off the tablet cap, so the one-card group reads at
+               the same proportion of its panel at every breakpoint. */
+            max-width: min(100%, 300px);
+          }
+        }
+        @media (max-width: 639px) {
+          .oap-open-title { font-size: 24px; }
+          /* Phone only: a 110px square beside the copy leaves ~106px of text
+             column, so the photo becomes a full-width top strip instead. The
+             square rule holds everywhere from 640px up. */
+          .oap-card {
+            grid-template-columns: minmax(0, 1fr);
+            min-height: 0;
+          }
+          .oap-card-thumb {
+            width: 100%;
+            height: 120px;
+            aspect-ratio: auto;
+            margin: 0;
+            align-self: stretch;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .oap-item, .oap-card, .oap-card-arrow, .oap-card-thumb, .oap-card-cta { transition: none !important; }
+          .oap-card:hover .oap-card-arrow { transform: none !important; }
+          .oap-noimg-mode .oap-card-kicker svg { transition: none !important; transform: none !important; }
+          .oap-rounded .oap-card:hover { transform: none !important; }
+          .oap-rounded .oap-card:hover .oap-card-thumb { transform: none !important; }
+          .oap-rounded .oap-card:hover .oap-card-cta { transform: none !important; }
+        }
+</style><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="oap-kick-_R_4elinr5b_" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#00C0F3"></stop><stop offset="100%" stop-color="#ED0677"></stop></linearGradient></defs></svg><div class="oap-shell" style="max-width:var(--page-max-width, 1240px)"><h2 class="oap-heading" style="font-family:var(--font-display);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin:0;color:var(--color-text-primary)">What We<!-- --> <span style="background-image:linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent">Offer</span></h2><p class="oap-sub">End-to-end solutions transforming fragmented execution to connected intelligence</p><div class="oap-row"><div class="oap-item oap-item-open"><h3 class="oap-h"><button type="button" id="_R_4elinr5b_-btn-advise" class="oap-trigger oap-open-head" aria-expanded="true" aria-controls="_R_4elinr5b_-panel-advise"><span class="oap-chip oap-chip-open" aria-hidden="true">01</span><span class="oap-open-title">Strategy &amp; Consulting</span></button></h3><div id="_R_4elinr5b_-panel-advise" role="region" aria-labelledby="_R_4elinr5b_-btn-advise" class="oap-panel-body"><div class="oap-cards oap-cards-single  "><a class="oap-card oap-card-noimg" href="/solutions/life-sciences-consulting"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Consulting</span></span><span class="oap-card-title">Architects of Transformation</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a></div><div class="oap-panel-media"><img class="oap-panel-img" src="https://resources.indegene.com/v2/image-assets/open-office-standup.webp" alt="Strategy workshop with practitioners mapping a life-sciences transformation on a whiteboard - Indegene" loading="eager" decoding="async" style="object-position:center 28%"></div></div></div><div class="oap-item oap-item-closed"><h3 class="oap-h"><button type="button" id="_R_4elinr5b_-btn-develop" class="oap-trigger oap-pill" aria-expanded="false" aria-controls="_R_4elinr5b_-panel-develop"><span class="oap-chip oap-chip-closed" aria-hidden="true">02</span><span class="oap-pill-title">Discovery &amp; Development</span><span class="oap-pill-plus" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span></button></h3><div id="_R_4elinr5b_-panel-develop" role="region" aria-labelledby="_R_4elinr5b_-btn-develop" hidden="" class="oap-panel-body"><div class="oap-cards   "><a class="oap-card oap-card-noimg" href="/solutions/clinical-development"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Clinical Development</span></span><span class="oap-card-title">Reliably Faster Trial Recruitment</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/regulatory-affairs-services"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Regulatory Affairs</span></span><span class="oap-card-title">Faster to File, Faster to Approval</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/pharmacovigilance-services"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Pharmacovigilance</span></span><span class="oap-card-title">No Touch Safety-in-a-Box: From Cases to Signals</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/medical-affairs-solutions"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Medical Affairs</span></span><span class="oap-card-title">Translating Evidence to Clinical Impact</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a></div><div class="oap-panel-media"><img class="oap-panel-img" src="https://resources.indegene.com/v2/image-assets/capsule-dna-helix.webp" alt="Capsule and DNA helix representing discovery and development in life sciences - Indegene" loading="eager" decoding="async"></div></div></div><div class="oap-item oap-item-closed"><h3 class="oap-h"><button type="button" id="_R_4elinr5b_-btn-commercialize" class="oap-trigger oap-pill" aria-expanded="false" aria-controls="_R_4elinr5b_-panel-commercialize"><span class="oap-chip oap-chip-closed" aria-hidden="true">03</span><span class="oap-pill-title">Launch &amp; Commercialization</span><span class="oap-pill-plus" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span></button></h3><div id="_R_4elinr5b_-panel-commercialize" role="region" aria-labelledby="_R_4elinr5b_-btn-commercialize" hidden="" class="oap-panel-body"><div class="oap-cards   oap-cards-dense"><a class="oap-card oap-card-noimg" href="/solutions/ai-content-operations"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Content</span></span><span class="oap-card-title">Agentic Just-In-Time Content</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/campaign-operations-pharma"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Campaign Operations</span></span><span class="oap-card-title">Always-On Precision Engagement</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/ai-search-optimization-pharma"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">AI Search Optimization</span></span><span class="oap-card-title">Winning in AI Answers</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/pharma-launch-excellence"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Launch Excellence</span></span><span class="oap-card-title">Peak-Sales Accelerator</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/lifecycle-optimization-pharma"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Lifecycle Optimization</span></span><span class="oap-card-title">The Second Growth Curve</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/patient-support-services-pharma"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Patient Services</span></span><span class="oap-card-title">Zero Drop-Off Journeys</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/market-access-pricing"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Market Access &amp; Pricing</span></span><span class="oap-card-title">Optimizing the Realization of Value</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a></div><div class="oap-panel-media"><img class="oap-panel-img" src="https://resources.indegene.com/v2/image-assets/physician-phone-consultation.webp" alt="Physician on a call reviewing patient information - Indegene" loading="eager" decoding="async" style="object-position:center 18%"></div></div></div><div class="oap-item oap-item-closed"><h3 class="oap-h"><button type="button" id="_R_4elinr5b_-btn-enable" class="oap-trigger oap-pill" aria-expanded="false" aria-controls="_R_4elinr5b_-panel-enable"><span class="oap-chip oap-chip-closed" aria-hidden="true">04</span><span class="oap-pill-title">Technology &amp; Operational Accelerators</span><span class="oap-pill-plus" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span></button></h3><div id="_R_4elinr5b_-panel-enable" role="region" aria-labelledby="_R_4elinr5b_-btn-enable" hidden="" class="oap-panel-body"><div class="oap-cards   "><a class="oap-card oap-card-noimg" href="/solutions/life-sciences-technology-services"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Technology Services</span></span><span class="oap-card-title">The Bridge From Technology to Value</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/data-analytics-ai"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Data &amp; Analytics</span></span><span class="oap-card-title">From Real-Time Intelligence to Decisions</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/global-capability-centers"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Global Capability Centers</span></span><span class="oap-card-title">GCC Build-Operate-Transfer</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a><a class="oap-card oap-card-noimg" href="/solutions/pharma-enterprise-operations"><span class="oap-card-body "><span class="oap-card-top"><span class="oap-card-category">Enterprise Operations</span></span><span class="oap-card-title">Integrated Medical and Commercial Operations</span><span class="oap-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="url(#oap-kick-_R_4elinr5b_)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></span><span class="oap-sr">Explore</span></a></div><div class="oap-panel-media"><img class="oap-panel-img" src="https://resources.indegene.com/v2/image-assets/fiber-optic-circuit-board.webp" alt="Fiber-optic circuit board representing the life-sciences technology backbone - Indegene" loading="eager" decoding="async"></div></div></div></div></div></section>

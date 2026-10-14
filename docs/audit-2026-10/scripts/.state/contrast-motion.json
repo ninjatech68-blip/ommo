@@ -1,0 +1,956 @@
+[
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".hero__copy > .kicker",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.964100530609496,
+  "p90": 12.131271818489363,
+  "px": 1615,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".hero__line:nth-child(1)",
+  "text": "Every campaign,",
+  "fs": 64.96,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.74900541075659,
+  "p90": 18.58374313896717,
+  "px": 6584,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".hero__soft",
+  "text": "every event,",
+  "fs": 64.96,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.203676165859323,
+  "p90": 6.464826048783051,
+  "px": 4226,
+  "bgRange": [
+   0.006,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#hero-h > strong",
+  "text": "run well.",
+  "fs": 64.96,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 4.601447370444007,
+  "p90": 7.038439903583463,
+  "px": 5073,
+  "bgRange": [
+   0.007,
+   0.317
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".lead",
+  "text": "We plan, run and measure omnichannel campaigns, events and m",
+  "fs": 20,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.667761808902489,
+  "p90": 10.845889999461674,
+  "px": 8421,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-cta=\"hero_workflow\"] > span",
+  "text": "See how we work",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.029200094781476,
+  "p90": 17.073410081653815,
+  "px": 795,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#shift-h > .grad-text",
+  "text": "operations.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.616214976156302,
+  "p90": 8.040248468611047,
+  "px": 1692,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#do-h > .grad-text",
+  "text": "operation.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.443062371533356,
+  "p90": 7.564291577947928,
+  "px": 1561,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__eyebrow",
+  "text": "Case study · Vendor switch",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.296325229497626,
+  "p90": 9.529464183008207,
+  "px": 804,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__title",
+  "text": "Mid-year switch, 65% better lead intake qualityVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 2845,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#home-strategy-activation-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "02",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": null,
+  "p90": null,
+  "px": 0,
+  "bgRange": [
+   0.074,
+   1
+  ],
+  "verdict": "n/a"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#home-strategy-activation-btn > .offer__label",
+  "text": "Omnichannel Strategy & Activation",
+  "fs": 32,
+  "fw": 800,
+  "grad": false,
+  "need": 3,
+  "min": null,
+  "p90": null,
+  "px": 0,
+  "bgRange": [
+   0.074,
+   1
+  ],
+  "verdict": "n/a"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#home-marketing-media-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "03",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": null,
+  "p90": null,
+  "px": 0,
+  "bgRange": [
+   0.074,
+   1
+  ],
+  "verdict": "n/a"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#home-marketing-media-btn > .offer__label",
+  "text": "Marketing & Media Operations",
+  "fs": 32,
+  "fw": 800,
+  "grad": false,
+  "need": 3,
+  "min": null,
+  "p90": null,
+  "px": 0,
+  "bgRange": [
+   0.074,
+   1
+  ],
+  "verdict": "n/a"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#home-growth-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "04",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": null,
+  "p90": null,
+  "px": 0,
+  "bgRange": [
+   0.074,
+   1
+  ],
+  "verdict": "n/a"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".band--midnight > .home-narrow.container > .kicker",
+  "text": "How it runs",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.126216238011885,
+  "p90": 12.25557479444635,
+  "px": 455,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#run-h",
+  "text": "Always on, with every release approved.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 18.19153775632435,
+  "p90": 18.698203826298975,
+  "px": 6101,
+  "bgRange": [
+   0.005,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#run-h > .grad-text",
+  "text": "approved.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 3.31980046992827,
+  "p90": 5.396908798518887,
+  "px": 1514,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(1)",
+  "text": "Every release goes through the same defined checks.",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.073410081653815,
+  "p90": 17.80826074123412,
+  "px": 4659,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(2)",
+  "text": "People approve content and journeys before they reach an HCP",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.24885112732532,
+  "p90": 17.68659436064904,
+  "px": 6269,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(3)",
+  "text": "Indegene Cortex helps draft and route the work. Your teams d",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.203676165859323,
+  "p90": 17.483754916333716,
+  "px": 5554,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "li:nth-child(3) > span",
+  "text": "Your teams decide.",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.063419200773352,
+  "p90": 6.157022617116314,
+  "px": 1455,
+  "bgRange": [
+   0.008,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-plat:nth-child(4)",
+  "text": "Platforms we work in: Salesforce · Adobe · Microsoft · Infob",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.455568406905252,
+  "p90": 8.575619285515748,
+  "px": 3816,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-plat--tm",
+  "text": "Product names are trademarks of their respective owners. The",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.92867300472954,
+  "p90": 8.092836249732873,
+  "px": 4667,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-cta=\"home_team\"]",
+  "text": "Your engagement manager, orchestrators and liaisons",
+  "fs": 16,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.149686104830833,
+  "p90": 11.480804703424088,
+  "px": 2943,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#ev-h > .grad-text",
+  "text": "ends.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.218111137690069,
+  "p90": 8.062740638303717,
+  "px": 779,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#cta-h",
+  "text": "Tell us what you need to run.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 13.263390325712626,
+  "p90": 16.86042347293432,
+  "px": 4288,
+  "bgRange": [
+   0.01,
+   0.035
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-cta=\"home_cta_rfp\"] > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.520033007614463,
+  "p90": 13.282698801932291,
+  "px": 882,
+  "bgRange": [
+   0.025,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".hero__copy > .kicker",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.684473232810978,
+  "p90": 12.148988398750815,
+  "px": 1567,
+  "bgRange": [
+   0.004,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".hero__line:nth-child(1)",
+  "text": "Every campaign,",
+  "fs": 38.4,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.383697497419572,
+  "p90": 18.555083246426605,
+  "px": 2657,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".hero__soft",
+  "text": "every event,",
+  "fs": 38.4,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.075992842612647,
+  "p90": 6.413268173842308,
+  "px": 1689,
+  "bgRange": [
+   0.006,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#hero-h > strong",
+  "text": "run well.",
+  "fs": 38.4,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 4.455474358242456,
+  "p90": 6.82225578122213,
+  "px": 1839,
+  "bgRange": [
+   0.007,
+   0.317
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".lead",
+  "text": "We plan, run and measure omnichannel campaigns, events and m",
+  "fs": 17.17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.692310784450703,
+  "p90": 10.845889999461674,
+  "px": 6925,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-cta=\"hero_workflow\"] > span",
+  "text": "See how we work",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 18.28735800162067,
+  "p90": 18.52589076505079,
+  "px": 775,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#shift-h > .grad-text",
+  "text": "operations.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.616214976156302,
+  "p90": 7.971794153463845,
+  "px": 1164,
+  "bgRange": [
+   0.009,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#do-h > .grad-text",
+  "text": "operation.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.392139887202317,
+  "p90": 7.484882603286509,
+  "px": 1055,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-operations-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "01",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.805007480397011,
+  "p90": 8.089526766885959,
+  "px": 176,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-strategy-activation-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "02",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8247931060871805,
+  "p90": 8.09577837405486,
+  "px": 186,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-marketing-media-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "03",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.84173368072085,
+  "p90": 8.096986943452233,
+  "px": 197,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-growth-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "04",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.2875825596755694,
+  "p90": 8.096986943452233,
+  "px": 185,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".band--midnight > .home-narrow.container > .kicker",
+  "text": "How it runs",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.316398747562024,
+  "p90": 12.392346992783848,
+  "px": 456,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#run-h",
+  "text": "Always on, with every release approved.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 18.063871304173507,
+  "p90": 18.75460951630936,
+  "px": 4289,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#run-h > .grad-text",
+  "text": "approved.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 3.301645198579566,
+  "p90": 5.184925059219123,
+  "px": 1049,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(1)",
+  "text": "Every release goes through the same defined checks.",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.79958702056155,
+  "p90": 17.49204637286165,
+  "px": 3075,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(2)",
+  "text": "People approve content and journeys before they reach an HCP",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.824509739662354,
+  "p90": 17.09385534424256,
+  "px": 4214,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(3)",
+  "text": "Indegene Cortex helps draft and route the work. Your teams d",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 15.656260047077096,
+  "p90": 16.834051534117314,
+  "px": 3706,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "li:nth-child(3) > span",
+  "text": "Your teams decide.",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 5.769467578727847,
+  "p90": 5.848184138389152,
+  "px": 961,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-plat:nth-child(4)",
+  "text": "Platforms we work in: Salesforce · Adobe · Microsoft · Infob",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.403090356442593,
+  "p90": 8.587943970182403,
+  "px": 3802,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-plat--tm",
+  "text": "Product names are trademarks of their respective owners. The",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.104532245371365,
+  "p90": 8.326707487607223,
+  "px": 4700,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-cta=\"home_team\"]",
+  "text": "Your engagement manager, orchestrators and liaisons",
+  "fs": 16,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.788045223650743,
+  "p90": 12.0947862410621,
+  "px": 2896,
+  "bgRange": [
+   0.004,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#ev-h > .grad-text",
+  "text": "ends.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.1799196914448435,
+  "p90": 8.052618284055828,
+  "px": 543,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#cta-h",
+  "text": "Tell us what you need to run.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 12.763591601208265,
+  "p90": 18.128604911254307,
+  "px": 3024,
+  "bgRange": [
+   0.005,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-cta=\"home_cta_rfp\"] > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.402341690911046,
+  "p90": 13.469660906914019,
+  "px": 872,
+  "bgRange": [
+   0.019,
+   0.048
+  ],
+  "verdict": "pass"
+ }
+]

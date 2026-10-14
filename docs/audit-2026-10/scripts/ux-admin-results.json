@@ -1,0 +1,592 @@
+{
+  "tasks": {
+    "signin": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "fill email+password, submit",
+          "ms": 700,
+          "url": "/admin"
+        }
+      ],
+      "forcedPage": {
+        "h1": "Dashboard",
+        "notices": [],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "actions": 1,
+      "totalMs": 2405,
+      "end": {
+        "h1": "Dashboard",
+        "notices": [],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      }
+    },
+    "editFigure": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Case studies",
+          "ms": 228,
+          "url": "/admin/cases"
+        },
+        {
+          "n": 2,
+          "label": "search cardiovascular",
+          "ms": 219,
+          "url": "/admin/cases?q=cardiovascular&industry=&offering=&status="
+        },
+        {
+          "n": 3,
+          "label": "open case",
+          "ms": 356,
+          "url": "/admin/cases/cardiovascular-digital-first-transition"
+        },
+        {
+          "n": 4,
+          "label": "blank the value and label, save (error path)",
+          "ms": 195,
+          "url": "/admin/cases/cardiovascular-digital-first-transition"
+        },
+        {
+          "n": 5,
+          "label": "restore value 9%, edit label, save",
+          "ms": 195,
+          "url": "/admin/cases/cardiovascular-digital-first-transition?flash=saved"
+        }
+      ],
+      "before": {
+        "value": "37%",
+        "label": "saved by moving to a digital-first model"
+      },
+      "formSize": {
+        "fields": 57,
+        "groups": 8,
+        "height": 8725,
+        "figTop": 4578,
+        "saveButtons": [
+          "Save draft",
+          "Upload image",
+          "Unpublish (hide)",
+          "Archive"
+        ],
+        "sticky": [
+          "sticky-save"
+        ]
+      },
+      "blankResult": {
+        "h1": "Cardiovascular brand moves to digital-first",
+        "notices": [
+          "There is a problem Figure 1 needs a value."
+        ],
+        "fieldErrors": [
+          "Figure 1 needs a value."
+        ],
+        "focused": "DIV",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "afterState": {
+        "h1": "Cardiovascular brand moves to digital-first",
+        "notices": [
+          "Draft saved. It goes live when you publish."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "after": {
+        "value": "9%",
+        "label": "saved by moving to a digital-first model (audit)"
+      },
+      "actions": 5,
+      "totalMs": 3590,
+      "end": {
+        "h1": "Cardiovascular brand moves to digital-first",
+        "notices": [
+          "Draft saved. It goes live when you publish."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      }
+    },
+    "publish": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Publish",
+          "ms": 115,
+          "url": "/admin/publish"
+        },
+        {
+          "n": 2,
+          "label": "Build preview",
+          "ms": 8279,
+          "url": "/admin/publish?flash=preview"
+        },
+        {
+          "n": 3,
+          "label": "Publish",
+          "ms": 25041,
+          "url": "/admin/publish?flash=published"
+        }
+      ],
+      "pending": "Publish\nDraft changes\ncase-studies: 1 case study changed\nChanged: Cardiovascular brand moves to digital-first (Headline figures)\nDiscard draft of case-studies\nPreview\n\nBuilds the drafts into a private preview (review mode, verify flags visible). Takes about 10 seconds.\n\nLast preview: 2026-10-13 10:09 UTC · Open preview\n\nBuild preview\nPublish to the live site\n\nBuilds the site from the drafts. If the build fails nothing goes live; if it passes, the new build replaces the live site and the previous one is kept for rollback.\n\nNote (optional)\nPublish\nHistory\n#\tWhen\tBy\tType\tStatus\tNote\t\nAction\n\nThe last five releases are kept for rollback.",
+      "previewMs": 8279,
+      "afterPreview": {
+        "h1": "Publish",
+        "notices": [
+          "Preview built."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "previewLink": "/admin/preview/",
+      "previewTitle": "Omnichannel campaign, event and media operations | Indegene",
+      "blocked": false,
+      "publishMs": 25041,
+      "actions": 3,
+      "totalMs": 34830,
+      "end": {
+        "h1": "Publish",
+        "notices": [
+          "Published. The live site now shows the drafts."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      }
+    },
+    "rollback": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "click Roll back (arms confirm)",
+          "ms": 50,
+          "url": "/admin/publish?flash=published"
+        },
+        {
+          "n": 2,
+          "label": "click again to confirm",
+          "ms": 5099,
+          "url": "/admin/publish?flash=rolledback"
+        }
+      ],
+      "available": 1,
+      "armedLabel": "Click again to confirm",
+      "actions": 2,
+      "totalMs": 5256,
+      "end": {
+        "h1": "Publish",
+        "notices": [
+          "Rolled back. The selected release is live again."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      }
+    },
+    "lead": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Leads",
+          "ms": 122,
+          "url": "/admin/leads"
+        },
+        {
+          "n": 2,
+          "label": "open lead",
+          "ms": 104,
+          "url": "/admin/leads/cc98afe166458880"
+        },
+        {
+          "n": 3,
+          "label": "click Contacted",
+          "ms": 89,
+          "url": "/admin/leads/cc98afe166458880?flash=status"
+        },
+        {
+          "n": 4,
+          "label": "add note + save",
+          "ms": 150,
+          "url": "/admin/leads/cc98afe166458880?flash=notes"
+        }
+      ],
+      "list": {
+        "rows": 4,
+        "filters": [
+          "Search",
+          "Form",
+          "Offer group",
+          "Status",
+          "From",
+          "To"
+        ],
+        "cols": [
+          "Reference",
+          "Received",
+          "Form",
+          "Offer group",
+          "Contact",
+          "Grade",
+          "Status",
+          "IND-261008-2B7C0D",
+          "IND-261008-C057E7",
+          "OCO-261006-FEC8B4",
+          "OCO-261006-DE1BB7"
+        ]
+      },
+      "detail": {
+        "h": [
+          "Lead",
+          "Consent record",
+          "Submitted details",
+          "Source and spam checks",
+          "Status",
+          "Internal notes",
+          "Retention and deletion"
+        ],
+        "height": 1958,
+        "statusControl": "Mark as contacted Mark as closed Mark as spam"
+      },
+      "afterStatus": {
+        "h1": "IND-261008-2B7C0D",
+        "notices": [
+          "Status changed."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "deleteConfirm": "Delete lead IND-261008-2B7C0D?",
+      "actions": 4,
+      "totalMs": 859,
+      "end": {
+        "h1": "IND-261008-2B7C0D",
+        "notices": [
+          "Notes saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      }
+    },
+    "partner": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Partners",
+          "ms": 102,
+          "url": "/admin/partners"
+        },
+        {
+          "n": 2,
+          "label": "New partner",
+          "ms": 137,
+          "url": "/admin/partners/new"
+        },
+        {
+          "n": 3,
+          "label": "submit empty (error path)",
+          "ms": 157,
+          "url": "/admin/partners/new"
+        },
+        {
+          "n": 4,
+          "label": "fill + create",
+          "ms": 341,
+          "url": "/admin/partners/new"
+        },
+        {
+          "n": 5,
+          "label": "nav: Partner resources",
+          "ms": 127,
+          "url": "/admin/partner-resources"
+        },
+        {
+          "n": 6,
+          "label": "New resource",
+          "ms": 150,
+          "url": "/admin/partner-resources/new"
+        },
+        {
+          "n": 7,
+          "label": "fill, attach pdf, tick partner, add",
+          "ms": 290,
+          "url": "/admin/partner-resources/1?flash=rcreated"
+        }
+      ],
+      "emptyErrors": {
+        "h1": "New partner",
+        "notices": [
+          "There is a problem Enter the contact name.Username must be 3 to 50 characters: lower-case letters, numbers, dots, hyphens or underscores, starting with a letter or number."
+        ],
+        "fieldErrors": [
+          "Enter the contact name.",
+          "Username must be 3 to 50 characters: lower-case letters, numbers, dots, hyphens or underscores, starting with a letter or number."
+        ],
+        "focused": "DIV",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "passwordShown": true,
+      "afterCreate": {
+        "h1": "Audit Partner",
+        "notices": [
+          "Partner created.",
+          "Password for audit.partner (shown once)USDkfNXCTKPLxzvGbRriCopy it now and send it to the partner through a separate channel from the username. It cannot be shown again; reset it to issue a new one."
+        ],
+        "fieldErrors": [],
+        "focused": "DIV",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "afterResource": {
+        "h1": "Audit capabilities deck",
+        "notices": [
+          "Resource added."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      },
+      "actions": 7,
+      "totalMs": 2117,
+      "end": {
+        "h1": "Audit capabilities deck",
+        "notices": [
+          "Resource added."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY",
+        "nav": [
+          "Dashboard",
+          "Content",
+          "Case studies",
+          "Featured cases",
+          "Publish",
+          "Leads",
+          "Partners",
+          "Partner resources",
+          "Access log",
+          "Settings",
+          "Audit log",
+          "Account"
+        ]
+      }
+    }
+  },
+  "dashboard": "Dashboard\nLast publish\n\nNever\n\nThe live site is the original build.\n\nDraft changes\n\n1\n\nContent waiting to publish: case-studies.\n\nReview and publish\n\nCase studies\n\n19\n\npublished · 0 unpublished · 0 archived\n\nManage case studies\n\nPreview\n\nReady\n\nBuilt 2026-10-13 10:09 UTC · Open preview\n\nLeads\n\n4\n\nnew · 4 in total\n\nOpen new leads\n\nPartner portal\n\n1\n\npartner account\n\nManage partners\n\nActivity\n\n17 audit entries · 2 admin accounts · View audit log",
+  "partnerPortal": {
+    "wrongPw": {
+      "url": "/partner/login",
+      "text": "Partner portal sign-in\n\nPrivate program resources for clients and partners with an Indegene account.\n\nSign-in failed\n\nSign-in failed. Check your username and password. After repeated failures sign-in is paused for 15 minutes. If your access has expired, contact your Indegene representative.\n\nUsername\nPassword\nSign in\n\nNo account yet? Request access"
+    },
+    "home": {
+      "url": "/partner/",
+      "text": "Skip to content\nOmnichannel Campaign Operations\nPartner portal\nYour resources\n\nSigned in as Audit Partner, Audit Org\n\nSign out\n\nNo resources have been shared with you yet. Your Indegene contact can add them.\n\nPrivate resources for Indegene clients and partners. Do not forward links or files without permission."
+    }
+  },
+  "mobile": {
+    "/admin": {
+      "hScroll": false
+    },
+    "/admin/cases": {
+      "hScroll": true
+    },
+    "/admin/leads": {
+      "hScroll": true
+    },
+    "/admin/publish": {
+      "hScroll": true
+    }
+  },
+  "audit": [
+    "2026-10-13 10:17 UTC audit@audit.local partner_resource.create partner_resource 1 Headline (H1), type, kind, file +3",
+    "2026-10-13 10:17 UTC audit@audit.local partner.create partner audit.partner name, organisation, expires, resources",
+    "2026-10-13 10:17 UTC audit@audit.local lead.notes lead IND-261008-2B7C0D notes",
+    "2026-10-13 10:17 UTC audit@audit.local lead.status lead IND-261008-2B7C0D status",
+    "2026-10-13 10:17 UTC audit@audit.local publish.rollback publish 4 restored, keptDrafts",
+    "2026-10-13 10:17 UTC audit@audit.local publish publish 3 changed, ms",
+    "2026-10-13 10:16 UTC audit@audit.local case.update case-studies cardiovascular-digital-first-transition Headline figures",
+    "2026-10-13 10:16 UTC audit@audit.local publish publish 2 changed, ms, note",
+    "2026-10-13 10:16 UTC audit@audit.local preview.build preview ",
+    "2026-10-13 10:16 UTC audit@audit.local case.update case-studies cardiovascular-digital-first-transition Headline figures",
+    "2026-10-13 10:16 UTC audit@audit.local login.success user 2 Proprietary IP",
+    "2026-10-13 10:09 UTC audit@audit.local preview.build preview "
+  ],
+  "expiredPost": "Session expired. Sign in again."
+}

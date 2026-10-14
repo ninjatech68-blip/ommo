@@ -1,0 +1,3297 @@
+[
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/",
+  "rep": 0,
+  "fcp": null,
+  "longTasks": [
+   {
+    "atMs": 243,
+    "ms": 3267
+   },
+   {
+    "atMs": 3512,
+    "ms": 1201
+   },
+   {
+    "atMs": 4715,
+    "ms": 286
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 871,
+    "ms": 1982.2,
+    "dirty": 593,
+    "total": 593
+   },
+   {
+    "atMs": 3617,
+    "ms": 1083.4,
+    "dirty": 524,
+    "total": 524
+   },
+   {
+    "atMs": 3343,
+    "ms": 137.5,
+    "dirty": 124,
+    "total": 524
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 257,
+    "ms": 613.6,
+    "el": 437
+   },
+   {
+    "atMs": 2926,
+    "ms": 164.8,
+    "el": 365
+   },
+   {
+    "atMs": 3231,
+    "ms": 111.2,
+    "el": 87
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 2976,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 43.8,
+    "url": ""
+   },
+   {
+    "ms": 7.6,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   },
+   {
+    "ms": 7.6,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "update"
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 0,
+    "total": 38,
+    "max": 27,
+    "n": 4
+   },
+   "EventDispatch": {
+    "pre": 0,
+    "total": 3,
+    "max": 1,
+    "n": 13
+   },
+   "RunMicrotasks": {
+    "pre": 0,
+    "total": 4,
+    "max": 4,
+    "n": 2
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 0,
+    "total": 4,
+    "max": 4,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 0,
+    "total": 3020,
+    "max": 2976,
+    "n": 2
+   },
+   "v8.compile": {
+    "pre": 0,
+    "total": 3,
+    "max": 3,
+    "n": 1
+   },
+   "UpdateLayoutTree": {
+    "pre": 0,
+    "total": 1046,
+    "max": 614,
+    "n": 9
+   },
+   "Layout": {
+    "pre": 0,
+    "total": 3256,
+    "max": 1982,
+    "n": 7
+   },
+   "FunctionCall": {
+    "pre": 0,
+    "total": 18,
+    "max": 8,
+    "n": 5
+   },
+   "FireAnimationFrame": {
+    "pre": 0,
+    "total": 9,
+    "max": 8,
+    "n": 2
+   },
+   "PrePaint": {
+    "pre": 0,
+    "total": 12,
+    "max": 11,
+    "n": 3
+   },
+   "Paint": {
+    "pre": 0,
+    "total": 228,
+    "max": 145,
+    "n": 12
+   },
+   "Layerize": {
+    "pre": 0,
+    "total": 28,
+    "max": 28,
+    "n": 2
+   },
+   "Commit": {
+    "pre": 0,
+    "total": 16,
+    "max": 16,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 14,
+    "max": 14,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/",
+  "rep": 1,
+  "fcp": 4824,
+  "longTasks": [
+   {
+    "atMs": 44,
+    "ms": 844
+   },
+   {
+    "atMs": 986,
+    "ms": 2055
+   },
+   {
+    "atMs": 3043,
+    "ms": 849
+   },
+   {
+    "atMs": 3892,
+    "ms": 200
+   },
+   {
+    "atMs": 4168,
+    "ms": 109
+   },
+   {
+    "atMs": 4321,
+    "ms": 58
+   },
+   {
+    "atMs": 4453,
+    "ms": 57
+   },
+   {
+    "atMs": 4614,
+    "ms": 84
+   },
+   {
+    "atMs": 4709,
+    "ms": 51
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 1304,
+    "ms": 1322.2,
+    "dirty": 594,
+    "total": 594
+   },
+   {
+    "atMs": 3054,
+    "ms": 836.4,
+    "dirty": 525,
+    "total": 525
+   },
+   {
+    "atMs": 59,
+    "ms": 822.2,
+    "dirty": 184,
+    "total": 184
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 1000,
+    "ms": 304.3,
+    "el": 437
+   },
+   {
+    "atMs": 2823,
+    "ms": 49.4,
+    "el": 365
+   },
+   {
+    "atMs": 44,
+    "ms": 14.8,
+    "el": 138
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 1893.8,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 71.2,
+    "url": ""
+   },
+   {
+    "ms": 2.9,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   },
+   {
+    "ms": 2.4,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "start"
+   }
+  ],
+  "sum": {
+   "EventDispatch": {
+    "pre": 4,
+    "total": 4,
+    "max": 2,
+    "n": 30
+   },
+   "UpdateLayoutTree": {
+    "pre": 411,
+    "total": 411,
+    "max": 304,
+    "n": 15
+   },
+   "ParseHTML": {
+    "pre": 27,
+    "total": 27,
+    "max": 10,
+    "n": 4
+   },
+   "RunMicrotasks": {
+    "pre": 14,
+    "total": 14,
+    "max": 14,
+    "n": 7
+   },
+   "Layout": {
+    "pre": 3060,
+    "total": 3060,
+    "max": 1322,
+    "n": 10
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 13,
+    "total": 13,
+    "max": 13,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 1965,
+    "total": 1965,
+    "max": 1894,
+    "n": 2
+   },
+   "FunctionCall": {
+    "pre": 9,
+    "total": 9,
+    "max": 3,
+    "n": 8
+   },
+   "PrePaint": {
+    "pre": 49,
+    "total": 49,
+    "max": 29,
+    "n": 9
+   },
+   "Paint": {
+    "pre": 154,
+    "total": 155,
+    "max": 131,
+    "n": 23
+   },
+   "Layerize": {
+    "pre": 4,
+    "total": 5,
+    "max": 2,
+    "n": 8
+   },
+   "Commit": {
+    "pre": 4,
+    "total": 4,
+    "max": 1,
+    "n": 7
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/what-we-do/",
+  "rep": 0,
+  "fcp": 3632,
+  "longTasks": [
+   {
+    "atMs": 96,
+    "ms": 81
+   },
+   {
+    "atMs": 272,
+    "ms": 1659
+   },
+   {
+    "atMs": 1938,
+    "ms": 201
+   },
+   {
+    "atMs": 2142,
+    "ms": 439
+   },
+   {
+    "atMs": 2581,
+    "ms": 73
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 752,
+    "ms": 927.7,
+    "dirty": 721,
+    "total": 721
+   },
+   {
+    "atMs": 2183,
+    "ms": 395.8,
+    "dirty": 652,
+    "total": 652
+   },
+   {
+    "atMs": 1828,
+    "ms": 41.4,
+    "dirty": 125,
+    "total": 652
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 304,
+    "ms": 447.9,
+    "el": 505
+   },
+   {
+    "atMs": 1692,
+    "ms": 71.7,
+    "el": 433
+   },
+   {
+    "atMs": 2144,
+    "ms": 39.4,
+    "el": 13
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 1504.7,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 43.9,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "update"
+   },
+   {
+    "ms": 20.5,
+    "url": ""
+   },
+   {
+    "ms": 7.4,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 14,
+    "total": 14,
+    "max": 10,
+    "n": 4
+   },
+   "UpdateLayoutTree": {
+    "pre": 603,
+    "total": 603,
+    "max": 448,
+    "n": 10
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 18,
+    "total": 18,
+    "max": 18,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 1505,
+    "total": 1525,
+    "max": 1505,
+    "n": 2
+   },
+   "Layout": {
+    "pre": 1371,
+    "total": 1371,
+    "max": 928,
+    "n": 7
+   },
+   "FireAnimationFrame": {
+    "pre": 51,
+    "total": 51,
+    "max": 44,
+    "n": 2
+   },
+   "FunctionCall": {
+    "pre": 54,
+    "total": 54,
+    "max": 44,
+    "n": 4
+   },
+   "PrePaint": {
+    "pre": 71,
+    "total": 71,
+    "max": 66,
+    "n": 3
+   },
+   "Paint": {
+    "pre": 74,
+    "total": 74,
+    "max": 37,
+    "n": 24
+   },
+   "Layerize": {
+    "pre": 10,
+    "total": 10,
+    "max": 9,
+    "n": 2
+   },
+   "Commit": {
+    "pre": 19,
+    "total": 19,
+    "max": 18,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 3,
+    "total": 3,
+    "max": 3,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/what-we-do/",
+  "rep": 1,
+  "fcp": 4836,
+  "longTasks": [
+   {
+    "atMs": 71,
+    "ms": 336
+   },
+   {
+    "atMs": 466,
+    "ms": 122
+   },
+   {
+    "atMs": 766,
+    "ms": 3162
+   },
+   {
+    "atMs": 3965,
+    "ms": 1319
+   },
+   {
+    "atMs": 5298,
+    "ms": 194
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 1167,
+    "ms": 2424.2,
+    "dirty": 704,
+    "total": 704
+   },
+   {
+    "atMs": 4932,
+    "ms": 275.2,
+    "dirty": 125,
+    "total": 652
+   },
+   {
+    "atMs": 4052,
+    "ms": 91.4,
+    "dirty": 20,
+    "total": 721
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 776,
+    "ms": 391.1,
+    "el": 496
+   },
+   {
+    "atMs": 4259,
+    "ms": 310.5,
+    "el": 433
+   },
+   {
+    "atMs": 4644,
+    "ms": 149.8,
+    "el": 77
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 893.7,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 36.1,
+    "url": ""
+   },
+   {
+    "ms": 17.1,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   },
+   {
+    "ms": 10.5,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "update"
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 71,
+    "total": 71,
+    "max": 23,
+    "n": 8
+   },
+   "EventDispatch": {
+    "pre": 1,
+    "total": 7,
+    "max": 6,
+    "n": 18
+   },
+   "UpdateLayoutTree": {
+    "pre": 895,
+    "total": 939,
+    "max": 391,
+    "n": 11
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 90,
+    "total": 90,
+    "max": 90,
+    "n": 1
+   },
+   "RunMicrotasks": {
+    "pre": 2,
+    "total": 3,
+    "max": 2,
+    "n": 2
+   },
+   "Layout": {
+    "pre": 2589,
+    "total": 2865,
+    "max": 2424,
+    "n": 7
+   },
+   "PrePaint": {
+    "pre": 41,
+    "total": 57,
+    "max": 39,
+    "n": 5
+   },
+   "Paint": {
+    "pre": 246,
+    "total": 432,
+    "max": 226,
+    "n": 13
+   },
+   "Layerize": {
+    "pre": 9,
+    "total": 14,
+    "max": 9,
+    "n": 4
+   },
+   "Commit": {
+    "pre": 6,
+    "total": 29,
+    "max": 12,
+    "n": 4
+   },
+   "EvaluateScript": {
+    "pre": 894,
+    "total": 930,
+    "max": 894,
+    "n": 2
+   },
+   "FireAnimationFrame": {
+    "pre": 0,
+    "total": 15,
+    "max": 12,
+    "n": 2
+   },
+   "FunctionCall": {
+    "pre": 0,
+    "total": 32,
+    "max": 17,
+    "n": 4
+   },
+   "HitTest": {
+    "pre": 0,
+    "total": 6,
+    "max": 3,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 14,
+    "max": 14,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/how-we-work/",
+  "rep": 0,
+  "fcp": 14456,
+  "longTasks": [
+   {
+    "atMs": 67,
+    "ms": 314
+   },
+   {
+    "atMs": 548,
+    "ms": 3538
+   },
+   {
+    "atMs": 4111,
+    "ms": 61
+   },
+   {
+    "atMs": 4187,
+    "ms": 1402
+   },
+   {
+    "atMs": 5604,
+    "ms": 7815
+   },
+   {
+    "atMs": 13424,
+    "ms": 432
+   },
+   {
+    "atMs": 13860,
+    "ms": 2531
+   },
+   {
+    "atMs": 16471,
+    "ms": 79
+   },
+   {
+    "atMs": 16555,
+    "ms": 123
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 1265,
+    "ms": 2754.6,
+    "dirty": 941,
+    "total": 941
+   },
+   {
+    "atMs": 4653,
+    "ms": 866.7,
+    "dirty": 180,
+    "total": 941
+   },
+   {
+    "atMs": 14973,
+    "ms": 183.3,
+    "dirty": 12,
+    "total": 966
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 613,
+    "ms": 652,
+    "el": 659
+   },
+   {
+    "atMs": 4252,
+    "ms": 400.9,
+    "el": 659
+   },
+   {
+    "atMs": 5708,
+    "ms": 242.1,
+    "el": 664
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 3535,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 3049.2,
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "fn": "_refreshAll"
+   },
+   {
+    "ms": 3049,
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "fn": "_refreshAll"
+   },
+   {
+    "ms": 2530.6,
+    "url": "/assets/explode.ba217b0c24.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 34,
+    "total": 34,
+    "max": 10,
+    "n": 6
+   },
+   "EventDispatch": {
+    "pre": 6107,
+    "total": 6107,
+    "max": 3053,
+    "n": 21
+   },
+   "UpdateLayoutTree": {
+    "pre": 2378,
+    "total": 2603,
+    "max": 652,
+    "n": 512
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 13,
+    "total": 13,
+    "max": 13,
+    "n": 1
+   },
+   "RunMicrotasks": {
+    "pre": 0,
+    "total": 21,
+    "max": 21,
+    "n": 3
+   },
+   "EvaluateScript": {
+    "pre": 6616,
+    "total": 6621,
+    "max": 3535,
+    "n": 5
+   },
+   "v8.compile": {
+    "pre": 4,
+    "total": 4,
+    "max": 1,
+    "n": 4
+   },
+   "Layout": {
+    "pre": 8337,
+    "total": 9616,
+    "max": 2755,
+    "n": 87
+   },
+   "FunctionCall": {
+    "pre": 8641,
+    "total": 8651,
+    "max": 3049,
+    "n": 30
+   },
+   "FireAnimationFrame": {
+    "pre": 11,
+    "total": 28,
+    "max": 10,
+    "n": 21
+   },
+   "PrePaint": {
+    "pre": 5,
+    "total": 8,
+    "max": 5,
+    "n": 10
+   },
+   "Paint": {
+    "pre": 307,
+    "total": 314,
+    "max": 292,
+    "n": 4
+   },
+   "Layerize": {
+    "pre": 29,
+    "total": 31,
+    "max": 29,
+    "n": 9
+   },
+   "Commit": {
+    "pre": 6,
+    "total": 10,
+    "max": 5,
+    "n": 9
+   },
+   "TimerFire": {
+    "pre": 2531,
+    "total": 2531,
+    "max": 2531,
+    "n": 4
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 27,
+    "max": 27,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/how-we-work/",
+  "rep": 1,
+  "fcp": 2192,
+  "longTasks": [
+   {
+    "atMs": 90,
+    "ms": 415
+   },
+   {
+    "atMs": 586,
+    "ms": 82
+   },
+   {
+    "atMs": 901,
+    "ms": 591
+   },
+   {
+    "atMs": 1678,
+    "ms": 77
+   },
+   {
+    "atMs": 1756,
+    "ms": 3770
+   },
+   {
+    "atMs": 5530,
+    "ms": 836
+   },
+   {
+    "atMs": 6365,
+    "ms": 180
+   },
+   {
+    "atMs": 6569,
+    "ms": 177
+   },
+   {
+    "atMs": 6761,
+    "ms": 56
+   },
+   {
+    "atMs": 6817,
+    "ms": 4978
+   },
+   {
+    "atMs": 11795,
+    "ms": 138
+   },
+   {
+    "atMs": 11954,
+    "ms": 2273
+   },
+   {
+    "atMs": 14232,
+    "ms": 73
+   },
+   {
+    "atMs": 14462,
+    "ms": 2302
+   },
+   {
+    "atMs": 16765,
+    "ms": 74
+   },
+   {
+    "atMs": 16939,
+    "ms": 57
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 2403,
+    "ms": 2919.8,
+    "dirty": 899,
+    "total": 941
+   },
+   {
+    "atMs": 1101,
+    "ms": 276,
+    "dirty": 32,
+    "total": 32
+   },
+   {
+    "atMs": 11556,
+    "ms": 230.1,
+    "dirty": 66,
+    "total": 967
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 6917,
+    "ms": 446,
+    "el": 664
+   },
+   {
+    "atMs": 2001,
+    "ms": 401.5,
+    "el": 625
+   },
+   {
+    "atMs": 5537,
+    "ms": 340.1,
+    "el": 659
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 3552.9,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 2607.5,
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "fn": "_refreshAll"
+   },
+   {
+    "ms": 2355.9,
+    "url": "/assets/explode.ba217b0c24.js"
+   },
+   {
+    "ms": 2298,
+    "url": "/assets/explode.ba217b0c24.js",
+    "fn": "settle"
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 339,
+    "total": 339,
+    "max": 197,
+    "n": 10
+   },
+   "EventDispatch": {
+    "pre": 2,
+    "total": 4874,
+    "max": 2611,
+    "n": 21
+   },
+   "UpdateLayoutTree": {
+    "pre": 644,
+    "total": 2698,
+    "max": 446,
+    "n": 516
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 46,
+    "total": 46,
+    "max": 46,
+    "n": 1
+   },
+   "Layout": {
+    "pre": 319,
+    "total": 8988,
+    "max": 2920,
+    "n": 88
+   },
+   "PrePaint": {
+    "pre": 28,
+    "total": 141,
+    "max": 40,
+    "n": 22
+   },
+   "Paint": {
+    "pre": 90,
+    "total": 646,
+    "max": 395,
+    "n": 13
+   },
+   "Layerize": {
+    "pre": 10,
+    "total": 36,
+    "max": 11,
+    "n": 21
+   },
+   "Commit": {
+    "pre": 37,
+    "total": 103,
+    "max": 18,
+    "n": 20
+   },
+   "HitTest": {
+    "pre": 3,
+    "total": 18,
+    "max": 5,
+    "n": 10
+   },
+   "RunMicrotasks": {
+    "pre": 2,
+    "total": 7,
+    "max": 3,
+    "n": 3
+   },
+   "EvaluateScript": {
+    "pre": 3553,
+    "total": 6287,
+    "max": 3553,
+    "n": 5
+   },
+   "v8.compile": {
+    "pre": 0,
+    "total": 2,
+    "max": 1,
+    "n": 4
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "pre": 0,
+    "total": 4,
+    "max": 1,
+    "n": 32
+   },
+   "FireAnimationFrame": {
+    "pre": 0,
+    "total": 75,
+    "max": 9,
+    "n": 33
+   },
+   "FunctionCall": {
+    "pre": 0,
+    "total": 7212,
+    "max": 2608,
+    "n": 43
+   },
+   "TimerFire": {
+    "pre": 0,
+    "total": 2305,
+    "max": 2299,
+    "n": 5
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 8,
+    "max": 8,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/case-studies/",
+  "rep": 0,
+  "fcp": 4012,
+  "longTasks": [
+   {
+    "atMs": 164,
+    "ms": 2742
+   },
+   {
+    "atMs": 2919,
+    "ms": 281
+   },
+   {
+    "atMs": 3302,
+    "ms": 60
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 719,
+    "ms": 1632.3,
+    "dirty": 764,
+    "total": 764
+   },
+   {
+    "atMs": 2834,
+    "ms": 0.7,
+    "dirty": 17,
+    "total": 764
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 191,
+    "ms": 527.1,
+    "el": 582
+   },
+   {
+    "atMs": 2538,
+    "ms": 296.4,
+    "el": 582
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 2352.2,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 22.5,
+    "url": ""
+   },
+   {
+    "ms": 14.1,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "ParseAuthorStyleSheet": {
+    "pre": 26,
+    "total": 26,
+    "max": 26,
+    "n": 1
+   },
+   "ParseHTML": {
+    "pre": 50,
+    "total": 50,
+    "max": 11,
+    "n": 6
+   },
+   "EventDispatch": {
+    "pre": 5,
+    "total": 5,
+    "max": 3,
+    "n": 39
+   },
+   "RunMicrotasks": {
+    "pre": 7,
+    "total": 9,
+    "max": 5,
+    "n": 4
+   },
+   "EvaluateScript": {
+    "pre": 2352,
+    "total": 2375,
+    "max": 2352,
+    "n": 2
+   },
+   "v8.compile": {
+    "pre": 2,
+    "total": 2,
+    "max": 2,
+    "n": 1
+   },
+   "UpdateLayoutTree": {
+    "pre": 824,
+    "total": 824,
+    "max": 527,
+    "n": 2
+   },
+   "Layout": {
+    "pre": 1633,
+    "total": 1633,
+    "max": 1632,
+    "n": 2
+   },
+   "PrePaint": {
+    "pre": 45,
+    "total": 45,
+    "max": 45,
+    "n": 2
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "pre": 5,
+    "total": 5,
+    "max": 4,
+    "n": 4
+   },
+   "Paint": {
+    "pre": 145,
+    "total": 145,
+    "max": 144,
+    "n": 2
+   },
+   "Layerize": {
+    "pre": 11,
+    "total": 11,
+    "max": 11,
+    "n": 2
+   },
+   "Commit": {
+    "pre": 17,
+    "total": 17,
+    "max": 14,
+    "n": 2
+   },
+   "FunctionCall": {
+    "pre": 14,
+    "total": 14,
+    "max": 14,
+    "n": 1
+   },
+   "Decode Image": {
+    "pre": 19,
+    "total": 19,
+    "max": 19,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/case-studies/",
+  "rep": 1,
+  "fcp": 4372,
+  "longTasks": [
+   {
+    "atMs": 51,
+    "ms": 2788
+   },
+   {
+    "atMs": 2843,
+    "ms": 625
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 781,
+    "ms": 1793.6,
+    "dirty": 764,
+    "total": 764
+   },
+   {
+    "atMs": 2875,
+    "ms": 592.2,
+    "dirty": 764,
+    "total": 764
+   },
+   {
+    "atMs": 2814,
+    "ms": 3.4,
+    "dirty": 17,
+    "total": 764
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 86,
+    "ms": 693.7,
+    "el": 582
+   },
+   {
+    "atMs": 2661,
+    "ms": 152.6,
+    "el": 582
+   },
+   {
+    "atMs": 2843,
+    "ms": 31.3,
+    "el": 11
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 2593.9,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 2.3,
+    "url": ""
+   },
+   {
+    "ms": 0.5,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 37,
+    "total": 37,
+    "max": 11,
+    "n": 5
+   },
+   "EventDispatch": {
+    "pre": 4,
+    "total": 4,
+    "max": 4,
+    "n": 39
+   },
+   "EvaluateScript": {
+    "pre": 2596,
+    "total": 2596,
+    "max": 2594,
+    "n": 2
+   },
+   "UpdateLayoutTree": {
+    "pre": 878,
+    "total": 878,
+    "max": 694,
+    "n": 3
+   },
+   "Layout": {
+    "pre": 2389,
+    "total": 2389,
+    "max": 1794,
+    "n": 3
+   },
+   "PrePaint": {
+    "pre": 6,
+    "total": 6,
+    "max": 6,
+    "n": 1
+   },
+   "Paint": {
+    "pre": 10,
+    "total": 10,
+    "max": 10,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 8,
+    "total": 8,
+    "max": 8,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/contact/",
+  "rep": 0,
+  "fcp": 772,
+  "longTasks": [
+   {
+    "atMs": 29,
+    "ms": 177
+   },
+   {
+    "atMs": 252,
+    "ms": 56
+   },
+   {
+    "atMs": 401,
+    "ms": 298
+   },
+   {
+    "atMs": 712,
+    "ms": 66
+   },
+   {
+    "atMs": 859,
+    "ms": 596
+   },
+   {
+    "atMs": 1476,
+    "ms": 109
+   },
+   {
+    "atMs": 1587,
+    "ms": 799
+   },
+   {
+    "atMs": 2386,
+    "ms": 62
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 976,
+    "ms": 328.6,
+    "dirty": 105,
+    "total": 165
+   },
+   {
+    "atMs": 1792,
+    "ms": 274.8,
+    "dirty": 226,
+    "total": 426
+   },
+   {
+    "atMs": 484,
+    "ms": 155.2,
+    "dirty": 32,
+    "total": 32
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 2182,
+    "ms": 146,
+    "el": 324
+   },
+   {
+    "atMs": 860,
+    "ms": 115.4,
+    "el": 70
+   },
+   {
+    "atMs": 1682,
+    "ms": 109.3,
+    "el": 173
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 536.8,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 27.6,
+    "url": ""
+   }
+  ],
+  "sum": {
+   "EventDispatch": {
+    "pre": 1,
+    "total": 3,
+    "max": 2,
+    "n": 23
+   },
+   "UpdateLayoutTree": {
+    "pre": 96,
+    "total": 505,
+    "max": 146,
+    "n": 8
+   },
+   "ParseHTML": {
+    "pre": 85,
+    "total": 159,
+    "max": 54,
+    "n": 9
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 31,
+    "total": 31,
+    "max": 31,
+    "n": 1
+   },
+   "Layout": {
+    "pre": 186,
+    "total": 872,
+    "max": 329,
+    "n": 7
+   },
+   "PrePaint": {
+    "pre": 9,
+    "total": 26,
+    "max": 9,
+    "n": 5
+   },
+   "Paint": {
+    "pre": 50,
+    "total": 379,
+    "max": 123,
+    "n": 10
+   },
+   "Layerize": {
+    "pre": 2,
+    "total": 11,
+    "max": 4,
+    "n": 5
+   },
+   "Commit": {
+    "pre": 5,
+    "total": 16,
+    "max": 5,
+    "n": 5
+   },
+   "RunMicrotasks": {
+    "pre": 0,
+    "total": 4,
+    "max": 2,
+    "n": 2
+   },
+   "EvaluateScript": {
+    "pre": 0,
+    "total": 564,
+    "max": 537,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 8,
+    "max": 8,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "desktop",
+  "cpu": 4,
+  "path": "/contact/",
+  "rep": 1,
+  "fcp": 2216,
+  "longTasks": [
+   {
+    "atMs": 111,
+    "ms": 1158
+   },
+   {
+    "atMs": 1269,
+    "ms": 864
+   },
+   {
+    "atMs": 2133,
+    "ms": 206
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 485,
+    "ms": 568.7,
+    "dirty": 234,
+    "total": 234
+   },
+   {
+    "atMs": 1407,
+    "ms": 307.7,
+    "dirty": 202,
+    "total": 426
+   },
+   {
+    "atMs": 2036,
+    "ms": 16.1,
+    "dirty": 18,
+    "total": 432
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 121,
+    "ms": 363.7,
+    "el": 187
+   },
+   {
+    "atMs": 1825,
+    "ms": 210.3,
+    "el": 324
+   },
+   {
+    "atMs": 1329,
+    "ms": 76.6,
+    "el": 141
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 537,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 21.5,
+    "url": ""
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 27,
+    "total": 27,
+    "max": 12,
+    "n": 4
+   },
+   "EventDispatch": {
+    "pre": 5,
+    "total": 6,
+    "max": 2,
+    "n": 18
+   },
+   "RunMicrotasks": {
+    "pre": 4,
+    "total": 4,
+    "max": 3,
+    "n": 3
+   },
+   "UpdateLayoutTree": {
+    "pre": 651,
+    "total": 651,
+    "max": 364,
+    "n": 3
+   },
+   "Layout": {
+    "pre": 892,
+    "total": 892,
+    "max": 569,
+    "n": 3
+   },
+   "PrePaint": {
+    "pre": 8,
+    "total": 8,
+    "max": 6,
+    "n": 2
+   },
+   "Paint": {
+    "pre": 329,
+    "total": 361,
+    "max": 179,
+    "n": 6
+   },
+   "Layerize": {
+    "pre": 9,
+    "total": 20,
+    "max": 10,
+    "n": 2
+   },
+   "Commit": {
+    "pre": 6,
+    "total": 10,
+    "max": 6,
+    "n": 2
+   },
+   "EvaluateScript": {
+    "pre": 537,
+    "total": 559,
+    "max": 537,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 11,
+    "max": 11,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/",
+  "rep": 0,
+  "fcp": 2744,
+  "longTasks": [
+   {
+    "atMs": 53,
+    "ms": 1033
+   },
+   {
+    "atMs": 1086,
+    "ms": 62
+   },
+   {
+    "atMs": 1173,
+    "ms": 291
+   },
+   {
+    "atMs": 1463,
+    "ms": 159
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 542,
+    "ms": 475.1,
+    "dirty": 555,
+    "total": 555
+   },
+   {
+    "atMs": 1181,
+    "ms": 250.1,
+    "dirty": 552,
+    "total": 555
+   },
+   {
+    "atMs": 1477,
+    "ms": 143.9,
+    "dirty": 168,
+    "total": 555
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 99,
+    "ms": 443,
+    "el": 415
+   },
+   {
+    "atMs": 1032,
+    "ms": 25.1,
+    "el": 415
+   },
+   {
+    "atMs": 1173,
+    "ms": 8.1,
+    "el": 14
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 1009.7,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 36.2,
+    "url": ""
+   },
+   {
+    "ms": 3.6,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "later"
+   },
+   {
+    "ms": 2.3,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "start"
+   }
+  ],
+  "sum": {
+   "ParseAuthorStyleSheet": {
+    "pre": 46,
+    "total": 46,
+    "max": 46,
+    "n": 1
+   },
+   "EventDispatch": {
+    "pre": 6,
+    "total": 6,
+    "max": 4,
+    "n": 12
+   },
+   "EvaluateScript": {
+    "pre": 1010,
+    "total": 1046,
+    "max": 1010,
+    "n": 2
+   },
+   "UpdateLayoutTree": {
+    "pre": 487,
+    "total": 487,
+    "max": 443,
+    "n": 5
+   },
+   "Layout": {
+    "pre": 877,
+    "total": 877,
+    "max": 475,
+    "n": 5
+   },
+   "FunctionCall": {
+    "pre": 8,
+    "total": 8,
+    "max": 4,
+    "n": 8
+   },
+   "PrePaint": {
+    "pre": 16,
+    "total": 16,
+    "max": 9,
+    "n": 5
+   },
+   "Paint": {
+    "pre": 73,
+    "total": 73,
+    "max": 37,
+    "n": 5
+   },
+   "Layerize": {
+    "pre": 5,
+    "total": 5,
+    "max": 3,
+    "n": 3
+   },
+   "Commit": {
+    "pre": 3,
+    "total": 3,
+    "max": 2,
+    "n": 3
+   },
+   "Decode Image": {
+    "pre": 2,
+    "total": 2,
+    "max": 2,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/",
+  "rep": 1,
+  "fcp": 3464,
+  "longTasks": [
+   {
+    "atMs": 42,
+    "ms": 326
+   },
+   {
+    "atMs": 369,
+    "ms": 69
+   },
+   {
+    "atMs": 610,
+    "ms": 239
+   },
+   {
+    "atMs": 924,
+    "ms": 613
+   },
+   {
+    "atMs": 1677,
+    "ms": 51
+   },
+   {
+    "atMs": 1729,
+    "ms": 3735
+   },
+   {
+    "atMs": 5467,
+    "ms": 223
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 3013,
+    "ms": 1947.2,
+    "dirty": 541,
+    "total": 555
+   },
+   {
+    "atMs": 1046,
+    "ms": 274.1,
+    "dirty": 17,
+    "total": 19
+   },
+   {
+    "atMs": 671,
+    "ms": 136.1,
+    "dirty": 5,
+    "total": 5
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 2352,
+    "ms": 658.8,
+    "el": 400
+   },
+   {
+    "atMs": 5003,
+    "ms": 228.7,
+    "el": 415
+   },
+   {
+    "atMs": 52,
+    "ms": 211.7,
+    "el": 7
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 3072.5,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 16,
+    "url": ""
+   },
+   {
+    "ms": 3.5,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   },
+   {
+    "ms": 1.8,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "start"
+   }
+  ],
+  "sum": {
+   "EventDispatch": {
+    "pre": 6,
+    "total": 10,
+    "max": 3,
+    "n": 14
+   },
+   "UpdateLayoutTree": {
+    "pre": 1058,
+    "total": 1331,
+    "max": 659,
+    "n": 9
+   },
+   "Layout": {
+    "pre": 2380,
+    "total": 2432,
+    "max": 1947,
+    "n": 6
+   },
+   "PrePaint": {
+    "pre": 20,
+    "total": 26,
+    "max": 6,
+    "n": 9
+   },
+   "Paint": {
+    "pre": 346,
+    "total": 498,
+    "max": 164,
+    "n": 8
+   },
+   "Layerize": {
+    "pre": 20,
+    "total": 29,
+    "max": 9,
+    "n": 8
+   },
+   "Commit": {
+    "pre": 69,
+    "total": 71,
+    "max": 23,
+    "n": 8
+   },
+   "ParseHTML": {
+    "pre": 562,
+    "total": 562,
+    "max": 497,
+    "n": 8
+   },
+   "HitTest": {
+    "pre": 3,
+    "total": 4,
+    "max": 3,
+    "n": 4
+   },
+   "RunMicrotasks": {
+    "pre": 3,
+    "total": 4,
+    "max": 3,
+    "n": 2
+   },
+   "EvaluateScript": {
+    "pre": 3073,
+    "total": 3089,
+    "max": 3073,
+    "n": 2
+   },
+   "v8.compile": {
+    "pre": 4,
+    "total": 4,
+    "max": 4,
+    "n": 1
+   },
+   "FunctionCall": {
+    "pre": 0,
+    "total": 7,
+    "max": 3,
+    "n": 4
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 14,
+    "max": 14,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/what-we-do/",
+  "rep": 0,
+  "fcp": 1368,
+  "longTasks": [
+   {
+    "atMs": 177,
+    "ms": 326
+   },
+   {
+    "atMs": 515,
+    "ms": 64
+   },
+   {
+    "atMs": 598,
+    "ms": 234
+   },
+   {
+    "atMs": 834,
+    "ms": 215
+   },
+   {
+    "atMs": 1092,
+    "ms": 332
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 298,
+    "ms": 134,
+    "dirty": 13,
+    "total": 13
+   },
+   {
+    "atMs": 718,
+    "ms": 114.5,
+    "dirty": 648,
+    "total": 662
+   },
+   {
+    "atMs": 1178,
+    "ms": 85.5,
+    "dirty": 25,
+    "total": 683
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 599,
+    "ms": 118.9,
+    "el": 456
+   },
+   {
+    "atMs": 184,
+    "ms": 113.4,
+    "el": 16
+   },
+   {
+    "atMs": 1327,
+    "ms": 58.7,
+    "el": 484
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 292.9,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 25.7,
+    "url": ""
+   },
+   {
+    "ms": 0.3,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   },
+   {
+    "ms": 0.1,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 53,
+    "total": 53,
+    "max": 13,
+    "n": 6
+   },
+   "UpdateLayoutTree": {
+    "pre": 347,
+    "total": 349,
+    "max": 119,
+    "n": 7
+   },
+   "Layout": {
+    "pre": 376,
+    "total": 382,
+    "max": 134,
+    "n": 7
+   },
+   "PrePaint": {
+    "pre": 32,
+    "total": 33,
+    "max": 22,
+    "n": 6
+   },
+   "Paint": {
+    "pre": 228,
+    "total": 230,
+    "max": 175,
+    "n": 6
+   },
+   "Layerize": {
+    "pre": 5,
+    "total": 5,
+    "max": 4,
+    "n": 5
+   },
+   "Commit": {
+    "pre": 6,
+    "total": 7,
+    "max": 4,
+    "n": 5
+   },
+   "EvaluateScript": {
+    "pre": 293,
+    "total": 319,
+    "max": 293,
+    "n": 2
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/what-we-do/",
+  "rep": 1,
+  "fcp": 3156,
+  "longTasks": [
+   {
+    "atMs": 30,
+    "ms": 266
+   },
+   {
+    "atMs": 306,
+    "ms": 914
+   },
+   {
+    "atMs": 1271,
+    "ms": 1345
+   },
+   {
+    "atMs": 2619,
+    "ms": 321
+   },
+   {
+    "atMs": 2941,
+    "ms": 139
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 1590,
+    "ms": 992.4,
+    "dirty": 684,
+    "total": 684
+   },
+   {
+    "atMs": 310,
+    "ms": 909.3,
+    "dirty": 854,
+    "total": 854
+   },
+   {
+    "atMs": 2622,
+    "ms": 317.1,
+    "dirty": 681,
+    "total": 684
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 1303,
+    "ms": 286.6,
+    "el": 484
+   },
+   {
+    "atMs": 2602,
+    "ms": 7,
+    "el": 484
+   },
+   {
+    "atMs": 95,
+    "ms": 6.2,
+    "el": 0
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 1337.3,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 1.2,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "fit"
+   },
+   {
+    "ms": 1.1,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   },
+   {
+    "ms": 0.8,
+    "url": ""
+   }
+  ],
+  "sum": {
+   "EventDispatch": {
+    "pre": 3,
+    "total": 3,
+    "max": 2,
+    "n": 18
+   },
+   "UpdateLayoutTree": {
+    "pre": 307,
+    "total": 307,
+    "max": 287,
+    "n": 6
+   },
+   "Layout": {
+    "pre": 2223,
+    "total": 2223,
+    "max": 992,
+    "n": 6
+   },
+   "ParseHTML": {
+    "pre": 8,
+    "total": 8,
+    "max": 8,
+    "n": 3
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 17,
+    "total": 17,
+    "max": 17,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 1337,
+    "total": 1338,
+    "max": 1337,
+    "n": 2
+   },
+   "FunctionCall": {
+    "pre": 4,
+    "total": 4,
+    "max": 1,
+    "n": 5
+   },
+   "PrePaint": {
+    "pre": 5,
+    "total": 5,
+    "max": 4,
+    "n": 3
+   },
+   "Paint": {
+    "pre": 93,
+    "total": 93,
+    "max": 88,
+    "n": 2
+   },
+   "Layerize": {
+    "pre": 3,
+    "total": 3,
+    "max": 3,
+    "n": 2
+   },
+   "Commit": {
+    "pre": 8,
+    "total": 8,
+    "max": 7,
+    "n": 2
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/how-we-work/",
+  "rep": 0,
+  "fcp": 4336,
+  "longTasks": [
+   {
+    "atMs": 2466,
+    "ms": 63
+   },
+   {
+    "atMs": 2528,
+    "ms": 599
+   },
+   {
+    "atMs": 3167,
+    "ms": 235
+   },
+   {
+    "atMs": 3557,
+    "ms": 68
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 329,
+    "ms": 1945.5,
+    "dirty": 692,
+    "total": 692
+   },
+   {
+    "atMs": 2719,
+    "ms": 389.7,
+    "dirty": 689,
+    "total": 692
+   },
+   {
+    "atMs": 3605,
+    "ms": 6.6,
+    "dirty": 4,
+    "total": 693
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 1,
+    "ms": 328.4,
+    "el": 452
+   },
+   {
+    "atMs": 2546,
+    "ms": 172.6,
+    "el": 452
+   },
+   {
+    "atMs": 3557,
+    "ms": 46.8,
+    "el": 17
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 598.9,
+    "url": "/assets/ScrollTrigger.308219390e.js"
+   },
+   {
+    "ms": 68.3,
+    "url": "/assets/explode.ba217b0c24.js",
+    "fn": "settle"
+   },
+   {
+    "ms": 62.3,
+    "url": "/assets/gsap.96c01b81f4.js"
+   },
+   {
+    "ms": 7.4,
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "fn": "_refreshAll"
+   }
+  ],
+  "sum": {
+   "UpdateLayoutTree": {
+    "pre": 592,
+    "total": 592,
+    "max": 328,
+    "n": 14
+   },
+   "Layout": {
+    "pre": 2350,
+    "total": 2350,
+    "max": 1946,
+    "n": 14
+   },
+   "EventDispatch": {
+    "pre": 18,
+    "total": 18,
+    "max": 8,
+    "n": 12
+   },
+   "EvaluateScript": {
+    "pre": 666,
+    "total": 668,
+    "max": 599,
+    "n": 4
+   },
+   "FunctionCall": {
+    "pre": 195,
+    "total": 226,
+    "max": 68,
+    "n": 126
+   },
+   "FireAnimationFrame": {
+    "pre": 165,
+    "total": 214,
+    "max": 10,
+    "n": 110
+   },
+   "PrePaint": {
+    "pre": 32,
+    "total": 41,
+    "max": 10,
+    "n": 75
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "pre": 6,
+    "total": 8,
+    "max": 1,
+    "n": 149
+   },
+   "Paint": {
+    "pre": 144,
+    "total": 144,
+    "max": 141,
+    "n": 4
+   },
+   "Layerize": {
+    "pre": 23,
+    "total": 24,
+    "max": 18,
+    "n": 74
+   },
+   "Commit": {
+    "pre": 118,
+    "total": 167,
+    "max": 15,
+    "n": 74
+   },
+   "TimerFire": {
+    "pre": 78,
+    "total": 83,
+    "max": 68,
+    "n": 9
+   },
+   "RunMicrotasks": {
+    "pre": 0,
+    "total": 3,
+    "max": 3,
+    "n": 2
+   },
+   "HitTest": {
+    "pre": 6,
+    "total": 8,
+    "max": 5,
+    "n": 4
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/how-we-work/",
+  "rep": 1,
+  "fcp": 1184,
+  "longTasks": [
+   {
+    "atMs": 23,
+    "ms": 498
+   },
+   {
+    "atMs": 551,
+    "ms": 114
+   },
+   {
+    "atMs": 827,
+    "ms": 269
+   },
+   {
+    "atMs": 1107,
+    "ms": 70
+   },
+   {
+    "atMs": 1191,
+    "ms": 328
+   },
+   {
+    "atMs": 1533,
+    "ms": 931
+   },
+   {
+    "atMs": 2464,
+    "ms": 238
+   },
+   {
+    "atMs": 2703,
+    "ms": 86
+   },
+   {
+    "atMs": 2790,
+    "ms": 54
+   },
+   {
+    "atMs": 4524,
+    "ms": 67
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 1786,
+    "ms": 598.5,
+    "dirty": 635,
+    "total": 691
+   },
+   {
+    "atMs": 1247,
+    "ms": 272,
+    "dirty": 47,
+    "total": 61
+   },
+   {
+    "atMs": 939,
+    "ms": 135.3,
+    "dirty": 19,
+    "total": 19
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 1552,
+    "ms": 233.7,
+    "el": 404
+   },
+   {
+    "atMs": 833,
+    "ms": 105.1,
+    "el": 22
+   },
+   {
+    "atMs": 1107,
+    "ms": 56.4,
+    "el": 8
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 921.7,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 85.3,
+    "url": "/assets/gsap.96c01b81f4.js"
+   },
+   {
+    "ms": 48.3,
+    "url": "/assets/ScrollTrigger.308219390e.js"
+   },
+   {
+    "ms": 38.9,
+    "url": ""
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 54,
+    "total": 61,
+    "max": 11,
+    "n": 8
+   },
+   "EventDispatch": {
+    "pre": 1,
+    "total": 10,
+    "max": 4,
+    "n": 22
+   },
+   "UpdateLayoutTree": {
+    "pre": 168,
+    "total": 529,
+    "max": 234,
+    "n": 17
+   },
+   "Layout": {
+    "pre": 152,
+    "total": 1039,
+    "max": 598,
+    "n": 17
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 80,
+    "total": 80,
+    "max": 80,
+    "n": 1
+   },
+   "PrePaint": {
+    "pre": 2,
+    "total": 66,
+    "max": 4,
+    "n": 93
+   },
+   "Paint": {
+    "pre": 19,
+    "total": 248,
+    "max": 198,
+    "n": 10
+   },
+   "Layerize": {
+    "pre": 1,
+    "total": 11,
+    "max": 2,
+    "n": 92
+   },
+   "Commit": {
+    "pre": 1,
+    "total": 199,
+    "max": 6,
+    "n": 92
+   },
+   "HitTest": {
+    "pre": 0,
+    "total": 3,
+    "max": 2,
+    "n": 6
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "pre": 0,
+    "total": 19,
+    "max": 1,
+    "n": 180
+   },
+   "RunMicrotasks": {
+    "pre": 0,
+    "total": 5,
+    "max": 4,
+    "n": 3
+   },
+   "EvaluateScript": {
+    "pre": 0,
+    "total": 1105,
+    "max": 922,
+    "n": 5
+   },
+   "FireAnimationFrame": {
+    "pre": 0,
+    "total": 235,
+    "max": 9,
+    "n": 123
+   },
+   "FunctionCall": {
+    "pre": 0,
+    "total": 197,
+    "max": 37,
+    "n": 136
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 9,
+    "max": 9,
+    "n": 1
+   },
+   "TimerFire": {
+    "pre": 0,
+    "total": 51,
+    "max": 38,
+    "n": 8
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/case-studies/",
+  "rep": 0,
+  "fcp": 1244,
+  "longTasks": [
+   {
+    "atMs": 285,
+    "ms": 288
+   },
+   {
+    "atMs": 590,
+    "ms": 752
+   },
+   {
+    "atMs": 1349,
+    "ms": 131
+   },
+   {
+    "atMs": 1489,
+    "ms": 124
+   },
+   {
+    "atMs": 1736,
+    "ms": 64
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 917,
+    "ms": 419.9,
+    "dirty": 455,
+    "total": 475
+   },
+   {
+    "atMs": 408,
+    "ms": 43.8,
+    "dirty": 29,
+    "total": 29
+   },
+   {
+    "atMs": 1387,
+    "ms": 27.1,
+    "dirty": 226,
+    "total": 690
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 596,
+    "ms": 320.7,
+    "el": 393
+   },
+   {
+    "atMs": 296,
+    "ms": 111.6,
+    "el": 33
+   },
+   {
+    "atMs": 1435,
+    "ms": 19.6,
+    "el": 562
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 75.2,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 30.7,
+    "url": ""
+   },
+   {
+    "ms": 5.9,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "ParseAuthorStyleSheet": {
+    "pre": 75,
+    "total": 75,
+    "max": 75,
+    "n": 1
+   },
+   "ParseHTML": {
+    "pre": 35,
+    "total": 45,
+    "max": 14,
+    "n": 5
+   },
+   "EventDispatch": {
+    "pre": 2,
+    "total": 4,
+    "max": 1,
+    "n": 40
+   },
+   "UpdateLayoutTree": {
+    "pre": 432,
+    "total": 456,
+    "max": 321,
+    "n": 4
+   },
+   "Layout": {
+    "pre": 464,
+    "total": 492,
+    "max": 420,
+    "n": 5
+   },
+   "PrePaint": {
+    "pre": 5,
+    "total": 9,
+    "max": 5,
+    "n": 4
+   },
+   "Paint": {
+    "pre": 95,
+    "total": 188,
+    "max": 95,
+    "n": 5
+   },
+   "Layerize": {
+    "pre": 4,
+    "total": 14,
+    "max": 10,
+    "n": 4
+   },
+   "Commit": {
+    "pre": 1,
+    "total": 5,
+    "max": 3,
+    "n": 4
+   },
+   "RunMicrotasks": {
+    "pre": 2,
+    "total": 5,
+    "max": 3,
+    "n": 4
+   },
+   "EvaluateScript": {
+    "pre": 0,
+    "total": 106,
+    "max": 75,
+    "n": 2
+   },
+   "FunctionCall": {
+    "pre": 0,
+    "total": 6,
+    "max": 6,
+    "n": 1
+   },
+   "Decode Image": {
+    "pre": 0,
+    "total": 17,
+    "max": 17,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/case-studies/",
+  "rep": 1,
+  "fcp": 2048,
+  "longTasks": [
+   {
+    "atMs": 11,
+    "ms": 105
+   },
+   {
+    "atMs": 181,
+    "ms": 883
+   },
+   {
+    "atMs": 1065,
+    "ms": 123
+   },
+   {
+    "atMs": 1189,
+    "ms": 272
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 588,
+    "ms": 329.4,
+    "dirty": 690,
+    "total": 690
+   },
+   {
+    "atMs": 1067,
+    "ms": 119,
+    "dirty": 219,
+    "total": 690
+   },
+   {
+    "atMs": 1045,
+    "ms": 2.2,
+    "dirty": 17,
+    "total": 690
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 247,
+    "ms": 340.6,
+    "el": 562
+   },
+   {
+    "atMs": 951,
+    "ms": 92.8,
+    "el": 562
+   },
+   {
+    "atMs": 1066,
+    "ms": 1.5,
+    "el": 11
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 765.4,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 14.8,
+    "url": ""
+   },
+   {
+    "ms": 5.4,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "fit"
+   },
+   {
+    "ms": 2.7,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": ""
+   }
+  ],
+  "sum": {
+   "EventDispatch": {
+    "pre": 7,
+    "total": 7,
+    "max": 6,
+    "n": 13
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 76,
+    "total": 76,
+    "max": 76,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 765,
+    "total": 780,
+    "max": 765,
+    "n": 2
+   },
+   "v8.compile": {
+    "pre": 2,
+    "total": 2,
+    "max": 2,
+    "n": 1
+   },
+   "UpdateLayoutTree": {
+    "pre": 435,
+    "total": 435,
+    "max": 341,
+    "n": 3
+   },
+   "Layout": {
+    "pre": 451,
+    "total": 451,
+    "max": 329,
+    "n": 4
+   },
+   "FunctionCall": {
+    "pre": 8,
+    "total": 8,
+    "max": 5,
+    "n": 2
+   },
+   "PrePaint": {
+    "pre": 38,
+    "total": 38,
+    "max": 38,
+    "n": 1
+   },
+   "Paint": {
+    "pre": 150,
+    "total": 150,
+    "max": 144,
+    "n": 2
+   },
+   "Layerize": {
+    "pre": 9,
+    "total": 9,
+    "max": 9,
+    "n": 1
+   },
+   "Commit": {
+    "pre": 9,
+    "total": 9,
+    "max": 9,
+    "n": 1
+   },
+   "Decode Image": {
+    "pre": 12,
+    "total": 12,
+    "max": 12,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/contact/",
+  "rep": 0,
+  "fcp": 2744,
+  "longTasks": [
+   {
+    "atMs": 61,
+    "ms": 87
+   },
+   {
+    "atMs": 177,
+    "ms": 1807
+   },
+   {
+    "atMs": 1988,
+    "ms": 138
+   },
+   {
+    "atMs": 2128,
+    "ms": 141
+   },
+   {
+    "atMs": 2290,
+    "ms": 50
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 391,
+    "ms": 1195.4,
+    "dirty": 386,
+    "total": 386
+   },
+   {
+    "atMs": 1990,
+    "ms": 135.7,
+    "dirty": 377,
+    "total": 392
+   },
+   {
+    "atMs": 1927,
+    "ms": 27.3,
+    "dirty": 18,
+    "total": 392
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 184,
+    "ms": 207.6,
+    "el": 300
+   },
+   {
+    "atMs": 1755,
+    "ms": 170.6,
+    "el": 303
+   },
+   {
+    "atMs": 1989,
+    "ms": 1.4,
+    "el": 4
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 1572.5,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 24.3,
+    "url": ""
+   },
+   {
+    "ms": 0.3,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "fit"
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 6,
+    "total": 6,
+    "max": 6,
+    "n": 2
+   },
+   "EventDispatch": {
+    "pre": 4,
+    "total": 4,
+    "max": 2,
+    "n": 19
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 65,
+    "total": 65,
+    "max": 65,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 1573,
+    "total": 1597,
+    "max": 1573,
+    "n": 2
+   },
+   "UpdateLayoutTree": {
+    "pre": 380,
+    "total": 380,
+    "max": 208,
+    "n": 3
+   },
+   "Layout": {
+    "pre": 1366,
+    "total": 1366,
+    "max": 1195,
+    "n": 4
+   },
+   "Paint": {
+    "pre": 54,
+    "total": 54,
+    "max": 54,
+    "n": 2
+   },
+   "Layerize": {
+    "pre": 9,
+    "total": 9,
+    "max": 9,
+    "n": 1
+   },
+   "Commit": {
+    "pre": 10,
+    "total": 10,
+    "max": 10,
+    "n": 1
+   },
+   "Decode Image": {
+    "pre": 13,
+    "total": 13,
+    "max": 13,
+    "n": 1
+   }
+  }
+ },
+ {
+  "dev": "mobile",
+  "cpu": 6,
+  "path": "/contact/",
+  "rep": 1,
+  "fcp": 3100,
+  "longTasks": [
+   {
+    "atMs": 67,
+    "ms": 1517
+   },
+   {
+    "atMs": 1586,
+    "ms": 308
+   },
+   {
+    "atMs": 1896,
+    "ms": 86
+   },
+   {
+    "atMs": 3116,
+    "ms": 59
+   },
+   {
+    "atMs": 3178,
+    "ms": 117
+   }
+  ],
+  "topLayouts": [
+   {
+    "atMs": 387,
+    "ms": 943,
+    "dirty": 386,
+    "total": 386
+   },
+   {
+    "atMs": 1593,
+    "ms": 300.1,
+    "dirty": 377,
+    "total": 392
+   },
+   {
+    "atMs": 1330,
+    "ms": 8,
+    "dirty": 1,
+    "total": 386
+   }
+  ],
+  "topStyle": [
+   {
+    "atMs": 95,
+    "ms": 291.6,
+    "el": 300
+   },
+   {
+    "atMs": 1425,
+    "ms": 103.7,
+    "el": 303
+   },
+   {
+    "atMs": 1588,
+    "ms": 4.8,
+    "el": 4
+   }
+  ],
+  "topScripts": [
+   {
+    "ms": 1341.4,
+    "url": "/assets/site.b95aa93029.js"
+   },
+   {
+    "ms": 49.8,
+    "url": ""
+   },
+   {
+    "ms": 0.6,
+    "url": "/assets/site.b95aa93029.js",
+    "fn": "fit"
+   }
+  ],
+  "sum": {
+   "ParseHTML": {
+    "pre": 15,
+    "total": 15,
+    "max": 10,
+    "n": 3
+   },
+   "RunMicrotasks": {
+    "pre": 1,
+    "total": 9,
+    "max": 7,
+    "n": 2
+   },
+   "EventDispatch": {
+    "pre": 8,
+    "total": 8,
+    "max": 7,
+    "n": 19
+   },
+   "ParseAuthorStyleSheet": {
+    "pre": 6,
+    "total": 6,
+    "max": 6,
+    "n": 1
+   },
+   "EvaluateScript": {
+    "pre": 1341,
+    "total": 1391,
+    "max": 1341,
+    "n": 2
+   },
+   "UpdateLayoutTree": {
+    "pre": 400,
+    "total": 400,
+    "max": 292,
+    "n": 3
+   },
+   "Layout": {
+    "pre": 1253,
+    "total": 1253,
+    "max": 943,
+    "n": 4
+   },
+   "PrePaint": {
+    "pre": 14,
+    "total": 14,
+    "max": 14,
+    "n": 1
+   },
+   "Paint": {
+    "pre": 62,
+    "total": 62,
+    "max": 61,
+    "n": 2
+   },
+   "Decode Image": {
+    "pre": 3,
+    "total": 3,
+    "max": 3,
+    "n": 1
+   }
+  }
+ }
+]

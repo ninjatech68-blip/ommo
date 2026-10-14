@@ -1,0 +1,154 @@
+<title>Indegene Alignment Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<style>
+/* Layout: an audit report. Verdict first, then a scorecard, then evidence by dimension, then the action plan and owner decisions. */
+:root { --bg: #F8F8F8; --surface: #FFFFFF; --ink: #0F172A; --text: #334155; --muted: #64748B; --line: #E2E8F0; --brand: #003EA1;
+  --good: #0F7B4D; --good-bg: #E3F4EC; --mid: #9A5B00; --mid-bg: #FBF0DC; --bad: #B42318; --bad-bg: #FDECEC;
+  --display: "Nunito Sans", "Segoe UI", system-ui, sans-serif; --body: "Outfit", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #0B1120; --surface: #121A2E; --ink: #EEF2F9; --text: #C3CDE0; --muted: #A2AFC7; --line: #263252; --brand: #7FB7F0; --good: #5FD39A; --good-bg: #0F2A1E; --mid: #F0B860; --mid-bg: #2E2410; --bad: #F48A80; --bad-bg: #331616; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #0B1120; --surface: #121A2E; --ink: #EEF2F9; --text: #C3CDE0; --muted: #A2AFC7; --line: #263252; --brand: #7FB7F0; --good: #5FD39A; --good-bg: #0F2A1E; --mid: #F0B860; --mid-bg: #2E2410; --bad: #F48A80; --bad-bg: #331616; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--body); padding-inline: 20px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 48px 96px; display: grid; gap: 56px; }
+.col { max-width: 720px; }
+h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; text-wrap: balance; }
+h1 { font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-weight: 800; font-size: 1.55rem; letter-spacing: -0.015em; }
+h3 { font-weight: 700; font-size: 1.1rem; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--brand); }
+.eyebrow { font-weight: 600; font-size: .875rem; color: var(--brand); }
+.stack { display: grid; gap: 14px; }
+.verdict { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--mid); border-radius: 10px; padding: 22px 24px; display: grid; gap: 10px; }
+.verdict strong { color: var(--ink); }
+.pill { display: inline-flex; align-items: center; font-size: .8125rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.pill--good { background: var(--good-bg); color: var(--good); } .pill--mid { background: var(--mid-bg); color: var(--mid); } .pill--bad { background: var(--bad-bg); color: var(--bad); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; min-width: 700px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink); font-weight: 600; font-size: .875rem; background: color-mix(in srgb, var(--surface) 92%, var(--brand)); }
+td:first-child { color: var(--ink); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.sw { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .8125rem; }
+.sw i { display: block; height: 46px; }
+.sw div { padding: 8px 10px; display: grid; gap: 2px; }
+.sw b { color: var(--ink); font-weight: 600; }
+.sw code { font-size: .75rem; color: var(--muted); }
+.typo { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.typo > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 8px; }
+.typo small { font-weight: 600; color: var(--muted); font-size: .8125rem; }
+.t-parent-h { font: 800 1.6rem/1.15 "Nunito Sans", sans-serif; color: var(--ink); letter-spacing: -0.02em; }
+.t-parent-hero { font: 300 2rem/1 "Outfit", sans-serif; color: var(--ink); letter-spacing: -0.025em; }
+.t-parent-hero b { font-weight: 700; }
+.t-ours-h { font: 500 1.6rem/1.15 "Outfit", sans-serif; color: var(--ink); letter-spacing: -0.015em; }
+.t-body { font-size: .9375rem; }
+.list { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.list b { color: var(--ink); }
+.plan { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.plan > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.plan h3 { display: flex; gap: 8px; align-items: center; }
+.plan ol { margin: 0; padding-left: 1.15em; display: grid; gap: 7px; font-size: .9375rem; }
+.plan b { color: var(--ink); }
+.ask { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 10px; padding: 22px 24px; display: grid; gap: 12px; }
+.ask b { color: var(--ink); }
+.ask ol { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+.foot { font-size: .875rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+  <header class="stack col">
+    <p class="eyebrow">Brand alignment review · indegene.com and the Omnichannel Campaign Operations site</p>
+    <h1>Are we aligned with Indegene?</h1>
+    <p>Reviewed by brand and tone, visual design, and navigation specialists, against 14 indegene.com pages, its sitemap (369 URLs), rendered screenshots and its live styles. Every observation is backed by a source in the three working documents listed at the end.</p>
+  </header>
+
+  <section class="verdict col" aria-label="Verdict">
+    <p><strong>Verdict: partly aligned.</strong> We share Indegene’s fonts, its cyan and its life-sciences vocabulary, so the foundations are right. But a visitor would not yet read our site as part of Indegene: the parent logo never appears, we use Indegene’s fonts in swapped roles, its signature gradient is missing, our buttons and footer look different, and some of our claims are out of date against the parent’s.</p>
+    <p><strong>The biggest issue is not visual.</strong> indegene.com already has a Campaign Operations solution page that tells a different story (“always-on replaces the campaign”, the Tandem operating model), and nothing on indegene.com links to our site. Without agreement with corporate marketing, the two pages compete.</p>
+  </section>
+
+  <section class="stack" aria-labelledby="score-h">
+    <h2 id="score-h">Scorecard</h2>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Dimension</th><th scope="col">Status</th><th scope="col">What we found</th></tr></thead>
+      <tbody>
+        <tr><td>Endorsement and logo</td><td><span class="pill pill--bad">Divergent</span></td><td>The Indegene wordmark appears nowhere on our site; “by Indegene” is hidden on desktop; the homepage title doesn’t say Indegene.</td></tr>
+        <tr><td>Positioning and story</td><td><span class="pill pill--bad">Divergent</span></td><td>Parent page: always-on operations and the Tandem model. Ours: “One campaign, taken apart”. Neither links to the other.</td></tr>
+        <tr><td>Claims and proof</td><td><span class="pill pill--bad">Divergent</span></td><td>We cite Everest 2023 and ISG 2025; the parent cites Everest 2025 and ISG 2026. 1.8M+ vs 3.5M+ HCP profiles. 80+ countries vs 80+ markets. Urology ROI ~20.5x vs 1.9x in a parent PDF.</td></tr>
+        <tr><td>Typography</td><td><span class="pill pill--mid">Partly</span></td><td>Same fonts (Outfit and Nunito Sans), roles swapped. Parent: Nunito Sans 800 headings, Outfit body; hero in Outfit 300 with 700.</td></tr>
+        <tr><td>Colour</td><td><span class="pill pill--mid">Partly</span></td><td>Cyan matches exactly. Parent blues #003EA1/#0047AB and magenta #ED0677 differ slightly from ours. Its cyan-to-magenta gradient is its most recognisable device; ours is flattened.</td></tr>
+        <tr><td>Buttons, forms, cards</td><td><span class="pill pill--mid">Partly</span></td><td>Parent: blue pill buttons and pill inputs, 16px cards. Ours: magenta rectangles, 8px radius.</td></tr>
+        <tr><td>Light and dark</td><td><span class="pill pill--mid">Partly</span></td><td>Parent key pages open dark and close on a light footer; ours open light and close on a dark footer.</td></tr>
+        <tr><td>Imagery</td><td><span class="pill pill--mid">Partly</span></td><td>Parent uses candid, natural-light photography and video. We have placeholder slots briefed in the same style.</td></tr>
+        <tr><td>Icons</td><td><span class="pill pill--good">Aligned</span></td><td>Both use 24px line icons at a 1.5 stroke.</td></tr>
+        <tr><td>Voice and spelling</td><td><span class="pill pill--good">Mostly aligned</span></td><td>Both in US English and plain B2B tone. Three UK spellings to fix: labelled, modelled, colour. CTA differs: “Talk to an expert” vs “Talk to Our Team”.</td></tr>
+        <tr><td>Navigation</td><td><span class="pill pill--mid">Partly</span></td><td>Our deeper practice nav is appropriate, but we lack links back to the parent, its role pages and its Cortex page.</td></tr>
+        <tr><td>Legal and consent</td><td><span class="pill pill--bad">Divergent</span></td><td>Our legal pages are stubs; the parent’s Privacy Policy, Cookie Policy, Policies, Accessibility Statement and Speak Up should be linked. The parent uses OneTrust with GTM and GA4; ours is a separate banner.</td></tr>
+        <tr><td>Web address</td><td><span class="pill pill--bad">Needs decision</span></td><td>The planned address shows the internal abbreviation, and oco.indegene.com currently serves a page titled “IndegenexBMS”, which looks like a client name.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="stack" aria-labelledby="vis-h">
+    <h2 id="vis-h">What Indegene actually uses</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0F172A"></i><div><b>Text</b><code>#0F172A</code></div></div>
+      <div class="sw"><i style="background:#003EA1"></i><div><b>Link and icon blue</b><code>#003EA1</code></div></div>
+      <div class="sw"><i style="background:#0047AB"></i><div><b>Button blue</b><code>#0047AB</code></div></div>
+      <div class="sw"><i style="background:#00C0F3"></i><div><b>Cyan (same as ours)</b><code>#00C0F3</code></div></div>
+      <div class="sw"><i style="background:#ED0677"></i><div><b>Magenta</b><code>#ED0677</code></div></div>
+      <div class="sw"><i style="background:linear-gradient(135deg,#00C0F3,#ED0677)"></i><div><b>Signature gradient</b><code>135°, cyan to magenta</code></div></div>
+      <div class="sw"><i style="background:#07091D"></i><div><b>Dark ground</b><code>#07091D to #11154B</code></div></div>
+      <div class="sw"><i style="background:#F8F8F8"></i><div><b>Light surface</b><code>#F8F8F8</code></div></div>
+    </div>
+    <div class="typo">
+      <div><small>Indegene headings · Nunito Sans 800</small><p class="t-parent-h">What we offer</p><p class="t-body">Body, navigation and buttons in Outfit 400/600.</p></div>
+      <div><small>Indegene home hero · Outfit 300 with 700</small><p class="t-parent-hero">From promise to <b>performance</b></p><p class="t-body">Concept B for our hero uses this exact pairing, so it is already aligned.</p></div>
+      <div><small>Our headings today · Outfit 500</small><p class="t-ours-h">What we do</p><p class="t-body">Body in Nunito Sans: the parent’s roles, swapped.</p></div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="plan-h">
+    <h2 id="plan-h">Action plan</h2>
+    <div class="plan">
+      <div><h3><span class="pill pill--bad">Must</span> before launch</h3><ol>
+        <li><b>Show the endorsement:</b> the Indegene logo in header and footer, and “Omnichannel Campaign Operations, a practice of Indegene” visible at every width; add “| Indegene” to page titles.</li>
+        <li><b>Agree the story with corporate marketing:</b> parent page owns the category, our site owns depth. Link both ways and adopt the parent’s names (Tandem operating model, Next Best Action).</li>
+        <li><b>Update claims</b> to the parent’s current recognitions and figures, from one shared claims register.</li>
+        <li><b>Fix the Cortex quote:</b> the Cortex page calls it “the context layer for regulated life sciences”.</li>
+        <li><b>Legal and consent:</b> link the parent’s Privacy Policy, Cookie Policy, Policies, Accessibility Statement and Speak Up; match its consent categories and wording.</li>
+        <li><b>Decide the web address</b> and what happens to the page currently on oco.indegene.com.</li>
+      </ol></div>
+      <div><h3><span class="pill pill--mid">Should</span> for consistency</h3><ol>
+        <li><b>Type roles:</b> headings in Nunito Sans 800, body and buttons in Outfit; hero in Outfit 300 with 700.</li>
+        <li><b>Colour values:</b> magenta #ED0677, link blue #003EA1, button blue #0047AB, text #0F172A.</li>
+        <li><b>Buttons:</b> blue pills; drop solid magenta fills. Cards at 16px radius.</li>
+        <li><b>CTA:</b> “Talk to our team” in place of “Talk to an expert”.</li>
+        <li><b>Footer:</b> light, with an “Indegene” column linking to the parent.</li>
+        <li><b>Naming:</b> “Event Operations” everywhere, retiring “EventOps”.</li>
+        <li><b>Spelling:</b> labeled, modeled, color.</li>
+      </ol></div>
+      <div><h3><span class="pill pill--good">Keep</span> as our sub-brand signature</h3><ol>
+        <li>Coloured blueprint diagrams and the exploded campaign figure: ownable, and not something the parent does.</li>
+        <li>Deeper practice navigation and the RFP path.</li>
+        <li>Calmer motion and stronger accessibility than the parent.</li>
+        <li>No invented numbers; every figure sourced.</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section class="ask col" aria-labelledby="ask-h">
+    <h2 id="ask-h">Decisions for you</h2>
+    <ol>
+      <li><b>The signature gradient.</b> It is Indegene’s most recognisable visual device, used on the last word of headings. You earlier rejected gradient text as “AI slop”. Options: adopt it exactly as the parent does, use it only on one hero word, or keep it out.</li>
+      <li><b>Dark or light heroes.</b> The parent opens key pages, including its Campaign Operations page, on dark. We are light. Match the parent, or keep light as a deliberate practice difference?</li>
+      <li><b>Type roles.</b> Swap to the parent’s roles (Nunito Sans headings, Outfit body) site-wide? Concept B’s hero already matches either way.</li>
+      <li><b>Buttons.</b> Move to the parent’s blue pills?</li>
+      <li><b>Corporate conversation.</b> Shall I prepare a one-page brief for Indegene corporate marketing covering the parent page, cross-links, claims register, legal links and web address?</li>
+    </ol>
+  </section>
+
+  <p class="foot col">Working documents: docs/indegene-review/01-brand-tone.md, 02-visual.md, 03-navigation.md. Screenshots and style data: qa-artifacts/indegene/. Sources include indegene.com, /solutions/campaign-operations-pharma, /platform/cortex, /about/recognition, /policies and the sitemap.</p>
+</div>

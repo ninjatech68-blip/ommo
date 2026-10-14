@@ -1,0 +1,404 @@
+<title>OCO Build Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: companion to the audit report; sticky numbered index, one reading column, wide tables scroll in their own frames. */
+:root{
+  --paper:#F4F7F6; --surface:#FFFFFF; --ink:#12212A; --muted:#55666D; --rule:#D3DCDA;
+  --accent:#0B6B66; --accent-soft:#DDEEEB;
+  --bad:#B3261E; --bad-soft:#F8E3E0; --warn:#9A5A00; --warn-soft:#F6EBD6; --good:#2D7A4C; --good-soft:#DFF0E5;
+  --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --s1:.8125rem; --s2:.9375rem; --s3:1.0625rem; --s4:1.375rem; --s5:1.875rem; --s6:2.75rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0E1618; --surface:#142023; --ink:#E4ECEA; --muted:#9AACAE; --rule:#28393C;
+    --accent:#5CC4BA; --accent-soft:#16332F;
+    --bad:#F08A80; --bad-soft:#3A1C1A; --warn:#E3B061; --warn-soft:#33270F; --good:#79C995; --good-soft:#15301F;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0E1618; --surface:#142023; --ink:#E4ECEA; --muted:#9AACAE; --rule:#28393C;
+  --accent:#5CC4BA; --accent-soft:#16332F;
+  --bad:#F08A80; --bad-soft:#3A1C1A; --warn:#E3B061; --warn-soft:#33270F; --good:#79C995; --good-soft:#15301F;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:var(--s3);line-height:1.6;padding-inline:20px;padding-block:0 64px}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:3px}
+.wrap{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;padding-block:40px;font-family:var(--display);font-size:var(--s1)}
+nav.toc .lbl{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.72rem;margin-bottom:12px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+nav.toc a{display:grid;grid-template-columns:24px 1fr;color:var(--ink);text-decoration:none;padding:3px 0;opacity:.82}
+nav.toc a:hover{opacity:1;color:var(--accent)}
+nav.toc a span:first-child{font-family:var(--mono);color:var(--accent)}
+main{min-width:0;padding-block:40px;display:grid;gap:64px}
+section{display:grid;gap:18px}
+.read{max-width:66ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+h2{font-size:var(--s5);font-weight:800;letter-spacing:-.01em}
+h2 .n{font-family:var(--mono);font-weight:500;color:var(--accent);margin-right:.5em;font-size:.75em}
+h3{font-size:var(--s4);font-weight:700}
+h4{font-size:var(--s3);font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:var(--s2)}
+ul.list,ol.list{margin:0;padding-left:1.2em;display:grid;gap:8px}
+header.mast{display:grid;gap:22px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+header.mast h1{font-size:var(--s6);font-weight:800;letter-spacing:-.02em;max-width:20ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.lede{font-size:1.2rem;line-height:1.5;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
+.stat{padding:16px 18px;border-left:1px solid var(--rule);display:grid;gap:4px}
+.stat:first-child{border-left:0}
+.stat b{font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:var(--s2);color:var(--muted)}
+.stamp{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1.5px solid currentColor;border-radius:2px;white-space:nowrap}
+.stamp.bad{color:var(--bad)} .stamp.warn{color:var(--warn)} .stamp.good{color:var(--good)} .stamp.acc{color:var(--accent)}
+.tframe{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:var(--s2);line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--rule)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--paper)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{font-family:var(--display)}
+.wide table{min-width:760px}
+.delta{font-family:var(--mono);color:var(--good)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;display:grid;gap:10px;align-content:start}
+.panel h4{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:16px 20px;border-radius:0 4px 4px 0;max-width:74ch}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+pre.tree{font-family:var(--mono);font-size:.8rem;line-height:1.55;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:16px 18px;overflow-x:auto;margin:0}
+.mobile-toc{display:none}
+details{background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+details summary{cursor:pointer;padding:14px 18px;font-family:var(--display);font-weight:700}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  nav.toc{display:none}
+  .mobile-toc{display:block;margin-top:20px}
+  .mobile-toc ol{columns:2;font-family:var(--display);font-size:var(--s2);margin:0;padding:0 18px 16px 2em}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+@media (max-width:520px){ header.mast h1{font-size:2.1rem} }
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Report sections">
+  <div class="lbl">Delivery report</div>
+  <ol>
+    <li><a href="#s16"><span>16</span><span>Executive assessment</span></a></li>
+    <li><a href="#s1"><span>1</span><span>What changed</span></a></li>
+    <li><a href="#s2"><span>2</span><span>Why it changed</span></a></li>
+    <li><a href="#s3"><span>3</span><span>Findings addressed</span></a></li>
+    <li><a href="#s4"><span>4</span><span>Still unresolved</span></a></li>
+    <li><a href="#s5"><span>5</span><span>New issues found</span></a></li>
+    <li><a href="#s6"><span>6</span><span>Architecture</span></a></li>
+    <li><a href="#s7"><span>7</span><span>Pages</span></a></li>
+    <li><a href="#s8"><span>8</span><span>Components</span></a></li>
+    <li><a href="#s9"><span>9</span><span>Lead generation</span></a></li>
+    <li><a href="#s10"><span>10</span><span>RFP</span></a></li>
+    <li><a href="#s11"><span>11</span><span>SEO</span></a></li>
+    <li><a href="#s12"><span>12</span><span>Accessibility</span></a></li>
+    <li><a href="#s13"><span>13</span><span>Performance</span></a></li>
+    <li><a href="#s14"><span>14</span><span>Security</span></a></li>
+    <li><a href="#s15"><span>15</span><span>QA and re-review</span></a></li>
+    <li><a href="#score"><span>·</span><span>Scorecard</span></a></li>
+    <li><a href="#s17"><span>17</span><span>Before production</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="mast">
+  <div class="eyebrow">Implementation sprint · local build · companion to the OCO Shortlist Blueprint</div>
+  <h1>The future-state OCO site, built and tested locally</h1>
+  <p class="lede">A working 54-page website on the new buyer-led structure, with real lead capture, an RFP hub, a Trust Center, consent-gated analytics and a release gate that blocks publication until every placeholder and unverified figure is resolved.</p>
+  <div class="meta"><span>Local path: C:\Users\Piyush.Sharma\Projects\oco-future-site</span><span>Run: npm run build · npm start → http://127.0.0.1:4173</span><span>6 Oct 2026</span></div>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>54</b><span>pages generated from structured content</span></div>
+    <div class="stat" role="listitem"><b>53/53</b><span>end-to-end checks pass in Chrome and Edge</span></div>
+    <div class="stat" role="listitem"><b>0</b><span>axe-core violations, 3 viewports</span></div>
+    <div class="stat" role="listitem"><b>0</b><span>changes to the source Git repository</span></div>
+  </div>
+  <details class="mobile-toc"><summary>Jump to a section</summary><ol>
+    <li><a href="#s16">Executive assessment</a></li><li><a href="#s1">What changed</a></li><li><a href="#s3">Findings addressed</a></li><li><a href="#s4">Unresolved</a></li><li><a href="#s5">New issues</a></li><li><a href="#s6">Architecture</a></li><li><a href="#s9">Lead generation</a></li><li><a href="#s10">RFP</a></li><li><a href="#s14">Security</a></li><li><a href="#s15">QA</a></li><li><a href="#score">Scorecard</a></li><li><a href="#s17">Before production</a></li>
+  </ol></details>
+</header>
+
+<!-- 16 first: the verdict -->
+<section id="s16">
+  <h2><span class="n">16</span>Final executive assessment</h2>
+  <div class="read" style="display:grid;gap:14px">
+    <p><b>The structural problems from the audit are solved.</b> The site now leads with buyer problems, shows a measured result on every case card and solution tile, explains Digital Rep Equivalence as the differentiator, and gives procurement a dedicated RFP hub with an honest evaluator checklist. Independent reviewers playing a VP Commercial, a first-time visitor and a vendor sales leader all passed it; the overall verdict was "shortlist-worthy for US pharma brand and commercial buyers".</p>
+    <p><b>What still stops it passing procurement and IT is content, not code.</b> Security certifications, named leaders, delivery locations, platform list, vendor-pack documents and real videos do not exist in the source material and were not invented. They appear as owner-tagged placeholders, and the production build refuses to complete until they are supplied: today it stops at <b>38 placeholders and 24 verification flags</b>.</p>
+    <p><b>Recommendation:</b> approve the structure, design system and engineering as the blueprint. Assign the placeholder owners listed in <code>docs/CONTENT-STATUS.md</code>. Projected score once that content lands: about 80/100, from 40 today.</p>
+  </div>
+  <div class="callout">Every figure on the new site traces to a source case study. The re-audit compared all 15 case studies against the source HTML and found no invented clients, results, certifications, awards, testimonials or partnerships. Conflicts in the source (for example NBRx exceeding total Rx in the diabetes case) are flagged for confirmation rather than "fixed".</div>
+</section>
+
+<section id="s1">
+  <h2><span class="n">1</span>What was changed</h2>
+  <div class="cols">
+    <div class="panel"><h4>Structure</h4><p class="small">Navigation rebuilt from process stages (Strategy → Analytics) to buyer problems: Solutions · Proof · How we deliver · Industries · Insights, plus RFP hub, Trust Center and Company. Old URLs 301 to their new homes.</p></div>
+    <div class="panel"><h4>Positioning and copy</h4><p class="small">New hero: "Omnichannel programs for life sciences brands, measured in prescriptions." "Execution" fell from 772 visible uses to 6. Six solution pages written as problem → cost → point of view → how it works → evidence → FAQ.</p></div>
+    <div class="panel"><h4>Proof</h4><p class="small">15 case studies (not 14: the "revitalizes" page is a separate PPI program) on one template with snapshot, period, measurement method, challenge, approach and results. Library filters by problem, therapy area, stage and industry; filtered views are shareable URLs.</p></div>
+    <div class="panel"><h4>Evaluation and trust</h4><p class="small">RFP hub with evaluator checklist, five evidenced engagement models, vendor pack and RFP desk form. Trust Center with security, privacy, regulatory, responsible AI and accessibility sections.</p></div>
+    <div class="panel"><h4>Conversion and measurement</h4><p class="small">Five purpose-built forms with consent records, routing and lead scoring into a mock CRM. Consent-gated analytics with a 21-event taxonomy.</p></div>
+    <div class="panel"><h4>Engineering</h4><p class="small">35 hand-copied HTML files replaced by a dependency-free generator over JSON content, a token-based design system, strict security headers and an automated QA suite.</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Why it was changed</h2>
+  <p class="read">Each change answers an audit finding: buyers could not tell what the practice does (positioning), could not find a result like theirs (proof), could not evaluate the vendor (RFP and trust), and the business could not tell whether the site produced pipeline (measurement). The engineering changes exist so that the content, which is the real gap, can be maintained by editors without touching 35 files and cannot be published while unverified.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Audit findings addressed</h2>
+  <p class="read small muted">Requirements R1–R30 from <code>docs/REQUIREMENTS-MATRIX.md</code>, after the fix round that followed independent review. 18 solved, 11 partly solved (each blocked on business content or a decision), 1 applies to the source CMS.</p>
+  <div class="tframe wide"><table>
+    <thead><tr><th>#</th><th>Requirement</th><th>Status</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>R1</td><td>Proof at decision points</td><td><span class="stamp good">Solved</span></td><td>Metric on every case card, solution tile and mega-menu item; home proof strip</td></tr>
+      <tr><td>R2</td><td>Figure errors corrected</td><td><span class="stamp good">Solved</span></td><td>"23$ million", "99% increase in reach" etc. fixed from case bodies; conflicts flagged; release gate</td></tr>
+      <tr><td>R3</td><td>RFP path</td><td><span class="stamp warn">Partial</span></td><td><code>/rfp/</code> built; company profile and capability overview documents need content</td></tr>
+      <tr><td>R4</td><td>Security and compliance info</td><td><span class="stamp warn">Partial</span></td><td><code>/trust/</code> built; certifications and policies owned by InfoSec, Legal, Quality</td></tr>
+      <tr><td>R5</td><td>Measurement</td><td><span class="stamp good">Solved</span></td><td>Consent-gated <code>dataLayer</code> events and collector; GTM ID to be supplied</td></tr>
+      <tr><td>R6</td><td>CMS security defects</td><td><span class="stamp acc">Source</span></td><td>Applies to the source CMS, which was not modified; listed in section 17</td></tr>
+      <tr><td>R7</td><td>Named people, labeled partners</td><td><span class="stamp warn">Partial</span></td><td>Partners labeled and named in text; six expert slots await names</td></tr>
+      <tr><td>R8</td><td>Consent and routing in forms</td><td><span class="stamp good">Solved</span></td><td>Consent stored with wording version and timestamp; server checks version</td></tr>
+      <tr><td>R9</td><td>Buyer-language positioning</td><td><span class="stamp good">Solved</span></td><td>New hero, solution names, headings</td></tr>
+      <tr><td>R10</td><td>Problem-led IA</td><td><span class="stamp good">Solved</span></td><td>Sitemap implemented; zero broken links or anchors (build-checked)</td></tr>
+      <tr><td>R11</td><td>Honest industry coverage</td><td><span class="stamp good">Solved</span></td><td>Animal health states no published cases; biotech notes pharma launch proof</td></tr>
+      <tr><td>R12</td><td>Filler stats removed</td><td><span class="stamp good">Solved</span></td><td>42% / 3x / 98% / "3-2-1" gone</td></tr>
+      <tr><td>R13</td><td>Agentforce naming</td><td><span class="stamp warn">Partial</span></td><td>Neutral wording on site; legal review flagged</td></tr>
+      <tr><td>R14</td><td>Duplicate $100M</td><td><span class="stamp warn">Partial</span></td><td>Counted once in totals, flagged on both cases; client confirmation needed</td></tr>
+      <tr><td>R15</td><td>Domain strategy</td><td><span class="stamp warn">Partial</span></td><td>Base URL configurable; decision is the business's</td></tr>
+      <tr><td>R16</td><td>Consent framework</td><td><span class="stamp good">Solved</span></td><td>Banner and settings; test proves nothing is sent before consent</td></tr>
+      <tr><td>R17</td><td>Headers on every host</td><td><span class="stamp good">Solved</span></td><td>Server, Netlify <code>_headers</code>, nginx snippet from one definition</td></tr>
+      <tr><td>R18</td><td>No cold-start content</td><td><span class="stamp good">Solved</span></td><td>All content static; only forms call the server</td></tr>
+      <tr><td>R19</td><td>Spam control</td><td><span class="stamp warn">Partial</span></td><td>Honeypot, timing flag, rate limit, verifier interface; real captcha provider to be chosen</td></tr>
+      <tr><td>R20</td><td>DRE as flagship</td><td><span class="stamp warn">Partial</span></td><td>Home section, to-scale chart, solution page, insight; video not produced</td></tr>
+      <tr><td>R21</td><td>One case template</td><td><span class="stamp good">Solved</span></td><td>All 15 on one template with period and method</td></tr>
+      <tr><td>R22</td><td>CTA architecture + CRM</td><td><span class="stamp warn">Partial</span></td><td>All flows work end to end; CRM is a mock adapter by design</td></tr>
+      <tr><td>R23</td><td>Video</td><td><span class="stamp warn">Partial</span></td><td>Video components with scripts and storyboards; footage not produced</td></tr>
+      <tr><td>R24</td><td>Technical SEO</td><td><span class="stamp good">Solved</span></td><td>Sitemap, robots, JSON-LD, canonicals, redirects; indexable only in production</td></tr>
+      <tr><td>R25</td><td>Insights hub</td><td><span class="stamp warn">Partial</span></td><td>Three grounded drafts; need named authors</td></tr>
+      <tr><td>R26</td><td>Performance</td><td><span class="stamp good">Solved</span></td><td>8.8 KB CSS + 7.5 KB JS gzipped, no third parties</td></tr>
+      <tr><td>R27</td><td>Accessibility</td><td><span class="stamp good">Solved</span></td><td>0 axe violations; keyboard and focus tests</td></tr>
+      <tr><td>R28</td><td>Mobile hierarchy</td><td><span class="stamp good">Solved</span></td><td>Mobile menu, sticky CTA, trimmed blocks, tested at 390 px</td></tr>
+      <tr><td>R29</td><td>Design system</td><td><span class="stamp good">Solved</span></td><td><code>/design-system/</code> in review builds</td></tr>
+      <tr><td>R30</td><td>Content governance</td><td><span class="stamp good">Solved</span></td><td><code>docs/CONTENT-STATUS.md</code> regenerated each build; release gate</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Findings that remain unresolved</h2>
+  <div class="tframe wide"><table>
+    <thead><tr><th>Gap</th><th>Why it cannot be closed locally</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td><b>Security certifications, data residency, sub-processors, AI providers</b></td><td>Not in source; inventing them is prohibited</td><td>Information security</td></tr>
+      <tr><td><b>Named leaders and practice experts</b></td><td>Not in source</td><td>Marketing</td></tr>
+      <tr><td><b>Delivery centers, SLAs, timelines, RFP desk owner and response time</b></td><td>Not in source; earlier draft claims ("one business day") were removed</td><td>Delivery and sales leadership</td></tr>
+      <tr><td><b>Platform list and integration patterns</b></td><td>Only partner logos exist</td><td>Technology leadership</td></tr>
+      <tr><td><b>Vendor-pack documents</b></td><td>Shown honestly as "Being prepared"; the compendium is real and generated from case data</td><td>Marketing, Procurement</td></tr>
+      <tr><td><b>Videos</b></td><td>Scripts and storyboards ready; production needed</td><td>Marketing</td></tr>
+      <tr><td><b>Client confirmation of 24 flagged figures</b></td><td>Includes the duplicate $100M and the diabetes NBRx conflict</td><td>Marketing with account teams</td></tr>
+      <tr><td><b>Real CRM, captcha and GTM</b></td><td>Not connected without authorization and credentials</td><td>Marketing operations</td></tr>
+      <tr><td><b>Source CMS fixes (stored XSS, hash leak, nginx)</b></td><td>Source repository must not be modified in this sprint</td><td>Engineering</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>New issues discovered</h2>
+  <p class="read">The review rounds surfaced problems in the source material and in the first build. The build issues are fixed; the source issues are flagged.</p>
+  <div class="cols">
+    <div class="panel"><h4>In the source <span class="stamp bad">Flagged</span></h4><ul class="list small">
+      <li>The ON24 logo file shows "ON24 Home &amp; Living", a different company. Replaced with a text label.</li>
+      <li>The practice name in the logo is "Omnichannel Campaign Operations"; the old copy said "commercial operations".</li>
+      <li>Diabetes case: 130,000 NBRx against 56,817 total Rx, with 6- and 12-month periods both stated.</li>
+      <li>PPI case: 31,626 total prescriptions in the stat card, 7,525 TRx in the body.</li>
+      <li>The "revitalizes" page is a 15th case study, not a duplicate, correcting the audit.</li>
+    </ul></div>
+    <div class="panel"><h4>In the first build <span class="stamp good">Fixed</span></h4><ul class="list small">
+      <li>A malformed Host header crashed the server.</li>
+      <li>NDA-only PDFs sat inside the web root.</li>
+      <li>The release gate ignored verification flags.</li>
+      <li>Leads could be dropped silently when a visitor's clock was off.</li>
+      <li>Path bypasses and a protocol-relative redirect; nginx homepage loop.</li>
+      <li>Unsourced claims I had written (response times, SOW terms, launch timing).</li>
+      <li>Error messages shifting layout mid-click; hidden fields still visible.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Technical architecture</h2>
+  <pre class="tree">content/*.json ──► src/build.mjs ──────────────► dist/  (static HTML, fingerprinted CSS/JS, sitemap, robots,
+ (local CMS)        │ validate references              _redirects, _headers)   private/ (gated PDFs, outside web root)
+                    │ render templates (escape-by-default)
+                    │ check every link and anchor
+                    │ list placeholders + verify flags ─► docs/CONTENT-STATUS.md
+                    │ production gate (exit 2 if any remain)
+                    ▼
+server/server.mjs ── static + security headers + legacy 301s
+                 ├── POST /api/leads ── honeypot → timing flag → verifier → schema → score → route
+                 │                      → consent record → CRM adapter (mock: local-data/leads.jsonl)
+                 ├── POST /api/events ─ allow-listed events and keys only (local-data/events.jsonl)
+                 ├── GET  /api/download/:id ─ HMAC-signed, 15-minute links
+                 └── GET  /__local/leads ─ inbox, direct loopback only</pre>
+  <p class="read small">No runtime dependencies. Node 24 portable (no installer, no admin). Dev-only: Playwright core and axe-core for tests. The same form schema renders browser constraints and validates on the server, so they cannot drift apart.</p>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Pages created</h2>
+  <div class="tframe wide"><table>
+    <thead><tr><th>Area</th><th class="num">Pages</th><th>Routes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Home</b></td><td class="num">1</td><td><code>/</code></td></tr>
+      <tr><td><b>Solutions</b></td><td class="num">7</td><td><code>/solutions/</code> + launch, whitespace, mature brands, content and MLR, ROI, GenAI</td></tr>
+      <tr><td><b>Proof</b></td><td class="num">17</td><td>Library, outcomes at a glance, 15 case studies</td></tr>
+      <tr><td><b>How we deliver</b></td><td class="num">8</td><td>Capability map + 7 capabilities</td></tr>
+      <tr><td><b>Industries</b></td><td class="num">5</td><td>Index + pharma, emerging biotech, medtech and diagnostics, animal health</td></tr>
+      <tr><td><b>Insights</b></td><td class="num">4</td><td>Index + 3 draft articles</td></tr>
+      <tr><td><b>Evaluate and contact</b></td><td class="num">6</td><td>RFP hub, Trust Center, Company, Contact, Thank you, Partner portal</td></tr>
+      <tr><td><b>Legal and system</b></td><td class="num">6</td><td>Privacy, terms, cookies, 404, design system, content status (review only)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">The source repository was not modified. Nothing was copied into it; brand images and partner logos were copied out of it.</p>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Components created</h2>
+  <p class="read small">All rendered from <code>src/templates/components.mjs</code> and documented live at <code>/design-system/</code>: buttons (primary, secondary, inverse, ghost, loading), link with arrow, tags, chips, status pills, alerts (info, success, error), placeholder and verify markers, glossary tooltips (HCP, TRx, NBRx, DRE, MLR, LOE, NPI, EHR, whitespace), metrics, proof strip, case card, solution tile, insight card, person card, capability link, steps, FAQ accordion, tables and capability matrix, how-it-works tabbed loop diagram, to-scale DRE chart, video component with storyboard dialog, download card and gate dialog, filters with empty state, breadcrumbs, jump navigation, CTA band, mega menu, mobile menu dialog, sticky mobile CTA, consent banner and footer. Tokens cover color, type scale, spacing, radius, shadow, motion and layers.</p>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Lead-generation functionality</h2>
+  <div class="tframe wide"><table>
+    <thead><tr><th>Form</th><th>Where</th><th>Routes to</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Talk to an expert</b></td><td>Contact, every page CTA</td><td>Practice lead by topic</td><td>Topic prefilled from the solution page</td></tr>
+      <tr><td><b>Discuss an RFP</b></td><td>RFP hub</td><td>RFP desk</td><td>Stage, timeline, scope, markets</td></tr>
+      <tr><td><b>Download gate</b></td><td>Vendor pack</td><td>Nurture by asset</td><td>Returns a signed, expiring link</td></tr>
+      <tr><td><b>Security documentation</b></td><td>Trust Center</td><td>Information security</td><td>NDA status captured</td></tr>
+      <tr><td><b>Subscribe</b></td><td>Home, insights</td><td>Newsletter</td><td>Marketing consent is the purpose</td></tr>
+    </tbody>
+  </table></div>
+  <p class="read small">Qualification grades leads A/B/C from role, form, timeline and work-email domain. Progressive profiling hides known fields on the next form. Errors are announced with a focusable summary; inline errors reserve space so the layout never jumps. Fast or untimed submissions are kept but flagged for review, so no real lead is silently lost. Forms also work without JavaScript.</p>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>RFP functionality</h2>
+  <p class="read small">The RFP hub answers an evaluator's ten questions in one place: an evaluator checklist that states honestly what is ready, partly available or being prepared; the six solutions with their headline evidence; five engagement models, each tied to a published program (pilot with control, program delivery, managed brand operations, embedded specialists, gain-share); the vendor pack, including a real case-study compendium PDF generated from all 15 programs; delivery and governance commitments grounded in source wording; a link to the Trust Center; and the RFP desk form. The buyer-persona review counted 0–2 clicks from the homepage for each RFP question.</p>
+</section>
+
+<section id="s11">
+  <h2><span class="n">11</span>SEO implementation</h2>
+  <ul class="list read small">
+    <li>Unique titles (brand suffix dropped when it would truncate) and descriptions trimmed at word boundaries.</li>
+    <li>Canonicals on indexable pages; none on noindex pages. Sitemap of indexable pages; robots allows indexing only in production builds.</li>
+    <li>JSON-LD: Organization (with parent Indegene), WebSite, BreadcrumbList, Service and FAQPage per solution, Article per case and insight, CollectionPage/ItemList for the library, ContactPage.</li>
+    <li>Clean URLs; 301s from every old page, including the URL with a space and all 15 old case-study files.</li>
+    <li>Open Graph and Twitter cards with a rendered 1200×630 brand image; descriptive alt text; one H1 per page; internal links from problems to proof to capabilities.</li>
+  </ul>
+</section>
+
+<section id="s12">
+  <h2><span class="n">12</span>Accessibility assessment</h2>
+  <p class="read small">axe-core (WCAG 2.2 A/AA plus best practice) reports zero violations on every page at desktop and mobile and on key pages at tablet. Tested by script: keyboard mega menu with Escape, arrow-key tabs, focus return from dialogs, focused error summary, <code>aria-invalid</code> on fields. Tooltips meet 1.4.13 (hoverable, dismissable with Escape). Reduced motion respected. Not yet done: manual testing with NVDA, JAWS and VoiceOver, which should precede launch.</p>
+</section>
+
+<section id="s13">
+  <h2><span class="n">13</span>Performance assessment</h2>
+  <div class="tframe"><table>
+    <thead><tr><th>Asset</th><th class="num">Raw</th><th class="num">Gzipped</th></tr></thead>
+    <tbody>
+      <tr><td>CSS (one file, fingerprinted)</td><td class="num">40.3 KB</td><td class="num">8.8 KB</td></tr>
+      <tr><td>JavaScript (one deferred file, no libraries)</td><td class="num">23.7 KB</td><td class="num">7.5 KB</td></tr>
+      <tr><td>Font (one variable woff2, preloaded, self-hosted)</td><td class="num">49.1 KB</td><td class="num">n/a</td></tr>
+      <tr><td>Source site for comparison (CSS only)</td><td class="num">192 KB</td><td class="num">+ Bootstrap, jQuery, icons, reCAPTCHA</td></tr>
+    </tbody>
+  </table></div>
+  <p class="read small">No third-party requests. Long-term caching only for fingerprinted files. Median local page load in the crawl was about 60 ms. Field performance (Core Web Vitals on real devices and networks) must be measured after hosting.</p>
+</section>
+
+<section id="s14">
+  <h2><span class="n">14</span>Security assessment</h2>
+  <ul class="list read small">
+    <li>Escape-by-default templates; the only <code>innerHTML</code> writes clear elements. JSON-LD cannot break out of its script tag.</li>
+    <li>Strict CSP with no <code>unsafe-inline</code> (proven: the test suite's own injected script was blocked), plus nosniff, frame denial, referrer, permissions and opener policies; HSTS on HTTPS hosts.</li>
+    <li>Body size limits with clean 413s; prototype-pollution keys dropped; schema validation; free-email rejection on business forms; consent version enforced.</li>
+    <li>Path traversal, backslash, double-slash, NUL and case tricks refused; no off-site redirects; private files outside the web root and denied in nginx.</li>
+    <li>Rate limiting that does not count blocked attempts and prunes itself; trusted-proxy mode; lead inbox only for direct loopback requests.</li>
+    <li>HMAC-signed, expiring download links with timing-safe comparison; production refuses to start without a download secret. No secrets in code.</li>
+    <li>Analytics collector stores only allow-listed events and keys, strips query strings, and receives nothing before consent.</li>
+  </ul>
+</section>
+
+<section id="s15">
+  <h2><span class="n">15</span>QA results and independent re-review</h2>
+  <div class="cols">
+    <div class="panel"><h4>Automated <span class="stamp good">53/53</span></h4><p class="small">Crawl of every page at 1440, 834 and 390 px; overflow, console errors, CSP violations, failed requests; consent, navigation, tabs, tooltips, dialogs, filters, all forms, downloads, server defences, rate limit, crash regression; Edge smoke test. Unit tests 7/7. Report: <code>docs/QA-REPORT.md</code>; screenshots in <code>qa-artifacts/</code>.</p></div>
+    <div class="panel"><h4>Buyer personas <span class="stamp warn">Mixed</span></h4><p class="small">Pass: first-time visitor, VP Commercial, sales leader. Partial: CMO, procurement, RFP manager. Fail: CIO/CTO, solely because trust and platform content is missing.</p></div>
+    <div class="panel"><h4>Audit team re-review <span class="stamp good">Done</span></h4><p class="small">Every requirement checked against built output; every case figure checked against source HTML. Found issues were fixed in a second round, then re-tested.</p></div>
+    <div class="panel"><h4>Engineering review <span class="stamp good">Done</span></h4><p class="small">1 critical, 5 high, 8 medium findings; all critical, high and medium items fixed, with regression tests for the security ones.</p></div>
+  </div>
+  <p class="read small muted">Not covered: Safari and Firefox (not installed on this machine), real mobile devices, screen readers, and live hosting.</p>
+</section>
+
+<section id="score">
+  <h2>Final scorecard</h2>
+  <div class="tframe wide"><table>
+    <thead><tr><th>Area</th><th class="num">Original</th><th class="num">New</th><th>Status</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><b>Strategy</b></td><td class="num">4</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Problem-led structure; buyer journey from problem to proof to engagement</td></tr>
+      <tr><td><b>Positioning</b></td><td class="num">4</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Outcome-led hero; DRE and control-group measurement as differentiators</td></tr>
+      <tr><td><b>UX</b></td><td class="num">6</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Progressive disclosure, shareable filters, 0–2 clicks to each evaluator answer</td></tr>
+      <tr><td><b>UI</b></td><td class="num">6</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Brand kept, evidence-forward components, consistent system</td></tr>
+      <tr><td><b>Content</b></td><td class="num">4</td><td class="num">7</td><td><span class="stamp warn">Gaps</span></td><td>Proof and copy strong; people, security and documents missing</td></tr>
+      <tr><td><b>Enterprise credibility</b></td><td class="num">4</td><td class="num">5</td><td><span class="stamp warn">Blocked</span></td><td>Honest structure, but anonymous clients and no certifications yet (8 once supplied)</td></tr>
+      <tr><td><b>RFP readiness</b></td><td class="num">2</td><td class="num">6</td><td><span class="stamp warn">Gaps</span></td><td>Hub, checklist, models, compendium, form; vendor docs pending (8 once supplied)</td></tr>
+      <tr><td><b>Lead generation</b></td><td class="num">3</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Five routed, scored, consented forms; CRM adapter ready</td></tr>
+      <tr><td><b>Conversion</b></td><td class="num">3</td><td class="num">7</td><td><span class="stamp good">Good</span></td><td>Purposeful CTAs per stage; real video and named experts would lift it</td></tr>
+      <tr><td><b>Creative</b></td><td class="num">5</td><td class="num">6</td><td><span class="stamp warn">Gaps</span></td><td>Diagram and to-scale chart; no real imagery or video yet</td></tr>
+      <tr><td><b>SEO</b></td><td class="num">4</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Full technical baseline; authority depends on published insights</td></tr>
+      <tr><td><b>Accessibility</b></td><td class="num">6</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Zero automated violations; manual screen-reader testing outstanding</td></tr>
+      <tr><td><b>Performance</b></td><td class="num">5</td><td class="num">9</td><td><span class="stamp good">Strong</span></td><td>16 KB gzipped CSS+JS, no third parties; field data pending</td></tr>
+      <tr><td><b>Mobile</b></td><td class="num">5</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Independent hierarchy, sticky CTA; real-device testing outstanding</td></tr>
+      <tr><td><b>Technology</b></td><td class="num">5</td><td class="num">8</td><td><span class="stamp good">Strong</span></td><td>Validated content model, release gate, security hardening; mock integrations</td></tr>
+      <tr><td><b>Analytics</b></td><td class="num">1</td><td class="num">7</td><td><span class="stamp good">Good</span></td><td>Consent-gated taxonomy and collector; GTM/GA4 and CRM closed loop pending</td></tr>
+      <tr><td><b>Overall (of 100)</b></td><td class="num">40</td><td class="num">≈ 74</td><td><span class="stamp acc">≈ 80</span></td><td>Projected once placeholder content is supplied</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s17">
+  <h2><span class="n">17</span>Remaining recommendations before production</h2>
+  <ol class="list read">
+    <li><b>Supply the content behind the 38 placeholders and confirm the 24 flagged figures</b>, starting with the Trust Center, named leaders, platform list and vendor documents. <code>npm run build:prod</code> must pass.</li>
+    <li><b>Decide the domain</b>: oco.indegene.com sub-brand or a section of indegene.com, and set <code>baseUrl</code>.</li>
+    <li><b>Connect real services with authorization</b>: CRM adapter, captcha verifier with score threshold, GTM/GA4 with consent mode, notification routing; set <code>DOWNLOAD_SECRET</code>, <code>TRUST_PROXY</code> and <code>BACKEND_URL</code>.</li>
+    <li><b>Legal review</b> of the Agentforce naming, privacy notice, terms, cookie policy and the legal entity name.</li>
+    <li><b>Produce the two videos</b> from the scripts and storyboards, and get named, client-approved testimonials.</li>
+    <li><b>Test what this machine could not</b>: Safari, Firefox, real iOS and Android devices, NVDA/JAWS/VoiceOver, and Core Web Vitals on the chosen host.</li>
+    <li><b>Fix the source CMS security issues</b> from the original audit if the existing backend remains in use, or choose the replacement CMS for the 12-month platform plan.</li>
+    <li><b>Assign a content owner</b> for the quarterly proof refresh, using the generated content status report.</li>
+  </ol>
+</section>
+</main>
+</div>

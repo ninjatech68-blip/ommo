@@ -1,0 +1,547 @@
+{
+ "mega-1440-navVisible": true,
+ "mega-1440": {
+  "hidden": false,
+  "h": 432,
+  "bottom": 541,
+  "vh": 900,
+  "cols": [
+   [
+    "01 Campaign & Event Operations",
+    176,
+    209,
+    298
+   ],
+   [
+    "02 Strategy & Activation",
+    401,
+    209,
+    298
+   ],
+   [
+    "03 Marketing & Media Operations",
+    626,
+    209,
+    298
+   ],
+   [
+    "04 Growth & Visibility",
+    851,
+    209,
+    298
+   ]
+  ],
+  "titleHeights": [
+   45,
+   44,
+   45,
+   44
+  ],
+  "sw": 1440
+ },
+ "mega-1440-tab1": {
+  "tag": "A",
+  "cls": "mega__col-link",
+  "txt": "01 Campaign & Event Operations",
+  "top": 142,
+  "bottom": 178
+ },
+ "mega-1440-esc": {
+  "focus": {
+   "tag": "BUTTON",
+   "cls": "nav__btn",
+   "txt": "What we do",
+   "top": 52,
+   "bottom": 96
+  },
+  "hidden": true
+ },
+ "mega-1440-industries": {
+  "hidden": false,
+  "titles": [
+   "Industries",
+   "Industries",
+   "By role"
+  ]
+ },
+ "mega-1440-tabout": {
+  "hidden": true,
+  "focus": {
+   "tag": "A",
+   "cls": "btn btn--secondary",
+   "txt": "All case studies",
+   "top": 3784,
+   "bottom": 3830
+  }
+ },
+ "mega-1024-navVisible": false,
+ "mega-samepage-growth": {
+  "open": true,
+  "megaHidden": false,
+  "top": 160
+ },
+ "drawer-390": {
+  "open": true,
+  "focus": "",
+  "groups": [
+   "drawer-grp-operations:P:01 Campaign & Event Operations",
+   "drawer-grp-strategy-activation:P:02 Strategy & Activation",
+   "drawer-grp-marketing-media:P:03 Marketing & Media Operations",
+   "drawer-grp-growth:P:04 Growth & Visibility"
+  ],
+  "scrolls": true,
+  "small": []
+ },
+ "drawer-390-esc": {
+  "tag": "BUTTON",
+  "cls": "icon-btn menu-btn",
+  "txt": "Open menu",
+  "top": 51,
+  "bottom": 95
+ },
+ "drawer-1024": {
+  "open": true,
+  "focus": "",
+  "groups": [
+   "drawer-grp-operations:P:01 Campaign & Event Operations",
+   "drawer-grp-strategy-activation:P:02 Strategy & Activation",
+   "drawer-grp-marketing-media:P:03 Marketing & Media Operations",
+   "drawer-grp-growth:P:04 Growth & Visibility"
+  ],
+  "scrolls": true,
+  "small": []
+ },
+ "drawer-1024-esc": {
+  "tag": "BUTTON",
+  "cls": "icon-btn menu-btn",
+  "txt": "Open menu",
+  "top": 52,
+  "bottom": 96
+ },
+ "hero-1440-no-preference": {
+  "display": "inline",
+  "opacity": "0.72",
+  "paused": false,
+  "ready": true,
+  "poster": false,
+  "src": "hero.9800609955.webm",
+  "vLeft": 662,
+  "vW": 778,
+  "textRight": 773,
+  "h1Right": 773,
+  "btn": {
+   "hidden": false,
+   "label": "Pause background video",
+   "w": 36,
+   "h": 36,
+   "x": 1380,
+   "y": 689
+  },
+  "btnOverlap": false,
+  "media": [
+   "hero.9800609955.webm"
+  ],
+  "afterToggle": {
+   "paused": true,
+   "label": "Play background video"
+  }
+ },
+ "hero-1024-no-preference": {
+  "display": "inline",
+  "opacity": "0.72",
+  "paused": false,
+  "ready": true,
+  "poster": false,
+  "src": "hero.9800609955.webm",
+  "vLeft": 471,
+  "vW": 553,
+  "textRight": 553,
+  "h1Right": 553,
+  "btn": {
+   "hidden": false,
+   "label": "Pause background video",
+   "w": 36,
+   "h": 36,
+   "x": 964,
+   "y": 689
+  },
+  "btnOverlap": false,
+  "media": [
+   "hero.9800609955.webm"
+  ],
+  "afterToggle": {
+   "paused": true,
+   "label": "Play background video"
+  }
+ },
+ "hero-390-no-preference": {
+  "display": "inline",
+  "opacity": "1",
+  "paused": true,
+  "ready": false,
+  "poster": false,
+  "src": "",
+  "vLeft": 0,
+  "vW": 0,
+  "textRight": 374,
+  "h1Right": 374,
+  "btn": {
+   "hidden": true,
+   "label": "Pause background video",
+   "w": 0,
+   "h": 0,
+   "x": 0,
+   "y": 0
+  },
+  "btnOverlap": false,
+  "media": []
+ },
+ "hero-1440-reduce": {
+  "display": "inline",
+  "opacity": "0.72",
+  "paused": true,
+  "ready": true,
+  "poster": true,
+  "src": "",
+  "vLeft": 662,
+  "vW": 778,
+  "textRight": 773,
+  "h1Right": 773,
+  "btn": {
+   "hidden": true,
+   "label": "Pause background video",
+   "w": 0,
+   "h": 0,
+   "x": 0,
+   "y": 0
+  },
+  "btnOverlap": false,
+  "media": [
+   "hero-poster.d1f3cca587.webp"
+  ]
+ },
+ "filter-1440": {
+  "ctrls": [
+   "SELECT:select-one:All servicesCampaign Oper",
+   "SELECT:select-one:All therapy areasCardiova",
+   "SELECT:select-one:All stagesLaunchGrowthIn-",
+   "SELECT:select-one:All industriesPharmaceuti"
+  ],
+  "live": [
+   "results-count:Showing all 15 case studies",
+   "form__status:"
+  ],
+  "cards": 0
+ },
+ "filter-1440-after": {
+  "visible": 3,
+  "live": [
+   "Showing 3 of 15 case studies",
+   ""
+  ],
+  "focus": "Skip to content\n<a class=\"skip",
+  "url": "http://127.0.0.1:4173/case-studies/?service=campaign-operations"
+ },
+ "filter-390": {
+  "ctrls": [
+   "SELECT:select-one:All servicesCampaign Oper",
+   "SELECT:select-one:All therapy areasCardiova",
+   "SELECT:select-one:All stagesLaunchGrowthIn-",
+   "SELECT:select-one:All industriesPharmaceuti"
+  ],
+  "live": [
+   "results-count:Showing all 15 case studies",
+   "form__status:"
+  ],
+  "cards": 0
+ },
+ "filter-390-after": {
+  "visible": 3,
+  "live": [
+   "Showing 3 of 15 case studies",
+   ""
+  ],
+  "focus": "Skip to content\n<a class=\"skip",
+  "url": "http://127.0.0.1:4173/case-studies/?service=campaign-operations"
+ },
+ "team-1440": {
+  "top": 176,
+  "headTop": 305,
+  "head": "Who runs your program",
+  "hdr": 69
+ },
+ "team-390": {
+  "top": 176,
+  "headTop": 268,
+  "head": "Who runs your program",
+  "hdr": 69
+ },
+ "walk": {
+  "1440-consented-/": {
+   "n": 71,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/what-we-do/": {
+   "n": 81,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/what-we-do/campaign-operations/": {
+   "n": 77,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/how-we-work/": {
+   "n": 79,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/case-studies/": {
+   "n": 72,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/contact/": {
+   "n": 62,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/rfp/": {
+   "n": 111,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-consented-/who-we-serve/pharmaceuticals/": {
+   "n": 60,
+   "bad": [],
+   "nbad": 0
+  },
+  "1440-banner-/": {
+   "n": 74,
+   "bad": [
+    {
+     "key": "<a href=\"https://www.indegene.com/careers\" rel=\"noopener\" ta",
+     "txt": "Careers (opens in a new tab)",
+     "top": 689,
+     "bottom": 708,
+     "obs": [
+      ".consent 87%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies\">Policies</a>",
+     "txt": "Policies",
+     "top": 856,
+     "bottom": 872,
+     "obs": [
+      ".consent 67%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies/accessibility-sta",
+     "txt": "Accessibility Statement",
+     "top": 856,
+     "bottom": 872,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<button type=\"button\" class=\"link-btn\" data-consent-open=\"\">",
+     "txt": "Cookie settings",
+     "top": 854,
+     "bottom": 876,
+     "obs": [
+      ".consent 100%"
+     ]
+    }
+   ],
+   "nbad": 4
+  },
+  "1440-banner-/what-we-do/campaign-operations/": {
+   "n": 80,
+   "bad": [
+    {
+     "key": "<a href=\"https://www.indegene.com/careers\" rel=\"noopener\" ta",
+     "txt": "Careers (opens in a new tab)",
+     "top": 689,
+     "bottom": 708,
+     "obs": [
+      ".consent 85%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies\">Policies</a>",
+     "txt": "Policies",
+     "top": 856,
+     "bottom": 872,
+     "obs": [
+      ".consent 67%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies/accessibility-sta",
+     "txt": "Accessibility Statement",
+     "top": 856,
+     "bottom": 872,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<button type=\"button\" class=\"link-btn\" data-consent-open=\"\">",
+     "txt": "Cookie settings",
+     "top": 854,
+     "bottom": 876,
+     "obs": [
+      ".consent 100%"
+     ]
+    }
+   ],
+   "nbad": 4
+  },
+  "390-consented-/": {
+   "n": 66,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/what-we-do/": {
+   "n": 76,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/what-we-do/campaign-operations/": {
+   "n": 72,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/how-we-work/": {
+   "n": 74,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/case-studies/": {
+   "n": 67,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/contact/": {
+   "n": 56,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/rfp/": {
+   "n": 106,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-consented-/who-we-serve/pharmaceuticals/": {
+   "n": 55,
+   "bad": [],
+   "nbad": 0
+  },
+  "390-banner-/": {
+   "n": 69,
+   "bad": [
+    {
+     "key": "<a href=\"https://www.indegene.com/policies/privacy-policy\">P",
+     "txt": "Privacy Policy",
+     "top": 676,
+     "bottom": 692,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<a href=\"/cookies/\">Cookie Policy</a>",
+     "txt": "Cookie Policy",
+     "top": 676,
+     "bottom": 692,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies\">Policies</a>",
+     "txt": "Policies",
+     "top": 676,
+     "bottom": 692,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies/accessibility-sta",
+     "txt": "Accessibility Statement",
+     "top": 713,
+     "bottom": 729,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<button type=\"button\" class=\"link-btn\" data-consent-open=\"\">",
+     "txt": "Cookie settings",
+     "top": 711,
+     "bottom": 732,
+     "obs": [
+      ".consent 100%"
+     ]
+    }
+   ],
+   "nbad": 5
+  },
+  "390-banner-/what-we-do/campaign-operations/": {
+   "n": 75,
+   "bad": [
+    {
+     "key": "<a href=\"https://www.indegene.com/policies/privacy-policy\">P",
+     "txt": "Privacy Policy",
+     "top": 675,
+     "bottom": 691,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<a href=\"/cookies/\">Cookie Policy</a>",
+     "txt": "Cookie Policy",
+     "top": 675,
+     "bottom": 691,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies\">Policies</a>",
+     "txt": "Policies",
+     "top": 675,
+     "bottom": 691,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<a href=\"https://www.indegene.com/policies/accessibility-sta",
+     "txt": "Accessibility Statement",
+     "top": 712,
+     "bottom": 728,
+     "obs": [
+      ".consent 100%"
+     ]
+    },
+    {
+     "key": "<button type=\"button\" class=\"link-btn\" data-consent-open=\"\">",
+     "txt": "Cookie settings",
+     "top": 710,
+     "bottom": 732,
+     "obs": [
+      ".consent 100%"
+     ]
+    }
+   ],
+   "nbad": 5
+  }
+ }
+}

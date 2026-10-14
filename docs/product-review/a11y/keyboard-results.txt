@@ -1,0 +1,99 @@
+1st tab: A.skip "Skip to content" top=-100
+after skip Enter: MAIN#main "Omnichannel Campaign Operations Every ca"
+tab 1 A.skip "Skip to content"
+tab 2 BUTTON "Show verify flags"
+tab 3 A "Content status"
+tab 4 A.brand "a practice of Indegene, home"
+tab 5 BUTTON.nav__btn "What we do"
+expanded after Enter: true panel hidden: false
+tab into panel: A.mega__item "Audience & Journey StrategyFind the HCPs"
+after Esc focus: BUTTON.nav__btn "What we do" expanded: false
+Space opens: true
+mega panel tab stops: 15 then focus: BUTTON.nav__btn "EventOps" all closed? false
+ArrowRight on nav btn -> BUTTON.nav__btn "What we do"
+aria-current in header? 0
+how-we-work data-current btn: <button type="button" class="nav__btn" aria-expanded="false" aria-controls="mega-how" data-mega="" data-current="">How we work<svg class="icon " viewBox="0 0 24
+hover open: true
+Esc (focus elsewhere) closes hover menu: true
+drawer open via Space: false scrollY 654
+drawer open via Enter: true focus: BUTTON.icon-btn "Close menu"
+drawer tab order: ["SUMMARY \"What we doSeven service lines across the\"","SUMMARY \"EventOpsWebinars, congresses, speaker pr\"","SUMMARY \"AI & CortexPowered by Indegene Cortex, w\"","SUMMARY \"Who we servePharma, biotech, medical dev\"","SUMMARY \"How we workOperating model, capabilities\"","SUMMARY \"Insights & proofCase studies, outcomes a\"","A \"Insights\"","A \"Planning an RFP?\"","A \"Trust Center\"","A \"About\"","A.btn \"Talk to our team\"","BODY \"Skip to content Review buildShow verify \""]
+after Esc: open false focus back: A.icon-btn "Open menu"
+drawer metrics: {"footTop":765,"lastLinkBottom":723,"bodyPadBottom":"120px"}
+accordion after Enter on #2: [false,true,false,false]
+after Space on #2: [false,false,false,false]
+phase tab ArrowRight -> BUTTON#ph-tab-build.phase-tabs__tab "04–06Build & release" [true,false,true]
+End -> BUTTON#ph-tab-run.phase-tabs__tab "07–09Run & measure"
+Tab from tab -> DIV#ph-panel-run.phase-tabs__panel "Live, followed up, measured Campaigns an"
+phase tab sizes: ["300x91","300x91","300x91"]
+selected tab indicator: {"sel":["rgb(15, 23, 42)","rgba(0, 0, 0, 0)","rgba(0, 0, 0, 0)","1px","none"],"un":["rgb(15, 23, 42)","rgb(255, 255, 255)","rgb(213, 220, 232)"]}
+xp animated? true
+xp part focus {"top":814,"h":51,"hit":true,"hitEl":""}
+xp link Enter -> url http://127.0.0.1:4173/how-we-work/#wfh-tab-brief focus BUTTON#wfh-tab-brief.wf__node "01Brief & diagnosis" selected tab ["wfh-tab-brief"]
+wf ArrowRight -> BUTTON#wfh-tab-audience.wf__node "02Audience & segmentation"
+wf__layers text (aria-hidden): Indegene Cortex · AI layer
+People-led
+Smart Profile · Invisage
+NEXT
+Agentforce
+GenAI
+Execution support
+Prompt Library
+Next best action
+DRE
+wf tab accessible names: ["01Brief & diagnosis","02Audience & segmentation","03Journey & channel mix"]
+/contact/ after empty submit focus: DIV.form__summary "Please fix the following:Choose a topic."
+/contact/ summary: {"role":null,"labelled":null,"items":["Choose a topic.","Enter your full name.","Enter your work email address.","Enter your company name.","Choose your role.","Please agree to the privacy notice so we can respond."]}
+/contact/ invalid fields: ["topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","topic(radio) desc=\"Choose a topic.\" req=true","fullName(text) desc=\"Enter your full name.\" req=true","email(email) desc=\"Enter your work email address.\" req=true","company(text) desc=\"Enter your company name.\" req=true","role(select-one) desc=\"Choose your role.\" req=true","privacy(checkbox) desc=\"Please agree to the privacy notice so we can respond.\" req=true"]
+/contact/ fields: ["fullName:Full name:ac=name:req=true","email:Work email:ac=email:req=true","company:Company:ac=organization:req=true","role:Your role:ac=:req=true","message:Anything we should know? (opti:ac=:req=false"]
+/contact/ input border: rgba(10, 15, 30, 0.2) 1px bg rgb(255, 255, 255)
+/contact/ select border: rgb(198, 40, 40)
+/contact/ required-field legend/instructions present? no
+/contact/ honeypot {"pos":"absolute","left":-9332,"vis":true,"w":1}
+pill ArrowRight checked: event-operations focus INPUT#expert-topic-1 ""
+pill focus ring: solid 3px rgb(51, 65, 85)
+pill unselected border/text: rgb(185, 195, 212) text rgb(51, 65, 85)
+pill sizes: ["111x43","79x43","135x43"]
+radio fieldset error assoc: fieldset desc=null | input desc=expert-topic-err
+after success focus: DIV.form__success "Thank you. We have your request.Thank yo" form still visible? false
+/rfp/ after empty submit focus: DIV.form__summary "Please fix the following:Enter your full"
+/rfp/ summary: {"role":null,"labelled":null,"items":["Enter your full name.","Enter your work email address.","Enter your company name.","Choose your role.","Choose where you are in the process.","Choose a decision timeline.","Select at least one area of scope.","Please agree to the privacy notice so we can respond."]}
+/rfp/ invalid fields: ["fullName(text) desc=\"Enter your full name.\" req=true","email(email) desc=\"Use your company address so we can route you to the right team.|Enter your work email address.\" req=true","company(text) desc=\"Enter your company name.\" req=true","role(select-one) desc=\"Choose your role.\" req=true","rfpStage(select-one) desc=\"Choose where you are in the process.\" req=true","timeline(select-one) desc=\"Choose a decision timeline.\" req=true","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","scope(checkbox) desc=\"Select at least one area of scope.\" req=false","privacy(checkbox) desc=\"Please agree to the privacy notice so we can respond.\" req=true"]
+/rfp/ fields: ["fullName:Full name:ac=name:req=true","email:Work email:ac=email:req=true","company:Company:ac=organization:req=true","role:Your role:ac=:req=true","rfpStage:Where are you in the process?:ac=:req=true","timeline:Decision timeline:ac=:req=true","therapy:Therapy area or brands (option:ac=:req=false","markets:Markets in scope (optional):ac=:req=false","message:Anything the RFP desk should k:ac=:req=false","phone:Phone (optional):ac=tel:req=false"]
+/rfp/ input border: rgba(10, 15, 30, 0.2) 1px bg rgb(255, 255, 255)
+/rfp/ select border: rgb(198, 40, 40)
+/rfp/ required-field legend/instructions present? no
+/rfp/ honeypot {"pos":"absolute","left":-9332,"vis":true,"w":1}
+/trust/ after empty submit focus: DIV.form__summary "Please fix the following:Enter your full"
+/trust/ summary: {"role":null,"labelled":null,"items":["Enter your full name.","Enter your work email address.","Enter your company name.","Choose your role.","Tell us whether an NDA is in place.","Please agree to the privacy notice so we can respond."]}
+/trust/ invalid fields: ["fullName(text) desc=\"Enter your full name.\" req=true","email(email) desc=\"Use your company address so we can route you to the right team.|Enter your work email address.\" req=true","company(text) desc=\"Enter your company name.\" req=true","role(select-one) desc=\"Choose your role.\" req=true","nda(radio) desc=\"Tell us whether an NDA is in place.\" req=true","nda(radio) desc=\"Tell us whether an NDA is in place.\" req=true","nda(radio) desc=\"Tell us whether an NDA is in place.\" req=true","privacy(checkbox) desc=\"Please agree to the privacy notice so we can respond.\" req=true"]
+/trust/ fields: ["fullName:Full name:ac=name:req=true","email:Work email:ac=email:req=true","company:Company:ac=organization:req=true","role:Your role:ac=:req=true","message:Which documents or questionnai:ac=:req=false"]
+/trust/ input border: rgba(10, 15, 30, 0.2) 1px bg rgb(255, 255, 255)
+/trust/ select border: rgb(198, 40, 40)
+/trust/ required-field legend/instructions present? no
+/trust/ honeypot {"pos":"absolute","left":-9332,"vis":true,"w":1}
+1440 consent visible: true rect [718,166,440]
+1440 tabs to reach consent: 70
+1440 fully obscured focus (consent shown): [] count 0
+390 consent visible: true rect [639,189,358]
+390 tabs to reach consent: 64
+390 fully obscured focus (consent shown): [{"el":"Show verify flags","by":"consent"},{"el":"Content status","by":"consent"},{"el":"All therapy areasCardiovascula","by":"consent"},{"el":"All stagesLaunchGrowthIn-marke","by":"consent"},{"el":"Cardiovascular brand moves to ","by":"consent"},{"el":"Urology brand expands into pri","by":"consent"},{"el":"Multiple sclerosis launch in u","by":"consent"},{"el":"Mature pain-relief portfolio o","by":"consent"},{"el":"Oncology brand wins back dorma","by":"consent"},{"el":"Late-stage RLS therapy reverse","by":"consent"}] count 21
+390 /what-we-do/campaign-operations/ fully obscured focus: [{"el":"Our story (opens in a new tab)","by":"sticky-cta is-visible"},{"el":"Recognition (opens in a new ta","by":"sticky-cta is-visible"}] count 2
+390 /rfp/ fully obscured focus: [{"el":"You needWhereStatus\n        Co","by":"offscreen"},{"el":"/how-we-work/","by":"sticky-cta is-visible"},{"el":"/about/#people","by":"sticky-cta is-visible"},{"el":"Select…VP, SVP or C-levelDirec","by":"sticky-cta is-visible"},{"el":"","by":"review-bar"},{"el":"","by":"sticky-cta is-visible"},{"el":"","by":"review-bar"},{"el":"","by":"offscreen"}] count 10
+390 /trust/ fully obscured focus: [{"el":"Select…VP, SVP or C-levelDirec","by":"sticky-cta is-visible"},{"el":"Talk to our team","by":"sticky-cta is-visible"},{"el":"Event Operations","by":"sticky-cta is-visible"},{"el":"Field & Virtual Engagement","by":"sticky-cta is-visible"},{"el":"Animal health","by":"review-bar"},{"el":"Campaign Operations at Indegen","by":"sticky-cta is-visible"},{"el":"Privacy Policy","by":"review-bar"},{"el":"Cookie Policy","by":"review-bar"}] count 12
+390 /case-studies/outcomes/ fully obscured focus: [{"el":"Talk to our team","by":"sticky-cta is-visible"},{"el":"Event Operations","by":"sticky-cta is-visible"},{"el":"Field & Virtual Engagement","by":"sticky-cta is-visible"},{"el":"Animal health","by":"review-bar"},{"el":"Campaign Operations at Indegen","by":"sticky-cta is-visible"},{"el":"Privacy Policy","by":"review-bar"},{"el":"Cookie Policy","by":"review-bar"},{"el":"Policies","by":"review-bar"}] count 14
+ERROR in reflow page.addStyleTag: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Lqelb6pVzEGnaBEnXqzlEbv6f1ZzI5U8HDqvvij4lg0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.
+RM: html scroll-behavior auto xp animated false bp armed 0
+RM home anims: 0
+no-pref home infinite anims: []
+404 title: Page not found | Indegene h: ["H1:We could not find that page","H3:Audience & Journey Strategy","H3:Content & MLR Operations","H3:Campaign Operations & Activati","H3:AI & Indegene Cortex"]
+thanks title: Thank you | Indegene Home
+Thank you
+Thank you, your request has been received
+
+We have your details
+
+The right team will contact you to arrange the next step.
+
+Browse case studies
+Back to home

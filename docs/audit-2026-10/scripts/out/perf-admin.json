@@ -1,0 +1,321 @@
+{
+ "when": "2026-10-13T11:41:52.408Z",
+ "port": 4527,
+ "leadsBefore": 4,
+ "leadsAfterSeed": 5004,
+ "seedMs": 9221,
+ "results": [
+  {
+   "path": "/admin",
+   "status": 200,
+   "serverMsMedian": 13.4,
+   "serverMsMax": 24.8,
+   "htmlBytes": 2860,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 540,
+    "ttfb": 20,
+    "load": 882,
+    "cls": 0,
+    "dom": 93,
+    "requests": 6,
+    "bytes": 110191,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/leads",
+   "status": 200,
+   "serverMsMedian": 15.1,
+   "serverMsMax": 24.3,
+   "htmlBytes": 20842,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 1060,
+    "ttfb": 11,
+    "load": 1623,
+    "cls": 0.001,
+    "dom": 764,
+    "requests": 7,
+    "bytes": 128173,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4= 0B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/leads?page=50",
+   "status": 200,
+   "serverMsMedian": 12.6,
+   "serverMsMax": 14.5,
+   "htmlBytes": 21224,
+   "contentEncoding": null
+  },
+  {
+   "path": "/admin/leads?q=Co%2042",
+   "status": 200,
+   "serverMsMedian": 41.3,
+   "serverMsMax": 43.8,
+   "htmlBytes": 21234,
+   "contentEncoding": null
+  },
+  {
+   "path": "/admin/cases",
+   "status": 200,
+   "serverMsMedian": 22.9,
+   "serverMsMax": 38.4,
+   "htmlBytes": 11902,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 1096,
+    "ttfb": 61,
+    "load": 1253,
+    "cls": 0.011,
+    "dom": 312,
+    "requests": 6,
+    "bytes": 119233,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/content",
+   "status": 200,
+   "serverMsMedian": 11.8,
+   "serverMsMax": 31.2,
+   "htmlBytes": 4641,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 1032,
+    "ttfb": 18,
+    "load": 1057,
+    "cls": 0.015,
+    "dom": 122,
+    "requests": 6,
+    "bytes": 111972,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/featured",
+   "status": 200,
+   "serverMsMedian": 24.4,
+   "serverMsMax": 45,
+   "htmlBytes": 158085,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 896,
+    "ttfb": 40,
+    "load": 1251,
+    "cls": 0.001,
+    "dom": 1393,
+    "requests": 6,
+    "bytes": 265417,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/partners",
+   "status": 200,
+   "serverMsMedian": 4.3,
+   "serverMsMax": 5.8,
+   "htmlBytes": 2620,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 584,
+    "ttfb": 8,
+    "load": 977,
+    "cls": 0,
+    "dom": 82,
+    "requests": 6,
+    "bytes": 109950,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/partner-resources",
+   "status": 200,
+   "serverMsMedian": 4.5,
+   "serverMsMax": 6.4,
+   "htmlBytes": 2313,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 576,
+    "ttfb": 11,
+    "load": 949,
+    "cls": 0,
+    "dom": 71,
+    "requests": 6,
+    "bytes": 109643,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/partner-access-log",
+   "status": 200,
+   "serverMsMedian": 4.5,
+   "serverMsMax": 5.8,
+   "htmlBytes": 2244,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 568,
+    "ttfb": 8,
+    "load": 823,
+    "cls": 0,
+    "dom": 70,
+    "requests": 6,
+    "bytes": 109574,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/publish",
+   "status": 200,
+   "serverMsMedian": 19.7,
+   "serverMsMax": 27.3,
+   "htmlBytes": 3683,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 556,
+    "ttfb": 40,
+    "load": 897,
+    "cls": 0,
+    "dom": 92,
+    "requests": 6,
+    "bytes": 111013,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/audit",
+   "status": 200,
+   "serverMsMedian": 5.1,
+   "serverMsMax": 8.4,
+   "htmlBytes": 4971,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 616,
+    "ttfb": 20,
+    "load": 1021,
+    "cls": 0,
+    "dom": 169,
+    "requests": 6,
+    "bytes": 112546,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/settings",
+   "status": 200,
+   "serverMsMedian": 4.5,
+   "serverMsMax": 7,
+   "htmlBytes": 4442,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 772,
+    "ttfb": 27,
+    "load": 1305,
+    "cls": 0,
+    "dom": 96,
+    "requests": 6,
+    "bytes": 111773,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/preview/",
+   "status": 404,
+   "serverMsMedian": 5.7,
+   "serverMsMax": 6.7,
+   "htmlBytes": 817,
+   "contentEncoding": null,
+   "throttled": {
+    "lcp": 664,
+    "ttfb": 7,
+    "load": 905,
+    "cls": 0,
+    "dom": 20,
+    "requests": 6,
+    "bytes": 108154,
+    "assets": [
+     "/admin-assets/admin.css 12773B cc=undefined",
+     "/admin-assets/admin.js 2532B cc=undefined",
+     "/admin-assets/fonts/outfit-latin-var.woff2 33044B cc=undefined",
+     "/admin-assets/fonts/nunito-sans-latin-var.woff2 51076B cc=undefined",
+     "/assets/img/favicon.png 7153B cc=undefined"
+    ]
+   }
+  },
+  {
+   "path": "/admin/leads.csv",
+   "status": 200,
+   "serverMsMedian": 390,
+   "htmlBytes": 1738388,
+   "contentEncoding": null
+  }
+ ]
+}

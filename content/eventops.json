@@ -1,0 +1,195 @@
+{
+  "seo": {
+    "title": "EventOps: event operations for life sciences",
+    "description": "EventOps runs HCP webinars, virtual and hybrid events, congress support and speaker programs, connected to your campaigns and your field team."
+  },
+  "headline": "HCP event operations, from registration to follow-up",
+  "problemLine": "HCPs attend a session, then hear nothing until the next invitation.",
+  "intro": "We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each event connects to the campaigns around it, and engaged HCPs go to your field team.",
+  "stages": [
+    "deploy",
+    "field"
+  ],
+  "stageLine": "Go live → Field handoff & follow-up",
+  "problem": [
+    {
+      "title": "Engagement stops at the session",
+      "text": "Attendance is recorded, then nothing happens.",
+      "change": "Follow-up campaigns and on-demand content start when the session ends."
+    },
+    {
+      "title": "Events run apart from campaigns",
+      "text": "Invitations, reminders and follow-up come from different teams with different lists.",
+      "change": "Invitation lists come from your segmentation, and follow-up runs in your campaign platforms."
+    },
+    {
+      "title": "Interested HCPs go cold",
+      "text": "Your field team learns too late who engaged.",
+      "change": "Engaged HCPs reach your field team in your CRM, with what they attended."
+    }
+  ],
+  "formats": [
+    {
+      "id": "virtual",
+      "name": "Webinars, virtual & hybrid events",
+      "icon": "monitor",
+      "text": "Platform setup, production support, audience invitations and attendee journeys for live, on-demand and hybrid HCP education."
+    },
+    {
+      "id": "congress",
+      "name": "Congress & conference support",
+      "icon": "badge",
+      "text": "Pre-, during- and post-congress campaigns and digital presence around medical congresses."
+    },
+    {
+      "id": "speaker",
+      "name": "Speaker programs",
+      "icon": "mic",
+      "text": "Speaker-led HCP education, run as virtual or hybrid sessions on our event platforms, with speaker materials routed through your review."
+    },
+    {
+      "id": "apps",
+      "name": "Registration, event apps & follow-up",
+      "icon": "ticket",
+      "text": "Registration, event engagement apps and post-event campaigns that keep the conversation going."
+    }
+  ],
+  "extras": [
+    {
+      "title": "Field handoff",
+      "text": "Engaged HCPs passed to your field team, with their event history."
+    },
+    {
+      "title": "Attendance and engagement reporting",
+      "text": "Reported after each event and fed into the next plan."
+    }
+  ],
+  "phases": [
+    {
+      "id": "plan",
+      "name": "Plan",
+      "when": "Before",
+      "items": [
+        "Audience and invitation lists from HCP segmentation",
+        "Registration setup and confirmation journeys",
+        "Speaker materials routed through your review",
+        "Platform configuration and testing"
+      ]
+    },
+    {
+      "id": "run",
+      "name": "Run",
+      "when": "During",
+      "items": [
+        "Live-session support for virtual and hybrid events",
+        "Attendee engagement in event apps",
+        "Attendance and engagement tracking",
+        "Issue handling and escalation"
+      ]
+    },
+    {
+      "id": "measure",
+      "name": "Measure",
+      "when": "After",
+      "items": [
+        "Post-event follow-up campaigns and on-demand content",
+        "Handoff of engaged HCPs to your field team",
+        "Attendance, engagement and follow-up reporting",
+        "Learning fed into the next event and campaign"
+      ]
+    }
+  ],
+  "loop": [
+    "Event",
+    "On-demand content",
+    "Follow-up campaign",
+    "Field team follow-up",
+    "Next event"
+  ],
+  "runBy": "An event operations team runs each event. A liaison coordinates your brand, compliance and agency teams. An engagement manager owns delivery.",
+  "partners": [
+    {
+      "name": "Cvent",
+      "logo": "cvent.png",
+      "role": "Event management and registration"
+    },
+    {
+      "name": "Zoom",
+      "logo": null,
+      "role": "Webinars and virtual events"
+    },
+    {
+      "name": "Microsoft Teams",
+      "logo": null,
+      "role": "Webinars and virtual events"
+    },
+    {
+      "name": "ON24",
+      "logo": null,
+      "role": "Webinars and digital events"
+    },
+    {
+      "name": "SpotMe",
+      "logo": "spotme.svg",
+      "role": "Event engagement apps"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which event formats do you support?",
+      "a": "Four: webinars, virtual and hybrid events; congress and conference support; speaker programs; and registration, event apps and follow-up."
+    },
+    {
+      "q": "Which event platforms do you work with?",
+      "a": "Cvent, Zoom, Microsoft Teams, ON24 and SpotMe."
+    },
+    {
+      "q": "Do you run field events or rep-hosted meetings?",
+      "a": "No. Field events, rep-hosted local events and in-person field meetings stay with your field team. We run webinars, virtual and hybrid events, congress support and speaker programs, and hand engaged HCPs to your field team."
+    },
+    {
+      "q": "What happens after an event ends?",
+      "a": "We run follow-up campaigns and publish on-demand content. Engaged HCPs go to your field team at stage {stage:field}. We report attendance and engagement, and feed what we learn into the next event."
+    }
+  ],
+  "connected": [
+    {
+      "service": "omnichannel-strategy-orchestration",
+      "why": "Invitation lists from HCP segmentation, results read against the plan"
+    },
+    {
+      "service": "campaign-operations",
+      "why": "Speaker materials routed through your review"
+    },
+    {
+      "service": "omnichannel-activation",
+      "why": "Follow-up with your field team"
+    }
+  ],
+  "proof": [
+    "integrated-hcp-event-framework",
+    "pain-relief-portfolio-market-share",
+    "metastatic-breast-cancer-reactivation"
+  ],
+  "featured": {
+    "featured": "integrated-hcp-event-framework",
+    "figures": [
+      "44%",
+      "25%"
+    ],
+    "line": "A global pharma company moved hybrid HCP events from vendor handoffs and paper forms to one framework: 2-click registration, consent capture, digital event passports and automated follow-up. Enrollment fell from five minutes to 30 seconds, and the approach went to two more country affiliates."
+  },
+  "proofNote": "Clients are not named for confidentiality.",
+  "cta": {
+    "title": "Tell us about your next event.",
+    "text": "We will show how it connects to your campaigns and your field team."
+  },
+  "platforms": [
+    "Cvent",
+    "Zoom",
+    "Microsoft Teams",
+    "ON24",
+    "SpotMe"
+  ],
+  "platformsNote": "Field events, rep-hosted local events and in-person field meetings are not run by EventOps. They stay with your field team."
+}

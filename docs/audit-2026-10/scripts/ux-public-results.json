@@ -1,0 +1,3786 @@
+{
+  "base": "http://127.0.0.1:4391",
+  "pages": {
+    "/": {
+      "status": 200,
+      "title": "Omnichannel campaign, event and media operations | Indegene",
+      "h1": "Every campaign, every event, run well.",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "64.96px",
+      "bodyFont": "Outfit",
+      "bodySize": "14px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Every campaign, every event, run well.",
+        "H2 The shifts shaping campaign operations.",
+        "H2 One team runs the whole operation.",
+        "H3 01Campaign & Event Operations",
+        "H3 02Omnichannel Strategy & Activation",
+        "H3 03Marketing & Media Operations",
+        "H3 04Growth & Visibility",
+        "H2 Always on, with every release approved.",
+        "H2 Events that keep working after the session ends.",
+        "H2 A featured result",
+        "H2 Tell us what you need to run."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "See how we work",
+        "See how we work",
+        "Read the case",
+        "All case studies",
+        "Talk to our team",
+        "Planning an RFP?"
+      ],
+      "firstCtaTop": 596,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 8580,
+      "breadcrumbs": false,
+      "sections": 7,
+      "images": 0,
+      "video": [
+        {
+          "autoplay": false,
+          "muted": true,
+          "loop": true,
+          "controls": false,
+          "poster": false
+        }
+      ],
+      "read": {
+        "words": 320,
+        "sentences": 30,
+        "avgSentence": 10.7,
+        "fkGrade": 9,
+        "flesch": 50,
+        "pctLong": 0,
+        "longest": "Platforms we work in: Salesforce · Adobe · Microsoft · Infobip · Cvent · Zoom · Microsoft Teams · ON24 · SpotMe"
+      },
+      "jargon": {
+        "omnichannel": 3,
+        "activation": 1,
+        "HCP": 2,
+        "Cortex": 2
+      }
+    },
+    "/what-we-do/": {
+      "status": 200,
+      "title": "What we do: campaign, event and media operations | Indegene",
+      "h1": "What we do",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 What we do",
+        "H2 What we offer",
+        "H3 01Campaign & Event Operations",
+        "H3 02Omnichannel Strategy & Activation",
+        "H3 03Marketing & Media Operations",
+        "H3 04Growth & Visibility",
+        "H2 Every service in one line",
+        "H2 One way of working under every service",
+        "H3 AI & Indegene Cortex",
+        "H3 Nine stages, one accountable team",
+        "H2 Results from client programs",
+        "H3 Urology brand expands into primary care",
+        "H3 EU channel-mix optimization across three brands",
+        "H3 Mature neurology brand reverses Rx decline",
+        "H2 Not sure where to start? Talk to our team."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 436,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 7964,
+      "breadcrumbs": true,
+      "sections": 6,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 417,
+        "sentences": 37,
+        "avgSentence": 11.3,
+        "fkGrade": 9.6,
+        "flesch": 46,
+        "pctLong": 14,
+        "longest": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built."
+      },
+      "jargon": {
+        "omnichannel": 6,
+        "activation": 3,
+        "HCP": 3,
+        "Cortex": 2
+      }
+    },
+    "/what-we-do/campaign-operations/": {
+      "status": 200,
+      "title": "HCP campaign build, QA and release operations | Indegene",
+      "h1": "Campaign Operations",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Campaign Operations",
+        "H2 Why teams bring us in",
+        "H2 Each release passes the same gates",
+        "H2 Content adaptation and review",
+        "H2 What this service delivers.",
+        "H2 A program that shows it",
+        "H3 Mid-year switch from the prior vendor",
+        "H3 Segment-led HCP journeys in four waves",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Questions buyers ask",
+        "H2 Tell us what you need to release."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 439,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 6015,
+      "breadcrumbs": true,
+      "sections": 8,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 800,
+        "sentences": 75,
+        "avgSentence": 10.7,
+        "fkGrade": 8.8,
+        "flesch": 51,
+        "pctLong": 3,
+        "longest": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "whitespace": 1,
+        "MLR": 1,
+        "agentic": 1,
+        "activation": 1,
+        "HCP": 6
+      }
+    },
+    "/what-we-do/omnichannel-strategy-orchestration/": {
+      "status": 200,
+      "title": "Pharma omnichannel strategy and orchestration | Indegene",
+      "h1": "Omnichannel Strategy & Orchestration",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Omnichannel Strategy & Orchestration",
+        "H2 Why teams bring us in",
+        "H2 Plan first, then measure against it",
+        "H2 How we measure",
+        "H2 What this service delivers.",
+        "H2 A program that shows it",
+        "H3 EU channel-mix optimization across three brands",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Co-commercialized oncology launch unifies data",
+        "H2 Questions buyers ask",
+        "H2 Bring us your brief."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 465,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 6310,
+      "breadcrumbs": true,
+      "sections": 8,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 709,
+        "sentences": 65,
+        "avgSentence": 10.9,
+        "fkGrade": 9.1,
+        "flesch": 49,
+        "pctLong": 5,
+        "longest": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built."
+      },
+      "jargon": {
+        "omnichannel": 8,
+        "orchestration": 2,
+        "whitespace": 3,
+        "NBRx": 1,
+        "activation": 4,
+        "HCP": 10
+      }
+    },
+    "/what-we-do/omnichannel-activation/": {
+      "status": 200,
+      "title": "Omnichannel activation for HCP campaigns | Indegene",
+      "h1": "Omnichannel Activation",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Omnichannel Activation",
+        "H2 Why teams bring us in",
+        "H2 Each response decides the next touch",
+        "H2 Coordinated with your field team",
+        "H2 What this service delivers.",
+        "H2 A program that shows it",
+        "H3 Urology brand expands into primary care",
+        "H3 Pediatric rare-disease therapy builds awareness",
+        "H3 Segment-led HCP journeys in four waves",
+        "H2 Questions buyers ask",
+        "H2 Tell us what needs to go live."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 439,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 6041,
+      "breadcrumbs": true,
+      "sections": 8,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 699,
+        "sentences": 65,
+        "avgSentence": 10.8,
+        "fkGrade": 8.3,
+        "flesch": 55,
+        "pctLong": 2,
+        "longest": "Email · Rep-triggered email · Web and microsites · HCP portals such as Doximity · Social · Mobile, SMS and WhatsApp, subject to your consent records · Webinars, virtual and hybrid events through EventOps · Paid media through Media Planning & Operations"
+      },
+      "jargon": {
+        "omnichannel": 6,
+        "orchestration": 1,
+        "activation": 8,
+        "HCP": 5
+      }
+    },
+    "/what-we-do/media-planning-operations/": {
+      "status": 200,
+      "title": "Pharma media planning, buying and operations | Indegene",
+      "h1": "Media Planning & Operations",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Media Planning & Operations",
+        "H2 Why teams bring us in",
+        "H2 Four steps, one team",
+        "H2 What this service delivers.",
+        "H2 A program that shows it",
+        "H3 NPI-level media for an eye care launch",
+        "H3 HCP consents from a paid social program",
+        "H2 Questions buyers ask",
+        "H2 Bring us your media plan."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 439,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 5477,
+      "breadcrumbs": true,
+      "sections": 7,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 643,
+        "sentences": 54,
+        "avgSentence": 11.9,
+        "fkGrade": 8.7,
+        "flesch": 54,
+        "pctLong": 2,
+        "longest": "We plan, buy, traffic and optimize HCP media for pharma and biotech brands, and patient media where the brand runs it, in full or alongside your media agency.VerifyConfirm that patient media is in scope before publishing \"patient media where the brand runs it\" (style sheet rule 5)."
+      },
+      "jargon": {
+        "omnichannel": 5,
+        "orchestration": 1,
+        "NPI": 2,
+        "activation": 1,
+        "HCP": 6
+      }
+    },
+    "/what-we-do/marketing-operations/": {
+      "status": 200,
+      "title": "Pharma marketing operations and CRM integration | Indegene",
+      "h1": "Marketing Operations",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Marketing Operations",
+        "H2 Why teams bring us in",
+        "H2 We work in your systems",
+        "H2 What this service delivers.",
+        "H2 A program that shows it",
+        "H3 Campaign operations hub across European markets",
+        "H3 Launch-ready marketing operations",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H2 Questions buyers ask",
+        "H2 Show us your stack."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 439,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 5838,
+      "breadcrumbs": true,
+      "sections": 7,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 838,
+        "sentences": 74,
+        "avgSentence": 11.3,
+        "fkGrade": 9.9,
+        "flesch": 44,
+        "pctLong": 7,
+        "longest": "Connected HCP viewHCP data from CRM, automation and partner sources connected into the view your campaigns run on.VerifyConfirm NEXT Commercial Data Warehouse is practice-delivered, not Indegene Data & Analytics."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "whitespace": 1,
+        "agentic": 3,
+        "activation": 1,
+        "HCP": 8
+      }
+    },
+    "/what-we-do/lifecycle-optimization/": {
+      "status": 200,
+      "title": "Mature and pre-LOE brand growth for pharma | Indegene",
+      "h1": "Lifecycle Optimization",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Lifecycle Optimization",
+        "H2 Why teams bring us in",
+        "H2 Target, run, measure, repeat",
+        "H2 What this service delivers.",
+        "H2 A program that shows it",
+        "H3 Mature neurology brand reverses Rx decline",
+        "H3 Respiratory brand defends share before LOE",
+        "H3 Mature PPI brand in a declining market",
+        "H2 Questions buyers ask",
+        "H2 Tell us about your mature brands."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 453,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 5512,
+      "breadcrumbs": true,
+      "sections": 7,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 586,
+        "sentences": 57,
+        "avgSentence": 10.3,
+        "fkGrade": 9,
+        "flesch": 49,
+        "pctLong": 4,
+        "longest": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control."
+      },
+      "jargon": {
+        "omnichannel": 4,
+        "orchestration": 1,
+        "whitespace": 4,
+        "activation": 2,
+        "HCP": 4
+      }
+    },
+    "/what-we-do/ai-search-optimization/": {
+      "status": 200,
+      "title": "Pharma AI search visibility and monitoring | Indegene",
+      "h1": "AI Search Optimization",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 AI Search Optimization",
+        "H2 Why teams bring us in",
+        "H2 Baseline, improve, monitor",
+        "H2 What this service delivers.",
+        "H2 Proof in preparation",
+        "H2 Questions buyers ask",
+        "H2 Start with a baseline."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team"
+      ],
+      "firstCtaTop": 439,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 4646,
+      "breadcrumbs": true,
+      "sections": 7,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 419,
+        "sentences": 41,
+        "avgSentence": 10.2,
+        "fkGrade": 8.1,
+        "flesch": 55,
+        "pctLong": 2,
+        "longest": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on."
+      },
+      "jargon": {
+        "omnichannel": 5,
+        "orchestration": 1,
+        "MLR": 1,
+        "HCP": 3
+      }
+    },
+    "/eventops/": {
+      "status": 200,
+      "title": "EventOps: event operations for life sciences | Indegene",
+      "h1": "HCP event operations, from registration to follow-up",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 HCP event operations, from registration to follow-up",
+        "H2 Why teams bring us in",
+        "H2 Four event formats, one operations team",
+        "H3 Webinars, virtual & hybrid events",
+        "H3 Congress & conference support",
+        "H3 Speaker programs",
+        "H3 Registration, event apps & follow-up",
+        "H2 Every event runs as one connected workflow",
+        "H2 A program that shows it",
+        "H3 Integrated omnichannel event framework",
+        "H2 Questions buyers ask",
+        "H2 Tell us about your next event."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team",
+        "See formats"
+      ],
+      "firstCtaTop": 465,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 5949,
+      "breadcrumbs": true,
+      "sections": 7,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 653,
+        "sentences": 66,
+        "avgSentence": 9.9,
+        "fkGrade": 8.8,
+        "flesch": 50,
+        "pctLong": 3,
+        "longest": "A global pharma company moved hybrid HCP events from vendor handoffs and paper forms to one framework: 2-click registration, consent capture, digital event passports and automated follow-up."
+      },
+      "jargon": {
+        "omnichannel": 4,
+        "orchestration": 1,
+        "activation": 1,
+        "HCP": 6
+      }
+    },
+    "/ai/": {
+      "status": 200,
+      "title": "AI in pharma campaign operations | Indegene",
+      "h1": "AI inside campaign operations, powered by Indegene Cortex",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 AI inside campaign operations, powered by Indegene Cortex",
+        "H2 One context layer, three jobs in the workflow",
+        "H2 What each layer uses",
+        "H3 Decide: AI/ML targeting and measurement",
+        "H3 Create: GenAI for content adaptation and operations",
+        "H3 Orchestrate: agentic workflows on Salesforce Agentforce",
+        "H2 How the tools fit together, step by step",
+        "H3 Create 12 audience variants of an approved email",
+        "H3 Find whitespace HCPs for a mature brand",
+        "H3 Report incremental impact to finance",
+        "H2 Three rules for every AI workflow",
+        "H2 See how AI would work in your operation"
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team",
+        "Read our AI governance"
+      ],
+      "firstCtaTop": 493,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 5410,
+      "breadcrumbs": true,
+      "sections": 6,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 582,
+        "sentences": 65,
+        "avgSentence": 9,
+        "fkGrade": 11,
+        "flesch": 32,
+        "pctLong": 2,
+        "longest": "Proprietary models that find the right HCPs, suggest the next best action and value each interaction.VerifyProduct team to confirm each AI/ML capability label (NEXT, HCP Smart Profile, DRE, Customer Scoring) before publishing."
+      },
+      "jargon": {
+        "whitespace": 2,
+        "MLR": 1,
+        "agentic": 2,
+        "HCP": 8,
+        "Cortex": 8
+      }
+    },
+    "/who-we-serve/": {
+      "status": 200,
+      "title": "Who we serve: life sciences industries | Indegene",
+      "h1": "Pharma, biotech, medtech and animal health teams",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Pharma, biotech, medtech and animal health teams",
+        "H2 Choose the industry closest to yours",
+        "H3 Pharmaceuticals",
+        "H3 Emerging biotech",
+        "H3 Medical devices & diagnostics",
+        "H3 Animal health",
+        "H2 Start from the job you do",
+        "H3 Brand and commercial leaders",
+        "H3 Omnichannel leads",
+        "H3 Marketing operations leads",
+        "H3 Procurement and sourcing",
+        "H2 Tell us about your brands and teams."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Start with your role",
+        "Talk to our team",
+        "Browse case studies"
+      ],
+      "firstCtaTop": 437,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 4336,
+      "breadcrumbs": true,
+      "sections": 4,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 342,
+        "sentences": 42,
+        "avgSentence": 8.1,
+        "fkGrade": 8.2,
+        "flesch": 51,
+        "pctLong": 0,
+        "longest": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan."
+      },
+      "jargon": {
+        "omnichannel": 11,
+        "orchestration": 4,
+        "activation": 4,
+        "HCP": 2
+      }
+    },
+    "/who-we-serve/pharmaceuticals/": {
+      "status": 200,
+      "title": "Omnichannel campaign operations for pharma | Indegene",
+      "h1": "Omnichannel campaign operations for pharmaceutical brands",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Omnichannel campaign operations for pharmaceutical brands",
+        "H2 What pharma teams tell us",
+        "H3 Field reprioritization",
+        "H3 Whitespace left unreached",
+        "H3 MLR and localization drag",
+        "H3 Omnichannel spend under scrutiny",
+        "H2 Where we start with pharma teams",
+        "H3 Omnichannel Strategy & Orchestration",
+        "H3 Lifecycle Optimization",
+        "H3 Omnichannel Activation",
+        "H2 Programs relevant to this industry",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H2 Talk to a practice lead about pharma."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team",
+        "All industries"
+      ],
+      "firstCtaTop": 465,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 4066,
+      "breadcrumbs": true,
+      "sections": 5,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 240,
+        "sentences": 21,
+        "avgSentence": 11.4,
+        "fkGrade": 7.4,
+        "flesch": 63,
+        "pctLong": 0,
+        "longest": "A new relapsing MS therapy amplified its launch in three underperforming segments and cut sales and marketing cost from 28% to 10.7% of revenue."
+      },
+      "jargon": {
+        "omnichannel": 4,
+        "orchestration": 1,
+        "whitespace": 5,
+        "MLR": 1,
+        "activation": 1
+      }
+    },
+    "/who-we-serve/emerging-biotech/": {
+      "status": 200,
+      "title": "Launch campaign operations for emerging biotech | Indegene",
+      "h1": "Launch campaign operations for emerging biotech",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Launch campaign operations for emerging biotech",
+        "H2 What biotech teams tell us",
+        "H3 No full-footprint field force",
+        "H3 Commercial operations built from scratch",
+        "H3 Investor-visible launch metrics",
+        "H2 Where we start with biotech teams",
+        "H3 Omnichannel Activation",
+        "H3 Marketing Operations",
+        "H3 Omnichannel Strategy & Orchestration",
+        "H3 Campaign Operations",
+        "H2 Programs relevant to this industry",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H3 Pediatric rare-disease therapy builds awareness",
+        "H3 Co-commercialized oncology launch unifies data",
+        "H2 Talk to a practice lead about biotech."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team",
+        "All industries"
+      ],
+      "firstCtaTop": 465,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 4191,
+      "breadcrumbs": true,
+      "sections": 5,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 220,
+        "sentences": 21,
+        "avgSentence": 10.5,
+        "fkGrade": 7.3,
+        "flesch": 61,
+        "pctLong": 0,
+        "longest": "A new relapsing MS therapy amplified its launch in three underperforming segments and cut sales and marketing cost from 28% to 10.7% of revenue."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 1,
+        "activation": 1,
+        "HCP": 2
+      }
+    },
+    "/who-we-serve/medtech-diagnostics/": {
+      "status": 200,
+      "title": "Omnichannel marketing for medtech & diagnostics | Indegene",
+      "h1": "Omnichannel marketing operations for medtech and diagnostics",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Omnichannel marketing operations for medtech and diagnostics",
+        "H2 What medtech and diagnostics teams tell us",
+        "H3 Low awareness",
+        "H3 Perceived reimbursement barriers",
+        "H3 Sales teams need qualified leads",
+        "H2 Where we start with medtech and diagnostics teams",
+        "H3 Omnichannel Activation",
+        "H3 EventOps",
+        "H3 Campaign Operations",
+        "H2 No published case studies yet",
+        "H3 Case studies in development",
+        "H2 Talk to a practice lead about medtech and diagnostics."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team",
+        "All industries"
+      ],
+      "firstCtaTop": 465,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 3756,
+      "breadcrumbs": true,
+      "sections": 5,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 165,
+        "sentences": 18,
+        "avgSentence": 9.2,
+        "fkGrade": 6.9,
+        "flesch": 62,
+        "pctLong": 0,
+        "longest": "For medtech and diagnostics companies selling into longer, education-led cycles where awareness, reimbursement questions and qualified leads drive growth."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "activation": 1
+      }
+    },
+    "/who-we-serve/animal-health/": {
+      "status": 200,
+      "title": "Omnichannel marketing for animal health | Indegene",
+      "h1": "Omnichannel campaign operations for animal health",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Omnichannel campaign operations for animal health",
+        "H2 What animal health teams tell us",
+        "H3 Several audiences",
+        "H3 Territory coverage",
+        "H2 Where we start with animal health teams",
+        "H3 Campaign Operations",
+        "H3 EventOps",
+        "H2 No published case studies yet",
+        "H3 Case studies in development",
+        "H2 Talk to a practice lead about animal health."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "Talk to our team",
+        "All industries"
+      ],
+      "firstCtaTop": 437,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 3729,
+      "breadcrumbs": true,
+      "sections": 5,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 129,
+        "sentences": 15,
+        "avgSentence": 8.6,
+        "fkGrade": 7.4,
+        "flesch": 57,
+        "pctLong": 0,
+        "longest": "Reach the clinics that field teams cannot cover, with campaigns for veterinarians, clinic staff and animal owners adapted from approved content."
+      },
+      "jargon": {
+        "omnichannel": 1
+      }
+    },
+    "/how-we-work/": {
+      "status": 200,
+      "title": "How we work: campaign operating model | Indegene",
+      "h1": "One operating model, from brief to measured result",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 One operating model, from brief to measured result",
+        "H2 Nine stages. Use one, or all of them.",
+        "H3 The nine stages",
+        "H2 Who runs your program",
+        "H3 Engagement managers",
+        "H3 Omnichannel orchestrators",
+        "H3 Liaisons",
+        "H2 Five ways to work with us",
+        "H2 Governed, on your platforms.",
+        "H3 Your approvals",
+        "H3 Your platforms",
+        "H2 Show us where your operation slows down."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "See the lifecycle",
+        "Talk to our team",
+        "Planning an RFP?"
+      ],
+      "firstCtaTop": 437,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 8152,
+      "breadcrumbs": true,
+      "sections": 6,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 797,
+        "sentences": 72,
+        "avgSentence": 11.1,
+        "fkGrade": 10.2,
+        "flesch": 42,
+        "pctLong": 3,
+        "longest": "Managed brand operationsOur team plans and runs the omnichannel marketing program for selected brands, alongside the field support you keep.VerifyLegal to confirm the public description of managed brand operations (compliance P2-11)."
+      },
+      "jargon": {
+        "omnichannel": 12,
+        "orchestration": 5,
+        "whitespace": 1,
+        "activation": 3,
+        "HCP": 2,
+        "Cortex": 3,
+        "operating model": 1
+      }
+    },
+    "/about/": {
+      "status": 200,
+      "title": "About Omnichannel Campaign Operations | Indegene",
+      "h1": "A practice of Indegene",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 A practice of Indegene",
+        "H2 What the practice does",
+        "H2 Part of Indegene",
+        "H2 The team behind the practice",
+        "H3 Where Indegene works",
+        "H3 More about Indegene",
+        "H2 Work with the practice."
+      ],
+      "ctas": [
+        "Talk to our team",
+        "About Indegene",
+        "Talk to our team",
+        "Planning an RFP?"
+      ],
+      "firstCtaTop": 578,
+      "firstCtaText": "Talk to our team",
+      "docHeight": 4541,
+      "breadcrumbs": true,
+      "sections": 5,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 633,
+        "sentences": 62,
+        "avgSentence": 10.2,
+        "fkGrade": 12.4,
+        "flesch": 24,
+        "pctLong": 10,
+        "longest": "CertifiedISO/IEC 27001:2022 and ISO/IEC 27701:2019 (BSI); SOC 2 listed among security audit certificationsIndegene · source 4VerifyStated only in Indegene's Technical and Organizational Measures document (listed on indegene.com/policies; the PDF returns 403 when linked directly), not on the Recognition page."
+      },
+      "jargon": {
+        "omnichannel": 5,
+        "HCP": 2,
+        "operating model": 1
+      }
+    },
+    "/case-studies/": {
+      "status": 200,
+      "title": "Omnichannel pharma marketing case studies | Indegene",
+      "h1": "19 programs, each with a reported result",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 19 programs, each with a reported result",
+        "H2 Case-study library",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H3 Pain-relief portfolio on a gain-share model",
+        "H3 Pediatric rare-disease therapy builds awareness",
+        "H3 Acquired oncology brand grows prescribers",
+        "H3 Mature neurology brand reverses Rx decline",
+        "H3 Mature PPI brand in a declining market",
+        "H3 EU channel-mix optimization across three brands",
+        "H3 Co-commercialized oncology launch unifies data",
+        "H3 Campaign operations hub across European markets",
+        "H3 Mid-year switch from the prior vendor",
+        "H3 Launch-ready marketing operations",
+        "H3 Segment-led HCP journeys in four waves",
+        "H3 NPI-level media for an eye care launch",
+        "H3 HCP consents from a paid social program",
+        "H3 Integrated omnichannel event framework",
+        "H3 Respiratory brand defends share before LOE",
+        "H3 No case study matches all of those filters",
+        "H2 What the published programs report",
+        "H3 How we report outcomes",
+        "H2 Want every case study in one document?"
+      ],
+      "ctas": [
+        "Clear filters",
+        "Get the compendium",
+        "Discuss a similar challenge"
+      ],
+      "firstCtaTop": 685,
+      "firstCtaText": "Clear filters",
+      "docHeight": 6011,
+      "breadcrumbs": true,
+      "sections": 4,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 638,
+        "sentences": 45,
+        "avgSentence": 14.2,
+        "fkGrade": 10.3,
+        "flesch": 47,
+        "pctLong": 2,
+        "longest": "As a mature respiratory brand approached loss of exclusivity and field coverage fell away, a white space non-personal promotion program kept HCPs engaged between rep calls."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "whitespace": 6,
+        "white space": 1,
+        "NPI": 2,
+        "HCP": 6
+      }
+    },
+    "/case-studies/cardiovascular-digital-first-transition/": {
+      "status": 200,
+      "title": "Cardiovascular brand moves to digital-first | Indegene",
+      "h1": "Cardiovascular brand moves to digital-first and grows TRx 9%",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Cardiovascular brand moves to digital-first and grows TRx 9%",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1630,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4266,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 519,
+        "sentences": 42,
+        "avgSentence": 12.4,
+        "fkGrade": 11.2,
+        "flesch": 37,
+        "pctLong": 7,
+        "longest": "The transition saved more than $100 million while the brand kept growing.VerifyThe same $100M saving appears in the retired Digital Rep Equivalence case, which is still live on indegene.com with the same 800-to-300 field-force numbers: the parent evidence points to one engagement."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 3,
+        "NPI": 2,
+        "activation": 1,
+        "HCP": 6
+      }
+    },
+    "/case-studies/urology-whitespace-primary-care/": {
+      "status": 200,
+      "title": "Urology brand expands into primary care | Indegene",
+      "h1": "1.9x incremental ROI and 3,767 new writers for a urology brand moving into primary care",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 1.9x incremental ROI and 3,767 new writers for a urology brand moving into primary care",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1631,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4070,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 398,
+        "sentences": 41,
+        "avgSentence": 9.7,
+        "fkGrade": 10.3,
+        "flesch": 39,
+        "pctLong": 0,
+        "longest": "A major urology brand wanted more awareness and share of voice beyond a limited target universe, which it reached mostly through its sales force."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 2,
+        "whitespace": 4,
+        "activation": 1,
+        "HCP": 2
+      }
+    },
+    "/case-studies/type-2-diabetes-nbrx-whitespace/": {
+      "status": 200,
+      "title": "Type 2 diabetes brand activates whitespace | Indegene",
+      "h1": "$23M incremental revenue in 10 months for a type 2 diabetes brand",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 $23M incremental revenue in 10 months for a type 2 diabetes brand",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1735,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 3971,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 371,
+        "sentences": 34,
+        "avgSentence": 10.9,
+        "fkGrade": 10.6,
+        "flesch": 38,
+        "pctLong": 3,
+        "longest": "Required before this case is published on the new site.Verifyindegene.com lists \"VSR\" and \"RTF\" in the channel mix; they are omitted here after the 8 Oct 2026 scope decision."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 5,
+        "activation": 1,
+        "HCP": 5
+      }
+    },
+    "/case-studies/multiple-sclerosis-launch-whitespace/": {
+      "status": 200,
+      "title": "Multiple sclerosis launch in whitespace segments | Indegene",
+      "h1": "12% Rx lift against control for a multiple sclerosis launch",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 12% Rx lift against control for a multiple sclerosis launch",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1653,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4042,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 540,
+        "sentences": 45,
+        "avgSentence": 12,
+        "fkGrade": 10.3,
+        "flesch": 43,
+        "pctLong": 9,
+        "longest": "Sales and marketing cost reduced to 10.7% of revenue, delivering 9.5x ROI.Verifyindegene.com states $87M incremental revenue \"in 24 months\" and ties the 9.5x ROI to sales and marketing cost falling to 10.7% of revenue."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 4,
+        "NPI": 2,
+        "activation": 1,
+        "HCP": 1
+      }
+    },
+    "/case-studies/pain-relief-portfolio-market-share/": {
+      "status": 200,
+      "title": "Pain-relief portfolio on a gain-share model | Indegene",
+      "h1": "$45M incremental sales over 2 years for a mature pain-relief portfolio",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 $45M incremental sales over 2 years for a mature pain-relief portfolio",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1820,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4055,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 406,
+        "sentences": 38,
+        "avgSentence": 10.7,
+        "fkGrade": 9.7,
+        "flesch": 45,
+        "pctLong": 5,
+        "longest": "Trained Indegene virtual engagement and medical teams (VSLs and MLSs, as named on indegene.com) proactively engaged and trained HCPs.VerifyConfirm the live meeting environments were virtual: EventOps does not run field events."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "whitespace": 2,
+        "activation": 1,
+        "HCP": 5
+      }
+    },
+    "/case-studies/pediatric-rare-disease-awareness/": {
+      "status": 200,
+      "title": "Pediatric rare-disease therapy builds awareness | Indegene",
+      "h1": "$7M incremental revenue in 12 months for a pediatric rare-disease therapy",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 $7M incremental revenue in 12 months for a pediatric rare-disease therapy",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1627,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 3926,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 335,
+        "sentences": 36,
+        "avgSentence": 9.3,
+        "fkGrade": 10.7,
+        "flesch": 35,
+        "pctLong": 0,
+        "longest": "A post-launch cardiovascular brand facing two new competitors replaced most of its full-footprint field promotion with data-driven digital engagement, and kept growing."
+      },
+      "jargon": {
+        "omnichannel": 4,
+        "orchestration": 1,
+        "whitespace": 3,
+        "activation": 1,
+        "HCP": 5
+      }
+    },
+    "/case-studies/metastatic-breast-cancer-reactivation/": {
+      "status": 200,
+      "title": "Acquired oncology brand grows prescribers | Indegene",
+      "h1": "$14.2M incremental sales and 936 new prescribers for an acquired oncology brand",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 $14.2M incremental sales and 936 new prescribers for an acquired oncology brand",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1819,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4072,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 486,
+        "sentences": 43,
+        "avgSentence": 11.3,
+        "fkGrade": 11.1,
+        "flesch": 36,
+        "pctLong": 9,
+        "longest": "The client had acquired an oncology brand for metastatic breast cancer and wanted a partner to grow its revenue.VerifyAn acquired brand plus its indication can point to a public transaction; indegene.com also mentions \"NET indications\", which narrows it further (not repeated here)."
+      },
+      "jargon": {
+        "omnichannel": 3,
+        "orchestration": 1,
+        "whitespace": 3,
+        "activation": 1,
+        "HCP": 6
+      }
+    },
+    "/case-studies/restless-legs-syndrome-mature-brand/": {
+      "status": 200,
+      "title": "Mature neurology brand reverses Rx decline | Indegene",
+      "h1": "32% Rx growth for a mature neurology brand",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 32% Rx growth for a mature neurology brand",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1568,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 3848,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 359,
+        "sentences": 34,
+        "avgSentence": 10.6,
+        "fkGrade": 11.2,
+        "flesch": 34,
+        "pctLong": 3,
+        "longest": "Ran a Rep Equivalence Model across an integrated set of digital and virtual channels.VerifyWording as on indegene.com (\"Rep Equivalence Model across an integrated set of digital and virtual channels\")."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 5,
+        "activation": 1,
+        "HCP": 5
+      }
+    },
+    "/case-studies/ppi-mature-brand-revitalization/": {
+      "status": 200,
+      "title": "Mature PPI brand in a declining market | Indegene",
+      "h1": "1,715 new prescribers for a mature brand in a declining PPI market",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 1,715 new prescribers for a mature brand in a declining PPI market",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1601,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 3934,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 298,
+        "sentences": 33,
+        "avgSentence": 9,
+        "fkGrade": 11,
+        "flesch": 32,
+        "pctLong": 3,
+        "longest": "A mature brand in a highly competitive proton pump inhibitor market was losing share because field efforts left high-value prescribers unengaged and campaigns were not personalized."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "orchestration": 1,
+        "whitespace": 4,
+        "HCP": 4
+      }
+    },
+    "/case-studies/eu-channel-mix-optimization/": {
+      "status": 200,
+      "title": "EU channel-mix optimization across three brands | Indegene",
+      "h1": "About 20% lower marketing spend and 10% higher brand sales from channel-mix optimization",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 About 20% lower marketing spend and 10% higher brand sales from channel-mix optimization",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1633,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 3899,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 299,
+        "sentences": 32,
+        "avgSentence": 9.3,
+        "fkGrade": 12,
+        "flesch": 25,
+        "pctLong": 3,
+        "longest": "Marketing spend about 20% lower and brand sales about 10% higher across three brands.Verifyindegene.com shows both figures as approximate (\"~20%\", \"~10%\"); the case PDF labels the 10% as brand revenue and adds \"across the 10 EU markets\"."
+      },
+      "jargon": {
+        "omnichannel": 4,
+        "orchestration": 1,
+        "whitespace": 2,
+        "HCP": 5
+      }
+    },
+    "/case-studies/oncology-co-commercialized-launch/": {
+      "status": 200,
+      "title": "Co-commercialized oncology launch unifies data | Indegene",
+      "h1": "75,000 customer profiles unified for a co-commercialized oncology launch",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 75,000 customer profiles unified for a co-commercialized oncology launch",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1680,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4087,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 337,
+        "sentences": 35,
+        "avgSentence": 9.6,
+        "fkGrade": 11.9,
+        "flesch": 27,
+        "pctLong": 3,
+        "longest": "Unified data from siloed systems in the NEXT Commercial Data Warehouse for a complete view of each HCP.VerifyConfirm NEXT Commercial Data Warehouse is practice-delivered, not Indegene Data & Analytics."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "orchestration": 1,
+        "whitespace": 2,
+        "HCP": 9
+      }
+    },
+    "/case-studies/campaign-operations-hub-european-markets/": {
+      "status": 200,
+      "title": "Campaign operations hub across European markets | Indegene",
+      "h1": "One campaign operations hub for 25+ markets",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 One campaign operations hub for 25+ markets",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 What we delivered",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1615,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4414,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 624,
+        "sentences": 52,
+        "avgSentence": 12,
+        "fkGrade": 9.7,
+        "flesch": 47,
+        "pctLong": 4,
+        "longest": "A public indegene.com case (\"Indegene boosts HCP engagement by 27% for a global Japanese drugmaker\") describes similar European campaign operations; the audit could not confirm it is the same engagement and the descriptors differ."
+      },
+      "jargon": {
+        "omnichannel": 4,
+        "orchestration": 1,
+        "whitespace": 2,
+        "HCP": 2
+      }
+    },
+    "/case-studies/mid-year-vendor-transition/": {
+      "status": 200,
+      "title": "Mid-year switch from the prior vendor | Indegene",
+      "h1": "Mid-year vendor switch, 65% better lead intake quality",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Mid-year vendor switch, 65% better lead intake quality",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 What we delivered",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1584,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4498,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 498,
+        "sentences": 43,
+        "avgSentence": 11.6,
+        "fkGrade": 11.8,
+        "flesch": 31,
+        "pctLong": 2,
+        "longest": "Internal-deck figures not on the parent were removed: 0 post-deployment issues, 100% post-go-live quality, 200+ emails, 20+ non-BAU requests, 10+ improvements, 8 journeys, the three named phases, \"within 3 months of onboarding\", and the platform and suggestion-engine names."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "whitespace": 2,
+        "activation": 1,
+        "HCP": 2
+      }
+    },
+    "/case-studies/launch-ready-marketing-operations/": {
+      "status": 200,
+      "title": "Launch-ready marketing operations | Indegene",
+      "h1": "Launch-ready marketing operations for a mid-size biopharma",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Launch-ready marketing operations for a mid-size biopharma",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 What we delivered",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1647,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4549,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 570,
+        "sentences": 51,
+        "avgSentence": 11.2,
+        "fkGrade": 11.3,
+        "flesch": 34,
+        "pctLong": 2,
+        "longest": "We ran 25 multi-touch journey campaigns for 3 brands, from asset build and journey setup to deployment, monitoring, reporting and optimization.VerifyBrand counts conflict between tellings (3 brands on slide 2; \"6+ Brands*\" later)."
+      },
+      "jargon": {
+        "omnichannel": 1,
+        "whitespace": 2,
+        "activation": 1
+      }
+    },
+    "/case-studies/segment-led-hcp-journeys/": {
+      "status": 200,
+      "title": "Segment-led HCP journeys in four waves | Indegene",
+      "h1": "Segment-led HCP journeys, four waves in 12 months",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Segment-led HCP journeys, four waves in 12 months",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 What we delivered",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1641,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4505,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 555,
+        "sentences": 45,
+        "avgSentence": 12.3,
+        "fkGrade": 8.8,
+        "flesch": 54,
+        "pctLong": 4,
+        "longest": "In an earlier engagement, a global biotech company's cardiovascular brand wanted to raise awareness among HCPs in a major European market, with messages matched to each segment.VerifySource deck dated 2021–2022 (deck © 2023)."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 2,
+        "activation": 1,
+        "HCP": 5
+      }
+    },
+    "/case-studies/npi-level-media-eye-care-launch/": {
+      "status": 200,
+      "title": "NPI-level media for an eye care launch | Indegene",
+      "h1": "NPI-level media for a multi-brand eye care launch",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 NPI-level media for a multi-brand eye care launch",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 What we delivered",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H3 Acquired oncology brand grows prescribers",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1443,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4238,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 512,
+        "sentences": 43,
+        "avgSentence": 11.9,
+        "fkGrade": 8.3,
+        "flesch": 57,
+        "pctLong": 5,
+        "longest": "We negotiated data CPMs with 8 data management platforms and chose the one with the best match to the HCP list at a lower CPM.VerifyConfirm that Indegene bought the media as well as the data before any copy says \"bought\"."
+      },
+      "jargon": {
+        "whitespace": 2,
+        "NPI": 6,
+        "HCP": 5
+      }
+    },
+    "/case-studies/hcp-consents-paid-social/": {
+      "status": 200,
+      "title": "HCP consents from a paid social program | Indegene",
+      "h1": "Paid social brings 2.1K HCP consents in 2 months",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Paid social brings 2.1K HCP consents in 2 months",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 What we delivered",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1616,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4241,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 436,
+        "sentences": 38,
+        "avgSentence": 11.5,
+        "fkGrade": 9.3,
+        "flesch": 48,
+        "pctLong": 3,
+        "longest": "Engagement rate of 7.8% and average cost per click of $3.15.VerifyConfirm whether the consents flowed into the client's CRM or email program; that would complete the media-to-operations story."
+      },
+      "jargon": {
+        "whitespace": 2,
+        "HCP": 7
+      }
+    },
+    "/case-studies/integrated-hcp-event-framework/": {
+      "status": 200,
+      "title": "Integrated omnichannel event framework | Indegene",
+      "h1": "44% HCP email engagement from an integrated omnichannel event framework",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 44% HCP email engagement from an integrated omnichannel event framework",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H3 Multiple sclerosis launch in whitespace segments",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1530,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4536,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 578,
+        "sentences": 47,
+        "avgSentence": 12.3,
+        "fkGrade": 11.1,
+        "flesch": 38,
+        "pctLong": 2,
+        "longest": "33% email open rate, 7.5% click rate, 21% registration rate and 15% attendance rate.Verifyindegene.com says these rates \"significantly outperformed\" industry benchmarks but names no benchmark, so no comparison is made here."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "whitespace": 3,
+        "HCP": 6
+      }
+    },
+    "/case-studies/white-space-npp-mature-respiratory/": {
+      "status": 200,
+      "title": "Respiratory brand defends share before LOE | Indegene",
+      "h1": "Up to 7:1 ROI against a holdout control for a respiratory brand approaching LOE",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Up to 7:1 ROI against a holdout control for a respiratory brand approaching LOE",
+        "H2 Context",
+        "H2 The challenge",
+        "H2 Our approach",
+        "H2 Impact",
+        "H2 Programs that used the same services",
+        "H3 Cardiovascular brand moves to digital-first",
+        "H3 Urology brand expands into primary care",
+        "H3 Type 2 diabetes brand activates whitespace",
+        "H2 Have a brand in a similar position?"
+      ],
+      "ctas": [
+        "Discuss a similar challenge",
+        "Talk to our team",
+        "Get the compendium"
+      ],
+      "firstCtaTop": 1733,
+      "firstCtaText": "Discuss a similar challenge",
+      "docHeight": 4247,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 491,
+        "sentences": 44,
+        "avgSentence": 11.2,
+        "fkGrade": 10.6,
+        "flesch": 39,
+        "pctLong": 9,
+        "longest": "BioPharm Communications, an Indegene company, designed and ran a white space non-personal promotion (NPP) program.Verifyindegene.com credits BioPharm Communications, an Indegene company, and its own operating model (name withheld per owner decision 6)."
+      },
+      "jargon": {
+        "omnichannel": 2,
+        "orchestration": 1,
+        "whitespace": 2,
+        "white space": 2,
+        "NBRx": 2,
+        "activation": 1,
+        "HCP": 2,
+        "operating model": 1
+      }
+    },
+    "/rfp/": {
+      "status": 200,
+      "title": "RFP guide for omnichannel campaign operations | Indegene",
+      "h1": "What evaluators need, in one place",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 What evaluators need, in one place",
+        "H2 What evaluators ask for, and where to find it",
+        "H2 Scope you can evaluate us for",
+        "H3 01 Campaign & Event Operations",
+        "H3 Campaign Operations",
+        "H3 EventOps",
+        "H3 02 Omnichannel Strategy & Activation",
+        "H3 Omnichannel Strategy & Orchestration",
+        "H3 Omnichannel Activation",
+        "H3 03 Marketing & Media Operations",
+        "H3 Media Planning & Operations",
+        "H3 Marketing Operations",
+        "H3 04 Growth & Visibility",
+        "H3 Lifecycle Optimization",
+        "H3 AI Search Optimization",
+        "H3 Built into every offering",
+        "H3 AI & Indegene Cortex",
+        "H2 How we can be contracted",
+        "H3 Pilot with control group",
+        "H3 Program delivery",
+        "H3 Managed brand operations",
+        "H3 Embedded specialists",
+        "H3 Gain-share",
+        "H3 Who runs your program",
+        "H2 Documents for your evaluation file",
+        "H3 Company profile",
+        "H3 Capability overview",
+        "H3 Case-study compendium",
+        "H3 Security and compliance summary",
+        "H2 Security, privacy, regulatory and AI governance",
+        "H3 Delivery and governance",
+        "H2 Discuss an RFP or RFI",
+        "H3 Thank you. We have your request."
+      ],
+      "ctas": [
+        "Discuss an RFP",
+        "Vendor pack",
+        "Get the PDF",
+        "Visit the Trust Center",
+        "Send to the RFP desk"
+      ],
+      "firstCtaTop": 571,
+      "firstCtaText": "Discuss an RFP",
+      "docHeight": 9264,
+      "breadcrumbs": true,
+      "sections": 7,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 1014,
+        "sentences": 82,
+        "avgSentence": 12.4,
+        "fkGrade": 10,
+        "flesch": 46,
+        "pctLong": 9,
+        "longest": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built."
+      },
+      "jargon": {
+        "omnichannel": 9,
+        "orchestration": 1,
+        "whitespace": 1,
+        "MLR": 1,
+        "agentic": 1,
+        "activation": 2,
+        "HCP": 5,
+        "Cortex": 3,
+        "operating model": 1
+      }
+    },
+    "/trust/": {
+      "status": 200,
+      "title": "Trust Center: security, privacy and AI | Indegene",
+      "h1": "Security, privacy, compliance and responsible AI",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Security, privacy, compliance and responsible AI",
+        "H2 Information security",
+        "H2 Privacy, HCP and patient data",
+        "H2 Regulatory review and pharmacovigilance",
+        "H2 Responsible AI",
+        "H2 Accessibility",
+        "H2 Request security documentation",
+        "H3 Thank you. We have your request."
+      ],
+      "ctas": [
+        "Request documentation"
+      ],
+      "firstCtaTop": 4641,
+      "firstCtaText": "Request documentation",
+      "docHeight": 5826,
+      "breadcrumbs": true,
+      "sections": 8,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 416,
+        "sentences": 31,
+        "avgSentence": 13.4,
+        "fkGrade": 12.3,
+        "flesch": 31,
+        "pctLong": 6,
+        "longest": "CertifiedISO/IEC 27001:2022 and ISO/IEC 27701:2019 (BSI); SOC 2 listed among security audit certificationsIndegene · Source: Indegene policies (Technical and Organizational Measures)VerifyStated only in Indegene's Technical and Organizational Measures document (listed on indegene.com/policies; the PDF returns 403 when linked directly), not on the Recognition page."
+      },
+      "jargon": {
+        "MLR": 1,
+        "HCP": 3
+      }
+    },
+    "/contact/": {
+      "status": 200,
+      "title": "Contact our campaign operations team | Indegene",
+      "h1": "Talk to our team",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgb(255, 255, 255)",
+      "heroImg": "none",
+      "headings": [
+        "H1 Talk to our team",
+        "H2 Other enquiries",
+        "H3 Thank you. We have your request."
+      ],
+      "ctas": [
+        "Request a conversation"
+      ],
+      "firstCtaTop": 1265,
+      "firstCtaText": "Request a conversation",
+      "docHeight": 2460,
+      "breadcrumbs": true,
+      "sections": 1,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 130,
+        "sentences": 13,
+        "avgSentence": 10,
+        "fkGrade": 7.4,
+        "flesch": 60,
+        "pctLong": 0,
+        "longest": "To report a side effect or product complaint, contact the product’s manufacturer or your local regulator."
+      },
+      "jargon": {}
+    },
+    "/insights/": {
+      "status": 200,
+      "title": "Omnichannel pharma marketing insights | Indegene",
+      "h1": "Insights",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "13px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Insights",
+        "H2 All insights",
+        "H3 Putting field and digital engagement in the same unit",
+        "H3 Whitespace is where growth hides",
+        "H3 Governed GenAI in campaign operations"
+      ],
+      "ctas": [],
+      "firstCtaTop": null,
+      "firstCtaText": null,
+      "docHeight": 1894,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 82,
+        "sentences": 12,
+        "avgSentence": 6.8,
+        "fkGrade": 7.5,
+        "flesch": 53,
+        "pctLong": 0,
+        "longest": "Four programs where engaging HCPs outside the original target list produced measurable growth, and what they have in common."
+      },
+      "jargon": {
+        "whitespace": 1
+      }
+    },
+    "/partner-access/": {
+      "status": 200,
+      "title": "Partner portal | Indegene",
+      "h1": "Partner portal",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "18px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Partner portal",
+        "H2 Sign in"
+      ],
+      "ctas": [
+        "Sign in",
+        "Request access"
+      ],
+      "firstCtaTop": 824,
+      "firstCtaText": "Sign in",
+      "docHeight": 2099,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 48,
+        "sentences": 6,
+        "avgSentence": 8,
+        "fkGrade": 5.2,
+        "flesch": 72,
+        "pctLong": 0,
+        "longest": "You will see the decks, demos and documents shared with your account."
+      },
+      "jargon": {}
+    },
+    "/thanks/": {
+      "status": 200,
+      "title": "Thank you | Indegene",
+      "h1": "Thank you",
+      "h1Count": 1,
+      "h1Font": "Outfit",
+      "h1Size": "36px",
+      "bodyFont": "Outfit",
+      "bodySize": "16px",
+      "heroBg": "rgba(0, 0, 0, 0)",
+      "heroImg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46",
+      "headings": [
+        "H1 Thank you"
+      ],
+      "ctas": [
+        "Browse case studies",
+        "Back to home"
+      ],
+      "firstCtaTop": 563,
+      "firstCtaText": "Browse case studies",
+      "docHeight": 1701,
+      "breadcrumbs": true,
+      "sections": 2,
+      "images": 0,
+      "video": [],
+      "read": {
+        "words": 15,
+        "sentences": 2,
+        "avgSentence": 7.5,
+        "fkGrade": 1.5,
+        "flesch": 98,
+        "pctLong": 0,
+        "longest": "The right team will contact you to arrange the next step."
+      },
+      "jargon": {}
+    }
+  },
+  "viewports": {
+    "d1440": {
+      "/": {
+        "hScroll": false,
+        "overflow": [
+          "DIV.offer__item",
+          "H3.offer__h",
+          "BUTTON.offer__trigger",
+          "SPAN.offer__label",
+          "DIV.offer__pill"
+        ],
+        "h1Bottom": 455,
+        "h1Size": "64.96px",
+        "ctaTop": 596,
+        "ctaInFold": true,
+        "smallTargets": 35,
+        "smallText": 5,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 60,
+        "docH": 8580,
+        "consent": null
+      },
+      "/what-we-do/": {
+        "hScroll": false,
+        "overflow": [
+          "DIV.offer__item",
+          "H3.offer__h",
+          "BUTTON.offer__trigger",
+          "SPAN.offer__label",
+          "DIV.offer__pill"
+        ],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 436,
+        "ctaInFold": true,
+        "smallTargets": 38,
+        "smallText": 6,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 64,
+        "docH": 7964,
+        "consent": null
+      },
+      "/what-we-do/campaign-operations/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 313,
+        "h1Size": "36px",
+        "ctaTop": 439,
+        "ctaInFold": true,
+        "smallTargets": 45,
+        "smallText": 5,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 6015,
+        "consent": null
+      },
+      "/eventops/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 465,
+        "ctaInFold": true,
+        "smallTargets": 37,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5949,
+        "consent": null
+      },
+      "/ai/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 493,
+        "ctaInFold": true,
+        "smallTargets": 36,
+        "smallText": 6,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5410,
+        "consent": null
+      },
+      "/who-we-serve/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 437,
+        "ctaInFold": true,
+        "smallTargets": 47,
+        "smallText": 14,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4336,
+        "consent": null
+      },
+      "/who-we-serve/pharmaceuticals/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 465,
+        "ctaInFold": true,
+        "smallTargets": 37,
+        "smallText": 0,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4066,
+        "consent": null
+      },
+      "/how-we-work/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 437,
+        "ctaInFold": true,
+        "smallTargets": 60,
+        "smallText": 12,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 64,
+        "docH": 8152,
+        "consent": null
+      },
+      "/about/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 452,
+        "h1Size": "36px",
+        "ctaTop": 578,
+        "ctaInFold": true,
+        "smallTargets": 52,
+        "smallText": 25,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4541,
+        "consent": null
+      },
+      "/case-studies/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 685,
+        "ctaInFold": true,
+        "smallTargets": 38,
+        "smallText": 11,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 6011,
+        "consent": null
+      },
+      "/case-studies/cardiovascular-digital-first-transition/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 341,
+        "h1Size": "36px",
+        "ctaTop": 1630,
+        "ctaInFold": false,
+        "smallTargets": 40,
+        "smallText": 8,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4266,
+        "consent": null
+      },
+      "/rfp/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 473,
+        "h1Size": "36px",
+        "ctaTop": 571,
+        "ctaInFold": true,
+        "smallTargets": 65,
+        "smallText": 22,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 26,
+        "docH": 9264,
+        "consent": null
+      },
+      "/trust/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 339,
+        "h1Size": "36px",
+        "ctaTop": 4641,
+        "ctaInFold": false,
+        "smallTargets": 40,
+        "smallText": 16,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5826,
+        "consent": null
+      },
+      "/contact/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 243,
+        "h1Size": "36px",
+        "ctaTop": 1265,
+        "ctaInFold": false,
+        "smallTargets": 39,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 80,
+        "docH": 2460,
+        "consent": null
+      },
+      "/insights/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 299,
+        "h1Size": "36px",
+        "ctaTop": null,
+        "ctaInFold": false,
+        "smallTargets": 35,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 38,
+        "docH": 1894,
+        "consent": null
+      },
+      "/partner-access/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 273,
+        "h1Size": "36px",
+        "ctaTop": 824,
+        "ctaInFold": true,
+        "smallTargets": 34,
+        "smallText": 1,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 2099,
+        "consent": null
+      }
+    },
+    "l1366": {
+      "/": {
+        "hScroll": false,
+        "overflow": [
+          "DIV.offer__item",
+          "H3.offer__h",
+          "BUTTON.offer__trigger",
+          "SPAN.offer__label",
+          "DIV.offer__pill"
+        ],
+        "h1Bottom": 403,
+        "h1Size": "56.25px",
+        "ctaTop": 489,
+        "ctaInFold": true,
+        "smallTargets": 35,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 67,
+        "docH": 7400,
+        "consent": null
+      },
+      "/what-we-do/": {
+        "hScroll": false,
+        "overflow": [
+          "DIV.offer__item",
+          "H3.offer__h",
+          "BUTTON.offer__trigger",
+          "SPAN.offer__label",
+          "DIV.offer__pill"
+        ],
+        "h1Bottom": 337,
+        "h1Size": "36px",
+        "ctaTop": 435,
+        "ctaInFold": true,
+        "smallTargets": 38,
+        "smallText": 5,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 64,
+        "docH": 6920,
+        "consent": null
+      },
+      "/what-we-do/campaign-operations/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 314,
+        "h1Size": "36px",
+        "ctaTop": 439,
+        "ctaInFold": true,
+        "smallTargets": 45,
+        "smallText": 5,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5972,
+        "consent": null
+      },
+      "/eventops/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 463,
+        "ctaInFold": true,
+        "smallTargets": 37,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5906,
+        "consent": null
+      },
+      "/ai/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 491,
+        "ctaInFold": true,
+        "smallTargets": 36,
+        "smallText": 6,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5374,
+        "consent": null
+      },
+      "/who-we-serve/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 436,
+        "ctaInFold": true,
+        "smallTargets": 51,
+        "smallText": 14,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4308,
+        "consent": null
+      },
+      "/who-we-serve/pharmaceuticals/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 463,
+        "ctaInFold": true,
+        "smallTargets": 37,
+        "smallText": 0,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4030,
+        "consent": null
+      },
+      "/how-we-work/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 436,
+        "ctaInFold": true,
+        "smallTargets": 60,
+        "smallText": 12,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 64,
+        "docH": 7229,
+        "consent": null
+      },
+      "/about/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 453,
+        "h1Size": "36px",
+        "ctaTop": 579,
+        "ctaInFold": true,
+        "smallTargets": 52,
+        "smallText": 25,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4518,
+        "consent": null
+      },
+      "/case-studies/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 680,
+        "ctaInFold": false,
+        "smallTargets": 38,
+        "smallText": 11,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5954,
+        "consent": null
+      },
+      "/case-studies/cardiovascular-digital-first-transition/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 340,
+        "h1Size": "36px",
+        "ctaTop": 1627,
+        "ctaInFold": false,
+        "smallTargets": 40,
+        "smallText": 8,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 4245,
+        "consent": null
+      },
+      "/rfp/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 471,
+        "h1Size": "36px",
+        "ctaTop": 569,
+        "ctaInFold": true,
+        "smallTargets": 65,
+        "smallText": 22,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 26,
+        "docH": 9161,
+        "consent": null
+      },
+      "/trust/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 338,
+        "h1Size": "36px",
+        "ctaTop": 4609,
+        "ctaInFold": false,
+        "smallTargets": 40,
+        "smallText": 16,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 5789,
+        "consent": null
+      },
+      "/contact/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 243,
+        "h1Size": "36px",
+        "ctaTop": 1264,
+        "ctaInFold": false,
+        "smallTargets": 39,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 81,
+        "docH": 2454,
+        "consent": null
+      },
+      "/insights/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 298,
+        "h1Size": "36px",
+        "ctaTop": null,
+        "ctaInFold": false,
+        "smallTargets": 35,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 39,
+        "docH": 1886,
+        "consent": null
+      },
+      "/partner-access/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 272,
+        "h1Size": "36px",
+        "ctaTop": 819,
+        "ctaInFold": false,
+        "smallTargets": 34,
+        "smallText": 1,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 66,
+        "docH": 2090,
+        "consent": null
+      }
+    },
+    "m390": {
+      "/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 331,
+        "h1Size": "38.4px",
+        "ctaTop": 485,
+        "ctaInFold": true,
+        "smallTargets": 11,
+        "smallText": 13,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 8064,
+        "consent": null
+      },
+      "/what-we-do/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 252,
+        "h1Size": "30px",
+        "ctaTop": 369,
+        "ctaInFold": true,
+        "smallTargets": 16,
+        "smallText": 14,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 45,
+        "docH": 9017,
+        "consent": null
+      },
+      "/what-we-do/campaign-operations/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 252,
+        "h1Size": "30px",
+        "ctaTop": 396,
+        "ctaInFold": true,
+        "smallTargets": 16,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 8549,
+        "consent": null
+      },
+      "/eventops/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 286,
+        "h1Size": "30px",
+        "ctaTop": 456,
+        "ctaInFold": true,
+        "smallTargets": 10,
+        "smallText": 3,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 8501,
+        "consent": null
+      },
+      "/ai/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 320,
+        "h1Size": "30px",
+        "ctaTop": 542,
+        "ctaInFold": true,
+        "smallTargets": 9,
+        "smallText": 5,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 8710,
+        "consent": null
+      },
+      "/who-we-serve/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 286,
+        "h1Size": "30px",
+        "ctaTop": 403,
+        "ctaInFold": true,
+        "smallTargets": 26,
+        "smallText": 14,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 6696,
+        "consent": null
+      },
+      "/who-we-serve/pharmaceuticals/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 320,
+        "h1Size": "30px",
+        "ctaTop": 463,
+        "ctaInFold": true,
+        "smallTargets": 11,
+        "smallText": 0,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 5720,
+        "consent": null
+      },
+      "/how-we-work/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 286,
+        "h1Size": "30px",
+        "ctaTop": 403,
+        "ctaInFold": true,
+        "smallTargets": 34,
+        "smallText": 6,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 45,
+        "docH": 8369,
+        "consent": null
+      },
+      "/about/": {
+        "hScroll": false,
+        "overflow": [
+          "LI.badge",
+          "SPAN.badge__title",
+          "SPAN.badge__detail",
+          "SPAN.badge__year",
+          "SPAN.vf"
+        ],
+        "h1Bottom": 252,
+        "h1Size": "30px",
+        "ctaTop": 422,
+        "ctaInFold": true,
+        "smallTargets": 23,
+        "smallText": 23,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 6292,
+        "consent": null
+      },
+      "/case-studies/": {
+        "hScroll": false,
+        "overflow": [
+          "TABLE.table",
+          "THEAD.",
+          "TR.",
+          "TH.num",
+          "TH."
+        ],
+        "h1Bottom": 286,
+        "h1Size": "30px",
+        "ctaTop": 855,
+        "ctaInFold": false,
+        "smallTargets": 14,
+        "smallText": 11,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 8637,
+        "consent": null
+      },
+      "/case-studies/cardiovascular-digital-first-transition/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 350,
+        "h1Size": "30px",
+        "ctaTop": 1747,
+        "ctaInFold": false,
+        "smallTargets": 12,
+        "smallText": 8,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 6611,
+        "consent": null
+      },
+      "/rfp/": {
+        "hScroll": false,
+        "overflow": [
+          "LI.",
+          "A.",
+          "LI.",
+          "A.",
+          "LI."
+        ],
+        "h1Bottom": 286,
+        "h1Size": "30px",
+        "ctaTop": 403,
+        "ctaInFold": true,
+        "smallTargets": 32,
+        "smallText": 22,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 21,
+        "docH": 15316,
+        "consent": null
+      },
+      "/trust/": {
+        "hScroll": false,
+        "overflow": [
+          "LI.badge",
+          "SPAN.badge__title",
+          "SPAN.badge__detail",
+          "SPAN.badge__year",
+          "A."
+        ],
+        "h1Bottom": 320,
+        "h1Size": "30px",
+        "ctaTop": 5875,
+        "ctaInFold": false,
+        "smallTargets": 13,
+        "smallText": 16,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 42,
+        "docH": 7630,
+        "consent": null
+      },
+      "/contact/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 234,
+        "h1Size": "30px",
+        "ctaTop": 2451,
+        "ctaInFold": false,
+        "smallTargets": 12,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 48,
+        "docH": 4159,
+        "consent": null
+      },
+      "/insights/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 252,
+        "h1Size": "30px",
+        "ctaTop": null,
+        "ctaInFold": false,
+        "smallTargets": 8,
+        "smallText": 4,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 44,
+        "docH": 2835,
+        "consent": null
+      },
+      "/partner-access/": {
+        "hScroll": false,
+        "overflow": [],
+        "h1Bottom": 226,
+        "h1Size": "30px",
+        "ctaTop": 745,
+        "ctaInFold": true,
+        "smallTargets": 7,
+        "smallText": 1,
+        "sticky": null,
+        "headerH": 69,
+        "cpl": 39,
+        "docH": 2526,
+        "consent": null
+      }
+    }
+  },
+  "nav": {
+    "header": [
+      ", home",
+      "What we do",
+      "AI & Cortex",
+      "Who we serve",
+      "How we work",
+      "Case studies",
+      "Talk to our team"
+    ],
+    "footer": [
+      [
+        "Indegene",
+        "https://www.indegene.com"
+      ],
+      [
+        "Indegene recognitions and certifications",
+        "https://www.indegene.com/about/recognition"
+      ],
+      [
+        "Campaign Operations",
+        "/what-we-do/campaign-operations/"
+      ],
+      [
+        "EventOps",
+        "/eventops/"
+      ],
+      [
+        "Omnichannel Strategy & Orchestration",
+        "/what-we-do/omnichannel-strategy-orchestration/"
+      ],
+      [
+        "Omnichannel Activation",
+        "/what-we-do/omnichannel-activation/"
+      ],
+      [
+        "Media Planning & Operations",
+        "/what-we-do/media-planning-operations/"
+      ],
+      [
+        "Marketing Operations",
+        "/what-we-do/marketing-operations/"
+      ],
+      [
+        "Lifecycle Optimization",
+        "/what-we-do/lifecycle-optimization/"
+      ],
+      [
+        "AI Search Optimization",
+        "/what-we-do/ai-search-optimization/"
+      ],
+      [
+        "AI & Cortex",
+        "/ai/"
+      ],
+      [
+        "Overview",
+        "/who-we-serve/"
+      ],
+      [
+        "Pharmaceuticals",
+        "/who-we-serve/pharmaceuticals/"
+      ],
+      [
+        "Emerging biotech",
+        "/who-we-serve/emerging-biotech/"
+      ],
+      [
+        "Medical devices & diagnostics",
+        "/who-we-serve/medtech-diagnostics/"
+      ],
+      [
+        "Animal health",
+        "/who-we-serve/animal-health/"
+      ],
+      [
+        "How we work",
+        "/how-we-work/"
+      ],
+      [
+        "Case studies",
+        "/case-studies/"
+      ],
+      [
+        "Insights",
+        "/insights/"
+      ],
+      [
+        "About",
+        "/about/"
+      ],
+      [
+        "Trust Center",
+        "/trust/"
+      ],
+      [
+        "Planning an RFP?",
+        "/rfp/"
+      ],
+      [
+        "Contact",
+        "/contact/"
+      ],
+      [
+        "Content at Indegene (opens in a new tab)",
+        "https://www.indegene.com/solutions/ai-content-operations"
+      ],
+      [
+        "Campaign Operations at Indegene (opens in a new tab)",
+        "https://www.indegene.com/solutions/campaign-operations-pharma"
+      ],
+      [
+        "AI Search Optimization at Indegene (opens in a new tab)",
+        "https://www.indegene.com/solutions/ai-search-optimization-pharma"
+      ],
+      [
+        "Medical Affairs at Indegene (opens in a new tab)",
+        "https://www.indegene.com/solutions/medical-affairs-solutions"
+      ],
+      [
+        "Indegene Cortex (opens in a new tab)",
+        "https://www.indegene.com/platform/cortex"
+      ],
+      [
+        "Our story (opens in a new tab)",
+        "https://www.indegene.com/about/our-story"
+      ],
+      [
+        "Careers (opens in a new tab)",
+        "https://www.indegene.com/careers"
+      ],
+      [
+        "Privacy Policy",
+        "https://www.indegene.com/policies/privacy-policy"
+      ],
+      [
+        "Cookie Policy",
+        "/cookies/"
+      ],
+      [
+        "Policies",
+        "https://www.indegene.com/policies"
+      ],
+      [
+        "Accessibility Statement",
+        "https://www.indegene.com/policies/accessibility-statement"
+      ]
+    ],
+    "megaLinks": [
+      [
+        "01 Campaign & Event Operations",
+        "/what-we-do/#wwd-operations"
+      ],
+      [
+        "Campaign OperationsBuild, QA and release across channels",
+        "/what-we-do/campaign-operations/"
+      ],
+      [
+        "EventOpsWebinars, congresses and speaker programs",
+        "/eventops/"
+      ],
+      [
+        "02 Omnichannel Strategy & Activation",
+        "/what-we-do/#wwd-strategy-activation"
+      ],
+      [
+        "Omnichannel Strategy & OrchestrationAudiences, journeys, nex",
+        "/what-we-do/omnichannel-strategy-orchestration/"
+      ],
+      [
+        "Omnichannel ActivationEvery channel live, with your field te",
+        "/what-we-do/omnichannel-activation/"
+      ],
+      [
+        "03 Marketing & Media Operations",
+        "/what-we-do/#wwd-marketing-media"
+      ],
+      [
+        "Media Planning & OperationsMedia planned, bought and optimiz",
+        "/what-we-do/media-planning-operations/"
+      ],
+      [
+        "Marketing OperationsPlatforms, data, intake and SLAs",
+        "/what-we-do/marketing-operations/"
+      ],
+      [
+        "04 Growth & Visibility",
+        "/what-we-do/#wwd-growth"
+      ],
+      [
+        "Lifecycle OptimizationGrowth for mature and pre-LOE brands",
+        "/what-we-do/lifecycle-optimization/"
+      ],
+      [
+        "AI Search OptimizationWith Indegene's AI search specialists",
+        "/what-we-do/ai-search-optimization/"
+      ],
+      [
+        "AI & CortexAI inside the workflowIndegene Cortex is the cont",
+        "/ai/"
+      ],
+      [
+        "scale campaign output",
+        "/what-we-do/campaign-operations/"
+      ],
+      [
+        "run a congress",
+        "/eventops/#congress"
+      ],
+      [
+        "find whitespace HCPs",
+        "/what-we-do/omnichannel-strategy-orchestration/"
+      ],
+      [
+        "grow a mature brand",
+        "/what-we-do/lifecycle-optimization/"
+      ],
+      [
+        "plan and buy HCP media",
+        "/what-we-do/media-planning-operations/"
+      ],
+      [
+        "View all services",
+        "/what-we-do/"
+      ],
+      [
+        "PharmaceuticalsLaunches and in-market brands",
+        "/who-we-serve/pharmaceuticals/"
+      ],
+      [
+        "Emerging biotechFirst and second launches",
+        "/who-we-serve/emerging-biotech/"
+      ],
+      [
+        "Medical devices & diagnosticsEducation-led adoption",
+        "/who-we-serve/medtech-diagnostics/"
+      ],
+      [
+        "Animal healthVets, clinics and owners",
+        "/who-we-serve/animal-health/"
+      ],
+      [
+        "Brand and commercial leaders",
+        "/who-we-serve/#role-brand"
+      ],
+      [
+        "Omnichannel leads",
+        "/who-we-serve/#role-omnichannel"
+      ],
+      [
+        "Marketing operations leads",
+        "/who-we-serve/#role-marketing-ops"
+      ],
+      [
+        "Procurement and sourcing",
+        "/who-we-serve/#role-procurement"
+      ],
+      [
+        "Evaluating us?Planning an RFP?Services, evidence, engagement",
+        "/rfp/"
+      ],
+      [
+        "About the practice",
+        "/about/"
+      ],
+      [
+        "Trust Center",
+        "/trust/"
+      ],
+      [
+        "Insights",
+        "/insights/"
+      ],
+      [
+        "Who we serve",
+        "/who-we-serve/"
+      ]
+    ],
+    "escCloses": true,
+    "drawer": {
+      "items": [
+        "",
+        "What we doEight offerings in four groups",
+        "Campaign OperationsBuild, QA and release across channels",
+        "EventOpsWebinars, congresses and speaker programs",
+        "Omnichannel Strategy & OrchestrationAudiences, journeys, next best action, measurement",
+        "Omnichannel ActivationEvery channel live, with your field team",
+        "Media Planning & OperationsMedia planned, bought and optimized",
+        "Marketing OperationsPlatforms, data, intake and SLAs",
+        "Lifecycle OptimizationGrowth for mature and pre-LOE brands",
+        "AI Search OptimizationWith Indegene's AI search specialists",
+        "All servicesEvery offering, by group",
+        "AI & Cortex",
+        "Who we servePharma, biotech, medtech and animal health",
+        "Who we serveIndustries and roles",
+        "PharmaceuticalsLaunches and in-market brands",
+        "Emerging biotechFirst and second launches",
+        "Medical devices & diagnosticsEducation-led adoption",
+        "Animal healthVets, clinics and owners",
+        "How we work",
+        "Case studies",
+        "Insights",
+        "Planning an RFP?",
+        "Trust Center",
+        "About",
+        "Talk to our team"
+      ]
+    }
+  },
+  "motion": {
+    "/": {
+      "frames": 570,
+      "p50": 16.7,
+      "p95": 66.8,
+      "over50ms": 51,
+      "pctOver33": 14.7,
+      "note": "CPU 4x throttle, wheel scroll 120px/40ms, local lab",
+      "sticky": [
+        "offer__panel",
+        "offer__panel",
+        "offer__panel",
+        "offer__panel",
+        "drawer",
+        "drawer__head"
+      ]
+    },
+    "/what-we-do/": {
+      "frames": 437,
+      "p50": 16.7,
+      "p95": 50.9,
+      "over50ms": 28,
+      "pctOver33": 10.5,
+      "note": "CPU 4x throttle, wheel scroll 120px/40ms, local lab",
+      "sticky": [
+        "phero__panel wwd-jump",
+        "offer__panel",
+        "offer__panel",
+        "offer__panel",
+        "offer__panel",
+        "drawer"
+      ]
+    },
+    "/how-we-work/": {
+      "frames": 418,
+      "p50": 16.7,
+      "p95": 66.6,
+      "over50ms": 24,
+      "pctOver33": 10.5,
+      "note": "CPU 4x throttle, wheel scroll 120px/40ms, local lab",
+      "sticky": [
+        "bp__draw",
+        "drawer",
+        "drawer__head",
+        "drawer__body",
+        "drawer__list",
+        "drawer__title"
+      ]
+    },
+    "reducedHome": [
+      {
+        "paused": true,
+        "autoplay": false,
+        "src": ""
+      }
+    ],
+    "homeVideo": [
+      {
+        "paused": false,
+        "autoplay": false,
+        "muted": true,
+        "loop": true,
+        "controls": false,
+        "poster": "",
+        "src": "hero-1080.9690e07129.webm",
+        "dur": 18.518,
+        "pauseBtn": true
+      }
+    ]
+  },
+  "forms": {
+    "/contact/": [
+      {
+        "id": "form",
+        "action": "/api/leads",
+        "fields": [
+          {
+            "name": "website",
+            "type": "text",
+            "required": false,
+            "label": "Leave this field empty",
+            "autocomplete": "off"
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Campaign Operations",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "EventOps",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Omnichannel Strategy & Orchestration",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Omnichannel Activation",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Media Planning & Operations",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Marketing Operations",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Lifecycle Optimization",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "AI Search Optimization",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "AI & Cortex",
+            "autocomplete": ""
+          },
+          {
+            "name": "topic",
+            "type": "radio",
+            "required": true,
+            "label": "Something else",
+            "autocomplete": ""
+          },
+          {
+            "name": "fullName",
+            "type": "text",
+            "required": true,
+            "label": "Full name",
+            "autocomplete": "name"
+          },
+          {
+            "name": "email",
+            "type": "email",
+            "required": true,
+            "label": "Work email",
+            "autocomplete": "email"
+          },
+          {
+            "name": "company",
+            "type": "text",
+            "required": true,
+            "label": "Company",
+            "autocomplete": "organization"
+          },
+          {
+            "name": "role",
+            "type": "select-one",
+            "required": true,
+            "label": "Your role",
+            "autocomplete": ""
+          },
+          {
+            "name": "message",
+            "type": "textarea",
+            "required": false,
+            "label": "Anything we should know? (optional)",
+            "autocomplete": ""
+          },
+          {
+            "name": "privacy",
+            "type": "checkbox",
+            "required": true,
+            "label": "I have read the Indegene Privacy Policy, which explains how ",
+            "autocomplete": ""
+          },
+          {
+            "name": "marketing",
+            "type": "checkbox",
+            "required": false,
+            "label": "Send me occasional insights and event invitations from Indeg",
+            "autocomplete": ""
+          },
+          {
+            "name": "",
+            "type": "checkbox",
+            "required": false,
+            "label": "Remember my name, email and company on this device for 90 da",
+            "autocomplete": ""
+          }
+        ],
+        "submit": [
+          "Request a conversation"
+        ]
+      }
+    ],
+    "/contact/#errors": {
+      "focused": "DIV",
+      "summary": false,
+      "invalid": 15,
+      "msgs": [
+        "Choose a topic.",
+        "Enter your full name.",
+        "Enter your work email address.",
+        "Enter your company name.",
+        "Choose your role.",
+        "Please confirm you have read the Privacy Policy so we can respond."
+      ]
+    },
+    "/rfp/": [
+      {
+        "id": "form",
+        "action": "/api/leads",
+        "fields": [
+          {
+            "name": "website",
+            "type": "text",
+            "required": false,
+            "label": "Leave this field empty",
+            "autocomplete": "off"
+          },
+          {
+            "name": "fullName",
+            "type": "text",
+            "required": true,
+            "label": "Full name",
+            "autocomplete": "name"
+          },
+          {
+            "name": "email",
+            "type": "email",
+            "required": true,
+            "label": "Work email",
+            "autocomplete": "email"
+          },
+          {
+            "name": "company",
+            "type": "text",
+            "required": true,
+            "label": "Company",
+            "autocomplete": "organization"
+          },
+          {
+            "name": "role",
+            "type": "select-one",
+            "required": true,
+            "label": "Your role",
+            "autocomplete": ""
+          },
+          {
+            "name": "rfpStage",
+            "type": "select-one",
+            "required": true,
+            "label": "Where are you in the process?",
+            "autocomplete": ""
+          },
+          {
+            "name": "timeline",
+            "type": "select-one",
+            "required": true,
+            "label": "Decision timeline",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "Campaign Operations",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "EventOps (webinars, congresses, speaker programs)",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "Omnichannel Strategy & Orchestration",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "Omnichannel Activation",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "Media Planning & Operations",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "Marketing Operations",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "Lifecycle Optimization",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "AI Search Optimization",
+            "autocomplete": ""
+          },
+          {
+            "name": "scope",
+            "type": "checkbox",
+            "required": false,
+            "label": "AI and Indegene Cortex",
+            "autocomplete": ""
+          },
+          {
+            "name": "therapy",
+            "type": "text",
+            "required": false,
+            "label": "Therapy area or brands (optional)",
+            "autocomplete": ""
+          },
+          {
+            "name": "markets",
+            "type": "text",
+            "required": false,
+            "label": "Markets in scope (optional)",
+            "autocomplete": ""
+          },
+          {
+            "name": "message",
+            "type": "textarea",
+            "required": false,
+            "label": "Anything the RFP desk should know (optional)",
+            "autocomplete": ""
+          },
+          {
+            "name": "phone",
+            "type": "tel",
+            "required": false,
+            "label": "Phone (optional)",
+            "autocomplete": "tel"
+          },
+          {
+            "name": "privacy",
+            "type": "checkbox",
+            "required": true,
+            "label": "I have read the Indegene Privacy Policy, which explains how ",
+            "autocomplete": ""
+          },
+          {
+            "name": "marketing",
+            "type": "checkbox",
+            "required": false,
+            "label": "Send me occasional insights and event invitations from Indeg",
+            "autocomplete": ""
+          },
+          {
+            "name": "",
+            "type": "checkbox",
+            "required": false,
+            "label": "Remember my name, email and company on this device for 90 da",
+            "autocomplete": ""
+          }
+        ],
+        "submit": [
+          "Send to the RFP desk"
+        ]
+      }
+    ],
+    "/rfp/#errors": {
+      "focused": "DIV",
+      "summary": false,
+      "invalid": 16,
+      "msgs": [
+        "Enter your full name.",
+        "Enter your work email address.",
+        "Enter your company name.",
+        "Choose your role.",
+        "Choose where you are in the process.",
+        "Choose a decision timeline.",
+        "Select at least one area of scope.",
+        "Please confirm you have read the Privacy Policy so we can respond."
+      ]
+    }
+  }
+}

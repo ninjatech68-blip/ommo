@@ -1,0 +1,131 @@
+{
+  "about": [
+    "Omnichannel Campaign Operations is a practice of Indegene, the AI-native operating partner for modern life sciences.",
+    "The practice helps pharma, biotech and medtech teams find the HCPs that matter and reach HCPs and patients across digital channels, media and events, in step with their field teams. We measure the result in prescriptions and revenue."
+  ],
+  "team": {
+    "_note": "How we work #team (copy deck §6, architecture §1.4). Client-facing roles only. Needs proof, never rendered: team sizes and ratios, onshore/offshore wording, retention or SLA statistics.",
+    "title": "Who runs your program",
+    "lede": "One accountable team on your account, working with your brand, market and agency teams.",
+    "roles": [
+      {
+        "id": "engagement-managers",
+        "icon": "lead",
+        "name": "Engagement managers",
+        "role": "The accountable lead for your program.",
+        "responsibilities": [
+          "Own delivery, governance and escalation across every service on your account",
+          "Set and report KPIs and service levels",
+          "Run program reviews with your brand and omnichannel leads"
+        ]
+      },
+      {
+        "id": "orchestrators",
+        "icon": "orchestrate",
+        "name": "Omnichannel orchestrators",
+        "role": "Plan and run your omnichannel program day to day.",
+        "responsibilities": [
+          "Run the plan across field, digital and traditional channels",
+          "Set tactic KPIs and recommend changes from the data",
+          "Coordinate your stakeholders, agencies and Indegene teams"
+        ]
+      },
+      {
+        "id": "liaisons",
+        "icon": "liaison",
+        "name": "Liaisons",
+        "role": "Your single point of contact between brand teams, agencies and Indegene delivery.",
+        "responsibilities": [
+          "Turn brand goals into briefs and tasks",
+          "Coordinate brand, agency and technical teams in each market",
+          "Keep assets moving through your review process on time"
+        ]
+      }
+    ],
+    "note": "Supported by build, QA, marketing technology, media, analytics and event specialists, and by Indegene’s Content team for content."
+  },
+  "people": [],
+  "footprint": {
+    "facts": [
+      {
+        "text": "More than 5,500 Indegeons in 11+ countries support commercial, medical, regulatory, and clinical work across 80+ markets.",
+        "source": "https://www.indegene.com/careers",
+        "sourceLabel": "Indegene careers"
+      },
+      {
+        "text": "Indegene offices include Princeton, Los Angeles (Calabasas), Toronto and Guadalajara in the Americas; London, Cork, Frankfurt, Madrid and Binningen in Europe; and Bengaluru, Hyderabad, Pune, Mumbai, Gurugram, Singapore, Tokyo and Shanghai in Asia.",
+        "source": "https://www.indegene.com/contact-us",
+        "sourceLabel": "Indegene contact page"
+      }
+    ],
+    "placeholders": [],
+    "verifiedFacts": []
+  },
+  "buyerRoles": [
+    {
+      "id": "brand",
+      "name": "Brand and commercial leaders",
+      "icon": "target",
+      "text": "Launches, growth plans and mature brands that need reach beyond the field.",
+      "services": [
+        "omnichannel-strategy-orchestration",
+        "media-planning-operations",
+        "lifecycle-optimization",
+        "ai-search-optimization"
+      ],
+      "case": "ppi-mature-brand-revitalization",
+      "topic": "omnichannel-strategy-orchestration"
+    },
+    {
+      "id": "omnichannel",
+      "name": "Omnichannel leads",
+      "icon": "route",
+      "text": "One plan across field, digital and media, run day to day by an omnichannel orchestrator.",
+      "services": [
+        "omnichannel-strategy-orchestration",
+        "omnichannel-activation",
+        "event-operations"
+      ],
+      "case": "urology-whitespace-primary-care",
+      "topic": "omnichannel-activation"
+    },
+    {
+      "id": "marketing-ops",
+      "name": "Marketing operations leads",
+      "icon": "ops",
+      "text": "Platforms, intake and release run to service levels, with a liaison as your single point of contact.",
+      "services": [
+        "marketing-operations",
+        "campaign-operations",
+        "media-planning-operations"
+      ],
+      "case": "oncology-co-commercialized-launch",
+      "topic": "marketing-operations"
+    },
+    {
+      "id": "procurement",
+      "name": "Procurement and sourcing",
+      "icon": "evaluate",
+      "text": "Shortlist evidence, engagement models and security answers in one place.",
+      "links": [
+        {
+          "href": "/rfp/",
+          "label": "Evaluator hub"
+        },
+        {
+          "href": "/rfp/#models",
+          "label": "Engagement models"
+        },
+        {
+          "href": "/trust/",
+          "label": "Trust Center"
+        }
+      ],
+      "case": "eu-channel-mix-optimization",
+      "cta": {
+        "href": "/contact/?topic=other&src=procurement",
+        "label": "Talk to our team"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+/* What we do, service pages, EventOps, AI & Cortex. Existing tokens only. */
+
+/* in-page anchors clear the sticky header + jump bar */
+.svx [id] { scroll-margin-top: 64px; }
+.svx .jump { margin-bottom: 0; }
+
+/* ============ shared: page hero extras ============ */
+.svc-hero__intro { margin-top: var(--sp-4); color: var(--on-dark-2); max-width: 60ch; font-size: var(--fs-small); }
+.phero .actions { margin-top: var(--sp-5); }
+
+/* ============ coverage matrix (dark band) ============ */
+
+/* ============ service page sections ============ */
+.svc-deliv .deliv strong { font-size: 1.125rem; }
+@media (min-width: 52em) { .checks--grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+.principles.principles--stack { list-style: none; grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+
+/* ============ EventOps ============ */
+
+.ev-formats { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 37.5em) { .ev-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ev-format { padding: var(--sp-6); gap: var(--sp-4); }
+.ev-format:target { box-shadow: 0 0 0 3px var(--cyan-500); }
+.ev-format__top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.icon-tile--lg { width: 64px; height: 64px; border-radius: var(--r-md); }
+.icon-tile--lg .icon { width: 30px; height: 30px; }
+.ev-format h3 { font-size: var(--fs-h4); }
+.ev-format p { color: var(--slate); }
+
+/* ============ AI & Cortex ============ */
+.ai-hero { isolation: isolate; }
+.ai-hero::before { content: ""; position: absolute; inset: 0; background: var(--grad-ai-halo); z-index: -1; pointer-events: none; }
+
+.cx-text { color: var(--on-dark-2); max-width: 60ch; }
+.cortex-quote cite a { color: var(--cyan-300); }
+
+.scn h3 { font-size: 1.25rem; }
+.scn__steps { list-style: none; counter-reset: st; display: grid; margin-top: var(--sp-2); }
+.scn__steps li { counter-increment: st; position: relative; padding: 4px 0 var(--sp-5) 48px; font-size: var(--fs-small); color: var(--slate); min-height: 36px; }
+.scn__steps li:last-child { padding-bottom: 0; }
+.scn__steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--blue-600); background: var(--bg-white); color: var(--blue-600); font-family: var(--font-body); font-size: 13px; z-index: 1; }
+.scn__steps li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+.scn__steps li.is-check::before { content: ""; width: 22px; height: 22px; left: 5px; top: 5px; border-radius: 3px; transform: rotate(45deg); border: 2px solid var(--magenta-600); }
+.scn__steps li.is-check > span:last-child { color: var(--ink); font-weight: 700; }
+.scn__flag { display: block; font-family: var(--font-body); font-size: 13px; color: var(--magenta-700); }
+@media (max-width: 37.49em) { .svx .phero__panel { padding: var(--sp-5) var(--sp-4); } }

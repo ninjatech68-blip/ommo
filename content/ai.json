@@ -1,0 +1,150 @@
+{
+  "seo": {
+    "title": "AI in pharma campaign operations",
+    "description": "Indegene Cortex is the context layer that powers how modern life sciences operations run. See how AI supports campaign operations here."
+  },
+  "headline": "AI inside campaign operations, powered by Indegene Cortex",
+  "intro": "AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team decides. GenAI adapts approved content and speeds up operations tasks. Agentic workflows route the work, with human checkpoints before anything reaches an HCP or patient.",
+  "cortex": {
+    "quote": "Indegene Cortex is the context layer that powers how modern life sciences operations run.",
+    "source": "https://www.indegene.com/platform/cortex",
+    "sourceLabel": "Indegene, Cortex platform page"
+  },
+  "layers": [
+    {
+      "id": "decide",
+      "name": "Decide: AI/ML targeting and measurement",
+      "short": "AI/ML targeting and measurement",
+      "text": "Proprietary models that find the right HCPs, suggest the next best action and value each interaction.",
+      "items": [
+        {
+          "name": "NEXT HCP Journey Optimization",
+          "text": "Channel mix and next best action recommendations from AI models.",
+          "proof": "restless-legs-syndrome-mature-brand"
+        },
+        {
+          "name": "HCP Smart Profile",
+          "text": "HCP profiles, built with AI, that shape channel and content mix.",
+          "proof": "pediatric-rare-disease-awareness"
+        },
+        {
+          "name": "Invisage™ HCP Insights",
+          "text": "Whitespace HCP identification and insight.",
+          "proof": "ppi-mature-brand-revitalization"
+        },
+        {
+          "name": "Digital Rep Equivalence",
+          "text": "A model that values each digital touch in rep-call terms.",
+          "proof": "cardiovascular-digital-first-transition"
+        },
+        {
+          "name": "Customer Scoring",
+          "text": "Channel-affinity scoring for HCPs in scope.",
+          "proof": "eu-channel-mix-optimization"
+        }
+      ]
+    },
+    {
+      "id": "create",
+      "name": "Create: GenAI for content adaptation and operations",
+      "short": "GenAI for adaptation and operations",
+      "text": "GenAI adapts approved content and supports repeat operations tasks. It works only from approved source material.",
+      "items": [
+        {
+          "name": "Prompt Library",
+          "text": "Pre-validated prompts for segmentation, content, QA, deployment, analytics and reporting. In use across selected clients."
+        },
+        {
+          "name": "Grounded generation",
+          "text": "Outputs anchored to approved sources, structured knowledge and reusable components. New content comes from Indegene's Content team."
+        },
+        {
+          "name": "Content adaptation",
+          "text": "Audience variants and channel personalization from approved modules."
+        }
+      ]
+    },
+    {
+      "id": "orchestrate",
+      "name": "Orchestrate: agentic workflows",
+      "short": "Agentic workflows",
+      "text": "Agents that route work across delivery roles, support decisions and stop at human checkpoints.",
+      "items": [
+        {
+          "name": "Task routing",
+          "text": "Work routed across delivery roles by workflow state."
+        },
+        {
+          "name": "Decision support",
+          "text": "Guidance tied to the current step in the workflow."
+        },
+        {
+          "name": "Checkpoints and escalation",
+          "text": "Role-based checkpoints before activation, with clear exception paths."
+        },
+        {
+          "name": "Execution support",
+          "text": "Summaries, content lineage and exception visibility for delivery teams."
+        }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "name": "Grounded",
+      "text": "Grounded in approved source material and structured knowledge assets, with human review of outputs."
+    },
+    {
+      "name": "Human-governed",
+      "text": "Brand, medical and market teams keep authority over release decisions."
+    },
+    {
+      "name": "Production-ready",
+      "text": "Runs inside your review process, campaign calendars and delivery platforms."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "content",
+      "name": "Create 12 audience variants of an approved email",
+      "steps": [
+        "Prompt Library: approved variant prompt selected",
+        "Grounded generation from the approved module",
+        "An agentic workflow routes the variants to your review system",
+        {
+          "text": "Your reviewers approve the variants in your review system",
+          "check": true
+        },
+        "Approved variants released to the journey"
+      ]
+    },
+    {
+      "id": "segment",
+      "name": "Find whitespace HCPs for a mature brand",
+      "steps": [
+        "Invisage™ and Smart Profile surface whitespace HCPs",
+        "Customer Scoring ranks channel affinity",
+        "NEXT proposes journeys and next best actions",
+        {
+          "text": "Brand team reviews and approves the plan",
+          "check": true
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "name": "Report incremental impact to finance",
+      "steps": [
+        "Control group defined before launch",
+        "DRE values each digital touch in rep-call terms",
+        "Channel effectiveness model attributes lift",
+        "Reporting prompts draft the executive summary",
+        {
+          "text": "Analyst reviews the summary before it goes to finance",
+          "check": true
+        }
+      ]
+    }
+  ],
+  "scenariosNote": "Illustrative workflows showing how the tools fit together. Not client results."
+}

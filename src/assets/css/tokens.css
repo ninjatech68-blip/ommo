@@ -1,0 +1,70 @@
+/* v3 design tokens: brand palette kept, type and surfaces calmed (docs/V3-NOTES.md).
+   Two typefaces only. Flat surfaces, no glows. Magenta-600 is the action colour, cyan is a sparing accent. */
+@font-face { font-family: "Outfit"; src: url("__FONT_OUTFIT__") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url("__FONT_NUNITO__") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  /* Dark grounds: exactly two. The hero gradient (heroes, feature bands, CTA panels) and one solid midnight (stat strips, drawer, explorer). */
+  --grad-hero: linear-gradient(140deg, #07091D 0%, #11154B 46%, #07091D 100%);
+  --bg-midnight: #0A1530; --bg-navy: var(--bg-midnight); --bg-deep: var(--bg-midnight); --bg-deep-2: var(--bg-midnight); --surface-deep: var(--bg-midnight);
+  --bg-white: #FFFFFF; --bg-mist: #F8F8F8; --bg-cloud: #E8EEF7;
+  --line: #D5DCE8; --line-strong: #7A87A1; /* 3.6:1 on white: form borders and other UI boundaries (1.4.11) */ --line-dark: rgba(255,255,255,.14);
+  --glass: rgba(5,11,31,.45);
+  /* brand */
+  --blue-600: #003EA1; --blue-650: #00308A; --link: #003EA1; --btn-blue: #0047AB;
+  --cyan-500: #00C0F3; --cyan-300: #7FDCFF; --cyan-700: #007FA3;
+  --magenta-500: #ED0677; --magenta-text: #C5007C; --magenta-600: #D4006F; --magenta-700: #B0005C; --magenta-300: #FF8FC0;
+  --plum: #8B2A8F; --violet-300: #B07FE0;
+  /* text */
+  --ink: #0F172A; --slate: #334155; --muted: #5D6A7E;
+  --on-dark: #FFFFFF; --on-dark-2: #C3CDE0; --on-dark-3: #A9B6CF;
+  --success: #0F7B4D; --success-bg: #E3F4EC; --warning: #A15C00; --warning-bg: #FBF0DC; --error: #C62828; --error-bg: #FDECEC;
+  /* gradients */
+  --grad-signature: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+  /* Light-ground gradient text (headline accents only, never small text): 4.9:1 / 4.6:1 at the weakest stop on white / mist. */
+  --grad-text-light: linear-gradient(135deg, #0077B0 0%, #C5007C 100%);
+  --grad-signal: linear-gradient(135deg, #00C0F3 0%, #ED0677 100%);
+  --grad-deep: var(--grad-hero);
+  --grad-midnight: var(--grad-hero);
+  --grad-hero-scrim: linear-gradient(90deg, #050B1F 0%, rgba(5,11,31,.94) 32%, rgba(5,11,31,.55) 52%, rgba(5,11,31,0) 70%);
+  --grad-ai-halo: none;
+  /* type */
+  --font-display: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-hero: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --fs-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --fs-h1: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --fs-h2: clamp(1.75rem, 1.25rem + 1.6vw, 2.625rem); /* the one h2 scale: 28px at 390, 42px at 1440 */
+  --fs-h3: clamp(1.1875rem, 1.1rem + .35vw, 1.4375rem);
+  --fs-h4: 1.125rem;
+  --fs-lead: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+  --fs-body: 1rem;
+  --fs-small: clamp(.875rem, .852rem + .095vw, .9375rem);
+  --fs-kicker: .875rem;
+  --fs-stat-xl: clamp(2.25rem, 1.9rem + 1.4vw, 3.25rem);
+  --fs-stat-m: clamp(1.75rem, 1.55rem + .8vw, 2.25rem);
+  /* space */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+  --sp-section: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);
+  --sp-head: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --gutter-x: clamp(1rem, -0.114rem + 4.571vw, 4rem);
+  --container: 76rem;
+  /* shape */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 20px; --r-pill: 999px;
+  --sh-1: 0 1px 2px rgba(11,22,48,.06), 0 1px 1px rgba(11,22,48,.04);
+  --sh-2: 0 4px 12px -2px rgba(11,22,48,.08), 0 2px 4px rgba(11,22,48,.04);
+  --sh-3: 0 16px 40px -12px rgba(11,22,48,.18), 0 4px 12px rgba(11,22,48,.06);
+  --sh-mega: 0 24px 48px -16px rgba(5,11,31,.28);
+  --glow-cyan: 0 0 0 1px rgba(127,220,255,.5);
+  --inset-glass: inset 0 1px 0 rgba(255,255,255,.12);
+  /* motion */
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms; --dur-4: 520ms;
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur-lift: 280ms; /* card hover lift, as on indegene.com */
+  /* focus (swapped on dark bands) */
+  --focus: #004E9D;
+  /* layers */
+  --z-header: 50; --z-mega: 60; --z-sticky: 40; --z-consent: 80;
+}

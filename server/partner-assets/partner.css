@@ -1,0 +1,47 @@
+/* Partner portal (server-rendered). Site tokens: Outfit body, Nunito Sans headings, blue #0047AB. */
+@font-face { font-family: "Outfit"; src: url("/partner/assets/fonts/outfit-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url("/partner/assets/fonts/nunito-sans-latin-var.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+:root {
+  --blue: #0047AB; --blue-dark: #00308A; --link: #003EA1; --ink: #0F172A; --slate: #334155; --muted: #5D6A7E;
+  --line: #D5DCE8; --line-strong: #7A87A1; --mist: #F8F8F8; --cloud: #E8EEF7; --white: #fff; --error: #C62828; --focus: #004E9D; /* 8.6:1 on white (WCAG 1.4.11) */
+  --font-display: "Nunito Sans", "Segoe UI", system-ui, sans-serif; --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.55 var(--font-body); color: var(--ink); background: var(--mist); }
+h1, h2 { font-family: var(--font-display); line-height: 1.2; }
+h1 { font-size: 1.875rem; margin: 0 0 8px; }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--white); padding: 8px 12px; }
+.skip:focus { left: 8px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 4vw, 48px); background: var(--white); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.0625rem var(--font-display); color: var(--ink); text-decoration: none; }
+.brand__mark { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #00C0F3, #ED0677); }
+.top__label { color: var(--muted); font-weight: 600; }
+main { max-width: 960px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 64px; }
+main:focus { outline: none; }
+.foot { max-width: 960px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 32px; color: var(--muted); font-size: .9375rem; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.head form { margin: 0; }
+.auth { max-width: 440px; margin: 4vh auto 0; padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type="text"], input[type="password"] { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; color: var(--ink); background: var(--white); }
+input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--blue); }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 2px solid var(--blue); border-radius: 999px; background: var(--blue); color: var(--white); font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
+.btn--quiet { background: var(--white); color: var(--blue); }
+.btn--quiet:hover { background: var(--cloud); color: var(--blue-dark); }
+.btn--small { min-height: 40px; padding: 6px 16px; }
+.error-summary { padding: 16px 18px; margin: 0 0 20px; border: 3px solid var(--error); border-radius: 8px; background: var(--white); }
+.error-summary h2 { color: var(--error); font-size: 1.125rem; margin: 0 0 6px; }
+.error-summary p { margin: 0; }
+.resources { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.resource { padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.resource__title { font-size: 1.1875rem; margin: 8px 0; }
+.resource__type { margin: 0; font-size: .9375rem; }
+.resource p { margin: 6px 0; }
+.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--cloud); color: var(--slate); font-size: .8125rem; font-weight: 600; }
+.empty { padding: 24px; background: var(--white); border: 1px dashed var(--line-strong); border-radius: 12px; }

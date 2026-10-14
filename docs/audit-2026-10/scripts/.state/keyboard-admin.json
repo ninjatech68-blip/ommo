@@ -1,0 +1,458 @@
+[
+ {
+  "surface": "admin",
+  "p": "/admin",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/cases",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/content/services/campaign-operations",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/leads",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/leads/b4bfcc25ad7f42c1",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/partners",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/partners/2",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/partner-resources/1",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/publish",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/settings",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/cases",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/content/services/campaign-operations",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/leads",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/leads/b4bfcc25ad7f42c1",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/partners",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/partners/2",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/partner-resources/1",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/publish",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/settings",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": "320x256",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "admin",
+  "p": "/admin/leads",
+  "vp": "320x256",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ }
+]

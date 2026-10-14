@@ -1,0 +1,8300 @@
+[
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".hero__copy > .kicker",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.964100530609496,
+  "p90": 12.131271818489363,
+  "px": 1615,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".hero__line:nth-child(1)",
+  "text": "Every campaign,",
+  "fs": 64.96,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.74900541075659,
+  "p90": 18.58374313896717,
+  "px": 6584,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".hero__soft",
+  "text": "every event,",
+  "fs": 64.96,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.203676165859323,
+  "p90": 6.464826048783051,
+  "px": 4225,
+  "bgRange": [
+   0.006,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#hero-h > strong",
+  "text": "run well.",
+  "fs": 64.96,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 4.595850035273627,
+  "p90": 7.042867525425808,
+  "px": 5073,
+  "bgRange": [
+   0.007,
+   0.317
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".lead",
+  "text": "We plan, run and measure omnichannel campaigns, events and m",
+  "fs": 20,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.667761808902489,
+  "p90": 10.845889999461674,
+  "px": 8421,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-cta=\"hero_workflow\"] > span",
+  "text": "See how we work",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.00207940634026,
+  "p90": 17.073410081653815,
+  "px": 795,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#shift-h > .grad-text",
+  "text": "operations.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.616214976156302,
+  "p90": 8.040248468611047,
+  "px": 1692,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#do-h > .grad-text",
+  "text": "operation.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.443062371533356,
+  "p90": 7.564291577947928,
+  "px": 1561,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__eyebrow",
+  "text": "Case study · Vendor switch",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 821,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__title",
+  "text": "Mid-year switch, 65% better lead intake qualityVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 2733,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".band--midnight > .home-narrow.container > .kicker",
+  "text": "How it runs",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.128054433028783,
+  "p90": 12.25557479444635,
+  "px": 456,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#run-h",
+  "text": "Always on, with every release approved.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 18.128604911254307,
+  "p90": 18.698203826298975,
+  "px": 6101,
+  "bgRange": [
+   0.005,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#run-h > .grad-text",
+  "text": "approved.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 3.31980046992827,
+  "p90": 5.394473964230437,
+  "px": 1514,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(1)",
+  "text": "Every release goes through the same defined checks.",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.073410081653815,
+  "p90": 17.812856747096856,
+  "px": 4659,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(2)",
+  "text": "People approve content and journeys before they reach an HCP",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.24885112732532,
+  "p90": 17.690504881017905,
+  "px": 6269,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(3)",
+  "text": "Indegene Cortex helps draft and route the work. Your teams d",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.203676165859323,
+  "p90": 17.472213196376348,
+  "px": 5554,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "li:nth-child(3) > span",
+  "text": "Your teams decide.",
+  "fs": 26,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.063419200773352,
+  "p90": 6.157022617116314,
+  "px": 1455,
+  "bgRange": [
+   0.008,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-plat:nth-child(4)",
+  "text": "Platforms we work in: Salesforce · Adobe · Microsoft · Infob",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.455568406905252,
+  "p90": 8.575619285515748,
+  "px": 3816,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": ".run-plat--tm",
+  "text": "Product names are trademarks of their respective owners. The",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.92867300472954,
+  "p90": 8.091605089969333,
+  "px": 4667,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-cta=\"home_team\"]",
+  "text": "Your engagement manager, orchestrators and liaisons",
+  "fs": 16,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.149686104830833,
+  "p90": 11.480804703424088,
+  "px": 2943,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#ev-h > .grad-text",
+  "text": "ends.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.209185695484816,
+  "p90": 8.072382919936425,
+  "px": 779,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "#cta-h",
+  "text": "Tell us what you need to run.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 13.263390325712626,
+  "p90": 16.86042347293432,
+  "px": 4288,
+  "bgRange": [
+   0.01,
+   0.035
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/",
+  "sel": "a[data-cta=\"home_cta_rfp\"] > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.520033007614463,
+  "p90": 13.286313713713925,
+  "px": 882,
+  "bgRange": [
+   0.025,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.792498481457637,
+  "p90": 8.786218337218825,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.99141861872199,
+  "p90": 14.282910146576048,
+  "px": 415,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.710581986904291,
+  "p90": 11.964100530609496,
+  "px": 1465,
+  "bgRange": [
+   0.006,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "Campaign, event, media and marketing operations for life sci",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.956155972244227,
+  "px": 6459,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": ".phero__panel > .kicker",
+  "text": "Four groups",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.235675139662339,
+  "p90": 10.257683166818564,
+  "px": 475,
+  "bgRange": [
+   0.015,
+   0.017
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-operations\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "01",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.712692247477733,
+  "p90": 7.729997733566419,
+  "px": 108,
+  "bgRange": [
+   0.014,
+   0.039
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-operations\"] > span:nth-child(2)",
+  "text": "Campaign & Event Operations",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.536627932144155,
+  "p90": 10.7155543715492,
+  "px": 1485,
+  "bgRange": [
+   0.012,
+   0.015
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-strategy-activation\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "02",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.760897486365055,
+  "p90": 7.838326864980538,
+  "px": 114,
+  "bgRange": [
+   0.014,
+   0.038
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-strategy-activation\"] > span:nth-child(2)",
+  "text": "Omnichannel Strategy & Activation",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.577617834017733,
+  "p90": 10.871316683473754,
+  "px": 1773,
+  "bgRange": [
+   0.012,
+   0.015
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-marketing-media\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "03",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.864874393810468,
+  "p90": 7.891241878210913,
+  "px": 121,
+  "bgRange": [
+   0.013,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-marketing-media\"] > span:nth-child(2)",
+  "text": "Marketing & Media Operations",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.7155543715492,
+  "p90": 10.911088246014938,
+  "px": 1582,
+  "bgRange": [
+   0.011,
+   0.014
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-growth\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "04",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.939509742252418,
+  "p90": 8.038298569682881,
+  "px": 120,
+  "bgRange": [
+   0.012,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-growth\"] > span:nth-child(2)",
+  "text": "Growth & Visibility",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.834991694645915,
+  "p90": 10.911088246014938,
+  "px": 968,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": ".offer__accent",
+  "text": "offer",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.327022848661504,
+  "p90": 8.02741425393404,
+  "px": 777,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__eyebrow",
+  "text": "Case study · Vendor switch",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 821,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__title",
+  "text": "Mid-year switch, 65% better lead intake qualityVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 2733,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "#all-h > .grad-text",
+  "text": "line",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.091014276773962,
+  "p90": 7.564762418759265,
+  "px": 592,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "#built-h > .grad-text",
+  "text": "service",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.937988692278398,
+  "p90": 7.998132535711838,
+  "px": 998,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": "#wwd-proof-h > .grad-text",
+  "text": "programs",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.289191238628824,
+  "p90": 7.56402297950853,
+  "px": 1529,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Not sure where to start? Talk to our team.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 13.263390325712626,
+  "p90": 16.53390522965681,
+  "px": 6297,
+  "bgRange": [
+   0.01,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.803459500525662,
+  "p90": 8.808051428746523,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.007149473655558,
+  "p90": 8.644957781065152,
+  "px": 374,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Campaign Operations",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.032645596381682,
+  "p90": 14.148035319895921,
+  "px": 834,
+  "bgRange": [
+   0.006,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "01 · Campaign & Event Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.808705950309323,
+  "p90": 12.00220981841029,
+  "px": 1342,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "We brief, build, check and release HCP and patient campaigns",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.650855835351322,
+  "p90": 10.991378654125068,
+  "px": 8514,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "a[data-cta=\"svc_parent_campaign-operations\"]",
+  "text": "Indegene's view: Campaign Operations (indegene.com)",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.043801172664342,
+  "p90": 11.173825290700844,
+  "px": 1916,
+  "bgRange": [
+   0.009,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".img-slot__id",
+  "text": "IMG-04",
+  "fs": 11,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.65649201338158,
+  "p90": 10.927937929543113,
+  "px": 259,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".img-slot__label",
+  "text": "Campaign build and QA desk",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.82369808391624,
+  "p90": 16.950927885617332,
+  "px": 1426,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".img-slot__note",
+  "text": "Photograph to be produced · 4:3 · see docs/IMAGE-SPECS.md",
+  "fs": 12,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.436799313042373,
+  "p90": 7.818993431525774,
+  "px": 1696,
+  "bgRange": [
+   0.01,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "#how-h > .grad-text",
+  "text": "gates",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.0066422351739215,
+  "p90": 7.547542723146566,
+  "px": 933,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "#sproof-h > .grad-text",
+  "text": "it",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 8.040248468611047,
+  "p90": 8.089526766885959,
+  "px": 252,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Tell us what you need to release.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.72943407036528,
+  "p90": 16.453853395885787,
+  "px": 4913,
+  "bgRange": [
+   0.009,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".cta-band__inner > p",
+  "text": "Bring a recent campaign. We will walk through how it would r",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.433784075280051,
+  "p90": 9.371116321198222,
+  "px": 3014,
+  "bgRange": [
+   0.01,
+   0.041
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.803459500525662,
+  "p90": 8.808051428746523,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.007149473655558,
+  "p90": 8.644957781065152,
+  "px": 374,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Marketing Operations",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.96427491057953,
+  "p90": 14.10922952897046,
+  "px": 836,
+  "bgRange": [
+   0.006,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "03 · Marketing & Media Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.808705950309323,
+  "p90": 11.983326891185477,
+  "px": 1399,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "We run HCP marketing operations for life sciences brands: th",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.650855835351322,
+  "p90": 11.016884186583896,
+  "px": 7868,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".img-slot__id",
+  "text": "IMG-06",
+  "fs": 11,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.766723942405891,
+  "p90": 10.903428859732566,
+  "px": 258,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".img-slot__label",
+  "text": "Engineers connecting CRM and automation platforms",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.61493271129335,
+  "p90": 16.982424417602655,
+  "px": 2540,
+  "bgRange": [
+   0.01,
+   0.014
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".img-slot__note",
+  "text": "Photograph to be produced · 4:3 · see docs/IMAGE-SPECS.md",
+  "fs": 12,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.450838536721318,
+  "p90": 7.838693079260735,
+  "px": 1696,
+  "bgRange": [
+   0.009,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "#how-h > .grad-text",
+  "text": "systems",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.353608941224146,
+  "p90": 7.564291577947928,
+  "px": 1227,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "#sproof-h > .grad-text",
+  "text": "it",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.570741823020125,
+  "p90": 7.6171425375221204,
+  "px": 252,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Show us your stack.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.495696343196174,
+  "p90": 16.959217581040818,
+  "px": 3008,
+  "bgRange": [
+   0.011,
+   0.026
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".cta-band__inner > p",
+  "text": "We will map where data, consent and requests break down, and",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.484663545509874,
+  "p90": 9.479917014967414,
+  "px": 3897,
+  "bgRange": [
+   0.009,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.844615615987166,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.056445886869794,
+  "p90": 8.66843106484521,
+  "px": 374,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "EventOps",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.001824863245345,
+  "p90": 14.336433732607897,
+  "px": 370,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "01 · Campaign & Event Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.82903384721302,
+  "p90": 12.02614817145132,
+  "px": 1344,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "#ev-h",
+  "text": "HCP event operations, from registration to follow-up",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.544862299262597,
+  "p90": 18.348657872342812,
+  "px": 7462,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "We run the operations behind webinars, virtual and hybrid ev",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.697649888765566,
+  "p90": 10.920626297551697,
+  "px": 10355,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".img-slot__id",
+  "text": "IMG-08",
+  "fs": 11,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.766723942405891,
+  "p90": 10.92429872993908,
+  "px": 265,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".img-slot__label",
+  "text": "Webinar production control desk",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.682854590072452,
+  "p90": 16.950927885617332,
+  "px": 1585,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".img-slot__note",
+  "text": "Photograph to be produced · 4:3 · see docs/IMAGE-SPECS.md",
+  "fs": 12,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.436799313042373,
+  "p90": 7.829683427947644,
+  "px": 1696,
+  "bgRange": [
+   0.01,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "#fmt-h > .grad-text",
+  "text": "team",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.687668276867998,
+  "p90": 7.5862773209915755,
+  "px": 810,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "#pr-h > .grad-text",
+  "text": "workflow",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.747633951074585,
+  "p90": 8.056747415041139,
+  "px": 1483,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": "#sproof-h > .grad-text",
+  "text": "it",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.570741823020125,
+  "p90": 7.6171425375221204,
+  "px": 252,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Tell us about your next event.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.855562280773746,
+  "p90": 16.453853395885787,
+  "px": 4457,
+  "bgRange": [
+   0.009,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".cta-band__inner > p",
+  "text": "We will show how it connects to your campaigns and your fiel",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.485507584390827,
+  "p90": 9.30745128871708,
+  "px": 2893,
+  "bgRange": [
+   0.011,
+   0.04
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/eventops/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "See formats",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.20278477471554,
+  "p90": 12.744951420068626,
+  "px": 581,
+  "bgRange": [
+   0.029,
+   0.038
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8537815388541246,
+  "p90": 8.844615615987166,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "AI & Cortex",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.209130044158526,
+  "p90": 14.474451487747093,
+  "px": 375,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "Powered by Indegene Cortex",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.94453190441194,
+  "p90": 12.079695646430334,
+  "px": 1140,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "#ai-h",
+  "text": "AI inside campaign operations, powered by Indegene Cortex",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.508830566957855,
+  "p90": 18.28735800162067,
+  "px": 8891,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "AI works inside the workflow. Proprietary AI/ML suggests who",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.91255659072732,
+  "px": 14821,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "a[data-track=\"outbound_click\"]",
+  "text": "Indegene Cortex on indegene.com (indegene.com)",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.043801172664342,
+  "p90": 11.173825290700844,
+  "px": 1643,
+  "bgRange": [
+   0.009,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".img-slot__id",
+  "text": "IMG-10",
+  "fs": 11,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.66782325156454,
+  "p90": 10.903428859732566,
+  "px": 241,
+  "bgRange": [
+   0.012,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".img-slot__label",
+  "text": "Specialist checking AI-generated answers and drafts against ",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.61493271129335,
+  "p90": 16.950927885617332,
+  "px": 3751,
+  "bgRange": [
+   0.01,
+   0.014
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".img-slot__note",
+  "text": "Photograph to be produced · 4:3 · see docs/IMAGE-SPECS.md",
+  "fs": 12,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.450838536721318,
+  "p90": 7.832705243028723,
+  "px": 1696,
+  "bgRange": [
+   0.01,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "#tools-h > .grad-text",
+  "text": "uses",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.936481499980816,
+  "p90": 7.601316032300794,
+  "px": 662,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": "#scn-h > .grad-text",
+  "text": "step",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.438383863705737,
+  "p90": 8.027766670712094,
+  "px": 726,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".cta-band__inner > h2",
+  "text": "See how AI would work in your operation",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 13.601443748672475,
+  "p90": 16.74060035652311,
+  "px": 6382,
+  "bgRange": [
+   0.009,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".cta-band__inner > p",
+  "text": "Talk to us about the AI tools, workflows and checkpoints tha",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.434446148365424,
+  "p90": 9.36676116826369,
+  "px": 3233,
+  "bgRange": [
+   0.01,
+   0.042
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/ai/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Read our AI governance",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.840495442253406,
+  "p90": 12.925592111431477,
+  "px": 1144,
+  "bgRange": [
+   0.026,
+   0.041
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.844615615987166,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.88976767219996,
+  "p90": 14.345722164748635,
+  "px": 466,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.020748244731344,
+  "p90": 12.131271818489363,
+  "px": 519,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": "h1",
+  "text": "Pharma, biotech, medtech and animal health teams",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.615527442704728,
+  "p90": 18.311936161633906,
+  "px": 7448,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": "div > .lead",
+  "text": "We run HCP and patient campaigns and events for four life sc",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.953400117521586,
+  "px": 6195,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": ".btn--secondary > span",
+  "text": "Start with your role",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.961482281512353,
+  "p90": 17.16117817785864,
+  "px": 915,
+  "bgRange": [
+   0.011,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": "#seg-h > .grad-text",
+  "text": "yours",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.828088098727898,
+  "p90": 7.5640240701178465,
+  "px": 805,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": "#roles-h > .grad-text",
+  "text": "do",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.6846781358765375,
+  "p90": 8.100139461294772,
+  "px": 419,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Tell us about your brands and teams.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.855562280773746,
+  "p90": 16.71547570967448,
+  "px": 5647,
+  "bgRange": [
+   0.009,
+   0.032
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": ".cta-band__inner > p",
+  "text": "A 30-minute conversation with a practice lead about your ind",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.452036533121008,
+  "p90": 9.328014997759949,
+  "px": 3732,
+  "bgRange": [
+   0.01,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Browse case studies",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.840495442253406,
+  "p90": 12.720236049306152,
+  "px": 974,
+  "bgRange": [
+   0.028,
+   0.041
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.844615615987166,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.990592111829098,
+  "p90": 8.580875592448383,
+  "px": 416,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Pharmaceuticals",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.520835789705277,
+  "p90": 14.170771272992113,
+  "px": 624,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.020748244731344,
+  "p90": 12.131271818489363,
+  "px": 519,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "h1",
+  "text": "Omnichannel campaign operations for pharmaceutical brands",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.073410081653815,
+  "p90": 18.28735800162067,
+  "px": 9237,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "div > .lead",
+  "text": "For pharma companies running launches and in-market brands a",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.66921183036015,
+  "p90": 10.969142094629193,
+  "px": 8014,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "a[href$=\"#proof\"]",
+  "text": "See relevant programs",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.019454994608614,
+  "p90": 11.120003326500857,
+  "px": 1083,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "#ch-h > .grad-text",
+  "text": "us",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.810060566828691,
+  "p90": 8.113540685427576,
+  "px": 343,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "#svc-h > .grad-text",
+  "text": "teams",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.617680096367909,
+  "p90": 7.607443156075185,
+  "px": 936,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "#proof-h > .grad-text",
+  "text": "industry",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.6068830768149125,
+  "p90": 8.010711820737514,
+  "px": 1320,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Talk to a practice lead about pharma.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.686315494114952,
+  "p90": 16.61240570582122,
+  "px": 5879,
+  "bgRange": [
+   0.009,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".cta-band__inner > p",
+  "text": "Bring a brand, a launch or an event calendar. We will show w",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.3246017293052414,
+  "p90": 9.524213637504912,
+  "px": 3358,
+  "bgRange": [
+   0.01,
+   0.044
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "All industries",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.194123249474199,
+  "p90": 12.658381350361001,
+  "px": 665,
+  "bgRange": [
+   0.029,
+   0.038
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.844615615987166,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "How we work",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.032751376089559,
+  "p90": 14.296609258625079,
+  "px": 443,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "How we work",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.950686291468323,
+  "p90": 12.113204169679202,
+  "px": 505,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "h1",
+  "text": "One operating model, from brief to measured result",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 13.310330508474003,
+  "p90": 18.318267478865142,
+  "px": 7451,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "div > .lead",
+  "text": "Nine stages, run by one accountable team. Bring us in at one",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 11.055575495252901,
+  "px": 4752,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": ".btn--secondary > span",
+  "text": "See the lifecycle",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.073410081653815,
+  "p90": 17.124104314700208,
+  "px": 807,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "#team-h > .grad-text",
+  "text": "program",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.343808189829321,
+  "p90": 7.573897883574394,
+  "px": 1352,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "#models-h > .grad-text",
+  "text": "us",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.810060566828691,
+  "p90": 8.08014146587429,
+  "px": 338,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": "#gov-h > .grad-text",
+  "text": "platforms.",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.229864117461982,
+  "p90": 7.513987615351255,
+  "px": 1611,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Show us where your operation slows down.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 13.845790796656992,
+  "p90": 16.818708209238224,
+  "px": 6594,
+  "bgRange": [
+   0.009,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": ".cta-band__inner > p",
+  "text": "We will map it to the lifecycle and tell you which stages we",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.476006576804408,
+  "p90": 9.424165511347994,
+  "px": 3318,
+  "bgRange": [
+   0.01,
+   0.043
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/how-we-work/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.05867143777205,
+  "p90": 12.779286400480245,
+  "px": 881,
+  "bgRange": [
+   0.028,
+   0.039
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.7136479323846325,
+  "p90": 8.692965572328067,
+  "px": 195,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "About",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.897524776996066,
+  "p90": 14.245250457438699,
+  "px": 226,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "About us",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.63076668091387,
+  "p90": 11.983326891185477,
+  "px": 342,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": "h1",
+  "text": "A practice of Indegene",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.58042910758715,
+  "p90": 18.160212043773015,
+  "px": 3373,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".phero__inner > div:nth-child(1) > .lead",
+  "text": "Omnichannel Campaign Operations, a practice of Indegene, run",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.650855835351322,
+  "p90": 10.908792457022935,
+  "px": 10535,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".btn--secondary > span",
+  "text": "About Indegene",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.035771566131164,
+  "p90": 17.110617458042732,
+  "px": 781,
+  "bgRange": [
+   0.011,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .kicker",
+  "text": "Parent company",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.260018267041511,
+  "p90": 9.300904921489995,
+  "px": 644,
+  "bgRange": [
+   0.022,
+   0.023
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .org-tree__name",
+  "text": "Indegene",
+  "fs": 19,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.533463661091979,
+  "p90": 14.533463661091979,
+  "px": 696,
+  "bgRange": [
+   0.019,
+   0.023
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .org-tree__facts > li:nth-child(1)",
+  "text": "20 of 20 trusted by top 20 global pharma companies",
+  "fs": 15,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.169955698902978,
+  "p90": 9.418266080833044,
+  "px": 2207,
+  "bgRange": [
+   0.018,
+   0.023
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .org-tree__facts > li:nth-child(1) > strong",
+  "text": "20 of 20",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.378940853094011,
+  "p90": 14.533463661091979,
+  "px": 380,
+  "bgRange": [
+   0.021,
+   0.023
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .org-tree__facts > li:nth-child(2)",
+  "text": "27+ years of life sciences expertise",
+  "fs": 15,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.080662404990678,
+  "p90": 9.41684678853096,
+  "px": 1379,
+  "bgRange": [
+   0.018,
+   0.022
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .org-tree__facts > li:nth-child(2) > strong",
+  "text": "27+",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.87087792834869,
+  "p90": 14.596790690907884,
+  "px": 151,
+  "bgRange": [
+   0.021,
+   0.022
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--parent > .org-tree__src",
+  "text": "Source: indegene.com",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 6.914220195818444,
+  "p90": 6.96233667487958,
+  "px": 669,
+  "bgRange": [
+   0.017,
+   0.022
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .kicker",
+  "text": "Practice",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.68135135436709,
+  "p90": 11.68135135436709,
+  "px": 335,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .org-tree__name",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 19,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 18.059044966749983,
+  "p90": 18.059044966749983,
+  "px": 2563,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .org-tree__facts > li:nth-child(1)",
+  "text": "20K+ campaigns deliveredVerify",
+  "fs": 15,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 5.580582504769961,
+  "p90": 11.29061185860116,
+  "px": 1319,
+  "bgRange": [
+   0.008,
+   0.903
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .org-tree__facts > li:nth-child(1) > strong",
+  "text": "20K+",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.919870771538765,
+  "p90": 18.059044966749983,
+  "px": 251,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .org-tree__facts > li:nth-child(2)",
+  "text": "35+ life sciences organizations supportedVerify",
+  "fs": 15,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.109912980807884,
+  "p90": 11.29061185860116,
+  "px": 1949,
+  "bgRange": [
+   0.008,
+   0.903
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .org-tree__facts > li:nth-child(2) > strong",
+  "text": "35+",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 15.740658644918112,
+  "p90": 18.059044966749983,
+  "px": 181,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__node--self > .org-tree__src",
+  "text": "Practice figures",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.206407237824099,
+  "p90": 8.400343325155697,
+  "px": 512,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__kids > li:nth-child(1)",
+  "text": "Eight services",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.831200505758996,
+  "p90": 10.151167710589956,
+  "px": 470,
+  "bgRange": [
+   0.012,
+   0.046
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__kids > li:nth-child(2)",
+  "text": "Nine lifecycle stages",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.791044696421785,
+  "p90": 10.206360655232348,
+  "px": 740,
+  "bgRange": [
+   0.01,
+   0.044
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".org-tree__kids > li:nth-child(3)",
+  "text": "Three phases",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.890908838481499,
+  "p90": 10.25702511549037,
+  "px": 448,
+  "bgRange": [
+   0.011,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": "#who-h > .grad-text",
+  "text": "does",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.269039714114777,
+  "p90": 8.05690632226206,
+  "px": 744,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": "#people-h > .grad-text",
+  "text": "practice",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.439332154578466,
+  "p90": 7.567616980195878,
+  "px": 1223,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Work with the practice.",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.32145587534091,
+  "p90": 17.035771566131164,
+  "px": 3720,
+  "bgRange": [
+   0.01,
+   0.028
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".cta-band__inner > p",
+  "text": "A 30-minute conversation with a practice lead about your bra",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.4601932157662745,
+  "p90": 9.437838318929213,
+  "px": 3677,
+  "bgRange": [
+   0.009,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/about/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.169118324937953,
+  "p90": 12.875321804726884,
+  "px": 881,
+  "bgRange": [
+   0.027,
+   0.039
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.844615615987166,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Case studies",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.245869803059298,
+  "p90": 14.404313988004768,
+  "px": 468,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Insights & proof",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.00220981841029,
+  "p90": 12.116090097986673,
+  "px": 649,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": "h1",
+  "text": "19 programs, each with a reported result",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.58042910758715,
+  "p90": 18.348657872342812,
+  "px": 5727,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".lead",
+  "text": "Programs we ran across launch, whitespace and mature brands.",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.715134676707633,
+  "p90": 10.90230590767101,
+  "px": 7412,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".link-arrow",
+  "text": "Totals, periods and methods",
+  "fs": 16,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.271441291609323,
+  "p90": 11.546881724782976,
+  "px": 1600,
+  "bgRange": [
+   0.008,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".grad-text",
+  "text": "report",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.333814932149049,
+  "p90": 7.571123184779273,
+  "px": 977,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Want every case study in one document?",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.32145587534091,
+  "p90": 16.818708209238224,
+  "px": 6200,
+  "bgRange": [
+   0.009,
+   0.032
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".cta-band__inner > p",
+  "text": "The compendium collects all programs with context, approach ",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.402741313184643,
+  "p90": 9.308573684138532,
+  "px": 4346,
+  "bgRange": [
+   0.01,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Discuss a similar challenge",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.45974246773635,
+  "p90": 12.520033007614463,
+  "px": 1324,
+  "bgRange": [
+   0.028,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.830699335886798,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+  "text": "Case studies",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.730589596268881,
+  "p90": 8.721322725255042,
+  "px": 421,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Pain-relief portfolio on a gain-share model",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.722553323628654,
+  "p90": 13.957001286358686,
+  "px": 1480,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "div > .tags > .tag:nth-child(1)",
+  "text": "Pain and inflammation",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 18.46591479229094,
+  "p90": 18.58374313896717,
+  "px": 944,
+  "bgRange": [
+   0.005,
+   0.102
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "div > .tags > .tag--muted.tag:nth-child(2)",
+  "text": "Mature",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 18.104234713328275,
+  "p90": 18.255931637227814,
+  "px": 307,
+  "bgRange": [
+   0.007,
+   0.105
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".tag--muted.tag:nth-child(3)",
+  "text": "Pharmaceuticals",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.74900541075659,
+  "p90": 17.87606726933155,
+  "px": 706,
+  "bgRange": [
+   0.008,
+   0.108
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "h1",
+  "text": "$45M incremental sales over 2 years for a mature pain-relief",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.58042910758715,
+  "p90": 18.28735800162067,
+  "px": 9962,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".lead",
+  "text": "A gain-share program stabilized share for three anti-inflamm",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.92494626069117,
+  "px": 4760,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".grad-text",
+  "text": "services",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.412758681444431,
+  "p90": 7.568918272977992,
+  "px": 1146,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Have a brand in a similar position?",
+  "fs": 32,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.686315494114952,
+  "p90": 16.53390522965681,
+  "px": 5350,
+  "bgRange": [
+   0.009,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".cta-band__inner > p",
+  "text": "Talk to the team behind programs like this one.",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.04092428895806,
+  "p90": 9.105685204731202,
+  "px": 2039,
+  "bgRange": [
+   0.012,
+   0.034
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Get the compendium",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.932388291386877,
+  "p90": 12.788064808336735,
+  "px": 1004,
+  "bgRange": [
+   0.027,
+   0.041
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.719076081444491,
+  "p90": 8.699159642561627,
+  "px": 195,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Planning an RFP?",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.858303728136931,
+  "p90": 14.170771272992113,
+  "px": 614,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "For sourcing and evaluation teams",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.689864779110053,
+  "p90": 11.849027399725752,
+  "px": 1338,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "h1",
+  "text": "What evaluators need, in one place",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.783540598641746,
+  "p90": 18.255931637227814,
+  "px": 5033,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".phero__inner > div:nth-child(1) > .lead",
+  "text": "Offerings, evidence, engagement models, governance and a dir",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.98601186139818,
+  "px": 5232,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "a[data-cta=\"rfp_hero_downloads\"] > span",
+  "text": "Vendor pack",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.035771566131164,
+  "p90": 17.110617458042732,
+  "px": 626,
+  "bgRange": [
+   0.011,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".phero__panel > .kicker",
+  "text": "At a glance",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.05103734974489,
+  "p90": 10.073570285564795,
+  "px": 425,
+  "bgRange": [
+   0.016,
+   0.018
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(1) > .stat__value",
+  "text": "19",
+  "fs": 39.68,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.754908055171336,
+  "p90": 15.754908055171336,
+  "px": 706,
+  "bgRange": [
+   0.015,
+   0.24
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(1) > .stat__label",
+  "text": "published programs with measured outcomes",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 15.858093464074862,
+  "p90": 16.042337724217084,
+  "px": 2394,
+  "bgRange": [
+   0.014,
+   0.017
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(1) > .stat__src",
+  "text": "Published programs",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.449856205552678,
+  "p90": 7.578967682211151,
+  "px": 663,
+  "bgRange": [
+   0.014,
+   0.016
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(2) > .stat__value",
+  "text": "$176.2M",
+  "fs": 39.68,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 16.13960074562763,
+  "p90": 16.38520324346312,
+  "px": 2334,
+  "bgRange": [
+   0.013,
+   0.24
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(2) > .stat__label",
+  "text": "incremental revenue and sales across 5 programsVerify",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.352703579471484,
+  "p90": 16.501277232335372,
+  "px": 2693,
+  "bgRange": [
+   0.012,
+   0.903
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(2) > .stat__src",
+  "text": "Total of figures reported by five programs. Measurement meth",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.71338958063645,
+  "p90": 7.834243868811842,
+  "px": 3884,
+  "bgRange": [
+   0.011,
+   0.014
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(3) > .stat__value",
+  "text": "20 of 20",
+  "fs": 39.68,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 16.53382282427087,
+  "p90": 16.775354611166797,
+  "px": 2002,
+  "bgRange": [
+   0.012,
+   0.014
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(3) > .stat__label",
+  "text": "trusted by top 20 global pharma companiesVerify",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.775354611166797,
+  "p90": 16.837716390225452,
+  "px": 2502,
+  "bgRange": [
+   0.011,
+   0.903
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(3) > .stat__src",
+  "text": "Indegene (parent company) · indegene.com",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.842041323762861,
+  "p90": 10.316578978302866,
+  "px": 1465,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat__src > a[rel=\"noopener\"]",
+  "text": "indegene.com",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.310395522556298,
+  "p90": 10.591571242709376,
+  "px": 458,
+  "bgRange": [
+   0.011,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(4) > .stat__value",
+  "text": "5",
+  "fs": 39.68,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 17.013301801907595,
+  "p90": 17.013301801907595,
+  "px": 394,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(4) > .stat__label",
+  "text": "engagement models, including gain-share",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.04807139770761,
+  "p90": 17.30494589741301,
+  "px": 2226,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(4) > .stat__src",
+  "text": "Engagement models (this page)",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8549408758178805,
+  "p90": 8.080334037785722,
+  "px": 1069,
+  "bgRange": [
+   0.01,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "#chk-h > .grad-text",
+  "text": "it",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 8.040248468611047,
+  "p90": 8.105800797454668,
+  "px": 239,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "#scope-h > .grad-text",
+  "text": "for",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.936481499980816,
+  "p90": 7.570741823020125,
+  "px": 466,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".svc-card--ai > .svc-card__top > .stage-chip",
+  "text": "All stages",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.503925159985972,
+  "p90": 11.496732646278957,
+  "px": 514,
+  "bgRange": [
+   0.007,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "a[data-solution=\"ai\"]",
+  "text": "AI & Indegene Cortex",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.383697497419572,
+  "p90": 18.266143917117216,
+  "px": 1211,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".svc-card--ai > p",
+  "text": "Indegene Cortex is the context layer that powers how modern ",
+  "fs": 15,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.807059941771984,
+  "p90": 10.865504900411093,
+  "px": 7977,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": ".svc-card--ai > .svc-card__go",
+  "text": "See how AI works here",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.49822326194503,
+  "p90": 11.949005826459207,
+  "px": 1010,
+  "bgRange": [
+   0.004,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "#models-h > .grad-text",
+  "text": "contracted",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.616214976156302,
+  "p90": 8.001646671270864,
+  "px": 1680,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/rfp/",
+  "sel": "#dl-h > .grad-text",
+  "text": "file",
+  "fs": 32,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.167654029479626,
+  "p90": 7.582110584318664,
+  "px": 555,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/trust/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.830699335886798,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/trust/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Trust Center",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.593021945609994,
+  "p90": 14.414232942871708,
+  "px": 418,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/trust/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Trust Center",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.968884784823615,
+  "p90": 12.098067608927488,
+  "px": 508,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/trust/",
+  "sel": "h1",
+  "text": "Security, privacy, compliance and responsible AI",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.34772372459972,
+  "p90": 18.28735800162067,
+  "px": 6892,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/trust/",
+  "sel": ".phero__inner > div > .lead",
+  "text": "How we protect data, route content through your medical, leg",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.94661486216508,
+  "px": 9302,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/partner-access/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.803459500525662,
+  "p90": 8.798261771988589,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/partner-access/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Partner portal",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.16727777237096,
+  "p90": 14.361463001203427,
+  "px": 515,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/partner-access/",
+  "sel": ".lead",
+  "text": "Private program resources for clients and partners with an I",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.573704596166731,
+  "p90": 11.160640218476106,
+  "px": 4022,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/cookies/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.792498481457637,
+  "p90": 8.785704162404596,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/cookies/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Cookie Policy",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.883786693040632,
+  "p90": 14.245250457438699,
+  "px": 496,
+  "bgRange": [
+   0.006,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/nope-404/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.803459500525662,
+  "p90": 8.798261771988589,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/nope-404/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Not found",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.980914856745732,
+  "p90": 14.404313988004768,
+  "px": 372,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/nope-404/",
+  "sel": ".kicker",
+  "text": "404",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.038941203947545,
+  "p90": 12.131271818489363,
+  "px": 172,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/nope-404/",
+  "sel": "h1",
+  "text": "We could not find that page",
+  "fs": 36,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.237105247845445,
+  "p90": 18.255931637227814,
+  "px": 4109,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 1440,
+  "path": "/nope-404/",
+  "sel": ".lead",
+  "text": "This page may have moved. Start with one of these.",
+  "fs": 18,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 11.074881905320346,
+  "px": 2596,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".hero__copy > .kicker",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.684473232810978,
+  "p90": 12.148988398750815,
+  "px": 1567,
+  "bgRange": [
+   0.004,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".hero__line:nth-child(1)",
+  "text": "Every campaign,",
+  "fs": 38.4,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.383697497419572,
+  "p90": 18.555083246426605,
+  "px": 2657,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".hero__soft",
+  "text": "every event,",
+  "fs": 38.4,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 6.075992842612647,
+  "p90": 6.413268173842308,
+  "px": 1689,
+  "bgRange": [
+   0.006,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#hero-h > strong",
+  "text": "run well.",
+  "fs": 38.4,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 4.455474358242456,
+  "p90": 6.82225578122213,
+  "px": 1839,
+  "bgRange": [
+   0.007,
+   0.317
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".lead",
+  "text": "We plan, run and measure omnichannel campaigns, events and m",
+  "fs": 17.17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.692310784450703,
+  "p90": 10.845889999461674,
+  "px": 6925,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-cta=\"hero_workflow\"] > span",
+  "text": "See how we work",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 18.28735800162067,
+  "p90": 18.52589076505079,
+  "px": 775,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#shift-h > .grad-text",
+  "text": "operations.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.616214976156302,
+  "p90": 7.971794153463845,
+  "px": 1164,
+  "bgRange": [
+   0.009,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#do-h > .grad-text",
+  "text": "operation.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.392139887202317,
+  "p90": 7.484882603286509,
+  "px": 1055,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-operations-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "01",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.805007480397011,
+  "p90": 8.089526766885959,
+  "px": 176,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__eyebrow",
+  "text": "Case study · Vendor switch",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 814,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__title",
+  "text": "Mid-year switch, 65% better lead intake qualityVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.564430708202828,
+  "p90": 17.85253496299567,
+  "px": 2740,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-strategy-activation-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "02",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8247931060871805,
+  "p90": 8.09577837405486,
+  "px": 186,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-strategy-activation-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__eyebrow",
+  "text": "Case study · Urology",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 634,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-strategy-activation-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__title",
+  "text": "1.9x incremental ROI in urologyVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 1842,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-marketing-media-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "03",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.84173368072085,
+  "p90": 8.096986943452233,
+  "px": 197,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-marketing-media-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__eyebrow",
+  "text": "Case study · Operations hub",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.485024781032394,
+  "p90": 9.529464183008207,
+  "px": 888,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-marketing-media-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__title",
+  "text": ">97% SLA compliance across 25+ marketsVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 2331,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-growth-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "04",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.2875825596755694,
+  "p90": 8.096986943452233,
+  "px": 185,
+  "bgRange": [
+   0.078,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-growth-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__eyebrow",
+  "text": "Case study · Mature brand",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 799,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#home-growth-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__title",
+  "text": "32% more Rx for a mature brandVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 1859,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".band--midnight > .home-narrow.container > .kicker",
+  "text": "How it runs",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.316398747562024,
+  "p90": 12.392346992783848,
+  "px": 456,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#run-h",
+  "text": "Always on, with every release approved.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 18.063871304173507,
+  "p90": 18.75460951630936,
+  "px": 4289,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#run-h > .grad-text",
+  "text": "approved.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 3.301645198579566,
+  "p90": 5.184925059219123,
+  "px": 1049,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(1)",
+  "text": "Every release goes through the same defined checks.",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.79958702056155,
+  "p90": 17.49204637286165,
+  "px": 3075,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(2)",
+  "text": "People approve content and journeys before they reach an HCP",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.824509739662354,
+  "p90": 17.09385534424256,
+  "px": 4214,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-lines > li:nth-child(3)",
+  "text": "Indegene Cortex helps draft and route the work. Your teams d",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 15.656260047077096,
+  "p90": 16.833044542728857,
+  "px": 3706,
+  "bgRange": [
+   0.008,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "li:nth-child(3) > span",
+  "text": "Your teams decide.",
+  "fs": 20,
+  "fw": 300,
+  "grad": false,
+  "need": 4.5,
+  "min": 5.769467578727847,
+  "p90": 5.848184138389152,
+  "px": 961,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-plat:nth-child(4)",
+  "text": "Platforms we work in: Salesforce · Adobe · Microsoft · Infob",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.403090356442593,
+  "p90": 8.587943970182403,
+  "px": 3803,
+  "bgRange": [
+   0.007,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": ".run-plat--tm",
+  "text": "Product names are trademarks of their respective owners. The",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.104532245371365,
+  "p90": 8.326707487607223,
+  "px": 4700,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-cta=\"home_team\"]",
+  "text": "Your engagement manager, orchestrators and liaisons",
+  "fs": 16,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.788045223650743,
+  "p90": 12.0947862410621,
+  "px": 2896,
+  "bgRange": [
+   0.004,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#ev-h > .grad-text",
+  "text": "ends.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.1799196914448435,
+  "p90": 8.052618284055828,
+  "px": 543,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "#cta-h",
+  "text": "Tell us what you need to run.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 12.763591601208265,
+  "p90": 18.128604911254307,
+  "px": 3024,
+  "bgRange": [
+   0.005,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/",
+  "sel": "a[data-cta=\"home_cta_rfp\"] > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.402341690911046,
+  "p90": 13.469660906914019,
+  "px": 872,
+  "bgRange": [
+   0.019,
+   0.048
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.959398788877348,
+  "p90": 8.986504243746904,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.277461637752525,
+  "p90": 14.551980916623858,
+  "px": 417,
+  "bgRange": [
+   0.004,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "Omnichannel Campaign Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.808705950309323,
+  "p90": 12.166353228061231,
+  "px": 1465,
+  "bgRange": [
+   0.004,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "Campaign, event, media and marketing operations for life sci",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.607480284743671,
+  "p90": 11.139654620739341,
+  "px": 5832,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": ".phero__panel > .kicker",
+  "text": "Four groups",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.073570285564795,
+  "p90": 10.235675139662339,
+  "px": 484,
+  "bgRange": [
+   0.015,
+   0.018
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-operations\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "01",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.330752905186024,
+  "p90": 7.463541560151323,
+  "px": 105,
+  "bgRange": [
+   0.016,
+   0.041
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-operations\"] > span:nth-child(2)",
+  "text": "Campaign & Event Operations",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.235675139662339,
+  "p90": 10.56322610866871,
+  "px": 1557,
+  "bgRange": [
+   0.012,
+   0.017
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-strategy-activation\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "02",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.540280383030161,
+  "p90": 7.643070886857903,
+  "px": 116,
+  "bgRange": [
+   0.015,
+   0.04
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-strategy-activation\"] > span:nth-child(2)",
+  "text": "Omnichannel Strategy & Activation",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.432060324038552,
+  "p90": 10.882266616691638,
+  "px": 1812,
+  "bgRange": [
+   0.011,
+   0.016
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-marketing-media\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "03",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.623804430605283,
+  "p90": 7.836284910493304,
+  "px": 121,
+  "bgRange": [
+   0.014,
+   0.038
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-marketing-media\"] > span:nth-child(2)",
+  "text": "Marketing & Media Operations",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.616799728497178,
+  "p90": 11.004920604156153,
+  "px": 1582,
+  "bgRange": [
+   0.01,
+   0.014
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-growth\"] > .wwd-jump__n[aria-hidden=\"true\"]",
+  "text": "04",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.85971428870669,
+  "p90": 7.985194964476263,
+  "px": 117,
+  "bgRange": [
+   0.012,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[href$=\"#wwd-growth\"] > span:nth-child(2)",
+  "text": "Growth & Visibility",
+  "fs": 16,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.854952650925833,
+  "p90": 11.043493076476064,
+  "px": 945,
+  "bgRange": [
+   0.011,
+   0.013
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": ".offer__accent",
+  "text": "offer",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.402496478412209,
+  "p90": 7.9500856515013085,
+  "px": 536,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-operations-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "01",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.785605472675947,
+  "p90": 8.076075129197493,
+  "px": 176,
+  "bgRange": [
+   0.078,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__eyebrow",
+  "text": "Case study · Vendor switch",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 814,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "a[data-solution=\"mid-year-vendor-transition\"] > .offer-card__title",
+  "text": "Mid-year switch, 65% better lead intake qualityVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.564430708202828,
+  "p90": 17.85253496299567,
+  "px": 2740,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-strategy-activation-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "02",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8247931060871805,
+  "p90": 8.09577837405486,
+  "px": 186,
+  "bgRange": [
+   0.078,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-strategy-activation-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__eyebrow",
+  "text": "Case study · Urology",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 634,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-strategy-activation-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__title",
+  "text": "1.9x incremental ROI in urologyVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 1842,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-marketing-media-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "03",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.878203883020808,
+  "p90": 8.07734497935879,
+  "px": 197,
+  "bgRange": [
+   0.078,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-marketing-media-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__eyebrow",
+  "text": "Case study · Operations hub",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.485024781032394,
+  "p90": 9.529464183008207,
+  "px": 888,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-marketing-media-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__title",
+  "text": ">97% SLA compliance across 25+ marketsVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 2331,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-growth-btn > .offer__num[aria-hidden=\"true\"]",
+  "text": "04",
+  "fs": 17,
+  "fw": 800,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.2875825596755694,
+  "p90": 8.096986943452233,
+  "px": 185,
+  "bgRange": [
+   0.078,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-growth-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__eyebrow",
+  "text": "Case study · Mature brand",
+  "fs": 12,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.529464183008207,
+  "p90": 9.529464183008207,
+  "px": 799,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-growth-panel > .offer__cards > li:nth-child(3) > .offer-card--proof.offer-card[data-track=\"solution_tile_click\"] > .offer-card__title",
+  "text": "32% more Rx for a mature brandVerify",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.85253496299567,
+  "p90": 17.85253496299567,
+  "px": 1859,
+  "bgRange": [
+   0.306,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#all-h > .grad-text",
+  "text": "line",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.936481499980816,
+  "p90": 7.537704995294503,
+  "px": 427,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#built-h > .grad-text",
+  "text": "service",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.838673369801128,
+  "p90": 7.955680324753162,
+  "px": 704,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": "#wwd-proof-h > .grad-text",
+  "text": "programs",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.2944118390694666,
+  "p90": 7.503634803125659,
+  "px": 1037,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Not sure where to start? Talk to our team.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 11.652410064328146,
+  "p90": 17.58042910758715,
+  "px": 4407,
+  "bgRange": [
+   0.005,
+   0.059
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.893479023368574,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.007149473655558,
+  "p90": 8.655790098399233,
+  "px": 374,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Campaign Operations",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.47441876935843,
+  "p90": 13.71926761897646,
+  "px": 830,
+  "bgRange": [
+   0.007,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "01 · Campaign & Event Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.371762446152555,
+  "p90": 11.94453190441194,
+  "px": 1344,
+  "bgRange": [
+   0.005,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "We brief, build, check and release HCP and patient campaigns",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.699149043566427,
+  "p90": 10.897408567071901,
+  "px": 7761,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "a[data-cta=\"svc_parent_campaign-operations\"]",
+  "text": "Indegene's view: Campaign Operations (indegene.com)",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.332469568534767,
+  "p90": 11.849027399725752,
+  "px": 1934,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "#how-h > .grad-text",
+  "text": "gates",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.88291684560284,
+  "p90": 7.540018561025754,
+  "px": 646,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": "#sproof-h > .grad-text",
+  "text": "it",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 8.001646671270864,
+  "p90": 8.033898245994102,
+  "px": 177,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Tell us what you need to release.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.469096255762372,
+  "p90": 17.615527442704728,
+  "px": 3529,
+  "bgRange": [
+   0.005,
+   0.045
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/campaign-operations/",
+  "sel": ".cta-band__inner > p",
+  "text": "Bring a recent campaign. We will walk through how it would r",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 6.697339227963642,
+  "p90": 9.63189633193322,
+  "px": 3042,
+  "bgRange": [
+   0.007,
+   0.077
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.883550539989947,
+  "p90": 8.905366476125122,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.9954728383951235,
+  "p90": 8.64241059898659,
+  "px": 373,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Marketing Operations",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.32460026198666,
+  "p90": 13.680686199767454,
+  "px": 844,
+  "bgRange": [
+   0.007,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "03 · Marketing & Media Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.309229505069021,
+  "p90": 11.849027399725752,
+  "px": 1405,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "We run HCP marketing operations for life sciences brands: th",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.697649888765566,
+  "p90": 10.894383068258321,
+  "px": 7098,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "#how-h > .grad-text",
+  "text": "systems",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.343808189829321,
+  "p90": 7.487576935283859,
+  "px": 867,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": "#sproof-h > .grad-text",
+  "text": "it",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.53439416004578,
+  "p90": 7.564762418759265,
+  "px": 177,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Show us your stack.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.55550611205473,
+  "p90": 17.92692726249278,
+  "px": 2124,
+  "bgRange": [
+   0.007,
+   0.03
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/what-we-do/marketing-operations/",
+  "sel": ".cta-band__inner > p",
+  "text": "We will map where data, consent and requests break down, and",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 6.707609922197109,
+  "p90": 9.771393177089015,
+  "px": 3882,
+  "bgRange": [
+   0.006,
+   0.072
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.893479023368574,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+  "text": "What we do",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.018594277067116,
+  "p90": 8.66843106484521,
+  "px": 374,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "EventOps",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.742817454970549,
+  "p90": 14.040593605789466,
+  "px": 370,
+  "bgRange": [
+   0.007,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "01 · Campaign & Event Operations",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.416494680598783,
+  "p90": 11.964100530609496,
+  "px": 1344,
+  "bgRange": [
+   0.005,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "#ev-h",
+  "text": "HCP event operations, from registration to follow-up",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.274423759194246,
+  "p90": 17.939085815452742,
+  "px": 5466,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "We run the operations behind webinars, virtual and hybrid ev",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.756079273817951,
+  "p90": 10.931006624634197,
+  "px": 9405,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "#fmt-h > .grad-text",
+  "text": "team",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.674267338316962,
+  "p90": 7.531085230831422,
+  "px": 553,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "#pr-h > .grad-text",
+  "text": "workflow",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.765827895870161,
+  "p90": 8.02741425393404,
+  "px": 1022,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": "#sproof-h > .grad-text",
+  "text": "it",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.53439416004578,
+  "p90": 7.564762418759265,
+  "px": 177,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Tell us about your next event.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.49331474392367,
+  "p90": 17.58992179509038,
+  "px": 3141,
+  "bgRange": [
+   0.005,
+   0.044
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": ".cta-band__inner > p",
+  "text": "We will show how it connects to your campaigns and your fiel",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 6.754860582976816,
+  "p90": 9.48131748573257,
+  "px": 2880,
+  "bgRange": [
+   0.007,
+   0.077
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/eventops/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "See formats",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.473545151173869,
+  "p90": 9.838656469750665,
+  "px": 560,
+  "bgRange": [
+   0.048,
+   0.105
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.940629441133947,
+  "p90": 8.97625078260062,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "AI & Cortex",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.314515691880112,
+  "p90": 14.557982578907682,
+  "px": 375,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "Powered by Indegene Cortex",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.808705950309323,
+  "p90": 12.10955917458142,
+  "px": 1142,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "#ai-h",
+  "text": "AI inside campaign operations, powered by Indegene Cortex",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.16117817785864,
+  "p90": 18.234430168403083,
+  "px": 6506,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "div:nth-child(1) > .lead",
+  "text": "AI works inside the workflow. Proprietary AI/ML suggests who",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.756079273817951,
+  "p90": 10.868380995344692,
+  "px": 13551,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "a[data-track=\"outbound_click\"]",
+  "text": "Indegene Cortex on indegene.com (indegene.com)",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.584448888077139,
+  "p90": 11.983326891185477,
+  "px": 1630,
+  "bgRange": [
+   0.005,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "#tools-h > .grad-text",
+  "text": "uses",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.773311577746492,
+  "p90": 7.551678395572279,
+  "px": 465,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "#scn-h > .grad-text",
+  "text": "step",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.459690333208218,
+  "p90": 8.031650805323949,
+  "px": 493,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": "article[aria-labelledby=\"scn-measure-h\"] > .scn__steps > li:nth-child(1) > span",
+  "text": "Control group defined before launch",
+  "fs": 14.0025,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.481745868767549,
+  "p90": 9.043826479790457,
+  "px": 1171,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": ".cta-band__inner > h2",
+  "text": "See how AI would work in your operation",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.087516593807877,
+  "p90": 18.006642115127317,
+  "px": 4477,
+  "bgRange": [
+   0.005,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": ".cta-band__inner > p",
+  "text": "Talk to us about the AI tools, workflows and checkpoints tha",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.429811620768124,
+  "p90": 9.985986128294428,
+  "px": 3260,
+  "bgRange": [
+   0.007,
+   0.054
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/ai/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Read our AI governance",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.042151676240474,
+  "p90": 12.513641269528277,
+  "px": 1101,
+  "bgRange": [
+   0.024,
+   0.066
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.893479023368574,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.910052370083193,
+  "p90": 14.349139408931498,
+  "px": 468,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.983326891185477,
+  "p90": 12.131271818489363,
+  "px": 519,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": "h1",
+  "text": "Pharma, biotech, medtech and animal health teams",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.274423759194246,
+  "p90": 17.87606726933155,
+  "px": 5492,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": "div > .lead",
+  "text": "We run HCP and patient campaigns and events for four life sc",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.675231631897226,
+  "p90": 10.881912975361889,
+  "px": 5558,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": ".btn--secondary > span",
+  "text": "Start with your role",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.58042910758715,
+  "p90": 17.973111493146643,
+  "px": 896,
+  "bgRange": [
+   0.007,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": "#seg-h > .grad-text",
+  "text": "yours",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.828088098727898,
+  "p90": 7.54292995424008,
+  "px": 546,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": "#roles-h > .grad-text",
+  "text": "do",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.685977116854232,
+  "p90": 8.079225869213278,
+  "px": 290,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Tell us about your brands and teams.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 16.1460590675584,
+  "p90": 17.87606726933155,
+  "px": 4048,
+  "bgRange": [
+   0.005,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": ".cta-band__inner > p",
+  "text": "A 30-minute conversation with a practice lead about your ind",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.2162365157697925,
+  "p90": 9.837651444751375,
+  "px": 3747,
+  "bgRange": [
+   0.007,
+   0.054
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Browse case studies",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.197991717802518,
+  "p90": 12.279034595528698,
+  "px": 972,
+  "bgRange": [
+   0.026,
+   0.059
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.931085962795857,
+  "p90": 8.965736446109698,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.002013249421537,
+  "p90": 8.52963916614642,
+  "px": 418,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Pharmaceuticals",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.179960655108163,
+  "p90": 13.89960377993061,
+  "px": 624,
+  "bgRange": [
+   0.007,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Who we serve",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.00220981841029,
+  "p90": 12.148988398750815,
+  "px": 519,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "h1",
+  "text": "Omnichannel campaign operations for pharmaceutical brands",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.34772372459972,
+  "p90": 18.039674721528307,
+  "px": 6779,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "div > .lead",
+  "text": "For pharma companies running launches and in-market brands a",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.890587054127266,
+  "px": 7279,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "a[href$=\"#proof\"]",
+  "text": "See relevant programs",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.416863361873594,
+  "p90": 11.689864779110053,
+  "px": 1074,
+  "bgRange": [
+   0.006,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "#ch-h > .grad-text",
+  "text": "us",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.659961068714687,
+  "p90": 8.07397381259044,
+  "px": 236,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "#svc-h > .grad-text",
+  "text": "teams",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.573266439458329,
+  "p90": 7.564291577947928,
+  "px": 661,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": "#proof-h > .grad-text",
+  "text": "industry",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.529531287108513,
+  "p90": 7.998132535711838,
+  "px": 920,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Talk to a practice lead about pharma.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 16.099779571735642,
+  "p90": 17.87606726933155,
+  "px": 4124,
+  "bgRange": [
+   0.005,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".cta-band__inner > p",
+  "text": "Bring a brand, a launch or an event calendar. We will show w",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.205221885940128,
+  "p90": 10.003979553458151,
+  "px": 3335,
+  "bgRange": [
+   0.007,
+   0.054
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/who-we-serve/pharmaceuticals/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "All industries",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.705515018536675,
+  "p90": 11.92407259399196,
+  "px": 656,
+  "bgRange": [
+   0.03,
+   0.053
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.893479023368574,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "How we work",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.032751376089559,
+  "p90": 14.336364576777957,
+  "px": 443,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "How we work",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.859212844724626,
+  "p90": 12.131271818489363,
+  "px": 504,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "h1",
+  "text": "One operating model, from brief to measured result",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.274423759194246,
+  "p90": 17.973111493146643,
+  "px": 5458,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "div > .lead",
+  "text": "Nine stages, run by one accountable team. Bring us in at one",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.67438763730888,
+  "p90": 10.881120556515107,
+  "px": 4334,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": ".btn--secondary > span",
+  "text": "See the lifecycle",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.555148102902884,
+  "p90": 17.842407692868484,
+  "px": 807,
+  "bgRange": [
+   0.008,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "#team-h > .grad-text",
+  "text": "program",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.280021607510571,
+  "p90": 7.535169528154885,
+  "px": 939,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "#models-h > .grad-text",
+  "text": "us",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.659961068714687,
+  "p90": 8.07397381259044,
+  "px": 236,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": "#gov-h > .grad-text",
+  "text": "platforms.",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.212104922243047,
+  "p90": 7.477256241399412,
+  "px": 1114,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Show us where your operation slows down.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 14.365350132774584,
+  "p90": 18.039674721528307,
+  "px": 4708,
+  "bgRange": [
+   0.005,
+   0.036
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": ".cta-band__inner > p",
+  "text": "We will map it to the lifecycle and tell you which stages we",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.260362175487749,
+  "p90": 9.95958338278929,
+  "px": 3335,
+  "bgRange": [
+   0.007,
+   0.054
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/how-we-work/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.470661424581746,
+  "p90": 12.126329046934126,
+  "px": 869,
+  "bgRange": [
+   0.027,
+   0.056
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.9276554287807315,
+  "p90": 8.96097081564862,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "About",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.15073199028455,
+  "p90": 14.56192826103327,
+  "px": 226,
+  "bgRange": [
+   0.005,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "About us",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.800882213629038,
+  "p90": 12.240957859100519,
+  "px": 342,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": "h1",
+  "text": "A practice of Indegene",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.199346344749262,
+  "p90": 18.160212043773015,
+  "px": 2478,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".phero__inner > div:nth-child(1) > .lead",
+  "text": "Omnichannel Campaign Operations, a practice of Indegene, run",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.753123665052946,
+  "p90": 10.897408567071901,
+  "px": 9694,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".btn--secondary > span",
+  "text": "About Indegene",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.530049734318588,
+  "p90": 17.935026825051317,
+  "px": 807,
+  "bgRange": [
+   0.007,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": "#who-h > .grad-text",
+  "text": "does",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 7.22478188207166,
+  "p90": 7.986889984042073,
+  "px": 523,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(3) > .badge__title[aria-hidden=\"true\"]",
+  "text": "Front-runner",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.90600913024415,
+  "p90": 18.059044966749983,
+  "px": 636,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(3) > .badge__detail[aria-hidden=\"true\"]",
+  "text": "Operationalizing Generative AI Life Sciences - Everest Group",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.758506570305952,
+  "p90": 10.397739039464145,
+  "px": 2009,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(3) > .badge__year",
+  "text": "2025 · Indegene · source 3",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.430863593391516,
+  "p90": 10.814506524011712,
+  "px": 820,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(4) > .badge__title",
+  "text": "Certified",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.00933144656787,
+  "p90": 17.90600913024415,
+  "px": 539,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(4) > .badge__detail",
+  "text": "ISO/IEC 27001:2022 and ISO/IEC 27701:2019 (BSI); SOC 2 liste",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 2.451826567429444,
+  "p90": 10.104964473928492,
+  "px": 3254,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "FAIL"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(4) > .badge__year",
+  "text": "Indegene · source 4",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.231146683816323,
+  "p90": 10.622573721285013,
+  "px": 611,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(5) > .badge__title",
+  "text": "CMMI Level 5",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.00933144656787,
+  "p90": 18.059044966749983,
+  "px": 740,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(5) > .badge__detail",
+  "text": "CMMI Level 5 Certified",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.104964473928492,
+  "p90": 10.190598308492271,
+  "px": 773,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".badge:nth-child(5) > .badge__year",
+  "text": "2026 · Indegene · source 3",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.065751601262737,
+  "p90": 10.622573721285013,
+  "px": 808,
+  "bgRange": [
+   0.008,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": "#people-h > .grad-text",
+  "text": "practice",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.431584090844062,
+  "p90": 7.53439416004578,
+  "px": 868,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Work with the practice.",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.089452785386172,
+  "p90": 18.160212043773015,
+  "px": 2633,
+  "bgRange": [
+   0.005,
+   0.028
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".cta-band__inner > p",
+  "text": "A 30-minute conversation with a practice lead about your bra",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.435206698340879,
+  "p90": 10.040327380111462,
+  "px": 3674,
+  "bgRange": [
+   0.006,
+   0.052
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/about/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Planning an RFP?",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.725098538087716,
+  "p90": 12.473276257671829,
+  "px": 871,
+  "bgRange": [
+   0.025,
+   0.054
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.883550539989947,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Case studies",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.215023545056418,
+  "p90": 14.359472442756779,
+  "px": 467,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Insights & proof",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.849027399725752,
+  "p90": 12.098067608927488,
+  "px": 649,
+  "bgRange": [
+   0.005,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": "h1",
+  "text": "19 programs, each with a reported result",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.24885112732532,
+  "p90": 17.943302553496725,
+  "px": 4213,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".lead",
+  "text": "Programs we ran across launch, whitespace and mature brands.",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.72183042544782,
+  "p90": 10.90317867943387,
+  "px": 6727,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".link-arrow",
+  "text": "Totals, periods and methods",
+  "fs": 16,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.221238797436158,
+  "p90": 11.73097183364305,
+  "px": 1600,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".grad-text",
+  "text": "report",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.412758681444431,
+  "p90": 7.570741823020125,
+  "px": 669,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Want every case study in one document?",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.431747425340003,
+  "p90": 18.006642115127317,
+  "px": 4432,
+  "bgRange": [
+   0.005,
+   0.033
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".cta-band__inner > p",
+  "text": "The compendium collects all programs with context, approach ",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.806651686768227,
+  "p90": 9.865734025484239,
+  "px": 4351,
+  "bgRange": [
+   0.006,
+   0.056
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Discuss a similar challenge",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.651967547547747,
+  "p90": 12.131068942385392,
+  "px": 1304,
+  "bgRange": [
+   0.025,
+   0.074
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.893479023368574,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+  "text": "Case studies",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.719076081444491,
+  "p90": 8.715978141365945,
+  "px": 421,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Pain-relief portfolio on a gain-share model",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.446271703052696,
+  "p90": 13.957001286358686,
+  "px": 1500,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "div > .tags > .tag:nth-child(1)",
+  "text": "Pain and inflammation",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.783540598641746,
+  "p90": 18.255931637227814,
+  "px": 943,
+  "bgRange": [
+   0.005,
+   0.108
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "div > .tags > .tag--muted.tag:nth-child(2)",
+  "text": "Mature",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.211642906008656,
+  "p90": 17.31129788253658,
+  "px": 307,
+  "bgRange": [
+   0.009,
+   0.114
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".tag--muted.tag:nth-child(3)",
+  "text": "Pharmaceuticals",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.74900541075659,
+  "p90": 18.039674721528307,
+  "px": 711,
+  "bgRange": [
+   0.006,
+   0.108
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": "h1",
+  "text": "$45M incremental sales over 2 years for a mature pain-relief",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.31129788253658,
+  "p90": 17.74900541075659,
+  "px": 7288,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".lead",
+  "text": "A gain-share program stabilized share for three anti-inflamm",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.72183042544782,
+  "p90": 11.096773463825603,
+  "px": 4374,
+  "bgRange": [
+   0.004,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".grad-text",
+  "text": "services",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.353608941224146,
+  "p90": 7.49771295492013,
+  "px": 804,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".cta-band__inner > h2",
+  "text": "Have a brand in a similar position?",
+  "fs": 26,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.830974623543975,
+  "p90": 17.7736295683149,
+  "px": 3762,
+  "bgRange": [
+   0.005,
+   0.039
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".cta-band__inner > p",
+  "text": "Talk to the team behind programs like this one.",
+  "fs": 16,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.216312909984905,
+  "p90": 9.913295956442882,
+  "px": 2039,
+  "bgRange": [
+   0.007,
+   0.049
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "sel": ".btn--secondary-dark > span",
+  "text": "Get the compendium",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.267669979806657,
+  "p90": 12.509862948778363,
+  "px": 1013,
+  "bgRange": [
+   0.023,
+   0.058
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.003957079031206,
+  "p90": 9.044424719211603,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.004
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Planning an RFP?",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 14.37617320635485,
+  "p90": 14.67172876590553,
+  "px": 614,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".phero__inner > div:nth-child(1) > .kicker",
+  "text": "For sourcing and evaluation teams",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 12.020748244731344,
+  "p90": 12.282208694884227,
+  "px": 1336,
+  "bgRange": [
+   0.004,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "h1",
+  "text": "What evaluators need, in one place",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 18.487852559439492,
+  "p90": 18.876702113530996,
+  "px": 3665,
+  "bgRange": [
+   0.004,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".phero__inner > div:nth-child(1) > .lead",
+  "text": "Offerings, evidence, engagement models, governance and a dir",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.897408567071901,
+  "p90": 11.370722971938187,
+  "px": 4816,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "a[data-cta=\"rfp_hero_downloads\"] > span",
+  "text": "Vendor pack",
+  "fs": 15,
+  "fw": 600,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.274423759194246,
+  "p90": 17.34772372459972,
+  "px": 619,
+  "bgRange": [
+   0.009,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".phero__panel > .kicker",
+  "text": "At a glance",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.41835809781368,
+  "p90": 10.515160719370279,
+  "px": 443,
+  "bgRange": [
+   0.014,
+   0.016
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(1) > .stat__value",
+  "text": "19",
+  "fs": 28,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 16.07299219263453,
+  "p90": 16.10649244770662,
+  "px": 374,
+  "bgRange": [
+   0.014,
+   0.24
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(1) > .stat__label",
+  "text": "published programs with measured outcomes",
+  "fs": 14.0025,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 15.573460059886,
+  "p90": 15.642057999072925,
+  "px": 2069,
+  "bgRange": [
+   0.015,
+   0.018
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(1) > .stat__src",
+  "text": "Published programs",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.163475486344217,
+  "p90": 7.319129151779712,
+  "px": 676,
+  "bgRange": [
+   0.015,
+   0.018
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(2) > .stat__value",
+  "text": "$176.2M",
+  "fs": 28,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 15.754908055171336,
+  "p90": 15.974434043064617,
+  "px": 1250,
+  "bgRange": [
+   0.014,
+   0.24
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(2) > .stat__label",
+  "text": "incremental revenue and sales across 5 programsVerify",
+  "fs": 14.0025,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 16.03910333346058,
+  "p90": 16.13960074562763,
+  "px": 2339,
+  "bgRange": [
+   0.013,
+   0.903
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(2) > .stat__src",
+  "text": "Total of figures reported by five programs. Measurement meth",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.714433562640709,
+  "p90": 7.748260647534003,
+  "px": 3901,
+  "bgRange": [
+   0.011,
+   0.015
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(3) > .stat__value",
+  "text": "20 of 20",
+  "fs": 28,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 16.501277232335372,
+  "p90": 16.628935112356526,
+  "px": 1069,
+  "bgRange": [
+   0.012,
+   0.24
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(3) > .stat__label",
+  "text": "trusted by top 20 global pharma companiesVerify",
+  "fs": 14.0025,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.213522515533338,
+  "p90": 16.837716390225452,
+  "px": 2183,
+  "bgRange": [
+   0.011,
+   0.903
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(3) > .stat__src",
+  "text": "Indegene (parent company) · indegene.com",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.675737334300829,
+  "p90": 10.592637535326546,
+  "px": 1455,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat__src > a[rel=\"noopener\"]",
+  "text": "indegene.com",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 9.868535940596452,
+  "p90": 10.70045687398873,
+  "px": 465,
+  "bgRange": [
+   0.01,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(4) > .stat__value",
+  "text": "5",
+  "fs": 28,
+  "fw": 700,
+  "grad": false,
+  "need": 3,
+  "min": 17.013301801907595,
+  "p90": 17.013301801907595,
+  "px": 211,
+  "bgRange": [
+   0.01,
+   0.24
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(4) > .stat__label",
+  "text": "engagement models, including gain-share",
+  "fs": 14.0025,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.30494589741301,
+  "p90": 17.36094654850805,
+  "px": 1927,
+  "bgRange": [
+   0.009,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".stat:nth-child(4) > .stat__src",
+  "text": "Engagement models (this page)",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.931646706971891,
+  "p90": 8.183166601632557,
+  "px": 1089,
+  "bgRange": [
+   0.009,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "li:nth-child(3) > a[href$=\"#models\"]",
+  "text": "Engagement models",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.038899807759202,
+  "p90": 10.35474573184942,
+  "px": 869,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "a[href$=\"#security\"]",
+  "text": "Security",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.35474573184942,
+  "p90": 10.35474573184942,
+  "px": 345,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "li:nth-child(6) > a[href$=\"#rfp-form\"]",
+  "text": "RFP desk",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.2132455768284505,
+  "p90": 10.35474573184942,
+  "px": 418,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "#chk-h > .grad-text",
+  "text": "it",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 4.4077156601648655,
+  "p90": 8.105627471011525,
+  "px": 167,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "#scope-h > .grad-text",
+  "text": "for",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.720466751092652,
+  "p90": 7.555077396842432,
+  "px": 293,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".svc-card--ai > .svc-card__top > .stage-chip",
+  "text": "All stages",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.436946447413387,
+  "p90": 11.125262055019002,
+  "px": 514,
+  "bgRange": [
+   0.009,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "a[data-solution=\"ai\"]",
+  "text": "AI & Indegene Cortex",
+  "fs": 17,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 17.483754916333716,
+  "p90": 18.318267478865142,
+  "px": 1211,
+  "bgRange": [
+   0.005,
+   0.011
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".svc-card--ai > p",
+  "text": "Indegene Cortex is the context layer that powers how modern ",
+  "fs": 14.0025,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.474042367090314,
+  "p90": 10.634652223004679,
+  "px": 6785,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": ".svc-card--ai > .svc-card__go",
+  "text": "See how AI works here",
+  "fs": 15,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.043801172664342,
+  "p90": 11.4746422642392,
+  "px": 1007,
+  "bgRange": [
+   0.004,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "#models-h > .grad-text",
+  "text": "contracted",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.5532317341551405,
+  "p90": 7.951926032462118,
+  "px": 1154,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/rfp/",
+  "sel": "#dl-h > .grad-text",
+  "text": "file",
+  "fs": 26,
+  "fw": 700,
+  "grad": true,
+  "need": 3,
+  "min": 6.971112929836304,
+  "p90": 7.531085230831422,
+  "px": 408,
+  "bgRange": [
+   0.939,
+   0.939
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.883550539989947,
+  "p90": 8.916308349056676,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.005
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Trust Center",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.49043915960226,
+  "p90": 14.382099620967423,
+  "px": 418,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": ".phero__inner > div > .kicker",
+  "text": "Trust Center",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.870262499207131,
+  "p90": 12.069801874430757,
+  "px": 508,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "h1",
+  "text": "Security, privacy, compliance and responsible AI",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.211642906008656,
+  "p90": 17.895561984573494,
+  "px": 5084,
+  "bgRange": [
+   0.005,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": ".phero__inner > div > .lead",
+  "text": "How we protect data, route content through your medical, leg",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.73324641554884,
+  "p90": 11.01332232165706,
+  "px": 8402,
+  "bgRange": [
+   0.004,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": ".badge:nth-child(2) > .badge__year > a[rel=\"noopener\"]",
+  "text": "Source: Indegene recognition page",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 2.8921838289669477,
+  "p90": 10.814506524011712,
+  "px": 1223,
+  "bgRange": [
+   0.008,
+   0.629
+  ],
+  "verdict": "FAIL"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "a[href$=\"#regulatory\"]",
+  "text": "Regulatory review and pharmacovigilance",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.35474573184942,
+  "p90": 10.35474573184942,
+  "px": 1715,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "a[href$=\"#ai\"]",
+  "text": "Responsible AI",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 8.712342531047877,
+  "p90": 10.35474573184942,
+  "px": 644,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "a[href$=\"#accessibility\"]",
+  "text": "Accessibility",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.169295489812267,
+  "p90": 10.35474573184942,
+  "px": 549,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/trust/",
+  "sel": "a[href$=\"#security-request\"]",
+  "text": "Request documents",
+  "fs": 14,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.35474573184942,
+  "p90": 10.35474573184942,
+  "px": 823,
+  "bgRange": [
+   1,
+   1
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/partner-access/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.832241274298031,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/partner-access/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Partner portal",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.798856290366045,
+  "p90": 14.080421805198046,
+  "px": 515,
+  "bgRange": [
+   0.006,
+   0.009
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/partner-access/",
+  "sel": ".lead",
+  "text": "Private program resources for clients and partners with an I",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.697649888765566,
+  "p90": 11.02914607563689,
+  "px": 3646,
+  "bgRange": [
+   0.004,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/cookies/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.787634167221102,
+  "p90": 8.782437399582868,
+  "px": 195,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/cookies/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Cookie Policy",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.51441439058188,
+  "p90": 13.80323529973473,
+  "px": 496,
+  "bgRange": [
+   0.006,
+   0.01
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/nope-404/",
+  "sel": "li:nth-child(1) > a[href=\"/\"]",
+  "text": "Home",
+  "fs": 13,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 7.8141933941384165,
+  "p90": 8.86278354626624,
+  "px": 195,
+  "bgRange": [
+   0.004,
+   0.006
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/nope-404/",
+  "sel": "span[aria-current=\"page\"]",
+  "text": "Not found",
+  "fs": 13,
+  "fw": 500,
+  "grad": false,
+  "need": 4.5,
+  "min": 13.938258416692825,
+  "p90": 14.184198245341712,
+  "px": 372,
+  "bgRange": [
+   0.006,
+   0.008
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/nope-404/",
+  "sel": ".kicker",
+  "text": "404",
+  "fs": 13,
+  "fw": 700,
+  "grad": false,
+  "need": 4.5,
+  "min": 11.949005826459207,
+  "p90": 12.0947862410621,
+  "px": 172,
+  "bgRange": [
+   0.005,
+   0.007
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/nope-404/",
+  "sel": "h1",
+  "text": "We could not find that page",
+  "fs": 30,
+  "fw": 300,
+  "grad": false,
+  "need": 3,
+  "min": 17.237105247845445,
+  "p90": 18.059047742955322,
+  "px": 3011,
+  "bgRange": [
+   0.006,
+   0.012
+  ],
+  "verdict": "pass"
+ },
+ {
+  "vp": 390,
+  "path": "/nope-404/",
+  "sel": ".lead",
+  "text": "This page may have moved. Start with one of these.",
+  "fs": 17,
+  "fw": 400,
+  "grad": false,
+  "need": 4.5,
+  "min": 10.650855835351322,
+  "p90": 10.930874875518619,
+  "px": 2400,
+  "bgRange": [
+   0.004,
+   0.012
+  ],
+  "verdict": "pass"
+ }
+]

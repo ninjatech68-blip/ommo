@@ -1,0 +1,5192 @@
+[
+ {
+  "surface": "public",
+  "path": "/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 30,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": ".hero__copy > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Omnichannel Campaign Operations</p>"
+     },
+     {
+      "t": ".hero__line:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"hero__line\">Every campaign,</span>"
+     },
+     {
+      "t": ".hero__soft",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"hero__line hero__soft\">every event,</span>"
+     },
+     {
+      "t": "#hero-h > strong",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<strong class=\"hero__line grad-text\">run well.</strong>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">We plan, run and measure omnichannel campaigns, events and media for life sciences brands, with one accountable team on your platforms.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 27,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">What we do</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Omnichannel Campaign Operations</p>"
+     },
+     {
+      "t": "#wwd-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"wwd-h\">What we do</h1>"
+     },
+     {
+      "t": "div:nth-child(1) > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/campaign-operations/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/campaign-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 48,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Campaign Operations</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">01 · Campaign &amp; Event Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/omnichannel-strategy-orchestration/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/omnichannel-strategy-orchestration/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 51,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Omnichannel Strategy &amp; Orchestration</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">02 · Omnichannel Strategy &amp; Activation</p>"
+     },
+     {
+      "t": "#svc-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"svc-h\">Omnichannel Strategy &amp; Orchestration</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/omnichannel-activation/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/omnichannel-activation/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 43,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Omnichannel Activation</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">02 · Omnichannel Strategy &amp; Activation</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/media-planning-operations/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/media-planning-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 37,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Media Planning &amp; Operations</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">03 · Marketing &amp; Media Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/marketing-operations/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/marketing-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 59,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Marketing Operations</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">03 · Marketing &amp; Media Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/lifecycle-optimization/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/lifecycle-optimization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 16,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Lifecycle Optimization</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">04 · Growth &amp; Visibility</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/ai-search-optimization/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/ai-search-optimization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 15,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">AI Search Optimization</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">04 · Growth &amp; Visibility</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/eventops/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/eventops/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 47,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">EventOps</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">01 · Campaign &amp; Event Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/ai/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/ai/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 66,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">AI &amp; Cortex</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Powered by Indegene Cortex</p>"
+     },
+     {
+      "t": "#ai-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"ai-h\">AI inside campaign operations, powered by Indegene Cortex</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Who we serve</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Pharma, biotech, medtech and animal health teams</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/pharmaceuticals/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/pharmaceuticals/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 15,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Pharmaceuticals</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/emerging-biotech/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/emerging-biotech/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 15,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Emerging biotech</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/medtech-diagnostics/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/medtech-diagnostics/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Medical devices &amp; diagnostics</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/animal-health/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/animal-health/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Animal health</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/how-we-work/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/how-we-work/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 26,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">How we work</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">How we work</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>One operating model, from brief to measured result</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/about/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/about/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 30,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">About</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">About us</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>A practice of Indegene</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Case studies</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Insights &amp; proof</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>19 programs, each with a reported result</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/cardiovascular-digital-first-transition/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/cardiovascular-digital-first-transition/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Cardiovascular brand moves to digital-first</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Cardiovascular</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/urology-whitespace-primary-care/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/urology-whitespace-primary-care/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Urology brand expands into primary care</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Urology</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">In-market</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/type-2-diabetes-nbrx-whitespace/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Type 2 diabetes brand activates whitespace</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Diabetes</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/multiple-sclerosis-launch-whitespace/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/multiple-sclerosis-launch-whitespace/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Multiple sclerosis launch in whitespace segments</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Neurology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/pain-relief-portfolio-market-share/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Pain-relief portfolio on a gain-share model</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Pain and inflammation</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/pediatric-rare-disease-awareness/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/pediatric-rare-disease-awareness/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Pediatric rare-disease therapy builds awareness</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Rare disease</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/metastatic-breast-cancer-reactivation/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/metastatic-breast-cancer-reactivation/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Acquired oncology brand grows prescribers</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Oncology</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Mature</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/restless-legs-syndrome-mature-brand/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Mature neurology brand reverses Rx decline</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Neurology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/ppi-mature-brand-revitalization/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/ppi-mature-brand-revitalization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Mature PPI brand in a declining market</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Gastroenterology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/eu-channel-mix-optimization/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/eu-channel-mix-optimization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">EU channel-mix optimization across three brands</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/oncology-co-commercialized-launch/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Co-commercialized oncology launch unifies data</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Oncology</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Launch</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/campaign-operations-hub-european-markets/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/campaign-operations-hub-european-markets/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Campaign operations hub across European markets</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/mid-year-vendor-transition/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/mid-year-vendor-transition/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Mid-year switch from the prior vendor</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/launch-ready-marketing-operations/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/launch-ready-marketing-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Launch-ready marketing operations</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Launch</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/segment-led-hcp-journeys/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/segment-led-hcp-journeys/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Segment-led HCP journeys in four waves</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Cardiovascular</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/npi-level-media-eye-care-launch/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/npi-level-media-eye-care-launch/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">NPI-level media for an eye care launch</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Ophthalmology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/hcp-consents-paid-social/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/hcp-consents-paid-social/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">HCP consents from a paid social program</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Neurology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/integrated-hcp-event-framework/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/integrated-hcp-event-framework/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Integrated omnichannel event framework</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Not stated</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/white-space-npp-mature-respiratory/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/white-space-npp-mature-respiratory/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Respiratory brand defends share before LOE</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Respiratory</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/rfp/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/rfp/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "aria-prohibited-attr",
+    "impact": "serious",
+    "tags": [
+     "wcag2a",
+     "wcag412"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".rfp-team",
+      "s": "Fix all of the following:\n  aria-labelledby attribute is not well supported, but the elements referenced by aria-labelledby are visible in the page. Verify the label is not necessary.",
+      "h": "<div class=\"rfp-team\" aria-labelledby=\"rfp-team-h\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 30,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Planning an RFP?</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">For sourcing and evaluation teams</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>What evaluators need, in one place</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/trust/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/trust/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 7,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Trust Center</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Trust Center</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Security, privacy, compliance and responsible AI</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/contact/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/contact/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/partner-access/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/partner-access/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 5,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Partner portal</span>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Partner portal</h1>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Private program resources for clients and partners with an Indegene account.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/cookies/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/cookies/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 4,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Cookie Policy</span>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Cookie Policy</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/this-page-does-not-exist/",
+  "vp": 1440,
+  "status": 404,
+  "url": "http://127.0.0.1:4237/this-page-does-not-exist/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 6,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Not found</span>"
+     },
+     {
+      "t": ".kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">404</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>We could not find that page</h1>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">This page may have moved. Start with one of these.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 26,
+    "nodes": [
+     {
+      "t": ".hero__copy > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Omnichannel Campaign Operations</p>"
+     },
+     {
+      "t": ".hero__line:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"hero__line\">Every campaign,</span>"
+     },
+     {
+      "t": ".hero__soft",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"hero__line hero__soft\">every event,</span>"
+     },
+     {
+      "t": "#hero-h > strong",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<strong class=\"hero__line grad-text\">run well.</strong>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">We plan, run and measure omnichannel campaigns, events and media for life sciences brands, with one accountable team on your platforms.</p>"
+     },
+     {
+      "t": "a[data-cta=\"hero_workflow\"] > span",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span>See how we work</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 24,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">What we do</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Omnichannel Campaign Operations</p>"
+     },
+     {
+      "t": "#wwd-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"wwd-h\">What we do</h1>"
+     },
+     {
+      "t": "div:nth-child(1) > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/campaign-operations/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/campaign-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Campaign Operations</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">01 · Campaign &amp; Event Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/omnichannel-strategy-orchestration/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/omnichannel-strategy-orchestration/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 11,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Omnichannel Strategy &amp; Orchestration</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">02 · Omnichannel Strategy &amp; Activation</p>"
+     },
+     {
+      "t": "#svc-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"svc-h\">Omnichannel Strategy &amp; Orchestration</h1>"
+     },
+     {
+      "t": "div:nth-child(1) > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a c"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/omnichannel-activation/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/omnichannel-activation/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Omnichannel Activation</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">02 · Omnichannel Strategy &amp; Activation</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/media-planning-operations/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/media-planning-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Media Planning &amp; Operations</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">03 · Marketing &amp; Media Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/marketing-operations/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/marketing-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Marketing Operations</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">03 · Marketing &amp; Media Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/lifecycle-optimization/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/lifecycle-optimization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 11,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Lifecycle Optimization</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">04 · Growth &amp; Visibility</p>"
+     },
+     {
+      "t": "#svc-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"svc-h\">Lifecycle Optimization</h1>"
+     },
+     {
+      "t": "div:nth-child(1) > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise "
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/what-we-do/ai-search-optimization/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/what-we-do/ai-search-optimization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 10,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">AI Search Optimization</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">04 · Growth &amp; Visibility</p>"
+     },
+     {
+      "t": "#svc-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"svc-h\">AI Search Optimization</h1>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/eventops/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/eventops/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"what-we-do/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/what-we-do/\">What we do</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">EventOps</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">01 · Campaign &amp; Event Operations</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/ai/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/ai/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">AI &amp; Cortex</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Powered by Indegene Cortex</p>"
+     },
+     {
+      "t": "#ai-h",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1 id=\"ai-h\">AI inside campaign operations, powered by Indegene Cortex</h1>"
+     },
+     {
+      "t": "div:nth-child(1) > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team decides. GenAI adapts approved conten"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Who we serve</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Pharma, biotech, medtech and animal health teams</h1>"
+     },
+     {
+      "t": "div > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">We run HCP and patient campaigns and events for four life sciences industries. Start with your industry, or with your role.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/pharmaceuticals/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/pharmaceuticals/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 15,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Pharmaceuticals</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/emerging-biotech/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/emerging-biotech/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 15,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Emerging biotech</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/medtech-diagnostics/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/medtech-diagnostics/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Medical devices &amp; diagnostics</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/who-we-serve/animal-health/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/who-we-serve/animal-health/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "li:nth-child(2) > a[href$=\"who-we-serve/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/who-we-serve/\">Who we serve</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Animal health</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Who we serve</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/how-we-work/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/how-we-work/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">How we work</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">How we work</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>One operating model, from brief to measured result</h1>"
+     },
+     {
+      "t": "div > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Nine stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.</p>"
+     },
+     {
+      "t": ".btn--secondary > span",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span>See the lifecycle</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/about/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/about/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 21,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">About</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">About us</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>A practice of Indegene</h1>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Omnichannel Campaign Operations, a practice of Indegene, runs the campaigns, events and media behind life sciences brands, from the plan to the "
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Case studies</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Insights &amp; proof</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>19 programs, each with a reported result</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/cardiovascular-digital-first-transition/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/cardiovascular-digital-first-transition/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Cardiovascular brand moves to digital-first</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Cardiovascular</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/urology-whitespace-primary-care/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/urology-whitespace-primary-care/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Urology brand expands into primary care</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Urology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/type-2-diabetes-nbrx-whitespace/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Type 2 diabetes brand activates whitespace</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Diabetes</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">In-market</span>"
+     },
+     {
+      "t": ".tag--muted.tag:nth-child(3)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Pharmaceuticals</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/multiple-sclerosis-launch-whitespace/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/multiple-sclerosis-launch-whitespace/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Multiple sclerosis launch in whitespace segments</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Neurology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/pain-relief-portfolio-market-share/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/pain-relief-portfolio-market-share/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Pain-relief portfolio on a gain-share model</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Pain and inflammation</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/pediatric-rare-disease-awareness/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/pediatric-rare-disease-awareness/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Pediatric rare-disease therapy builds awareness</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Rare disease</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/metastatic-breast-cancer-reactivation/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/metastatic-breast-cancer-reactivation/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Acquired oncology brand grows prescribers</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Oncology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/restless-legs-syndrome-mature-brand/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Mature neurology brand reverses Rx decline</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Neurology</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Mature</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/ppi-mature-brand-revitalization/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/ppi-mature-brand-revitalization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Mature PPI brand in a declining market</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Gastroenterology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/eu-channel-mix-optimization/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/eu-channel-mix-optimization/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">EU channel-mix optimization across three brands</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/oncology-co-commercialized-launch/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Co-commercialized oncology launch unifies data</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Oncology</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Launch</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/campaign-operations-hub-european-markets/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/campaign-operations-hub-european-markets/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 13,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Campaign operations hub across European markets</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">In-market</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/mid-year-vendor-transition/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/mid-year-vendor-transition/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Mid-year switch from the prior vendor</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/launch-ready-marketing-operations/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/launch-ready-marketing-operations/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Launch-ready marketing operations</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Multiple therapy areas</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Launch</span>"
+     },
+     {
+      "t": ".tag--muted.tag:nth-child(3)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Pharmaceuticals</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/segment-led-hcp-journeys/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/segment-led-hcp-journeys/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Segment-led HCP journeys in four waves</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Cardiovascular</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">In-market</span>"
+     },
+     {
+      "t": ".tag--muted.tag:nth-child(3)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Pharmaceuticals</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/npi-level-media-eye-care-launch/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/npi-level-media-eye-care-launch/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">NPI-level media for an eye care launch</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Ophthalmology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/hcp-consents-paid-social/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/hcp-consents-paid-social/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">HCP consents from a paid social program</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Neurology</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/integrated-hcp-event-framework/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/integrated-hcp-event-framework/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 12,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Integrated omnichannel event framework</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Not stated</span>"
+     },
+     {
+      "t": "div > .tags > .tag--muted.tag:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">In-market</span>"
+     },
+     {
+      "t": ".tag--muted.tag:nth-child(3)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag tag--muted\">Pharmaceuticals</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/case-studies/white-space-npp-mature-respiratory/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/case-studies/white-space-npp-mature-respiratory/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 14,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "ol > li:nth-child(2) > a[href$=\"case-studies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/case-studies/\">Case studies</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Respiratory brand defends share before LOE</span>"
+     },
+     {
+      "t": "div > .tags > .tag:nth-child(1)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"tag\">Respiratory</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/rfp/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/rfp/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "aria-prohibited-attr",
+    "impact": "serious",
+    "tags": [
+     "wcag2a",
+     "wcag412"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".rfp-team",
+      "s": "Fix all of the following:\n  aria-labelledby attribute is not well supported, but the elements referenced by aria-labelledby are visible in the page. Verify the label is not necessary.",
+      "h": "<div class=\"rfp-team\" aria-labelledby=\"rfp-team-h\">"
+     }
+    ]
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 34,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Planning an RFP?</span>"
+     },
+     {
+      "t": ".phero__inner > div:nth-child(1) > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">For sourcing and evaluation teams</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>What evaluators need, in one place</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/trust/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/trust/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 10,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Trust Center</span>"
+     },
+     {
+      "t": ".phero__inner > div > .kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">Trust Center</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Security, privacy, compliance and responsible AI</h1>"
+     },
+     {
+      "t": ".phero__inner > div > .lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">How we protect data, route content through your medical, legal and regulatory review, govern AI and handle safety information. Where details are"
+     },
+     {
+      "t": ".badge:nth-child(2) > .badge__year > a[rel=\"noopener\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "h": "<a href=\"https://www.indegene.com/about/recognition\" rel=\"noopener\">Source: Indegene recognition page</a>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/contact/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/contact/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/partner-access/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/partner-access/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 6,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "p:nth-child(2) > a[href$=\"cookies/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<a href=\"/cookies/\">How this site uses cookies</a>"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Partner portal</span>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Partner portal</h1>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">Private program resources for clients and partners with an Indegene account.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/cookies/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/cookies/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 3,
+    "nodes": [
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Cookie Policy</span>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>Cookie Policy</h1>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "public",
+  "path": "/this-page-does-not-exist/",
+  "vp": 390,
+  "status": 404,
+  "url": "http://127.0.0.1:4237/this-page-does-not-exist/",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 6,
+    "nodes": [
+     {
+      "t": ".consent__inner > div:nth-child(1) > p:nth-child(2)",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href=\"/cookies/\">How this site uses cookies</"
+     },
+     {
+      "t": "li:nth-child(1) > a[href=\"/\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<a href=\"/\">Home</a>"
+     },
+     {
+      "t": "span[aria-current=\"page\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span aria-current=\"page\">Not found</span>"
+     },
+     {
+      "t": ".kicker",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"kicker\">404</p>"
+     },
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<h1>We could not find that page</h1>"
+     },
+     {
+      "t": ".lead",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<p class=\"lead\">This page may have moved. Start with one of these.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "anon",
+  "path": "/admin/login",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/login",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "anon",
+  "path": "/partner/login",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/partner/login",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "anon",
+  "path": "/admin/login",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/login",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "anon",
+  "path": "/partner/login",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/partner/login",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/cases",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/cases/pain-relief-portfolio-market-share",
+  "violations": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".form[novalidate=\"\"] > section[aria-labelledby=\"g-image\"]",
+      "s": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable",
+      "h": "<section class=\"group\" aria-labelledby=\"g-image\">"
+     }
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   },
+   {
+    "id": "duplicate-id-aria",
+    "impact": "critical",
+    "tags": [
+     "wcag2a",
+     "wcag412"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".form[novalidate=\"\"] > section[aria-labelledby=\"g-image\"] > h2",
+      "s": "Fix any of the following:\n  Document has multiple elements referenced with ARIA with the same id attribute: g-image",
+      "h": "<h2 id=\"g-image\">Image slot</h2>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/new",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/cases/new",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/featured",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/featured",
+  "violations": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": "section[aria-labelledby=\"ft-svc-event-operations\"]",
+      "s": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable",
+      "h": "<section class=\"group\" aria-labelledby=\"ft-svc-event-operations\">"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/content",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/services/campaign-operations",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/content/services/campaign-operations",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/site",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/content/site",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/leads",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/b4bfcc25ad7f42c1",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/leads/b4bfcc25ad7f42c1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partners",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/new",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partners/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/2",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partners/2",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-resources",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/new",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-resources/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/1",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-resources/1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-access-log",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-access-log",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/publish",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/publish",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "th-has-data-cells",
+    "impact": "serious",
+    "tags": [
+     "wcag2a",
+     "wcag131"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": "table",
+      "s": "Fix all of the following:\n  Table data cells are missing or empty",
+      "h": "<table class=\"table\">\n<thead><tr><th scope=\"col\">#</th><th scope=\"col\">When</th><th scope=\"col\">By</th><th scope=\"col\">Type</th><th scope=\"col\">Status</th><th s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/settings",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/settings",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/audit",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/account",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/account",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/cases",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/cases/pain-relief-portfolio-market-share",
+  "violations": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".form[novalidate=\"\"] > section[aria-labelledby=\"g-image\"]",
+      "s": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable",
+      "h": "<section class=\"group\" aria-labelledby=\"g-image\">"
+     }
+    ]
+   }
+  ],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 3,
+    "nodes": [
+     {
+      "t": "h1",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "h": "<h1>Pain-relief portfolio on a gain-share model</h1>"
+     },
+     {
+      "t": ".actions-bar > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "h": "<span class=\"muted\">Referenced in: eventops.proof[1], lifecycle.stages[6].proof</span>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   },
+   {
+    "id": "duplicate-id-aria",
+    "impact": "critical",
+    "tags": [
+     "wcag2a",
+     "wcag412"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".form[novalidate=\"\"] > section[aria-labelledby=\"g-image\"] > h2",
+      "s": "Fix any of the following:\n  Document has multiple elements referenced with ARIA with the same id attribute: g-image",
+      "h": "<h2 id=\"g-image\">Image slot</h2>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/new",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/cases/new",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".sticky-save > button",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<button class=\"btn\" type=\"submit\">Save draft</button>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/featured",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/featured",
+  "violations": [
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "tags": [
+     "best-practice"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": "section[aria-labelledby=\"ft-svc-event-operations\"]",
+      "s": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable",
+      "h": "<section class=\"group\" aria-labelledby=\"ft-svc-event-operations\">"
+     }
+    ]
+   }
+  ],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/content",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/services/campaign-operations",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/content/services/campaign-operations",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".sticky-save > button",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<button class=\"btn\" type=\"submit\">Save draft</button>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/site",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/content/site",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".sticky-save > button",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<button class=\"btn\" type=\"submit\">Save draft</button>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/leads",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/b4bfcc25ad7f42c1",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/leads/b4bfcc25ad7f42c1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partners",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".lede",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+      "h": "<p class=\"lede\">Partners sign in at <a href=\"/partner-access/\">/partner-access/</a> and see only the resources assigned to them.</p>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/new",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partners/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/2",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partners/2",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-resources",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/new",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-resources/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/1",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-resources/1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-access-log",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/partner-access-log",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/publish",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/publish",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "th-has-data-cells",
+    "impact": "serious",
+    "tags": [
+     "wcag2a",
+     "wcag131"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": "table",
+      "s": "Fix all of the following:\n  Table data cells are missing or empty",
+      "h": "<table class=\"table\">\n<thead><tr><th scope=\"col\">#</th><th scope=\"col\">When</th><th scope=\"col\">By</th><th scope=\"col\">Type</th><th scope=\"col\">Status</th><th s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/settings",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/settings",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/audit",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/account",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/admin/account",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "partner",
+  "path": "/partner/",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/partner/",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "partner",
+  "path": "/partner/",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4237/partner/",
+  "violations": [],
+  "incomplete": []
+ }
+]

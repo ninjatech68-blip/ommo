@@ -1,0 +1,730 @@
+[
+ {
+  "dev": "desktop",
+  "path": "/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 26.9
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 823,
+  "depth": 15,
+  "svgNodes": 92
+ },
+ {
+  "dev": "desktop",
+  "path": "/what-we-do/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 27.7
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 883,
+  "depth": 16,
+  "svgNodes": 100
+ },
+ {
+  "dev": "desktop",
+  "path": "/what-we-do/campaign-operations/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 22.8
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 954,
+  "depth": 14,
+  "svgNodes": 190
+ },
+ {
+  "dev": "desktop",
+  "path": "/eventops/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 21.8
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 891,
+  "depth": 14,
+  "svgNodes": 168
+ },
+ {
+  "dev": "desktop",
+  "path": "/how-we-work/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 22.6
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   },
+   {
+    "url": "/assets/gsap.96c01b81f4.js",
+    "bytes": 72435
+   },
+   {
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "bytes": 44157
+   },
+   {
+    "url": "/assets/explode.ba217b0c24.js",
+    "bytes": 6198
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 1010,
+  "depth": 14,
+  "svgNodes": 265
+ },
+ {
+  "dev": "desktop",
+  "path": "/case-studies/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 18.5
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 881,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "desktop",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 19.3
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 679,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "desktop",
+  "path": "/contact/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 14.3
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 662,
+  "depth": 14,
+  "svgNodes": 64
+ },
+ {
+  "dev": "mobile",
+  "path": "/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 19.8
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 801,
+  "depth": 15,
+  "svgNodes": 88
+ },
+ {
+  "dev": "mobile",
+  "path": "/what-we-do/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 21
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 863,
+  "depth": 16,
+  "svgNodes": 96
+ },
+ {
+  "dev": "mobile",
+  "path": "/what-we-do/campaign-operations/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 20.5
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 954,
+  "depth": 14,
+  "svgNodes": 190
+ },
+ {
+  "dev": "mobile",
+  "path": "/eventops/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 19.7
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 891,
+  "depth": 14,
+  "svgNodes": 168
+ },
+ {
+  "dev": "mobile",
+  "path": "/how-we-work/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 18.7
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   },
+   {
+    "url": "/assets/gsap.96c01b81f4.js",
+    "bytes": 72435
+   },
+   {
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "bytes": 44157
+   },
+   {
+    "url": "/assets/explode.ba217b0c24.js",
+    "bytes": 6198
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 1009,
+  "depth": 14,
+  "svgNodes": 265
+ },
+ {
+  "dev": "mobile",
+  "path": "/case-studies/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 18.1
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 881,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "mobile",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 18.7
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 679,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "mobile",
+  "path": "/contact/",
+  "css": [
+   {
+    "url": "/assets/site.e2ee2fa481.css",
+    "bytes": 126678,
+    "usedPct": 13.5
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.b95aa93029.js",
+    "bytes": 59280
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.webp",
+    "natural": "1154x205",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4173/assets/site.e2ee2fa481.css"
+  ],
+  "cv": 0,
+  "dom": 662,
+  "depth": 14,
+  "svgNodes": 64
+ }
+]

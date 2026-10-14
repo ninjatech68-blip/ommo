@@ -1,0 +1,223 @@
+{
+  "intro": "Select a stage to see what we do there, the tools we use and a program that shows it.",
+  "stages": [
+    {
+      "id": "brief",
+      "n": 1,
+      "name": "Brief & diagnosis",
+      "capability": "Plan",
+      "role": "Frame the commercial problem, constraints and success model. Set KPI logic and the measurement plan, including any control group, before work starts.",
+      "services": [
+        "omnichannel-strategy-orchestration"
+      ],
+      "tools": [
+        "Operating brief",
+        "KPI architecture"
+      ],
+      "ai": null,
+      "proof": "multiple-sclerosis-launch-whitespace",
+      "short": "Brief"
+    },
+    {
+      "id": "audience",
+      "n": 2,
+      "name": "Audience & segmentation",
+      "capability": "Plan",
+      "role": "Find whitespace HCPs and segment by Rx potential, digital affinity and payer access.",
+      "services": [
+        "omnichannel-strategy-orchestration"
+      ],
+      "tools": [
+        "Invisage™",
+        "HCP Smart Profile",
+        "Customer Scoring",
+        "Proprietary NPI-level HCP data"
+      ],
+      "ai": "AI/ML micro-segmentation; Prompt Library segmentation prompts",
+      "proof": "urology-whitespace-primary-care",
+      "aiShort": "Smart Profile · Invisage",
+      "short": "Audiences",
+      "layer": "decide"
+    },
+    {
+      "id": "journey",
+      "n": 3,
+      "name": "Journey & channel mix",
+      "capability": "Plan",
+      "role": "Design HCP and patient journeys, channel orchestration, cadence, call plans and the media plan.",
+      "services": [
+        "omnichannel-strategy-orchestration",
+        "media-planning-operations"
+      ],
+      "tools": [
+        "NEXT HCP Journey Optimization",
+        "Digital Rep Equivalence",
+        "Promotional mix optimizer"
+      ],
+      "ai": "NEXT HCP Journey Optimization and next best action",
+      "proof": "type-2-diabetes-nbrx-whitespace",
+      "aiShort": "NEXT",
+      "short": "Journeys",
+      "layer": "decide"
+    },
+    {
+      "id": "platform",
+      "n": 4,
+      "name": "Platform readiness & integration",
+      "capability": "Build & release",
+      "role": "Integrate CRM and marketing automation, set up data capture and consent-aware audience feeds, and connect HCP data into the view your campaigns run on. Set up once per program and checked before each build.",
+      "services": [
+        "marketing-operations"
+      ],
+      "tools": [
+        "Salesforce",
+        "Adobe",
+        "Microsoft",
+        "Infobip",
+        "NEXT Commercial Data Warehouse"
+      ],
+      "ai": "Agentic workflows with role-based checkpoints",
+      "proof": "oncology-co-commercialized-launch",
+      "aiShort": "Agentic",
+      "short": "Platforms",
+      "foundation": true,
+      "layer": "orchestrate"
+    },
+    {
+      "id": "content",
+      "n": 5,
+      "name": "Content adaptation & review routing",
+      "capability": "Build & release",
+      "role": "Adapt approved content for each channel and segment and route it through your review system. New content comes from Indegene’s Content team.",
+      "services": [
+        "campaign-operations"
+      ],
+      "tools": [
+        "Approved modules",
+        "Your review system"
+      ],
+      "ai": "GenAI adaptation of approved modules",
+      "proof": "type-2-diabetes-nbrx-whitespace",
+      "aiShort": "GenAI",
+      "short": "Content",
+      "layer": "create",
+      "supporting": true,
+      "supportingLabel": "With Indegene’s Content team"
+    },
+    {
+      "id": "build",
+      "n": 6,
+      "name": "Build, QA & release",
+      "capability": "Build & release",
+      "role": "Build campaigns, event assets and media setups, proof them against the approved version, then test and release with controls.",
+      "services": [
+        "campaign-operations",
+        "media-planning-operations"
+      ],
+      "tools": [
+        "Marketing automation",
+        "QA specialists"
+      ],
+      "ai": "Execution support: summaries, content lineage, exception visibility",
+      "proof": "mid-year-vendor-transition",
+      "aiShort": "Execution support",
+      "short": "Build & QA",
+      "layer": "orchestrate"
+    },
+    {
+      "id": "deploy",
+      "n": 7,
+      "name": "Go live: campaigns, media & events",
+      "capability": "Run & measure",
+      "role": "Take email, rep-triggered email, web, portals, social and mobile live. Run paid media. Run webinars, virtual and hybrid events, congress support and speaker programs.",
+      "services": [
+        "omnichannel-activation",
+        "media-planning-operations",
+        "event-operations"
+      ],
+      "tools": [
+        "Cvent",
+        "Zoom",
+        "Microsoft Teams",
+        "ON24",
+        "SpotMe",
+        "Infobip"
+      ],
+      "ai": "Prompt Library for deployment tasks",
+      "proof": "pain-relief-portfolio-market-share",
+      "aiShort": "Prompt Library",
+      "short": "Go live",
+      "layer": "create"
+    },
+    {
+      "id": "field",
+      "n": 8,
+      "name": "Field handoff & follow-up",
+      "capability": "Run & measure",
+      "role": "Coordinate with your field team through rep-triggered email, suggestions and alerts, and hand off HCPs who engaged with a campaign or event. Runs alongside go-live.",
+      "services": [
+        "omnichannel-activation",
+        "event-operations"
+      ],
+      "tools": [
+        "Rep-triggered email",
+        "CRM suggestions"
+      ],
+      "ai": "Next best action recommendations",
+      "proof": "segment-led-hcp-journeys",
+      "aiShort": "Next best action",
+      "short": "Field",
+      "parallel": "deploy",
+      "layer": "decide",
+      "fieldTeam": "Your field team, coordinated by us"
+    },
+    {
+      "id": "measure",
+      "n": 9,
+      "name": "Measure & optimize",
+      "capability": "Run & measure",
+      "role": "Read results against the plan set at the brief: test versus control, Digital Rep Equivalence and channel effectiveness. Feed learning into the next brief and segmentation.",
+      "services": [
+        "omnichannel-strategy-orchestration",
+        "omnichannel-activation"
+      ],
+      "tools": [
+        "Digital Rep Equivalence",
+        "Channel Effectiveness model",
+        "Dashboards"
+      ],
+      "ai": "DRE machine-learning model; analytics and reporting prompts",
+      "proof": "cardiovascular-digital-first-transition",
+      "aiShort": "DRE",
+      "short": "Measure",
+      "layer": "decide"
+    }
+  ],
+  "phases": [
+    {
+      "id": "plan",
+      "name": "Plan",
+      "from": 1,
+      "to": 3
+    },
+    {
+      "id": "build",
+      "name": "Build & release",
+      "from": 4,
+      "to": 6
+    },
+    {
+      "id": "run",
+      "name": "Run & measure",
+      "from": 7,
+      "to": 9
+    }
+  ],
+  "loop": {
+    "label": "Results feed the next brief and segmentation.",
+    "to": [
+      "brief",
+      "audience"
+    ]
+  }
+}

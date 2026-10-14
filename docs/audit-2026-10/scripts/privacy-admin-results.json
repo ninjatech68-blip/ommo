@@ -1,0 +1,87 @@
+{
+  "sessionCookies": [
+    {
+      "name": "oco_admin",
+      "httpOnly": true,
+      "sameSite": "Strict",
+      "secure": false,
+      "expires": -1
+    }
+  ],
+  "searchByEmail": "2 leads match these filters",
+  "csvHeaders": "attachment; filename=\"leads-2026-10-13.csv\"",
+  "csvColumns": [
+    "Reference",
+    "Received (UTC)",
+    "Status",
+    "Form",
+    "Offer group",
+    "Route",
+    "Grade",
+    "Score",
+    "Name",
+    "Email",
+    "Company",
+    "Role",
+    "Topic",
+    "Scope",
+    "Asset",
+    "Timeline",
+    "RFP stage",
+    "Message",
+    "Privacy consent",
+    "Marketing opt-in",
+    "Source page",
+    "UTM",
+    "Flagged for review",
+    "Notes"
+  ],
+  "csvRows": 1,
+  "csvContainsPHI": true,
+  "csvOmits": [
+    "userAgent",
+    "referer",
+    "consent timestamp"
+  ],
+  "detailSections": [
+    "Lead",
+    "Consent record",
+    "Submitted details",
+    "Source and spam checks",
+    "Status",
+    "Internal notes",
+    "Retention and deletion"
+  ],
+  "detailHasUA": true,
+  "auditPage": 200,
+  "erasedRef": "OCO-261006-DE1BB7",
+  "presentAfterDelete": false,
+  "reimport": {
+    "imported": 1,
+    "skipped": 3,
+    "bad": 0
+  },
+  "presentAfterReimport": true,
+  "retention": {
+    "days": 1,
+    "deleted": 7,
+    "references": [
+      "OCO-261006-DE1BB7",
+      "OCO-261006-FEC8B4",
+      "IND-261008-C057E7",
+      "IND-261008-2B7C0D",
+      "IND-261013-5FD42A",
+      "IND-261013-258EF9",
+      "IND-261013-BCB85D"
+    ],
+    "outboxDeleted": 3
+  },
+  "afterRetention": {
+    "leadsLeft": 0,
+    "auditRows": 18,
+    "auditBefore": 17,
+    "accessLogBefore": 0,
+    "accessLogAfter": 0
+  },
+  "lastAuditDiff": "{\"deleted\":7,\"references\":[\"OCO-261006-DE1BB7\",\"OCO-261006-FEC8B4\",\"IND-261008-C057E7\",\"IND-261008-2B7C0D\",\"IND-261013-5FD42A\",\"IND-261013-258EF9\",\"IND-261013-BCB85D\"],\"outboxDeleted\":3,\"cutoff\":\"2027-11-16T10:06:28.673Z\"}"
+}

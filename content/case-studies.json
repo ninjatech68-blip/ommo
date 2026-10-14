@@ -1,0 +1,1384 @@
+[
+  {
+    "slug": "cardiovascular-digital-first-transition",
+    "sourceFile": "case-study-data-driven-omnichannel-strategies-boost-brand-performance.html",
+    "title": "Cardiovascular brand moves to digital-first and grows TRx 9%",
+    "summary": "A post-launch cardiovascular brand facing two new competitors replaced most of its full-footprint field promotion with data-driven digital engagement, and kept growing.",
+    "client": "Global biopharma company",
+    "industry": "pharma",
+    "therapyArea": "Cardiovascular",
+    "stage": "Growth",
+    "region": null,
+    "solutions": [
+      "reach-whitespace-hcps",
+      "prove-omnichannel-roi"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "channel-activation",
+      "measurement-analytics"
+    ],
+    "channels": [
+      "Email",
+      "Social",
+      "Digital platforms",
+      "Field (resized)"
+    ],
+    "headline": [
+      {
+        "value": "35%",
+        "label": "larger prescribing base"
+      },
+      {
+        "value": "9%",
+        "label": "TRx growth year on year"
+      },
+      {
+        "value": "$100M",
+        "label": "saved by moving to a digital-first model"
+      }
+    ],
+    "context": "The brand was entering its post-launch growth phase in cardiovascular disease with two or more new competitors arriving. It had been promoted through a full-footprint sales force to specialists and primary care physicians, with only light HQ-driven digital promotion, and the company needed to improve profitability while continuing to grow.",
+    "challenge": [
+      "In-person detailing was proving insufficient and inefficient as HCP preferences shifted to digital.",
+      "Content could not be delivered in a timely, relevant and personalized way through existing channels.",
+      "HCP data was fragmented across systems, so there was little actionable insight into preferences and behavior.",
+      "Leadership needed assurance that digital promotion could match the reach-and-frequency field model before changing it."
+    ],
+    "approach": [
+      "Integrated data from multiple sources, including Indegene's dataset of more than 1.8 million HCPs at NPI level, into a unified view of HCP preferences.",
+      "Micro-segmented HCPs by digital affinity and by likelihood to prescribe, then overlaid managed-care access data to prioritize HCPs who could prescribe with minimal access barriers.",
+      "Built HCP journeys around each HCP's preferred channels and times: personalized email, targeted social and digital platforms.",
+      "Measured every interaction with the Digital Rep Equivalence model, assigning a value to each digital touch so its impact could be compared with a field call.",
+      "Optimized continuously on near real-time response data."
+    ],
+    "results": [
+      "Prescribing base grew 35% as previously unreached physicians were engaged.",
+      "TRx performance grew 9% year on year.",
+      "Field promotion was resized while digital engagement expanded.",
+      "The transition saved more than $100 million while the brand kept growing."
+    ],
+    "ip": [
+      "Digital Rep Equivalence",
+      "Indegene HCP dataset at NPI level",
+      "AI/ML micro-segmentation"
+    ],
+    "usdIncremental": null,
+    "usdSavings": 100,
+    "savingsGroup": "cv-digital-first-saving",
+    "period": "Not stated",
+    "method": "Year-on-year TRx comparison",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation",
+      "marketing-operations"
+    ],
+    "cardTitle": "Cardiovascular brand moves to digital-first",
+    "flags": {},
+    "seoDescription": "A post-launch cardiovascular brand facing new competitors moved most field promotion to digital HCP engagement. TRx grew 9% and the prescribing base 35%.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/data-driven-omnichannel-strategies-boost-brand-performance"
+  },
+  {
+    "slug": "urology-whitespace-primary-care",
+    "sourceFile": "case-study-driving-1-9x-incremental-roi-how-indegene-s-omnichannel-strategy-transformed-a-urology-b.html",
+    "title": "1.9x incremental ROI and 3,767 new writers for a urology brand moving into primary care",
+    "summary": "A urology brand reached mainly through its sales force expanded into a broader primary-care audience with a four-channel journey.",
+    "client": "Not described in the published case (a major urology brand)",
+    "industry": "pharma",
+    "therapyArea": "Urology",
+    "stage": "In-market",
+    "region": null,
+    "solutions": [
+      "reach-whitespace-hcps",
+      "prove-omnichannel-roi"
+    ],
+    "capabilities": [
+      "strategy-planning",
+      "channel-activation",
+      "measurement-analytics",
+      "data-and-ip"
+    ],
+    "channels": [
+      "Email",
+      "Programmatic",
+      "Social",
+      "EHR"
+    ],
+    "headline": [
+      {
+        "value": "1.9x",
+        "label": "incremental ROI"
+      },
+      {
+        "value": "3,767",
+        "label": "new writers activated"
+      },
+      {
+        "value": "99%",
+        "label": "reach across targeted HCPs"
+      },
+      {
+        "value": "20.5x",
+        "label": "cumulative ROI"
+      }
+    ],
+    "context": "A major urology brand wanted more awareness and share of voice beyond a limited target universe, which it reached mostly through its sales force. Growth depended on adoption among a broader primary-care audience.",
+    "challenge": [
+      "Expand awareness and adoption cost-effectively.",
+      "Differentiate on key benefits and ease of use against a standard of care with a similar mechanism of action."
+    ],
+    "approach": [
+      "Identified about 21,000 whitespace HCPs based on writing potential, Invisage™ insights and payer coverage.",
+      "Created customer journeys and a channel orchestration plan for key HCP personas.",
+      "Activated the journey through email, programmatic, social media and EHR channels.",
+      "Kept messaging unified across every channel."
+    ],
+    "results": [
+      "99% reach and 94% engagement across targeted HCPs.",
+      "3,767 new writers activated.",
+      "1.2 TRx generated per Digital Rep Equivalent.",
+      "Incremental ROI: 1.9x (the title metric on indegene.com). Cumulative ROI: ~20.5x. New writers ROI: ~3x.",
+      "Prescriber digital engagement per TRx among new writers: 4.4."
+    ],
+    "ip": [
+      "Invisage™ HCP insights",
+      "Digital Rep Equivalence"
+    ],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "ROI and TRx per Digital Rep Equivalent",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation",
+      "media-planning-operations"
+    ],
+    "cardTitle": "Urology brand expands into primary care",
+    "flags": {},
+    "seoDescription": "A urology brand reached mainly through its sales force expanded into primary care with a four-channel journey, activating 3,767 new writers.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/how-indegenes-omnichannel-strategy-transformed-a-urology-brands-market-reach-and-revenue-growth"
+  },
+  {
+    "slug": "type-2-diabetes-nbrx-whitespace",
+    "sourceFile": "case-study-indegene-drives-new-to-brand-prescriptions-in-whitespace.html",
+    "title": "$23M incremental revenue in 10 months for a type 2 diabetes brand",
+    "summary": "A GLP-1 RA brand in type 2 diabetes faced an unsegmented, unengaged universe of 150,000 potential HCPs in its whitespace area.",
+    "client": "Global biopharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Diabetes",
+    "stage": "In-market",
+    "region": null,
+    "solutions": [
+      "reach-whitespace-hcps"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "orchestration-content-operations",
+      "channel-activation"
+    ],
+    "channels": [
+      "Programmatic",
+      "Rep-triggered email",
+      "EHR",
+      "Doximity",
+      "Unbranded microsites"
+    ],
+    "headline": [
+      {
+        "value": "$23M",
+        "label": "incremental revenue in 10 months"
+      },
+      {
+        "value": ">101,160",
+        "label": "new writers activated"
+      }
+    ],
+    "context": "The client wanted to grow prescriptions of its GLP-1 RA brand in type 2 diabetes across an identified whitespace area.",
+    "challenge": [
+      "Amplify growth for the brand in whitespace within a competitive GLP-1 RA market.",
+      "No infrastructure in place to optimize promotional campaigns.",
+      "An unsegmented universe of 150,000 potential HCPs who were not being engaged."
+    ],
+    "approach": [
+      "Segmented HCPs by digital affinity and by prescribing behavior across competitor brands in the GLP-1 RA market.",
+      "Repurposed existing brand content into personalized, targeted assets.",
+      "Used NEXT HCP Journey Optimization to build a channel mix of programmatic media, rep-triggered email, EHR, HCP portals such as Doximity, and unbranded microsites.",
+      "Built data capture to optimize campaigns in real time."
+    ],
+    "results": [
+      "$23 million incremental revenue in 10 months.",
+      "More than 101,160 new writers activated."
+    ],
+    "ip": [
+      "NEXT HCP Journey Optimization"
+    ],
+    "usdIncremental": 23,
+    "period": "10 months (revenue)",
+    "method": "As reported",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation",
+      "campaign-operations",
+      "media-planning-operations",
+      "marketing-operations"
+    ],
+    "cardTitle": "Type 2 diabetes brand activates whitespace",
+    "flags": {},
+    "seoDescription": "A type 2 diabetes brand faced an unengaged whitespace of 150,000 potential HCPs. Omnichannel engagement delivered $23M incremental revenue in 10 months.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-drives-new-to-brand-prescriptions-in-whitespace"
+  },
+  {
+    "slug": "multiple-sclerosis-launch-whitespace",
+    "sourceFile": "case-study-indegene-drives-specialty-neurology-product-sales-in-whitespace-area.html",
+    "title": "12% Rx lift against control for a multiple sclerosis launch",
+    "summary": "A new relapsing MS therapy amplified its launch in three underperforming segments and cut sales and marketing cost from 28% to 10.7% of revenue.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Neurology",
+    "stage": "Launch",
+    "region": null,
+    "solutions": [
+      "launch-with-omnichannel",
+      "reach-whitespace-hcps",
+      "prove-omnichannel-roi"
+    ],
+    "capabilities": [
+      "channel-activation",
+      "data-and-ip",
+      "measurement-analytics"
+    ],
+    "channels": [
+      "Email",
+      "Brand microsites",
+      "Social"
+    ],
+    "headline": [
+      {
+        "value": "12%",
+        "label": "incremental Rx growth vs control in the 6-month pilot"
+      },
+      {
+        "value": "$87M",
+        "label": "incremental revenue over 24 months"
+      },
+      {
+        "value": "9.5x",
+        "label": "ROI"
+      },
+      {
+        "value": "28% → 10.7%",
+        "label": "sales and marketing cost as share of revenue"
+      }
+    ],
+    "context": "The product was new to market for relapsing forms of multiple sclerosis, and the client wanted a partner to amplify its launch.",
+    "challenge": [
+      "Drive Rx from three underperforming segments: HCPs who did not interact or prescribe, had low face-to-face contact, or treated three or fewer patients.",
+      "Reduce sales and marketing cost, which stood at 28% of revenue after launch.",
+      "Pilot coordinated non-personal promotion with the whitespace audience."
+    ],
+    "approach": [
+      "Deployed campaigns through automated email, brand microsites and social media.",
+      "Integrated CRM and marketing automation to convert calls and automate campaigns.",
+      "Personalized campaigns using insights on adoption, preferences and affiliations of about 1.8 million HCPs at NPI level.",
+      "Extended the 6-month pilot into two years of engagement."
+    ],
+    "results": [
+      "The 6-month test group showed 12% incremental Rx growth versus control.",
+      "$87 million incremental revenue over 24 months.",
+      "199 new prescribers onboarded, writing 1,800 prescriptions.",
+      "Sales and marketing cost reduced to 10.7% of revenue, delivering 9.5x ROI."
+    ],
+    "ip": [
+      "Indegene HCP dataset at NPI level",
+      "Control-group measurement"
+    ],
+    "usdIncremental": 87,
+    "period": "24 months, after a 6-month pilot",
+    "method": "Test group vs control group (6-month pilot); $87M and 9.5x as reported",
+    "services": [
+      "omnichannel-activation",
+      "marketing-operations",
+      "omnichannel-strategy-orchestration"
+    ],
+    "cardTitle": "Multiple sclerosis launch in whitespace segments",
+    "flags": {},
+    "seoDescription": "A relapsing MS therapy reached three underperforming HCP segments. In a 6-month pilot, the test group showed 12% incremental Rx growth versus control.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-drives-specialty-neurology-product-sales-in-whitespace-area"
+  },
+  {
+    "slug": "pain-relief-portfolio-market-share",
+    "sourceFile": "case-study-indegene-helps-to-regain-the-market-share-for-mature-pain-relief-portfolio.html",
+    "title": "$45M incremental sales over 2 years for a mature pain-relief portfolio",
+    "summary": "A gain-share program stabilized share for three anti-inflammatory brands, then grew them.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Pain and inflammation",
+    "stage": "Mature",
+    "region": null,
+    "solutions": [
+      "grow-mature-brands"
+    ],
+    "capabilities": [
+      "channel-activation",
+      "orchestration-content-operations",
+      "delivery-governance"
+    ],
+    "channels": [
+      "Email",
+      "Brand microsites",
+      "Social",
+      "Live meetings",
+      "Indegene virtual engagement and medical teams (VSLs and MLSs)"
+    ],
+    "engagementModel": "Gain-share",
+    "headline": [
+      {
+        "value": "$45M",
+        "label": "incremental sales over 2 years"
+      },
+      {
+        "value": "56,419",
+        "label": "new prescriptions from 10,331 new HCPs"
+      },
+      {
+        "value": "15,900",
+        "label": "new HCPs engaged"
+      },
+      {
+        "value": "133%",
+        "label": "Rx growth in 2 years"
+      }
+    ],
+    "context": "The client wanted to grow market share and revenue for three mature pain-relief products.",
+    "challenge": [
+      "Stabilize market share for all three brands.",
+      "Drive rapid top-line growth by augmenting field-force efforts."
+    ],
+    "approach": [
+      "Executed integrated omnichannel campaigns through a marketing automation suite.",
+      "Built customized HCP journeys and channel mix with NEXT HCP Journey Optimization.",
+      "Deployed email, brand microsites, social outreach and live meeting environments. Trained Indegene virtual engagement and medical teams (VSLs and MLSs, as named on indegene.com) proactively engaged and trained HCPs.",
+      "Ran a two-year gain-share model: year one on awareness and education, year two on deeper engagement leading to Rx."
+    ],
+    "results": [
+      "$16 million incremental sales in year one.",
+      "Year-one results led the client to realign its sales force, and year two delivered $29 million incremental sales.",
+      "15,900 new HCPs engaged over two years; 56,419 new prescriptions secured through 10,331 new HCPs.",
+      "Weekly prescriptions grew 2.3x in year one and 1.9x in year two."
+    ],
+    "ip": [
+      "NEXT HCP Journey Optimization",
+      "Gain-share commercial model"
+    ],
+    "usdIncremental": 45,
+    "period": "2 years",
+    "method": "As reported, gain-share model",
+    "services": [
+      "omnichannel-activation",
+      "campaign-operations",
+      "event-operations",
+      "marketing-operations",
+      "lifecycle-optimization"
+    ],
+    "cardTitle": "Pain-relief portfolio on a gain-share model",
+    "flags": {},
+    "seoDescription": "A gain-share program first stabilized, then grew, share for three mature anti-inflammatory brands, delivering $45M in incremental sales over 2 years.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-helps-to-regain-the-market-share-for-mature-pain-relief-portfolio"
+  },
+  {
+    "slug": "pediatric-rare-disease-awareness",
+    "sourceFile": "case-study-indegene-raises-awareness-and-diagnoses-rare-diseases-faster.html",
+    "title": "$7M incremental revenue in 12 months for a pediatric rare-disease therapy",
+    "summary": "A pharma company launching a therapy for a rare disease in children faced low awareness that slowed diagnosis.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Rare disease",
+    "stage": "Launch",
+    "region": null,
+    "solutions": [
+      "launch-with-omnichannel"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "orchestration-content-operations",
+      "channel-activation"
+    ],
+    "channels": [
+      "Omnichannel HCP campaigns",
+      "Patient and caregiver journeys"
+    ],
+    "headline": [
+      {
+        "value": "$7M",
+        "label": "incremental revenue in 12 months"
+      },
+      {
+        "value": "13,000+",
+        "label": "high digital-affinity HCPs engaged"
+      },
+      {
+        "value": "30,000",
+        "label": "potential HCPs identified"
+      },
+      {
+        "value": "15%",
+        "label": "cost of sales"
+      }
+    ],
+    "context": "The client was commercializing a therapy for a rare disease in children, with little awareness among HCPs and patients.",
+    "challenge": [
+      "Low awareness of the disease and its symptoms meant slow diagnosis, long patient journeys and few prescriptions.",
+      "A small patient population made the right patients hard to identify.",
+      "Untapped potential in whitespace needed to be captured."
+    ],
+    "approach": [
+      "Segmented the audience by specialty, found therapy areas the client did not cover, and identified 30,000 potential HCPs.",
+      "Engaged over 13,000 high digital-affinity HCPs through an integrated omnichannel strategy.",
+      "Built the channel and content mix using HCP Smart Profile insights.",
+      "Created patient and caregiver journeys using NEXT HCP Journey Optimization."
+    ],
+    "results": [
+      "$7 million incremental revenue in 12 months.",
+      "Campaigns were designed to raise awareness of the disease and its symptoms among HCPs, patients and caregivers."
+    ],
+    "ip": [
+      "HCP Smart Profile",
+      "NEXT HCP Journey Optimization"
+    ],
+    "usdIncremental": 7,
+    "period": "12 months",
+    "method": "As reported",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation"
+    ],
+    "cardTitle": "Pediatric rare-disease therapy builds awareness",
+    "flags": {},
+    "seoDescription": "A therapy for a rare disease in children, where low awareness slowed diagnosis, engaged HCPs and caregivers: $7M incremental revenue in 12 months.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-raises-awareness-and-diagnoses-rare-diseases-faster"
+  },
+  {
+    "slug": "metastatic-breast-cancer-reactivation",
+    "sourceFile": "case-study-indegene-reactivates-inactive-hcps-for-a-mature-oncology-drug.html",
+    "title": "$14.2M incremental sales and 936 new prescribers for an acquired oncology brand",
+    "summary": "After acquiring a metastatic breast cancer brand, a pharma company needed growth across the entire HCP universe.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Oncology",
+    "stage": "Mature",
+    "region": null,
+    "solutions": [
+      "grow-mature-brands",
+      "prove-omnichannel-roi"
+    ],
+    "capabilities": [
+      "orchestration-content-operations",
+      "channel-activation",
+      "delivery-governance"
+    ],
+    "channels": [
+      "Webinars",
+      "Email",
+      "SEO",
+      "Programmatic",
+      "Indegene virtual engagement and medical teams (VSRs and MSLs)"
+    ],
+    "engagementModel": "Managed brand operations (marketing and sales operations hub)",
+    "headline": [
+      {
+        "value": "$14.2M",
+        "label": "incremental sales in one year"
+      },
+      {
+        "value": "936",
+        "label": "new prescribers activated"
+      },
+      {
+        "value": "20.6%",
+        "label": "above control group"
+      },
+      {
+        "value": "80%",
+        "label": "of target HCPs engaged"
+      }
+    ],
+    "context": "The client had acquired an oncology brand for metastatic breast cancer and wanted a partner to grow its revenue.",
+    "challenge": [
+      "Maximize revenue and engage the entire HCP universe.",
+      "Improve content and creative quality to build brand recall.",
+      "Drive more prescriptions from existing and previous writers."
+    ],
+    "approach": [
+      "Identified 13,300 potential whitespace HCP targets by Rx potential and digital affinity.",
+      "Established a marketing and sales operations hub to plan and run the omnichannel strategy.",
+      "Built customized HCP journeys and channel mix. Indegene medical writers and creative teams created assets for each segment.",
+      "Engaged HCPs through Indegene VSRs and MSLs (as named on indegene.com), webinars, email, SEO and programmatic ads."
+    ],
+    "results": [
+      "$14.2 million incremental sales in one year.",
+      "936 new prescribers activated, contributing 5,558 prescriptions.",
+      "Positive impact of 20.6% over the control group.",
+      "Reactivated inactive writers accounted for 43% of above-baseline Rx; in the strongest segment, non-writers performed 43.6% above baseline.",
+      "Indegene worked as a self-sustaining partner to limit client burden and infrastructure needs."
+    ],
+    "ip": [
+      "Control-group measurement"
+    ],
+    "usdIncremental": 14.2,
+    "period": "1 year",
+    "method": "Against control group",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation",
+      "event-operations",
+      "media-planning-operations",
+      "marketing-operations",
+      "lifecycle-optimization"
+    ],
+    "cardTitle": "Acquired oncology brand grows prescribers",
+    "flags": {},
+    "seoDescription": "An acquired oncology brand needed growth across its HCP universe: $14.2M incremental sales and 936 new prescribers in one year.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-reactivates-inactive-hcps-for-a-mature-oncology-drug"
+  },
+  {
+    "slug": "restless-legs-syndrome-mature-brand",
+    "sourceFile": "case-study-indegene-revitalizes-sales-for-a-mature-rls-drug.html",
+    "title": "32% Rx growth for a mature neurology brand",
+    "summary": "With its sales force moved to new launches, a mature neurology brand needed its prescription decline reversed.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Neurology",
+    "stage": "Mature",
+    "region": null,
+    "solutions": [
+      "grow-mature-brands"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "channel-activation",
+      "measurement-analytics"
+    ],
+    "channels": [
+      "Digital channels (Digital Rep Equivalence model)"
+    ],
+    "headline": [
+      {
+        "value": "32%",
+        "label": "average monthly Rx growth"
+      },
+      {
+        "value": "8,300",
+        "label": "incremental Rx"
+      },
+      {
+        "value": "25%",
+        "label": "share growth in the whitespace segment"
+      }
+    ],
+    "context": "The client needed to turn around declining prescriptions for a mature neurology drug after reprioritizing its sales force for new launches.",
+    "challenge": [
+      "Field focus moved to pipeline launches.",
+      "Stabilize revenue decline and improve market share."
+    ],
+    "approach": [
+      "Identified 1,065 whitespace HCP targets by Rx potential and digital affinity.",
+      "Ran a Rep Equivalence Model across an integrated set of digital and virtual channels.",
+      "Indegene medical writers and marketers created campaigns personalized for each HCP segment.",
+      "Optimized continuously with NEXT HCP Journey Optimization's next best action recommendations."
+    ],
+    "results": [
+      "Prescription decline stabilized, followed by a 32% increase in Rx.",
+      "Market share up 25% in the whitespace segment and 15% in the greyspace segment, against a 14% decrease among segments Indegene did not engage."
+    ],
+    "ip": [
+      "Rep Equivalence Model",
+      "NEXT HCP Journey Optimization"
+    ],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "Engaged vs non-engaged segments",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation",
+      "lifecycle-optimization"
+    ],
+    "cardTitle": "Mature neurology brand reverses Rx decline",
+    "flags": {},
+    "seoDescription": "With its sales force moved to new launches, a mature neurology brand reversed its prescription decline: 32% more Rx and 8,300 incremental Rx.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-revitalizes-sales-for-a-mature-rls-drug"
+  },
+  {
+    "slug": "ppi-mature-brand-revitalization",
+    "sourceFile": "indegene revitalizes.html",
+    "title": "1,715 new prescribers for a mature brand in a declining PPI market",
+    "summary": "A mature proton pump inhibitor brand was losing share to competition and under-engaged prescribers.",
+    "client": "Established PPI brand",
+    "industry": "pharma",
+    "therapyArea": "Gastroenterology",
+    "stage": "Mature",
+    "region": null,
+    "solutions": [
+      "grow-mature-brands",
+      "reach-whitespace-hcps"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "channel-activation",
+      "orchestration-content-operations"
+    ],
+    "channels": [
+      "Email",
+      "Programmatic",
+      "Paid search",
+      "EHR banners"
+    ],
+    "headline": [
+      {
+        "value": "1,715",
+        "label": "new prescribers activated"
+      },
+      {
+        "value": "9,000+",
+        "label": "whitespace HCP targets identified"
+      },
+      {
+        "value": "31,626",
+        "label": "total prescriptions generated"
+      }
+    ],
+    "context": "A mature brand in a highly competitive proton pump inhibitor market was losing share because field efforts left high-value prescribers unengaged and campaigns were not personalized.",
+    "challenge": [
+      "Substantial competition in a declining PPI market.",
+      "Many high-value prescribers were not being engaged by the field force.",
+      "Existing campaigns were ineffective, hard to scale and not personalized."
+    ],
+    "approach": [
+      "Used the Invisage™ HCP Insights platform to identify 9,000 whitespace HCP targets.",
+      "Ran campaigns across four channels: email, programmatic ads, paid search and EHR banners.",
+      "Built segment-specific journeys, including retention journeys for existing prescribers.",
+      "Pruned non-responders, refreshed content regularly against fatigue, and geo-targeted low-performing regions."
+    ],
+    "results": [
+      "1,715 unique new prescribers activated, contributing 7,525 TRx.",
+      "Declining market share stabilized.",
+      "Retargeting re-engaged past prescribers and lifted conversion rates."
+    ],
+    "ip": [
+      "Invisage™ HCP Insights"
+    ],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "As reported",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "campaign-operations",
+      "media-planning-operations",
+      "lifecycle-optimization"
+    ],
+    "cardTitle": "Mature PPI brand in a declining market",
+    "flags": {},
+    "seoDescription": "A mature proton pump inhibitor brand losing share to competition re-engaged under-engaged prescribers and activated 1,715 new ones.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-revitalizes-mature-ppi-brand-using-proprietary-and-data-driven-approach"
+  },
+  {
+    "slug": "eu-channel-mix-optimization",
+    "sourceFile": "case-study-a-global-pharma-increases-brand-sales-with-indegene-s-omnichannel-analytics.html",
+    "title": "About 20% lower marketing spend and 10% higher brand sales from channel-mix optimization",
+    "summary": "A global pharma company wanted faster HCP conversion across EU markets without visibility into which channels worked.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Multiple therapy areas",
+    "stage": "In-market",
+    "region": "European Union",
+    "solutions": [
+      "prove-omnichannel-roi"
+    ],
+    "capabilities": [
+      "measurement-analytics",
+      "data-and-ip",
+      "strategy-planning"
+    ],
+    "channels": [
+      "Omnichannel promotion"
+    ],
+    "headline": [
+      {
+        "value": "~20%",
+        "label": "lower marketing spend"
+      },
+      {
+        "value": "~10%",
+        "label": "higher brand sales"
+      },
+      {
+        "value": "3",
+        "label": "brands optimized"
+      }
+    ],
+    "context": "The company wanted to accelerate HCP conversions in EU markets with a personalized omnichannel engagement strategy.",
+    "challenge": [
+      "Limited visibility into HCP channel preferences weakened targeting and segmentation.",
+      "No HCP-level sales data.",
+      "No way to quantify each channel's contribution to incremental sales."
+    ],
+    "approach": [
+      "Measured each HCP's channel affinity with a Customer Scoring solution.",
+      "Quantified campaign contributions with a Channel Effectiveness model.",
+      "Reallocated spend across channels through scenario analysis in a promotional mix optimizer.",
+      "Recommended omnichannel call plans with optimal frequency and cadence by segment."
+    ],
+    "results": [
+      "Marketing spend about 20% lower and brand sales about 10% higher across three brands.",
+      "A clear view of channel affinity improved targeting and segmentation."
+    ],
+    "ip": [
+      "Customer Scoring",
+      "Channel Effectiveness model",
+      "Promotional mix optimizer"
+    ],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "Channel effectiveness model and scenario analysis",
+    "services": [
+      "omnichannel-strategy-orchestration"
+    ],
+    "cardTitle": "EU channel-mix optimization across three brands",
+    "flags": {},
+    "seoDescription": "A global pharma company wanted faster HCP conversion across EU markets without channel visibility. Result: about 20% lower marketing spend.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/a-global-pharma-increases-brand-sales-with-indegenes-omnichannel-analytics"
+  },
+  {
+    "slug": "oncology-co-commercialized-launch",
+    "sourceFile": "case-study-indegene-unlocks-360-customer-insights-for-the-launch-of-an-oncology-brand.html",
+    "title": "75,000 customer profiles unified for a co-commercialized oncology launch",
+    "summary": "Partners co-commercializing an oncology launch had no HCP personas, no content strategy and siloed channel partners.",
+    "client": "Pharmaceutical companies co-commercializing a launch",
+    "industry": "pharma",
+    "therapyArea": "Oncology",
+    "stage": "Launch",
+    "region": "United States and international",
+    "solutions": [
+      "launch-with-omnichannel"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "strategy-planning",
+      "orchestration-content-operations"
+    ],
+    "channels": [
+      "Field",
+      "Third-party channels",
+      "Personalized journeys"
+    ],
+    "headline": [
+      {
+        "value": "75K",
+        "label": "customer profiles unified"
+      },
+      {
+        "value": "12%",
+        "label": "average increase in engagement index"
+      },
+      {
+        "value": "20%",
+        "label": "increase in next best action adoption"
+      }
+    ],
+    "context": "The client companies were co-commercializing an oncology therapy in the United States and other markets.",
+    "challenge": [
+      "A one-size-fits-all approach, with no HCP personas or understanding of HCP journeys.",
+      "No content strategy, so too little content variety and volume for launch.",
+      "Disconnected HCP experiences from siloed execution across multiple partners.",
+      "The field force lacked insight into HCP digital engagement and preferences."
+    ],
+    "approach": [
+      "Unified data from siloed systems in the NEXT Commercial Data Warehouse for a complete view of each HCP.",
+      "Defined HCP personas and the content each one needed.",
+      "Recommended third-party channel strategies from analysis of channel constraints and HCP affinity.",
+      "Used channel effectiveness modeling to assess the impact of HCP digital interactions on brand sales.",
+      "Designed personalized engagement journeys to move HCPs through the adoption funnel."
+    ],
+    "results": [
+      "75,000 customer profiles unified.",
+      "Engagement index up 12% on average; next best action adoption in the field up 20%.",
+      "Higher conversion across funnel stages."
+    ],
+    "ip": [
+      "NEXT Commercial Data Warehouse"
+    ],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "Engagement index and next-best-action adoption",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "marketing-operations"
+    ],
+    "cardTitle": "Co-commercialized oncology launch unifies data",
+    "flags": {},
+    "seoDescription": "Partners co-commercializing an oncology launch had no HCP personas, no content strategy and siloed channel partners. Result: 75K customer profiles unified.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-unlocks-360-customer-insights-for-the-launch-of-an-oncology-brand"
+  },
+  {
+    "slug": "campaign-operations-hub-european-markets",
+    "sourceRef": "Case library L01 (CASE-LIBRARY-REVIEW.md §4A). Source: SFMC_EUCAN_All, slides 1–2 (= master deck 45–46).",
+    "title": "One campaign operations hub for 25+ markets",
+    "cardTitle": "Campaign operations hub across European markets",
+    "summary": "A global pharma company ran content, campaign and data services in separate silos. We set up one operations hub for campaigns, data and consent across its European markets.",
+    "client": "Global pharma company",
+    "industry": "pharma",
+    "therapyArea": "Multiple therapy areas",
+    "stage": "In-market",
+    "region": "Europe",
+    "solutions": [],
+    "capabilities": [
+      "delivery-governance",
+      "data-and-ip",
+      "orchestration-content-operations"
+    ],
+    "channels": [
+      "Personalized campaigns",
+      "Web",
+      "Web analytics and campaign tracking"
+    ],
+    "headline": [
+      {
+        "value": "25+",
+        "label": "markets supported"
+      }
+    ],
+    "context": "In an earlier engagement, a global pharma company wanted one partner to set up and run its omnichannel operations across its European markets.",
+    "challenge": [
+      "Content, campaign, data and insight services ran in separate silos.",
+      "HCPs had an inconsistent experience from one channel to the next.",
+      "The client wanted one partner to set up and run omnichannel operations across channels, content, campaigns, data and insights."
+    ],
+    "approach": [
+      "We set up one tool-driven briefing and intake process for campaign requests.",
+      "We coordinated web operations across several vendors and ran personalized campaigns with dynamic content. New capabilities were added as markets asked for them.",
+      "We standardized the data taxonomy and built a single source of truth for campaign data, with channel and impact reporting.",
+      "We set up compliant web analytics and campaign tracking.",
+      "We adapted the global segmentation model for each market and built digital-affinity scores.",
+      "A consent desk audited and validated HCP consents before they were used for targeting.",
+      "Shared templates, one set of standards and quarter-on-quarter volume planning kept markets consistent. An omnichannel strategy role orchestrated next best actions across journeys."
+    ],
+    "delivered": [
+      "A centralized operations hub for campaign build and execution, data and consent.",
+      "One intake process, one data taxonomy and one set of standards across markets.",
+      "A consent desk that checks consents before they drive campaign targeting."
+    ],
+    "results": [
+      "25+ markets supported from one hub.",
+      "One intake process, one data taxonomy and one set of standards across markets."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "Markets and scope as reported by the program",
+    "services": [
+      "marketing-operations",
+      "campaign-operations",
+      "omnichannel-strategy-orchestration"
+    ],
+    "flags": {},
+    "seoDescription": "A global pharma company replaced siloed campaign, data and consent services with one operations hub across its European markets."
+  },
+  {
+    "slug": "mid-year-vendor-transition",
+    "sourceRef": "Case library L02, now public: https://www.indegene.com/insights/case-studies/indegene-helps-top-10-global-pharma-improve-intake-efficiency-by-65-percent (24 May 2023). Re-baselined to the public case on 12 Oct 2026.",
+    "title": "Mid-year vendor switch, 65% better lead intake quality",
+    "cardTitle": "Mid-year switch from the prior vendor",
+    "summary": "A top-10 global pharma company had gaps and quality issues in its campaign intake and was under-using its marketing automation platform. Indegene took over mid-year without moving the campaign schedule, then improved intake and journeys.",
+    "client": "Top-10 global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Multiple therapy areas",
+    "stage": "In-market",
+    "region": null,
+    "solutions": [],
+    "capabilities": [
+      "delivery-governance",
+      "orchestration-content-operations",
+      "channel-activation"
+    ],
+    "channels": [
+      "Email journeys",
+      "Marketing automation platform (MAP)",
+      "Veeva"
+    ],
+    "headline": [
+      {
+        "value": "65%",
+        "label": "improvement in lead intake quality"
+      },
+      {
+        "value": "40%",
+        "label": "faster time to market"
+      },
+      {
+        "value": "25%",
+        "label": "increase in MAP utilization"
+      }
+    ],
+    "context": "In an earlier engagement, a top-10 global pharmaceutical company faced gaps and quality issues in its campaign intake process. It was not using its marketing automation platform (MAP) effectively and was missing benefits from additional modules.",
+    "challenge": [
+      "Consistently delivering high-quality campaigns that resonated with the target audience.",
+      "Difficulty using new campaign innovations or methods, which reduced marketing effectiveness.",
+      "Ineffective use of the existing marketing automation platform.",
+      "Inaccurate customer journeys that led to disjointed customer interactions."
+    ],
+    "approach": [
+      "Completed a mid-year transition from the prior vendor, with the campaign schedule unaffected.",
+      "Worked with the client to understand the current system, identify gaps and recommend process improvements.",
+      "Optimized existing journeys to improve campaign performance and create more opportunities for engagement and conversion.",
+      "Implemented automated Veeva suggestions based on HCP actions, so the client could target HCPs more effectively."
+    ],
+    "delivered": [
+      "A mid-year handover from the prior vendor, with no change to the campaign schedule.",
+      "Optimized existing journeys.",
+      "Automated Veeva suggestions triggered by HCP actions.",
+      "New automated processes that improved workflow efficiency."
+    ],
+    "results": [
+      "65% improvement in lead intake quality.",
+      "40% faster time to market.",
+      "25% increase in MAP utilization.",
+      "The client gained a clearer view of its existing MAP and how additional modules could extend the program."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "As reported in the published case; baselines are not stated",
+    "services": [
+      "campaign-operations",
+      "marketing-operations",
+      "omnichannel-activation"
+    ],
+    "flags": {},
+    "seoDescription": "A top-10 global pharma company switched campaign vendors mid-year without moving its schedule, then improved lead intake quality 65%.",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/indegene-helps-top-10-global-pharma-improve-intake-efficiency-by-65-percent"
+  },
+  {
+    "slug": "launch-ready-marketing-operations",
+    "sourceRef": "Case library L03 (CASE-LIBRARY-REVIEW.md §4C). Source: SFMC_Global_All_7, slides 1–3 (= master deck 9–10); supporting: SFMC_Global_All_12 and _13 (slide 1).",
+    "title": "Launch-ready marketing operations for a mid-size biopharma",
+    "cardTitle": "Launch-ready marketing operations",
+    "summary": "A mid-size biopharma company with oncology and immunology brands needed marketing operations ready for its launches. We stood up the platforms, an offshore hub and delivery liaisons, then scaled over 12 months.",
+    "client": "Mid-size multinational biopharma company",
+    "industry": "pharma",
+    "therapyArea": "Multiple therapy areas",
+    "stage": "Launch",
+    "region": null,
+    "solutions": [
+      "launch-with-omnichannel"
+    ],
+    "capabilities": [
+      "delivery-governance",
+      "data-and-ip",
+      "orchestration-content-operations"
+    ],
+    "channels": [
+      "Email journeys",
+      "Web",
+      "Veeva",
+      "Salesforce Marketing Cloud (SFMC)"
+    ],
+    "headline": [
+      {
+        "value": "75+",
+        "label": "campaign projects"
+      },
+      {
+        "value": "10+",
+        "label": "journey templates"
+      },
+      {
+        "value": "35",
+        "label": "reusable web blocks"
+      }
+    ],
+    "context": "In an earlier engagement, a mid-size multinational biopharma company with oncology and immunology brands was preparing launches. Its marketing and data infrastructure was not ready for them.",
+    "challenge": [
+      "The marketing and data infrastructure was disjointed.",
+      "Problems with the marketing automation platform led to ineffective digital campaigns and a fragmented customer experience.",
+      "Marketers were overloaded with operational and administrative work, which blurred roles."
+    ],
+    "approach": [
+      "Months 0–3. We activated the platforms, including the marketing automation platform and Indegene's campaign platform, and an offshore marketing operations hub.",
+      "Delivery liaisons worked directly with the brand teams as their single point of contact.",
+      "Months 3–6. We ran 25 multi-touch journey campaigns, from asset build and journey setup to deployment, monitoring, reporting and optimization.",
+      "Months 6–12. We integrated Veeva with the marketing automation platform and the data lake, and consolidated the web technology.",
+      "We added next best action and content-affinity analytics, and onboarded more brands and markets onto the same operations."
+    ],
+    "delivered": [
+      "75+ campaign projects.",
+      "10+ journey templates.",
+      "35 reusable web blocks.",
+      "4+ platform integrations."
+    ],
+    "results": [
+      "75+ campaign projects, 10+ journey templates, 35 reusable web blocks and 4+ platform integrations delivered on one set of platforms."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "12 months",
+    "method": "Delivery volumes as reported by the program",
+    "services": [
+      "marketing-operations",
+      "campaign-operations",
+      "omnichannel-activation"
+    ],
+    "flags": {},
+    "seoDescription": "A mid-size biopharma company needed launch-ready marketing operations. We set up platforms, an offshore hub and delivery liaisons, then scaled."
+  },
+  {
+    "slug": "segment-led-hcp-journeys",
+    "sourceRef": "Case library L04 (CASE-LIBRARY-REVIEW.md §4D). Source: cardiovascular C360 case deck, slides 2–4; segment logic from SFMC_EU_Email_2, slide 2.",
+    "title": "Segment-led HCP journeys, four waves in 12 months",
+    "cardTitle": "Segment-led HCP journeys in four waves",
+    "summary": "A global biotech company's cardiovascular brand wanted to stay top of mind with HCPs in a major European market. We ran segment-led email journeys in four waves, with the same release checks every wave.",
+    "client": "Global biotech company",
+    "industry": "pharma",
+    "therapyArea": "Cardiovascular",
+    "stage": "In-market",
+    "region": "Europe",
+    "solutions": [],
+    "capabilities": [
+      "channel-activation",
+      "delivery-governance",
+      "orchestration-content-operations"
+    ],
+    "channels": [
+      "Email",
+      "Webpages",
+      "Veeva tasks",
+      "Einstein STO"
+    ],
+    "headline": [
+      {
+        "value": "60K",
+        "label": "send-outs across four waves"
+      },
+      {
+        "value": "28%",
+        "label": "open rate"
+      },
+      {
+        "value": "3.2%",
+        "label": "click rate"
+      }
+    ],
+    "context": "In an earlier engagement, a global biotech company's cardiovascular brand wanted to raise awareness among HCPs in a major European market, with messages matched to each segment.",
+    "challenge": [
+      "The brand needed to stay front of mind with HCPs in the market.",
+      "HCPs differed in how well they knew the therapy and how often they prescribed it, so one message would not fit all."
+    ],
+    "approach": [
+      "We worked with three HCP segments: regular prescribers, HCPs who were aware but prescribed rarely, and HCPs who were unaware or prescribed competitor products.",
+      "Each segment had its own newsletter journey. The topic an HCP chose decided the next email, and non-openers got a different sequence.",
+      "Veeva tasks passed engaged HCPs to the client's field team.",
+      "Every wave followed the same release steps: brief, build and configure, tagging and business rules, waterfall count validation, seed-list tests, user acceptance testing, marketer sign-off, scheduled send and a post-go-live audit.",
+      "The brand team worked with a campaign operations manager and an Indegene offshore build team."
+    ],
+    "delivered": [
+      "Four waves between October 2021 and October 2022.",
+      "Per wave: 2,556 to 3,704 HCPs targeted, 3 to 4 segments, 4 to 6 touchpoints, 18 to 31 emails and 3 to 24 webpages.",
+      "Features added wave by wave: A/B testing, triggered sends, Einstein send-time optimization, a preference center, Veeva tasks, instantaneous Veeva tasks and video tracking."
+    ],
+    "results": [
+      "60K send-outs across the four waves (15,131 + 11,388 + 17,708 + 16,015).",
+      "Open rate of 28%.",
+      "Click rate of 3.2%."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "12 months (four waves, October 2021 to October 2022)",
+    "method": "Email send-outs, open and click rates as reported per wave; no benchmark stated",
+    "services": [
+      "campaign-operations",
+      "omnichannel-activation",
+      "omnichannel-strategy-orchestration"
+    ],
+    "flags": {},
+    "seoDescription": "A cardiovascular brand ran segment-led HCP email journeys in four waves, with Veeva tasks to the field team and the same release checks each wave."
+  },
+  {
+    "slug": "npi-level-media-eye-care-launch",
+    "sourceRef": "Case library L05 (CASE-LIBRARY-REVIEW.md §4E). Source: SM_US_All, slide 1 (= master deck 57).",
+    "title": "NPI-level media for a multi-brand eye care launch",
+    "cardTitle": "NPI-level media for an eye care launch",
+    "summary": "A leading pharma company was launching several eye care brands to 62,000 US HCPs. We planned the media, negotiated the audience data and ran NPI-level programmatic and social campaigns.",
+    "client": "Leading pharma company",
+    "industry": "pharma",
+    "therapyArea": "Ophthalmology",
+    "stage": "Launch",
+    "region": "United States",
+    "solutions": [
+      "launch-with-omnichannel"
+    ],
+    "capabilities": [
+      "channel-activation",
+      "strategy-planning",
+      "data-and-ip"
+    ],
+    "channels": [
+      "Programmatic",
+      "Social"
+    ],
+    "headline": [
+      {
+        "value": "8",
+        "label": "data providers negotiated, one selected"
+      },
+      {
+        "value": "62,000",
+        "label": "US HCPs in the target universe"
+      }
+    ],
+    "context": "In an earlier engagement, a leading pharma company launched several eye care brands to a target universe of 62,000 HCPs in the United States.",
+    "challenge": [
+      "Build awareness for each brand on its own.",
+      "Grow share among HCPs who already prescribed the brands.",
+      "Activate non-writers and encourage switches from competitor products.",
+      "Reach the 62,000-HCP universe at NPI level on programmatic and social platforms."
+    ],
+    "approach": [
+      "We planned the media and benchmarked the top competitors.",
+      "We negotiated data CPMs with 8 data management platforms and selected one on match to the HCP list and CPM.",
+      "Before launch, we set campaign goals, set up the campaigns and ran a campaign simulation.",
+      "We ran and monitored the campaigns with NPI-level targeting on programmatic and social platforms."
+    ],
+    "delivered": [
+      "One media plan across the brand portfolio.",
+      "A selected data partner, chosen on match rate and CPM.",
+      "Live programmatic and social campaigns targeted at NPI level."
+    ],
+    "results": [
+      "One data provider selected from 8, on match to the HCP list and CPM.",
+      "Programmatic and social campaigns ran with NPI-level targeting across the brand portfolio."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "Media planning and data selection as reported by the program",
+    "services": [
+      "media-planning-operations"
+    ],
+    "flags": {},
+    "seoDescription": "A pharma company launched several eye care brands to US HCPs. We planned the media, chose a data partner and ran NPI-level programmatic and social."
+  },
+  {
+    "slug": "hcp-consents-paid-social",
+    "sourceRef": "Case library L06 (CASE-LIBRARY-REVIEW.md §4F). Source: SM_EUCAN_All, slide 1 (= master deck 66).",
+    "title": "Paid social brings 2.1K HCP consents in 2 months",
+    "cardTitle": "HCP consents from a paid social program",
+    "summary": "A non-branded neuroscience education platform needed more HCPs to find it. A 2-month LinkedIn program in 7 countries brought 2.1K consented HCPs to its educational content.",
+    "client": "Non-branded neuroscience education platform for HCPs",
+    "industry": "pharma",
+    "therapyArea": "Neurology",
+    "stage": "In-market",
+    "region": "Europe and Canada",
+    "solutions": [],
+    "capabilities": [
+      "channel-activation",
+      "data-and-ip"
+    ],
+    "channels": [
+      "LinkedIn"
+    ],
+    "headline": [
+      {
+        "value": "2.1K",
+        "label": "HCP consents (form fills) in 2 months"
+      },
+      {
+        "value": "32K",
+        "label": "ad clicks"
+      },
+      {
+        "value": "1.2M",
+        "label": "impressions"
+      }
+    ],
+    "context": "In an earlier engagement, a non-branded education platform for HCPs in neuroscience wanted more visibility with targeted HCPs in 7 countries in Europe and Canada.",
+    "challenge": [
+      "The platform needed more visibility with the HCPs it was built for.",
+      "It needed more targeted HCP traffic to its website."
+    ],
+    "approach": [
+      "We researched neurological disorders to understand HCP interests, then defined the audience through segmentation and journey mapping.",
+      "We targeted 11 HCP profiles, from psychiatrists and neurologists to GPs and psychiatric nurses.",
+      "Ad messages came from the platform's existing website content, with global survey findings and research.",
+      "Video, carousel and static ads promoted educational content and congress participation.",
+      "Content, data and campaigns were run under GDPR and pharma rules."
+    ],
+    "delivered": [
+      "A 2-month LinkedIn program in 7 countries, feeding consented HCPs to the website's educational content."
+    ],
+    "results": [
+      "1.2M impressions and 32K ad clicks.",
+      "2.1K form fills, each a consent.",
+      "Over 2,000 subscriptions to the educational content on the website."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "2 months (2023)",
+    "method": "LinkedIn campaign metrics as reported; users who declined cookies are excluded under the cookie consent policy",
+    "services": [
+      "media-planning-operations",
+      "marketing-operations"
+    ],
+    "flags": {},
+    "seoDescription": "A non-branded neuroscience education platform ran a 2-month LinkedIn program for HCPs in 7 countries in Europe and Canada, collecting consents under GDPR."
+  },
+  {
+    "slug": "integrated-hcp-event-framework",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/hcp-customer-journey-and-event-optimization",
+    "title": "44% HCP email engagement from an integrated omnichannel event framework",
+    "cardTitle": "Integrated omnichannel event framework",
+    "summary": "A global pharma company ran HCP events through several vendors, with paper registration and follow-up up to a week late. Indegene connected registration, consent, the event day and follow-up in one framework.",
+    "client": "Leading global pharma company",
+    "industry": "pharma",
+    "therapyArea": "Not stated",
+    "stage": "In-market",
+    "region": null,
+    "solutions": [],
+    "capabilities": [
+      "channel-activation",
+      "orchestration-content-operations",
+      "delivery-governance"
+    ],
+    "channels": [
+      "Email (Salesforce Marketing Cloud)",
+      "Event registration and digital event passports",
+      "Hybrid events (in-person and virtual)"
+    ],
+    "headline": [
+      {
+        "value": "44%",
+        "label": "HCP email engagement"
+      },
+      {
+        "value": "100%",
+        "label": "reach across target HCPs"
+      },
+      {
+        "value": "18%",
+        "label": "growth in HCP opt-ins"
+      },
+      {
+        "value": "25%",
+        "label": "reduction in asset creation time and cost"
+      }
+    ],
+    "context": "A leading global pharma company used HCP events for disease awareness, scientific education and engagement. Its event process depended on third-party vendors, so registration, consent and follow-up were disconnected. It wanted one hybrid event experience, in person and virtual, that could scale to future events.",
+    "challenge": [
+      "Communications, registration, attendance tracking and follow-up were spread across many stakeholders, with little visibility into performance.",
+      "Paper forms and offline spreadsheets slowed data and risked quality issues.",
+      "In-person and virtual attendees needed one consistent, personalized experience.",
+      "Vendor handoffs delayed participant data, so follow-up could lag by up to a week.",
+      "Consent rules limited outreach to HCPs who had not yet consented."
+    ],
+    "approach": [
+      "Designed one event framework across pre-event, event-day and post-event engagement, for consented and non-consented HCPs and for in-person and virtual attendance.",
+      "Built event assets from templates with placeholders for date, time, topic and speaker, alongside templatized journeys, for quick adaptation across markets.",
+      "Centralized registration in Salesforce Marketing Cloud with a 2-click process and forms pre-populated for consented HCPs, so confirmations went out in real time.",
+      "Field representatives used QR-code registration to capture consent from non-consented HCPs in person.",
+      "Issued personalized digital event passports for check-in and captured attendance without paper.",
+      "Sent automated follow-up (confirmations, attendance certificates, educational resources and event summaries) and ran post-event feedback surveys."
+    ],
+    "results": [
+      "100% reach across the targeted HCP audience; 44% of HCPs opened at least one email and 13% engaged more deeply with content.",
+      "Enrollment time fell from five minutes to 30 seconds.",
+      "Templatized assets cut campaign creation time and cost by 25%.",
+      "Confirmation emails went out instantly, replacing a process that took up to one week.",
+      "33% email open rate, 7.5% click rate, 21% registration rate and 15% attendance rate.",
+      "The client extended the approach to two more country affiliates."
+    ],
+    "ip": [],
+    "usdIncremental": null,
+    "period": "Not stated",
+    "method": "As reported in the published case",
+    "services": [
+      "event-operations",
+      "campaign-operations",
+      "marketing-operations"
+    ],
+    "flags": {},
+    "seoDescription": "A global pharma company connected registration, consent, the event day and follow-up for hybrid HCP events: 44% HCP email engagement."
+  },
+  {
+    "slug": "white-space-npp-mature-respiratory",
+    "parentUrl": "https://www.indegene.com/insights/case-studies/boosting-engagement-with-omnichannel-npp",
+    "title": "Up to 7:1 ROI against a holdout control for a respiratory brand approaching LOE",
+    "cardTitle": "Respiratory brand defends share before LOE",
+    "summary": "As a mature respiratory brand approached loss of exclusivity and field coverage fell away, a white space non-personal promotion program kept HCPs engaged between rep calls.",
+    "client": "Global pharmaceutical company",
+    "industry": "pharma",
+    "therapyArea": "Respiratory",
+    "stage": "Pre-LOE",
+    "region": null,
+    "solutions": [
+      "grow-mature-brands",
+      "prove-omnichannel-roi"
+    ],
+    "capabilities": [
+      "data-and-ip",
+      "channel-activation",
+      "measurement-analytics"
+    ],
+    "channels": [
+      "Personalized non-personal promotion journeys",
+      "First- and third-party communications",
+      "EHR targeting (added when the program was extended)"
+    ],
+    "headline": [
+      {
+        "value": "4.7–7:1",
+        "label": "return on investment, against a holdout control"
+      },
+      {
+        "value": "3,335",
+        "label": "incremental scripts (NBRx) against a holdout control"
+      },
+      {
+        "value": "$2.4M",
+        "label": "total return from a $597K investment"
+      },
+      {
+        "value": "50%+",
+        "label": "HCP engagement above benchmark"
+      }
+    ],
+    "context": "A global pharmaceutical company managed a mature respiratory portfolio. As a key brand approached loss of exclusivity (LOE), field coverage declined and prescribing fell, especially among HCPs no longer seen by reps. BioPharm Communications, an Indegene company, designed and ran a white space non-personal promotion (NPP) program.",
+    "challenge": [
+      "Reduced field investment before LOE left HCPs without a rep visit for weeks or months.",
+      "Previous prescribers showed measurable declines in script writing.",
+      "Low- and no-see HCPs could not be reached through traditional channels.",
+      "Even HCPs who saw reps did so only 3 to 6 times a year, and competitive messaging filled the gaps.",
+      "Share fell 35% during territory vacancies."
+    ],
+    "approach": [
+      "Segmented 15,000 HCPs across 15 priority territories, using 24 months of script-writing and digital affinity data, into three cohorts: high digital responders (57%), low digital responders (16%) and existing share decliners (27%).",
+      "Used real-world prescription signals to spot declining TRx while the campaign was live, moving HCPs into and out of journeys.",
+      "Mapped content and channels to 15 journey designs, mixing first- and third-party communications to limit content fatigue.",
+      "Measured the test group against a holdout control throughout, and optimized during the campaign."
+    ],
+    "results": [
+      "4.7:1 to 7:1 return on investment and a total return of $2.4M from a $597K investment.",
+      "3,335 incremental scripts (NBRx), measured against a holdout control.",
+      "HCP engagement exceeded benchmarks by more than 50%.",
+      "The client extended the program into 2026, adding channels including EHR targeting."
+    ],
+    "ip": [
+      "Holdout-control measurement"
+    ],
+    "usdIncremental": null,
+    "period": "Not stated; extended into 2026",
+    "method": "Test group vs holdout control",
+    "services": [
+      "lifecycle-optimization",
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation"
+    ],
+    "flags": {},
+    "seoDescription": "A mature respiratory brand approaching LOE kept HCPs engaged with white space NPP: up to 7:1 ROI and 3,335 NBRx against a holdout control."
+  }
+]

@@ -1,0 +1,52 @@
+/* Containers, bands and grids. Breakpoints: 600, 832, 1024, 1120 (desktop nav), 1280. */
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter-x); }
+/* Reading column keeps the hero's left edge: the container stays full width, its children are capped. */
+.container--text { max-width: var(--container); }
+.container--text > * { max-width: 45rem; }
+.band { padding-block: var(--sp-section); position: relative; }
+
+.band--mist { background: var(--bg-mist); }
+
+/* Two dark grounds only: the hero gradient (midnight and deep feature bands) and solid midnight (navy stat strips). */
+.band--midnight, .band--deep { background: var(--grad-hero); color: var(--on-dark); --focus: #7FDCFF; }
+.band--navy { background: var(--bg-midnight); color: var(--on-dark); --focus: #7FDCFF; }
+.band--midnight, .band--navy, .band--deep { --line: var(--line-dark); }
+/* Two plain (or two mist) bands in a row get a hairline, so different topics do not merge into one section. */
+.band:not([class*="band--"]) + .band:not([class*="band--"]), .band--mist + .band--mist { border-top: 1px solid var(--line); }
+
+.band-head { display: grid; gap: var(--sp-4); margin-bottom: var(--sp-head); max-width: 52rem; }
+.band-head--split { max-width: none; }
+@media (min-width: 64em) {
+  .band-head--split { grid-template-columns: 1.1fr 1fr; align-items: end; gap: var(--sp-7); }
+  .band-head--split .lead { justify-self: end; }
+}
+.band-head h2 { max-width: 24ch; }
+.band-head--center { margin-inline: auto; text-align: center; justify-items: center; }
+
+.grid { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
+@media (min-width: 37.5em) { .grid--2, .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Two-up: an odd last card spans the row instead of sitting alone. */
+@media (min-width: 37.5em) { .grid--2:not([data-results]) > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; } }
+@media (min-width: 37.5em) and (max-width: 63.99em) { .grid--3:not([data-results]) > :last-child:nth-child(odd):not(:first-child), .grid--4:not([data-results]) > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; } }
+@media (min-width: 64em) {
+  /* Three-up on a six-track grid so remainders fill the row: 5 = 3+2, 7 = 3+2+2, 4 = 2+2. */
+  .grid--3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .grid--3 > * { grid-column: span 2; }
+  .grid--3:not([data-results]) > :last-child:nth-child(3n+2):not(:first-child), .grid--3:not([data-results]) > :nth-last-child(2):nth-child(3n+1) { grid-column: span 3; }
+  .grid--3:not([data-results]) > :last-child:nth-child(3n+1):not(:first-child), .grid--3:not([data-results]) > :nth-last-child(2):nth-child(3n), .grid--3:not([data-results]) > :nth-last-child(3):nth-child(3n+2), .grid--3:not([data-results]) > :nth-last-child(4):nth-child(3n+1) { grid-column: span 3; }
+  .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.split { display: grid; gap: var(--sp-7); align-items: center; }
+@media (min-width: 64em) {
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); }
+  .split--5-7 { grid-template-columns: 5fr 7fr; }
+  
+  .split--4-8 { grid-template-columns: 4fr 8fr; }
+  .split--top { align-items: start; }
+}
+.stack { display: grid; gap: var(--sp-4); align-content: start; }
+.stack--lg { gap: var(--sp-6); }
+.row { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-top: var(--sp-2); }
+.center-action { display: flex; justify-content: center; margin-top: var(--sp-7); }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-white); }

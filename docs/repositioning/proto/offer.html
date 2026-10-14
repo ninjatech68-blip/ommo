@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer panels: prototype</title>
+<!-- Prototype for docs/repositioning/02-offer-component-spec.md. No inline style or script: ports under the site CSP as is. -->
+<link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="offer.css">
+<script src="offer-shim.js" defer></script>
+<script src="offer.js" defer></script>
+</head>
+<body>
+<main id="main">
+<h1 class="proto-note proto-title">Offer panels prototype</h1>
+<p class="proto-note">Prototype only. Placeholder copy; card links are inert. Spec: docs/repositioning/02-offer-component-spec.md</p>
+
+<section class="offer" aria-labelledby="offer-title">
+  <div class="offer__shell">
+    <h2 id="offer-title">What we <span class="offer__accent">offer</span></h2>
+    <p class="offer__lead">One operating model from strategy to delivery. Open a group to see what sits inside it.</p>
+
+    <div class="offer__row" data-offer data-track-open="offer_panel_open">
+
+      <div class="offer__item is-open" id="offer-strategy">
+        <h3 class="offer__h">
+          <button type="button" class="offer__trigger" id="offer-strategy-btn" aria-expanded="true" aria-controls="offer-strategy-panel" data-group="strategy">
+            <span class="offer__num" aria-hidden="true">01</span>
+            <span class="offer__label">Strategy &amp; orchestration</span>
+            <svg class="offer__plus" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </h3>
+        <div class="offer__panel" id="offer-strategy-panel" role="region" aria-labelledby="offer-strategy-btn">
+          <ul class="offer__cards">
+            <li><a class="offer-card" href="/what-we-do/omnichannel-strategy/" data-track="solution_tile_click" data-solution="omnichannel-strategy"><span class="offer-card__eyebrow">Omnichannel strategy</span><span class="offer-card__title">Plan the channel mix by segment</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/journey-orchestration/" data-track="solution_tile_click" data-solution="journey-orchestration"><span class="offer-card__eyebrow">Journey orchestration</span><span class="offer-card__title">Sequence every touch from one layer</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/content-strategy/" data-track="solution_tile_click" data-solution="content-strategy"><span class="offer-card__eyebrow">Content strategy</span><span class="offer-card__title">Modular content built for reuse</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/measurement/" data-track="solution_tile_click" data-solution="measurement"><span class="offer-card__eyebrow">Measurement framework</span><span class="offer-card__title">Agree the KPIs before launch</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+          </ul>
+          <figure class="img-slot offer__strip" data-placeholder="Photograph IMG-02: Planning session: segmentation and journeys" data-owner="Brand and creative"><figcaption><span class="img-slot__id">IMG-02</span><span class="img-slot__label">Planning session: segmentation and journeys</span><span class="img-slot__note">Photograph to be produced · strip crop 4:1 · see docs/IMAGE-SPECS.md</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="offer__item" id="offer-campaigns">
+        <h3 class="offer__h">
+          <button type="button" class="offer__trigger" id="offer-campaigns-btn" aria-expanded="true" aria-controls="offer-campaigns-panel" data-group="campaigns">
+            <span class="offer__num" aria-hidden="true">02</span>
+            <span class="offer__label">Campaign &amp; media operations</span>
+            <svg class="offer__plus" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </h3>
+        <div class="offer__panel" id="offer-campaigns-panel" role="region" aria-labelledby="offer-campaigns-btn">
+          <ul class="offer__cards">
+            <li><a class="offer-card" href="/what-we-do/campaign-build/" data-track="solution_tile_click" data-solution="campaign-build"><span class="offer-card__eyebrow">Campaign build &amp; QA</span><span class="offer-card__title">From approved brief to live send</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/media/" data-track="solution_tile_click" data-solution="media"><span class="offer-card__eyebrow">Media planning</span><span class="offer-card__title">Paid reach that knows the HCP</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/email-web/" data-track="solution_tile_click" data-solution="email-web"><span class="offer-card__eyebrow">Email &amp; web operations</span><span class="offer-card__title">Run owned channels at volume</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/events/" data-track="solution_tile_click" data-solution="events"><span class="offer-card__eyebrow">Congress &amp; events</span><span class="offer-card__title">Webinars and congress support</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+          </ul>
+          <figure class="img-slot offer__strip" data-placeholder="Photograph IMG-04: Campaign build and QA desk" data-owner="Brand and creative"><figcaption><span class="img-slot__id">IMG-04</span><span class="img-slot__label">Campaign build and QA desk</span><span class="img-slot__note">Photograph to be produced · strip crop 4:1 · see docs/IMAGE-SPECS.md</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="offer__item" id="offer-growth">
+        <h3 class="offer__h">
+          <button type="button" class="offer__trigger" id="offer-growth-btn" aria-expanded="true" aria-controls="offer-growth-panel" data-group="growth">
+            <span class="offer__num" aria-hidden="true">03</span>
+            <span class="offer__label">Growth &amp; optimization</span>
+            <svg class="offer__plus" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </h3>
+        <div class="offer__panel" id="offer-growth-panel" role="region" aria-labelledby="offer-growth-btn">
+          <ul class="offer__cards">
+            <li><a class="offer-card" href="/what-we-do/test-and-learn/" data-track="solution_tile_click" data-solution="test-and-learn"><span class="offer-card__eyebrow">Test &amp; learn</span><span class="offer-card__title">Prove lift against a control</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/next-best-action/" data-track="solution_tile_click" data-solution="next-best-action"><span class="offer-card__eyebrow">Next best action</span><span class="offer-card__title">Signals that tell reps what to do</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/analytics/" data-track="solution_tile_click" data-solution="analytics"><span class="offer-card__eyebrow">Analytics &amp; insight</span><span class="offer-card__title">Dashboards brand teams use</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+          </ul>
+          <figure class="img-slot offer__strip" data-placeholder="Photograph IMG-07: Analyst reviewing test-versus-control results" data-owner="Brand and creative"><figcaption><span class="img-slot__id">IMG-07</span><span class="img-slot__label">Analyst reviewing test-versus-control results</span><span class="img-slot__note">Photograph to be produced · strip crop 4:1 · see docs/IMAGE-SPECS.md</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="offer__item" id="offer-delivery">
+        <h3 class="offer__h">
+          <button type="button" class="offer__trigger" id="offer-delivery-btn" aria-expanded="true" aria-controls="offer-delivery-panel" data-group="delivery">
+            <span class="offer__num" aria-hidden="true">04</span>
+            <span class="offer__label">People &amp; delivery model</span>
+            <svg class="offer__plus" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </h3>
+        <div class="offer__panel" id="offer-delivery-panel" role="region" aria-labelledby="offer-delivery-btn">
+          <ul class="offer__cards">
+            <li><a class="offer-card" href="/what-we-do/pods/" data-track="solution_tile_click" data-solution="pods"><span class="offer-card__eyebrow">Dedicated pods</span><span class="offer-card__title">A standing team per brand</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/virtual-engagement/" data-track="solution_tile_click" data-solution="virtual-engagement"><span class="offer-card__eyebrow">Virtual engagement</span><span class="offer-card__title">Remote reps and medical teams</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/delivery-centres/" data-track="solution_tile_click" data-solution="delivery-centres"><span class="offer-card__eyebrow">Global delivery</span><span class="offer-card__title">Follow-the-sun production</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+            <li><a class="offer-card" href="/what-we-do/governance/" data-track="solution_tile_click" data-solution="governance"><span class="offer-card__eyebrow">Governance</span><span class="offer-card__title">One owner, one weekly report</span><svg class="offer-card__arrow" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+          </ul>
+          <figure class="img-slot offer__strip" data-placeholder="Photograph IMG-15: Delivery team stand-up" data-owner="Brand and creative"><figcaption><span class="img-slot__id">IMG-15</span><span class="img-slot__label">Delivery team stand-up</span><span class="img-slot__note">Photograph to be produced · strip crop 4:1 · see docs/IMAGE-SPECS.md</span></figcaption></figure>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<p class="proto-note">Content after the section, so Tab order out of the component can be checked. <a href="#offer-growth">Deep link: open group 03</a></p>
+</main>
+</body>
+</html>

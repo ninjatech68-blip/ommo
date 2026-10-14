@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+await ctx.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 't' })));
+const page = await ctx.newPage();
+const S = process.env.SP;
+await page.goto('http://127.0.0.1:4173/what-we-do/audience-journey-strategy/');
+const cta = await page.$('.cta-band'); await cta.screenshot({ path: S + '/cta.png' });
+console.log(await page.evaluate(() => { const c = document.querySelector('.cta-band'); const s = getComputedStyle(c); const p = c.querySelector('p'); const btn=c.querySelector('.btn--secondary, .btn--secondary-dark'); return [s.backgroundColor, s.backgroundImage.slice(0,200), p && getComputedStyle(p).color, btn && getComputedStyle(btn).backgroundImage.slice(0,120), btn && getComputedStyle(btn).backgroundColor, btn&&btn.className]; }));
+await page.goto('http://127.0.0.1:4173/about/');
+const ph = await page.$('.phero, .org-hero'); await ph.screenshot({ path: S + '/about.png' });
+console.log(await page.evaluate(() => { const c = document.querySelector('.org-tree, .phero'); const out=[]; for (let e=document.querySelector('.org-tree__src'); e; e=e.parentElement){const s=getComputedStyle(e); out.push(e.className+' :: '+s.backgroundColor+' '+s.backgroundImage.slice(0,80)); if(out.length>6)break;} return out; }));
+await page.goto('http://127.0.0.1:4173/what-we-do/measurement-analytics/');
+const f = await page.$('figure.bp'); await f.screenshot({ path: S + '/bp.png' });
+await page.goto('http://127.0.0.1:4173/');
+await page.screenshot({ path: S + '/home.png' });
+await b.close();

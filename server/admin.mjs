@@ -1,0 +1,452 @@
+// Admin backend: /admin/* (signed-in pages) and /admin-assets/* (CSS, JS, fonts).
+// Mounted by server/server.mjs. Sessions, CSRF and lockout live in auth.mjs,
+// storage in db.mjs, the case model in case-schema.mjs, builds in publish.mjs.
+import { readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, dirname, normalize, sep, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomBytes } from 'node:crypto';
+import { SECURITY_HEADERS } from './security-headers.mjs';
+import { ADMIN_CSP, ADMIN_HEADERS, parseCookies, readForm, one, many } from './admin-http.mjs';
+export { ADMIN_CSP, ADMIN_HEADERS, parseCookies };
+import { openDb } from './db.mjs';
+import {
+  SESSION_COOKIE, createSessions, csrfValid, attemptLogin, createLimiter, hashPassword, verifyPassword, passwordProblems, safeEqual,
+} from './auth.mjs';
+import { parseCaseForm, validateCase, diffObjects, findCaseRefs, figureRefProblems, statusOf, STATUSES, isVisible, fieldLabel } from './case-schema.mjs';
+import { createPublisher, checkDocs, docsOf } from './publish.mjs';
+import * as V from './admin-views.mjs';
+import { parseMultipart, discardFiles } from './multipart.mjs';
+import { leadRoutes } from './admin-leads.mjs';
+import { partnerAdminRoutes, PARTNER_MAX_BYTES } from './admin-partners.mjs';
+import { contentRoutes } from './admin-content.mjs';
+import { mediaRoutes, MEDIA_MAX_BYTES, IMAGE_ERRORS, featuredExtras, parseFeaturedExtras } from './admin-media.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ASSETS = join(ROOT, 'server', 'admin-assets');
+const FONTS = join(ROOT, 'src', 'assets', 'fonts');
+
+const ASSET_TYPES = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2' };
+const SITE_TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.webm': 'video/webm', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf' };
+
+const FLASH = {
+  saved: 'Draft saved. It goes live when you publish.', created: 'Case study created as a draft.', status: 'Status changed in the draft.',
+  published: 'Published. The live site now shows the drafts.', rolledback: 'Rolled back. The selected release is live again.',
+  preview: 'Preview built.', discarded: 'Draft discarded.', featured: 'Featured cases saved as a draft.', image: 'Image saved as a draft. It goes live when you publish.', welcome: 'Password changed. Welcome.',
+};
+
+export function createAdmin(opts = {}) {
+  const DATA = opts.dataDir || join(ROOT, 'local-data');
+  const production = opts.production ?? process.env.NODE_ENV === 'production';
+  const secureCookies = opts.secureCookies ?? production;
+  const log = opts.log || console;
+  // The server passes its shared backend (one database connection, mailer, lead store).
+  const ownRepo = !opts.repo && !opts.backend;
+  const repo = opts.repo || opts.backend?.repo || openDb({ dataDir: DATA, contentDir: opts.contentDir || join(ROOT, 'content') });
+  const backend = opts.backend || { repo, mailer: { configured: false, describe: () => 'not configured' }, leadStore: { notify: async () => {}, flush: async () => {} }, uploadsDir: join(DATA, 'uploads') };
+  let secret = opts.sessionSecret || process.env.ADMIN_SESSION_SECRET;
+  if (!secret) { secret = repo.settings.get('session_secret'); if (!secret) { secret = randomBytes(48).toString('base64url'); repo.settings.set('session_secret', secret); } }
+  const sessions = createSessions({ repo, secret, idleMs: opts.idleMs, absoluteMs: opts.absoluteMs, now: opts.now });
+  const ipLimiter = createLimiter({ max: opts.loginIpMax ?? 20, windowMs: 15 * 60 * 1000 });
+  const accountLimiter = createLimiter({ max: opts.loginAccountMax ?? 10, windowMs: 15 * 60 * 1000 });
+  // Current-password checks on the Account page (security review SR-06): 5 per user per 15 minutes.
+  const changeLimiter = createLimiter({ max: opts.passwordChangeMax ?? 5, windowMs: 15 * 60 * 1000 });
+  const buildArgs = opts.buildArgs ?? (process.env.PUBLISH_BUILD_ARGS != null ? process.env.PUBLISH_BUILD_ARGS.split(/\s+/).filter(Boolean) : production ? ['--production'] : []);
+  const publisher = createPublisher({ repo, dataDir: DATA, liveDir: opts.dist, livePrivateDir: opts.privateDir, buildArgs, buildScript: opts.buildScript, log });
+  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); changeLimiter.prune(); }, 5 * 60 * 1000);
+  timer.unref();
+
+  // ---------------------------------------------------------------- responses
+  const send = (res, status, body, headers = {}) => { res.writeHead(status, { ...ADMIN_HEADERS, ...headers }); res.end(body); };
+  const htmlRes = (res, status, body, headers = {}) => send(res, status, body, { 'Content-Type': 'text/html; charset=utf-8', ...headers });
+  const redirect = (res, location, headers = {}) => send(res, 303, '', { Location: location, ...headers });
+  const cookie = (name, value, { path = '/admin', maxAge } = {}) => `${name}=${value}; Path=${path}; HttpOnly; SameSite=Strict${secureCookies ? '; Secure' : ''}${maxAge != null ? `; Max-Age=${maxAge}` : ''}`;
+  const clearCookie = (name, path = '/admin') => cookie(name, '', { path, maxAge: 0 });
+  const notFound = (res, auth) => htmlRes(res, 404, V.errorPage({ title: 'Not found', text: 'There is no admin page at this address.', user: auth?.user, csrf: auth?.session.csrf }));
+  const routeCtx = { repo, backend, send, htmlRes, redirect, notFound, log, publisher };
+  const sectionRoutes = [leadRoutes(routeCtx), partnerAdminRoutes(routeCtx), contentRoutes(routeCtx), mediaRoutes(routeCtx)];
+
+  // A cross-site POST is refused before anything else (SameSite=Strict and CSRF tokens also apply).
+  const crossSite = (req) => {
+    // Browsers send Sec-Fetch-Site; when present it decides. Otherwise fall back to Origin.
+    const sfs = req.headers['sec-fetch-site'];
+    if (sfs) return sfs !== 'same-origin' && sfs !== 'none';
+    const origin = req.headers.origin;
+    if (!origin) return false;   // non-browser client: the CSRF token still applies
+    try { return new URL(origin).host !== req.headers.host; } catch { return true; }
+  };
+
+  async function serveAsset(res, file, types, extra = {}) {
+    const ext = extname(file);
+    const body = await readFile(file).catch(() => null);
+    if (!body || !types[ext]) return false;
+    send(res, 200, body, { 'Content-Type': types[ext], ...extra });
+    return true;
+  }
+
+  // Preview pages: the review build of the drafts, links rewritten to stay inside /admin/preview/.
+  async function servePreview(req, res, rest) {
+    const base = publisher.previewSite;
+    let p; try { p = decodeURIComponent(rest || '/'); } catch { return send(res, 400, 'Bad request'); }
+    if (p.includes('\\') || p.includes('\0') || p.includes('//') || p.split('/').some((s) => s.startsWith('.'))) return send(res, 404, 'Not found');
+    let file = normalize(join(base, p));
+    if (!file.startsWith(base + sep) && file !== base) return send(res, 404, 'Not found');
+    const st = await stat(file).catch(() => null);
+    if (st?.isDirectory()) { if (!p.endsWith('/')) return redirect(res, `/admin/preview${encodeURI(p)}/`); file = join(file, 'index.html'); }
+    if (!existsSync(file)) {
+      if (!existsSync(base)) return htmlRes(res, 404, V.errorPage({ title: 'No preview yet', text: 'Build a preview from the Publish page first.' }));
+      file = join(base, '404.html');
+    }
+    const ext = extname(file);
+    let body = await readFile(file).catch(() => null);
+    if (!body) return send(res, 404, 'Not found');
+    const headers = { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': SITE_TYPES[ext] || 'application/octet-stream', 'Referrer-Policy': 'same-origin' };
+    if (ext === '.html') {
+      body = body.toString('utf8')
+        .replace(/(\s(?:href|src|poster|action|data-src)=")\/(?!\/|api\/|admin)/g, '$1/admin/preview/')
+        .replace(/(srcset="[^"]*)/g, (m) => m.replace(/(^|[\s,"])\/assets\//g, '$1/admin/preview/assets/'))
+        .replace('</head>', '<link rel="stylesheet" href="/admin-assets/preview.css"></head>')
+        .replace(/<\/body>/, '<p class="oco-admin-preview" role="note">Admin preview: draft content, not live</p></body>');
+    }
+    res.writeHead(200, headers);
+    res.end(req.method === 'HEAD' ? undefined : body);
+  }
+
+  // ---------------------------------------------------------------- content helpers
+  const casesDraft = () => repo.content.get('case-studies')?.draft || [];
+  const casesPublished = () => repo.content.get('case-studies')?.published || [];
+  const servicesDraft = () => repo.content.get('services')?.draft || [];
+  const ctxFor = (originalSlug) => ({ services: servicesDraft(), originalSlug });
+  const saveDoc = (key, value, user, action, entityId, diff) => {
+    repo.tx(() => {
+      repo.content.saveDraft(key, value, user.id);
+      repo.audit.add({ userId: user.id, action, entityType: key, entityId, diff });
+    });
+  };
+
+  function caseWarnings(k, docs) {
+    const out = validateCase(k, { cases: [], services: servicesDraft() }).warnings;
+    for (const p of figureRefProblems({ ...docs, 'case-studies': [...(docs['case-studies'] || []).filter((x) => x.slug !== k.slug), k] })) {
+      if (p.slug === k.slug) out.push(`${p.where} shows figure "${p.value}", which this case no longer has. Choose its figures again on the Featured cases page before publishing.`);
+    }
+    return out;
+  }
+
+  function publishSummary() {
+    const out = [];
+    for (const p of repo.content.pending()) {
+      const d = repo.content.get(p.key);
+      if (p.key === 'case-studies') {
+        const before = Object.fromEntries(d.published.map((k) => [k.slug, k]));
+        const after = Object.fromEntries(d.draft.map((k) => [k.slug, k]));
+        const items = [];
+        for (const [slug, k] of Object.entries(after)) {
+          if (!before[slug]) items.push(`New: ${k.cardTitle || slug} (${statusOf(k)})`);
+          else if (JSON.stringify(before[slug]) !== JSON.stringify(k)) {
+            const fields = Object.keys(diffObjects(before[slug], k));
+            items.push(`Changed: ${k.cardTitle || slug} (${fields.map((f) => (f === 'adminStatus' ? `status → ${statusOf(k)}` : fieldLabel(f))).join(', ')})`);
+          }
+        }
+        for (const slug of Object.keys(before)) if (!after[slug]) items.push(`Removed: ${before[slug].cardTitle || slug}`);
+        out.push({ key: p.key, text: `${items.length} case stud${items.length === 1 ? 'y' : 'ies'} changed`, items });
+      } else if (Array.isArray(d.draft) && d.draft.every((x) => x && typeof x.slug === 'string')) {
+        const before = Object.fromEntries((d.published || []).map((x) => [x.slug, x]));
+        const items = d.draft.filter((x) => JSON.stringify(before[x.slug]) !== JSON.stringify(x)).map((x) => `Changed: ${x.name || x.slug} (${Object.keys(diffObjects(before[x.slug] || {}, x)).join(', ')})`);
+        out.push({ key: p.key, text: `${items.length} page${items.length === 1 ? '' : 's'} changed`, items });
+      } else {
+        const top = Array.isArray(d.draft) ? null : Object.keys(diffObjects(d.published, d.draft));
+        out.push({ key: p.key, text: top ? `changed fields: ${top.join(', ')}` : 'changed', items: [] });
+      }
+    }
+    return out;
+  }
+
+  // Featured proof blocks: every service, plus EventOps.
+  function featuredItems(docs) {
+    const items = (docs.services || []).map((s) => ({ id: `svc-${s.slug}`, name: s.name, featured: s.proof?.featured || '', figures: s.proof?.figures || [], line: s.proof?.line || '', verify: s.proof?.verify || '', pending: !!s.proof?.pending }));
+    const ev = docs.eventops?.featured;
+    if (ev && typeof ev === 'object') items.push({ id: 'eventops', name: 'EventOps', featured: ev.featured || '', figures: ev.figures || [], line: ev.line || '', verify: ev.verify || '' });
+    return items;
+  }
+
+  // ---------------------------------------------------------------- routes
+  async function handle(req, res, url, ip) {
+    const path = url.pathname;
+    const method = req.method;
+
+    if (path.startsWith('/admin-assets/')) {
+      if (method !== 'GET' && method !== 'HEAD') return send(res, 405, '');
+      const name = path.slice('/admin-assets/'.length);
+      if (/^(admin\.css|admin\.js|preview\.css)$/.test(name) && await serveAsset(res, join(ASSETS, name), ASSET_TYPES, { 'Cache-Control': 'no-cache' })) return;
+      const font = /^fonts\/(outfit-latin-var|nunito-sans-latin-var)\.woff2$/.exec(name);
+      if (font && await serveAsset(res, join(FONTS, `${font[1]}.woff2`), ASSET_TYPES, { 'Cache-Control': 'public, max-age=86400' })) return;
+      return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
+    }
+
+    if (method !== 'GET' && method !== 'HEAD' && method !== 'POST') return send(res, 405, '', { Allow: 'GET, HEAD, POST' });
+    if (method === 'POST' && crossSite(req)) return send(res, 403, 'Cross-site request refused', { 'Content-Type': 'text/plain; charset=utf-8' });
+    const cookies = parseCookies(req.headers.cookie);
+
+    // ---------- sign-in (no session needed)
+    if (path === '/admin/login') {
+      if (method === 'GET') {
+        const existing = sessions.lookup(cookies[SESSION_COOKIE]);
+        if (existing) return redirect(res, '/admin');
+        const token = randomBytes(24).toString('base64url');
+        return htmlRes(res, 200, V.loginPage({ token }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
+      }
+      const body = await readForm(req, 16 * 1024);
+      const token = randomBytes(24).toString('base64url');
+      const again = (error, status = 401) => htmlRes(res, status, V.loginPage({ error, email: one(body.email).slice(0, 254), token }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
+      if (!safeEqual(cookies.oco_login, one(body._login))) return again('Your sign-in form expired. Please try again.', 400);
+      const r = await attemptLogin({ repo, email: one(body.email), password: one(body.password).slice(0, 400), ip, ipLimiter, accountLimiter });
+      if (!r.ok) return again(r.error, r.reason === 'rate_limited' ? 429 : 401);
+      // Rotate: drop any session presented with this request, then issue a new one.
+      if (cookies[SESSION_COOKIE]) sessions.destroy(cookies[SESSION_COOKIE]);
+      const s = sessions.create(r.user.id, { ip, ua: req.headers['user-agent'] });
+      return redirect(res, r.user.must_change_password ? '/admin/account' : '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('oco_login', '/admin/login')] });
+    }
+
+    // ---------- everything else needs a session
+    const auth = sessions.lookup(cookies[SESSION_COOKIE]);
+    if (!auth) {
+      const clear = cookies[SESSION_COOKIE] ? { 'Set-Cookie': clearCookie(SESSION_COOKIE) } : {};
+      if (method === 'GET' && (path === '/admin' || path === '/admin/')) return redirect(res, '/admin/login', clear);
+      if (method === 'GET' && !path.startsWith('/admin/preview')) return redirect(res, '/admin/login', clear);
+      return send(res, method === 'POST' ? 403 : 404, method === 'POST' ? 'Session expired. Sign in again.' : 'Not found', { 'Content-Type': 'text/plain; charset=utf-8', ...clear });
+    }
+    const { user, session } = auth;
+    const csrf = session.csrf;
+    let body = null;
+    if (method === 'POST') {
+      // File uploads (multipart) are accepted only on the routes that take them, with per-route size limits.
+      // Partner resources are Admin only: an Editor's upload is refused before it is streamed to disk (SR-07).
+      const uploadLimit = /^\/admin\/partner-resources\/(new|\d{1,10})$/.test(path) ? (user.role === 'admin' ? PARTNER_MAX_BYTES : 0) : /^\/admin\/cases\/[a-z0-9-]+\/image$/.test(path) ? MEDIA_MAX_BYTES : 0;
+      if (/^multipart\/form-data/i.test(req.headers['content-type'] || '')) {
+        if (!uploadLimit || user.must_change_password) { req.resume(); return send(res, 415, 'Uploads are not accepted here', { 'Content-Type': 'text/plain; charset=utf-8' }); }
+        const { fields, files } = await parseMultipart(req, { tmpDir: join(backend.uploadsDir, 'tmp'), maxFileBytes: uploadLimit, fileFields: ['file'] });
+        body = fields; body.__files = files;
+      } else body = await readForm(req);
+      if (!csrfValid(session, one(body._csrf))) {
+        discardFiles(body.__files);
+        repo.audit.add({ userId: user.id, action: 'csrf.rejected', entityType: 'route', entityId: path });
+        return htmlRes(res, 403, V.errorPage({ title: 'Form expired', text: 'This form was open too long or came from another page. Go back, reload the page and try again.', user, csrf }));
+      }
+    }
+
+    if (path === '/admin/logout') {
+      if (method !== 'POST') return notFound(res, auth);
+      sessions.destroy(cookies[SESSION_COOKIE]);
+      repo.audit.add({ userId: user.id, action: 'logout', entityType: 'user', entityId: user.id });
+      return redirect(res, '/admin/login', { 'Set-Cookie': clearCookie(SESSION_COOKIE) });
+    }
+
+    // ---------- account (and the forced first-login password change)
+    const forced = !!user.must_change_password;
+    if (path === '/admin/account') {
+      if (method === 'GET') return htmlRes(res, 200, V.accountPage({ user, csrf, forced, saved: url.searchParams.has('saved') }));
+      const errors = {};
+      const current = one(body.current); const password = one(body.password); const confirm = one(body.confirm);
+      if (!changeLimiter.hit(String(user.id))) {
+        repo.audit.add({ userId: user.id, action: 'password.change_rate_limited', entityType: 'user', entityId: user.id });
+        return htmlRes(res, 429, V.accountPage({ user, csrf, forced, errors: { current: 'Too many attempts. Wait 15 minutes and try again.' } }));
+      }
+      if (!current || !(await verifyPassword(current.slice(0, 400), user.password_hash))) errors.current = forced ? 'The one-time password is not correct.' : 'Your current password is not correct.';
+      const problems = passwordProblems(password, user.email);
+      if (problems.length) errors.password = problems.join(' ');
+      else if (password === current) errors.password = 'Choose a password different from the current one.';
+      if (!errors.password && password !== confirm) errors.confirm = 'The two new passwords do not match.';
+      if (Object.keys(errors).length) return htmlRes(res, 422, V.accountPage({ user, csrf, forced, errors }));
+      repo.users.setPassword(user.id, await hashPassword(password), false);
+      // New session id after a credential change; every other session for the account ends.
+      sessions.destroy(cookies[SESSION_COOKIE]);
+      repo.sessions.deleteForUser(user.id);
+      const s = sessions.create(user.id, { ip, ua: req.headers['user-agent'] });
+      repo.audit.add({ userId: user.id, action: 'password.changed', entityType: 'user', entityId: user.id, diff: { forced } });
+      return redirect(res, forced ? '/admin?flash=welcome' : '/admin/account?saved=1', { 'Set-Cookie': cookie(SESSION_COOKIE, s.cookie) });
+    }
+    if (forced) return redirect(res, '/admin/account');
+    if (user.role !== 'admin' && user.role !== 'editor') return notFound(res, auth);
+    const flash = FLASH[url.searchParams.get('flash')] || '';
+
+    // ---------- wave-2 sections: leads and settings, partner portal, content editor, case media
+    try {
+      for (const route of sectionRoutes) if ((await route(req, res, { path, method, url, body, user, csrf, auth, ip })) !== false) return;
+    } finally { if (body?.__files) discardFiles(body.__files); }
+
+    // ---------- preview (signed-in only)
+    if (path === '/admin/preview' || path.startsWith('/admin/preview/')) {
+      if (method !== 'GET' && method !== 'HEAD') return send(res, 405, '');
+      return servePreview(req, res, path.slice('/admin/preview'.length));
+    }
+
+    // ---------- dashboard
+    if (path === '/admin' || path === '/admin/') {
+      const cases = casesDraft();
+      const counts = { published: 0, unpublished: 0, archived: 0, audit: repo.audit.count(), users: repo.users.count(), leadsNew: repo.leads.countByStatus().new || 0, leadsTotal: repo.leads.count(), partners: repo.partners.count() };
+      for (const k of cases) counts[statusOf(k)]++;
+      return htmlRes(res, 200, V.dashboardPage({ user, csrf, last: repo.publishes.lastLive(), pending: repo.content.pending(), counts, preview: publisher.previewMeta(), flash }));
+    }
+
+    // ---------- case list
+    if (path === '/admin/cases') {
+      const all = casesDraft();
+      const pub = Object.fromEntries(casesPublished().map((k) => [k.slug, JSON.stringify(k)]));
+      const filters = { q: one(url.searchParams.get('q')).slice(0, 100), industry: one(url.searchParams.get('industry')), offering: one(url.searchParams.get('offering')), status: one(url.searchParams.get('status')) };
+      const q = filters.q.toLowerCase();
+      const rows = all.filter((k) => (!q || [k.slug, k.title, k.cardTitle, k.therapyArea, k.summary].join(' ').toLowerCase().includes(q))
+        && (!filters.industry || k.industry === filters.industry) && (!filters.offering || (k.services || []).includes(filters.offering))
+        && (!filters.status || statusOf(k) === filters.status)).map((k) => ({ k, changed: pub[k.slug] !== JSON.stringify(k) }));
+      return htmlRes(res, 200, V.casesPage({ user, csrf, rows, filters, services: servicesDraft(), flash, total: all.length }));
+    }
+
+    if (path === '/admin/cases/new') {
+      const blank = { adminStatus: 'unpublished', headline: [], flags: {}, region: null, usdIncremental: null, channels: [], ip: [], solutions: [], capabilities: [] };
+      if (method === 'GET') return htmlRes(res, 200, V.caseEditPage({ user, csrf, k: blank, isNew: true, ctx: ctxFor(null) }));
+      const all = casesDraft();
+      const k = parseCaseForm(body, blank);
+      const { errors } = validateCase(k, { cases: all, services: servicesDraft() });
+      if (Object.keys(errors).length) return htmlRes(res, 422, V.caseEditPage({ user, csrf, k, isNew: true, errors, ctx: ctxFor(null) }));
+      saveDoc('case-studies', [...all, k], user, 'case.create', k.slug, diffObjects({}, k));
+      return redirect(res, `/admin/cases/${encodeURIComponent(k.slug)}?flash=created`);
+    }
+
+    const cm = /^\/admin\/cases\/([a-z0-9-]+)(\/status)?$/.exec(path);
+    if (cm) {
+      const slug = cm[1];
+      const all = casesDraft();
+      const idx = all.findIndex((k) => k.slug === slug);
+      if (idx === -1) return notFound(res, auth);
+      const existing = all[idx];
+      const docs = docsOf(repo, 'draft');
+      const live = casesPublished().some((k) => k.slug === slug && isVisible(k));
+      const wasPublished = casesPublished().some((k) => k.slug === slug);
+      const changed = JSON.stringify(casesPublished().find((k) => k.slug === slug)) !== JSON.stringify(existing);
+      const view = (extra) => V.caseEditPage({ user, csrf, k: existing, ctx: ctxFor(slug), refs: findCaseRefs(docs, slug), live, changed, warnings: caseWarnings(existing, docs), imgErr: IMAGE_ERRORS[url.searchParams.get('imgerr')] || '', ...extra });
+
+      if (cm[2]) {   // status change
+        if (method !== 'POST') return notFound(res, auth);
+        const status = one(body.status);
+        if (!STATUSES[status]) return redirect(res, `/admin/cases/${slug}`);
+        if (status !== 'published') {
+          const refs = findCaseRefs(docs, slug);
+          if (refs.length) return htmlRes(res, 409, view({ errors: { slug: `This case is used in ${refs.join(', ')}. Choose another case there first (Featured cases page), then ${status === 'archived' ? 'archive' : 'unpublish'} it.` } }));
+        }
+        const next = { ...existing, adminStatus: status };
+        if (status === 'published') delete next.adminStatus;
+        const list = all.slice(); list[idx] = next;
+        saveDoc('case-studies', list, user, `case.${status === 'published' ? 'publish' : status === 'archived' ? 'archive' : 'unpublish'}`, slug, { status: { from: statusOf(existing), to: status } });
+        return redirect(res, `/admin/cases/${slug}?flash=status`);
+      }
+
+      if (method === 'GET') return htmlRes(res, 200, view({ flash }));
+      const k = parseCaseForm(body, existing);
+      const { errors } = validateCase(k, { cases: all, services: servicesDraft(), originalSlug: slug });
+      if (k.slug !== slug && wasPublished) errors.slug = 'The slug cannot change after a case has been published (its URL is live). Create a new case instead.';
+      if (k.slug !== slug && findCaseRefs(docs, slug).length) errors.slug = errors.slug || 'The slug cannot change while other content refers to this case.';
+      if (Object.keys(errors).length) return htmlRes(res, 422, V.caseEditPage({ user, csrf, k, errors, ctx: ctxFor(slug), refs: findCaseRefs(docs, slug), live, changed }));
+      const diff = diffObjects(existing, k);
+      if (!Object.keys(diff).length) return redirect(res, `/admin/cases/${encodeURIComponent(k.slug)}?flash=saved`);
+      const list = all.slice(); list[idx] = k;
+      saveDoc('case-studies', list, user, 'case.update', k.slug, diff);
+      return redirect(res, `/admin/cases/${encodeURIComponent(k.slug)}?flash=saved`);
+    }
+
+    // ---------- featured cases
+    if (path === '/admin/featured') {
+      const docs = docsOf(repo, 'draft');
+      const cases = docs['case-studies'] || [];
+      const items = featuredItems(docs);
+      if (method === 'GET') return htmlRes(res, 200, V.featuredPage({ user, csrf, items, cases, flash, extras: featuredExtras(docs) }));
+      const errors = {};
+      const services = structuredClone(docs.services || []);
+      const eventops = structuredClone(docs.eventops || {});
+      for (const it of items) {
+        const slug = one(body[`${it.id}_case`]);
+        const k = cases.find((x) => x.slug === slug);
+        if (slug && !k) { errors[`${it.id}_case`] = 'Choose a case from the list.'; continue; }
+        if (k && !isVisible(k)) errors[`${it.id}_case`] = `${k.cardTitle || slug} is ${statusOf(k)}. Publish it first or choose another case.`;
+        let figures = [].concat(body[`${it.id}_figures`] || []).map(String);
+        if (slug !== it.featured) figures = figures.filter((v) => (k?.headline || []).some((m) => m.value === v));
+        const bad = figures.filter((v) => !(k?.headline || []).some((m) => m.value === v));
+        if (bad.length) errors[`${it.id}_figures`] = `Not a figure of this case: ${bad.join(', ')}.`;
+        if (figures.length > 3) errors[`${it.id}_figures`] = 'Choose 3 figures or fewer.';
+        const line = one(body[`${it.id}_line`]).replace(/\s+/g, ' ').trim().slice(0, 600);
+        const note = one(body[`${it.id}_verify`]).trim().slice(0, 2000);
+        if (slug && !line) errors[`${it.id}_case`] = errors[`${it.id}_case`] || 'Add a proof line for the featured case.';
+        const apply = (proof) => {
+          const p = { ...(proof || {}) };
+          if (!slug) { delete p.featured; delete p.figures; delete p.line; delete p.verify; return Object.keys(p).length ? p : undefined; }
+          p.featured = slug; p.figures = figures; p.line = line;
+          if (note) p.verify = note; else delete p.verify;
+          if (p.pending && slug) delete p.pending;
+          return p;
+        };
+        if (it.id === 'eventops') eventops.featured = apply(eventops.featured) || {};
+        else { const s = services.find((x) => `svc-${x.slug}` === it.id); const p = apply(s.proof); if (p) s.proof = p; else delete s.proof; }
+      }
+      const extra = parseFeaturedExtras(body, { services, site: docs.site, cases });
+      Object.assign(errors, extra.errors);
+      if (Object.keys(errors).length) return htmlRes(res, 422, V.featuredPage({ user, csrf, items, cases, errors, extras: featuredExtras({ services, site: extra.site }) }));
+      const siteDiff = diffObjects({ featuredCases: docs.site?.featuredCases }, { featuredCases: extra.site?.featuredCases });
+      const sDiff = diffObjects(Object.fromEntries((docs.services || []).map((s) => [s.slug, s.proof])), Object.fromEntries(services.map((s) => [s.slug, s.proof])));
+      const eDiff = diffObjects({ featured: docs.eventops?.featured }, { featured: eventops.featured });
+      repo.tx(() => {
+        if (Object.keys(sDiff).length) { repo.content.saveDraft('services', services, user.id); repo.audit.add({ userId: user.id, action: 'featured.update', entityType: 'services', entityId: 'proof', diff: sDiff }); }
+        if (Object.keys(siteDiff).length && docs.site) { repo.content.saveDraft('site', extra.site, user.id); repo.audit.add({ userId: user.id, action: 'featured.update', entityType: 'site', entityId: 'featuredCases', diff: siteDiff }); }
+        if (Object.keys(eDiff).length && docs.eventops) { repo.content.saveDraft('eventops', eventops, user.id); repo.audit.add({ userId: user.id, action: 'featured.update', entityType: 'eventops', entityId: 'featured', diff: eDiff }); }
+      });
+      return redirect(res, '/admin/featured?flash=featured');
+    }
+
+    // ---------- publish, preview build, rollback, discard
+    if (path === '/admin/publish') {
+      const render = (status, extra = {}) => htmlRes(res, status, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), busy: publisher.isBusy(), flash, ...extra }));
+      if (method === 'GET') return render(200);
+      const r = await publisher.publish({ userId: user.id, note: one(body.note).trim() });
+      if (r.ok) return redirect(res, '/admin/publish?flash=published');
+      return render(r.output ? 500 : 409, { flash: '', error: { title: r.error, issues: r.issues, output: r.output ? r.output.slice(-8000) : '' } });
+    }
+    if (path === '/admin/publish/preview' && method === 'POST') {
+      const r = await publisher.preview({ userId: user.id });
+      if (r.ok) return redirect(res, '/admin/publish?flash=preview');
+      return htmlRes(res, 500, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), error: { title: r.error || 'The preview build failed.', output: (r.output || '').slice(-8000) } }));
+    }
+    if (path === '/admin/publish/rollback' && method === 'POST') {
+      const r = await publisher.rollback({ userId: user.id, id: one(body.id) });
+      if (r.ok) return redirect(res, '/admin/publish?flash=rolledback');
+      return htmlRes(res, 409, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), error: { title: r.error } }));
+    }
+    if (path === '/admin/publish/discard' && method === 'POST') {
+      const key = one(body.key);
+      const d = repo.content.get(key);
+      if (d && d.draft_json !== d.published_json) {
+        repo.tx(() => { repo.content.saveDraft(key, d.published, user.id); repo.audit.add({ userId: user.id, action: 'draft.discard', entityType: key, entityId: key, diff: Array.isArray(d.draft) ? null : diffObjects(d.draft, d.published) }); });
+      }
+      return redirect(res, '/admin/publish?flash=discarded');
+    }
+
+    // ---------- audit
+    if (path === '/admin/audit') {
+      const pageNo = Math.max(1, Math.min(10000, parseInt(url.searchParams.get('page') || '1', 10) || 1));
+      const rows = repo.audit.list({ limit: 51, offset: (pageNo - 1) * 50 });
+      return htmlRes(res, 200, V.auditPage({ user, csrf, rows: rows.slice(0, 50), pageNo, hasMore: rows.length > 50 }));
+    }
+
+    return notFound(res, auth);
+  }
+
+  const handler = async (req, res, url, ip) => {
+    try { return await handle(req, res, url, ip); } catch (err) {
+      if (err.status === 413) return send(res, 413, 'Too large', { 'Content-Type': 'text/plain; charset=utf-8' });
+      log.error?.(err);
+      if (!res.headersSent) return send(res, 500, 'Server error', { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end();
+    }
+  };
+  handler.repo = repo;
+  handler.publisher = publisher;
+  handler.sessions = sessions;
+  handler.close = () => { clearInterval(timer); if (ownRepo) repo.close(); };
+  return handler;
+}

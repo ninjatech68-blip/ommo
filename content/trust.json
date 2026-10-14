@@ -1,0 +1,54 @@
+{
+  "sections": [
+    {
+      "id": "security",
+      "title": "Information security",
+      "intro": "How client data, HCP data and systems are protected.",
+      "facts": [],
+      "placeholders": []
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy, HCP and patient data",
+      "intro": "How personal data about healthcare professionals and patients is sourced, used and retained.",
+      "facts": [
+        "Privacy questions can be sent to privacyofficers@indegene.com.",
+        "This website follows the Indegene Privacy Policy, which sets out how personal data is used, the rights you have and how to exercise them.",
+        "Details sent through the forms on this website are used to respond to your request and are deleted automatically after 365 days, unless they are needed for an open legal matter."
+      ],
+      "placeholders": []
+    },
+    {
+      "id": "regulatory",
+      "title": "Regulatory review and pharmacovigilance",
+      "intro": "How assets reach your medical, legal and regulatory review, and how safety information is handled.",
+      "facts": [
+        "We adapt approved content and route every asset through your review system before release; new content and MLR review operations sit with Indegene's Content team.",
+        "Approvals, QA and validation are structured from brief to release."
+      ],
+      "placeholders": []
+    },
+    {
+      "id": "ai",
+      "title": "Responsible AI",
+      "intro": "How GenAI is used in content adaptation and campaign operations.",
+      "facts": [
+        "Generation is grounded in approved source material and structured knowledge assets.",
+        "Prompts for repeat tasks come from a library of pre-validated prompts.",
+        "Workflows include role-based human checkpoints; brand, medical and market teams keep authority over release."
+      ],
+      "placeholders": []
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "intro": "Our commitment for this website.",
+      "facts": [
+        "We aim for this website to meet WCAG 2.2 level AA, including keyboard access, visible focus, sufficient contrast and reduced-motion support.",
+        "Automated accessibility checks run on every page before release, and we are working to fix any issues reported to us.",
+        "To report an accessibility issue on this website, use the contact form and choose \"Other\"."
+      ],
+      "placeholders": []
+    }
+  ]
+}

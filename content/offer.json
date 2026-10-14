@@ -1,0 +1,150 @@
+{
+  "_note": "What we offer: shared by the homepage, /what-we-do/ and the mega menu. Source: docs/repositioning/04-copy-deck.md §2. Offering slugs map to content/services.json (eventops lives at /eventops/).",
+  "heading": "What we offer",
+  "groups": [
+    {
+      "id": "operations",
+      "name": "Campaign & Event Operations",
+      "short": "Campaign & Event Operations",
+      "intro": "Every campaign and every event, built, checked, released and followed up the same way.",
+      "items": [
+        {
+          "slug": "campaign-operations",
+          "href": "/what-we-do/campaign-operations/",
+          "eyebrow": "Campaign Operations",
+          "title": "Every release built and checked",
+          "menuDesc": "Build, QA and release across channels"
+        },
+        {
+          "slug": "event-operations",
+          "href": "/eventops/",
+          "eyebrow": "EventOps",
+          "title": "Events, run and followed up",
+          "menuDesc": "Webinars, congresses and speaker programs"
+        },
+        {
+          "kind": "proof",
+          "slug": "mid-year-vendor-transition",
+          "href": "/case-studies/mid-year-vendor-transition/",
+          "eyebrow": "Case study · Vendor switch",
+          "title": "Mid-year switch, 65% better lead intake quality"
+        },
+        {
+          "kind": "context",
+          "slug": "content-team",
+          "href": "/what-we-do/campaign-operations/#content-review",
+          "eyebrow": "With Indegene's Content team",
+          "title": "Content adaptation and review"
+        }
+      ]
+    },
+    {
+      "id": "strategy-activation",
+      "name": "Omnichannel Strategy & Activation",
+      "short": "Omnichannel Strategy & Activation",
+      "intro": "Decide who to reach and how, run every channel as one plan with your field team, and measure what it adds.",
+      "items": [
+        {
+          "slug": "omnichannel-strategy-orchestration",
+          "href": "/what-we-do/omnichannel-strategy-orchestration/",
+          "eyebrow": "Omnichannel Strategy & Orchestration",
+          "title": "One plan across every channel",
+          "menuDesc": "Audiences, journeys, next best action, measurement"
+        },
+        {
+          "slug": "omnichannel-activation",
+          "href": "/what-we-do/omnichannel-activation/",
+          "eyebrow": "Omnichannel Activation",
+          "title": "Channels live with your field team",
+          "menuDesc": "Every channel live, with your field team"
+        },
+        {
+          "kind": "proof",
+          "slug": "urology-whitespace-primary-care",
+          "href": "/case-studies/urology-whitespace-primary-care/",
+          "eyebrow": "Case study · Urology",
+          "title": "1.9x incremental ROI in urology"
+        },
+        {
+          "kind": "context",
+          "slug": "team",
+          "href": "/how-we-work/#team",
+          "eyebrow": "How we work",
+          "title": "Who runs your program"
+        }
+      ]
+    },
+    {
+      "id": "marketing-media",
+      "name": "Marketing & Media Operations",
+      "short": "Marketing & Media Operations",
+      "intro": "The media, platforms and workflows your programs run on.",
+      "items": [
+        {
+          "slug": "media-planning-operations",
+          "href": "/what-we-do/media-planning-operations/",
+          "eyebrow": "Media Planning & Operations",
+          "title": "Media planned, bought and run",
+          "menuDesc": "Media planned, bought and optimized"
+        },
+        {
+          "slug": "marketing-operations",
+          "href": "/what-we-do/marketing-operations/",
+          "eyebrow": "Marketing Operations",
+          "title": "Platforms, data and workflows",
+          "menuDesc": "Platforms, data, intake and SLAs"
+        },
+        {
+          "kind": "proof",
+          "slug": "campaign-operations-hub-european-markets",
+          "href": "/case-studies/campaign-operations-hub-european-markets/",
+          "eyebrow": "Case study · Operations hub",
+          "title": "One operations hub across 25+ markets"
+        },
+        {
+          "kind": "context",
+          "slug": "ai",
+          "href": "/ai/",
+          "eyebrow": "Built on",
+          "title": "AI & Indegene Cortex"
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth & Visibility",
+      "short": "Growth & Visibility",
+      "intro": "Growth for mature brands, and a check on what AI search says about them, with Indegene's AI search specialists.",
+      "items": [
+        {
+          "slug": "lifecycle-optimization",
+          "href": "/what-we-do/lifecycle-optimization/",
+          "eyebrow": "Lifecycle Optimization",
+          "title": "New growth for mature brands",
+          "menuDesc": "Growth for mature and pre-LOE brands"
+        },
+        {
+          "slug": "ai-search-optimization",
+          "href": "/what-we-do/ai-search-optimization/",
+          "eyebrow": "AI Search Optimization",
+          "title": "How AI answers about your brand, checked",
+          "menuDesc": "With Indegene's AI search specialists"
+        },
+        {
+          "kind": "proof",
+          "slug": "restless-legs-syndrome-mature-brand",
+          "href": "/case-studies/restless-legs-syndrome-mature-brand/",
+          "eyebrow": "Case study · Mature brand",
+          "title": "32% more Rx for a mature brand"
+        },
+        {
+          "kind": "context",
+          "slug": "workflow",
+          "href": "/how-we-work/#workflow",
+          "eyebrow": "How we work",
+          "title": "Nine stages. Use one, or all of them."
+        }
+      ]
+    }
+  ]
+}

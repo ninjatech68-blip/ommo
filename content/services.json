@@ -1,0 +1,1030 @@
+[
+  {
+    "slug": "campaign-operations",
+    "name": "Campaign Operations",
+    "short": "Campaign Ops",
+    "icon": "release",
+    "menuDesc": "Build, QA and release across channels",
+    "seo": {
+      "title": "HCP campaign build, QA and release operations",
+      "description": "We build, QA and release HCP and patient campaigns for pharma brands inside your platforms, with the same release gates and service levels every time."
+    },
+    "oneLiner": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
+    "problemLine": "Briefs arrive incomplete, each channel needs its own build, and one wrong version can reach an HCP or patient.",
+    "intro": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
+    "stages": [
+      "content",
+      "build"
+    ],
+    "stageLine": "Content adaptation & review routing → Build, QA & release",
+    "problem": [
+      {
+        "title": "Briefs arrive incomplete",
+        "text": "Requests come in without audiences, assets or approvals, and builds stall.",
+        "change": "We check each request at intake, so a build starts with what it needs."
+      },
+      {
+        "title": "Errors reach the audience",
+        "text": "A wrong version or a missed suppression list goes out with the send.",
+        "change": "Each release passes proof, QA and consent checks, then a named approver on your side."
+      },
+      {
+        "title": "Lists go stale",
+        "text": "Lists and content stay fixed while response data says otherwise.",
+        "change": "We prune lists, refresh content and geo-target owned channels while campaigns are live."
+      }
+    ],
+    "how": {
+      "title": "Each release passes the same gates",
+      "lede": "Intake, build, proof, QA, consent check and release approval, in that order, inside your platforms.",
+      "drawing": "activation",
+      "ai": [
+        "Pre-validated prompts from the Prompt Library support build, QA and deployment tasks.",
+        "Execution support gives teams summaries, content lineage and exception visibility. People make the release call."
+      ]
+    },
+    "runBy": "A client-facing liaison turns your brand goals into briefs. Build, QA and marketing automation specialists do the work. An engagement manager owns delivery and service levels.",
+    "tools": [
+      "Salesforce",
+      "Veeva",
+      "Adobe",
+      "Infobip",
+      "Jira",
+      "your marketing automation platform"
+    ],
+    "contentReview": {
+      "id": "content-review",
+      "eyebrow": "With Indegene's Content team",
+      "title": "Content adaptation and review",
+      "text": "We adapt approved content for each channel and segment and assemble approved modules into builds. Then we route each asset through your review system, to your approvers. New content, medical writing and creative come from Indegene's Content team.",
+      "items": [
+        "Channel and segment versions of approved assets",
+        "Review packs prepared and routed to your review system",
+        "Each review round tracked to approval"
+      ]
+    },
+    "whatWeDo": [
+      {
+        "title": "Intake and brief qualification",
+        "text": "Requests checked for audiences, assets and approvals before a build starts."
+      },
+      {
+        "title": "Campaign build",
+        "text": "Email, web, portal and mobile builds in your marketing automation platform or CRM."
+      },
+      {
+        "title": "Proofing and QA",
+        "text": "Each build proofed against the approved version and tested before release."
+      },
+      {
+        "title": "Consent and release control",
+        "text": "Suppression and consent checks, then sign-off by a named approver on your side."
+      },
+      {
+        "title": "In-flight optimization",
+        "text": "List pruning, content refresh and geo-targeting while campaigns are live."
+      },
+      {
+        "title": "Service-level reporting",
+        "text": "Turnaround and quality tracked against service levels agreed with you."
+      }
+    ],
+    "proof": {
+      "featured": "mid-year-vendor-transition",
+      "figures": [
+        "65%",
+        "40%"
+      ],
+      "line": "A top-10 global pharma company switched campaign vendors mid-year without moving its campaign schedule. Indegene optimized the existing journeys and automated Veeva suggestions from HCP actions. Lead intake quality improved 65% and time to market 40%.",
+      "also": [
+        {
+          "slug": "segment-led-hcp-journeys",
+          "value": "60K"
+        },
+        {
+          "slug": "type-2-diabetes-nbrx-whitespace",
+          "value": "$23M"
+        }
+      ],
+      "insights": [
+        "governed-genai-in-content-operations"
+      ]
+    },
+    "faq": [
+      {
+        "q": "Can we use only this service?",
+        "a": "Yes. Bring us in at {stages} for build, QA and release. We work from approved assets that your agency or Indegene's Content team supplies."
+      },
+      {
+        "q": "Which platforms do you build in?",
+        "a": "Yours. We build in your marketing automation platform or CRM, for example Salesforce Marketing Cloud, Veeva or Adobe, and send through platforms such as Infobip."
+      },
+      {
+        "q": "Do you create or approve content?",
+        "a": "No. We adapt approved content and route it to your review system. Your medical, legal and regulatory (MLR) reviewers approve it. New content comes from Indegene's Content team."
+      },
+      {
+        "q": "Who approves a release?",
+        "a": "A named person on your side. Each campaign passes proof, QA and consent checks first, following your QA and release SOP."
+      }
+    ],
+    "cta": {
+      "title": "Tell us what you need to release.",
+      "text": "Bring a recent campaign. We will walk through how it would run with us."
+    },
+    "related": [
+      "event-operations",
+      "omnichannel-activation",
+      "media-planning-operations"
+    ],
+    "metricLabel": "Campaign delivery",
+    "facts": [],
+    "imageId": "IMG-04"
+  },
+  {
+    "slug": "event-operations",
+    "name": "EventOps",
+    "short": "EventOps",
+    "icon": "presenter",
+    "href": "/eventops/",
+    "menuDesc": "Webinars, congresses and speaker programs",
+    "seo": {
+      "title": "EventOps: event operations for life sciences",
+      "description": "EventOps runs HCP webinars, virtual and hybrid events, congress support and speaker programs, connected to your campaigns and your field team."
+    },
+    "oneLiner": "Webinars, virtual and hybrid events, congress support and speaker programs, planned, run and followed up, with engaged HCPs handed to your field team.",
+    "intro": "We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each event connects to the campaigns around it, and engaged HCPs go to your field team.",
+    "whatWeDo": [
+      {
+        "title": "Webinars, virtual and hybrid events",
+        "text": "Platform setup, production and attendee journeys."
+      },
+      {
+        "title": "Congress and conference support",
+        "text": "Pre-, during- and post-congress campaigns and digital presence."
+      },
+      {
+        "title": "Speaker programs",
+        "text": "Speaker-led HCP education, run as virtual or hybrid sessions on the event platforms we use."
+      },
+      {
+        "title": "Registration, event apps and follow-up",
+        "text": "Registration, event engagement apps and post-event campaigns."
+      }
+    ],
+    "tools": [
+      "Cvent",
+      "Zoom",
+      "Microsoft Teams",
+      "ON24",
+      "SpotMe"
+    ],
+    "stages": [
+      "deploy",
+      "field"
+    ],
+    "metricLabel": "Event platforms",
+    "facts": [],
+    "imageId": "IMG-09"
+  },
+  {
+    "slug": "omnichannel-strategy-orchestration",
+    "name": "Omnichannel Strategy & Orchestration",
+    "short": "Strategy",
+    "icon": "orchestrate",
+    "menuDesc": "Audiences, journeys, next best action, measurement",
+    "seo": {
+      "title": "Pharma omnichannel strategy and orchestration",
+      "description": "Pharma omnichannel orchestration: HCP segments, whitespace, journeys, channel mix and next best action, with a control group set before anything is built."
+    },
+    "oneLiner": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
+    "problemLine": "Target lists are sized for the field, channel teams plan in silos, and nobody can say what each channel added.",
+    "intro": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
+    "stages": [
+      "brief",
+      "audience",
+      "journey",
+      "measure"
+    ],
+    "stageLine": "Plan → Measure & optimize",
+    "problem": [
+      {
+        "title": "Whitespace goes unreached",
+        "text": "Target lists are sized for field capacity, so HCPs with potential outside the call plan hear nothing.",
+        "change": "We rank HCPs outside the call plan by prescribing potential, digital affinity and access."
+      },
+      {
+        "title": "Channels plan in silos",
+        "text": "Email, media and field plans are made separately, so messages drift apart.",
+        "change": "Each segment gets one journey, channel mix and set of next best action rules, agreed before any asset is built."
+      },
+      {
+        "title": "Spend is hard to defend",
+        "text": "Without a control group, nobody can show what the program added.",
+        "change": "Test and control groups are matched before launch, and each channel's contribution is modeled."
+      }
+    ],
+    "how": {
+      "title": "Plan first, then measure against it",
+      "steps": [
+        {
+          "title": "Brief and diagnosis",
+          "text": "Objectives, constraints and the success model, with the control group set."
+        },
+        {
+          "title": "Segment and size",
+          "text": "HCP segments and whitespace, ranked by potential and affinity."
+        },
+        {
+          "title": "Design journeys and rules",
+          "text": "Journeys, channel roles, cadence, call plans and next best action rules for each segment."
+        }
+      ],
+      "ai": [
+        "AI/ML micro-segmentation and HCP Smart Profile insights shape the segments.",
+        "NEXT HCP Journey Optimization proposes channel mix and next best action. Your brand team approves the plan."
+      ]
+    },
+    "measurement": {
+      "id": "measurement",
+      "title": "How we measure",
+      "lede": "Three instruments, kept separate.",
+      "drawing": "measurement",
+      "items": [
+        {
+          "title": "Test versus control.",
+          "text": "Incremental Rx and revenue against a matched holdout group."
+        },
+        {
+          "title": "Digital Rep Equivalence (DRE).",
+          "text": "A model that values each digital touch in rep-call terms."
+        },
+        {
+          "title": "Channel effectiveness.",
+          "text": "Each channel's contribution, with scenarios for where to reallocate."
+        }
+      ],
+      "note": "Results are reported in new writers, NBRx, TRx, revenue and ROI. Each result states its method."
+    },
+    "runBy": "An omnichannel orchestrator leads, with strategists and analysts. An engagement manager owns governance and KPIs.",
+    "tools": [
+      "Invisage™ HCP Insights",
+      "HCP Smart Profile",
+      "Customer Scoring",
+      "NEXT HCP Journey Optimization",
+      "Digital Rep Equivalence",
+      "Channel Effectiveness model",
+      "Promotional mix optimizer"
+    ],
+    "whatWeDo": [
+      {
+        "title": "HCP segmentation",
+        "text": "Segments built on Rx potential, digital affinity, specialty and payer access."
+      },
+      {
+        "title": "Whitespace identification",
+        "text": "HCPs with prescribing potential outside your current target list."
+      },
+      {
+        "title": "Journeys and channel mix",
+        "text": "HCP journeys, channel roles, cadence and call plans for each segment, and patient journeys where the brand runs them."
+      },
+      {
+        "title": "Next best action rules",
+        "text": "Rules and guardrails for what each HCP receives next, approved by your brand team."
+      },
+      {
+        "title": "Measurement plan",
+        "text": "KPIs and a matched control group, set at the brief."
+      },
+      {
+        "title": "Results and reads",
+        "text": "Test-versus-control, DRE and channel effectiveness reads that feed the next plan."
+      }
+    ],
+    "proof": {
+      "featured": "eu-channel-mix-optimization",
+      "figures": [
+        "~20%",
+        "~10%"
+      ],
+      "line": "We scored HCP channel affinity, modeled each channel's contribution and reallocated spend through scenario analysis across EU markets. Marketing spend fell about 20% and brand sales rose about 10% across three brands.",
+      "also": [
+        {
+          "slug": "cardiovascular-digital-first-transition",
+          "value": "9%"
+        },
+        {
+          "slug": "oncology-co-commercialized-launch",
+          "value": "20%"
+        }
+      ],
+      "insights": [
+        "whitespace-is-where-growth-hides",
+        "digital-rep-equivalence-explained"
+      ]
+    },
+    "faq": [
+      {
+        "q": "Can we use only this service?",
+        "a": "Yes. Bring us in for the plan alone and hand it to your own teams or agency, or connect it to Omnichannel Activation."
+      },
+      {
+        "q": "What data do you use for segmentation?",
+        "a": "Your CRM and prescribing data, combined with Indegene's HCP data assets and tools such as Invisage™ HCP Insights. Data use follows your policies and licenses."
+      },
+      {
+        "q": "What is Digital Rep Equivalence?",
+        "a": "A model that values each digital interaction in rep-call terms. Field and digital can then be planned in one unit."
+      },
+      {
+        "q": "When is the control group set?",
+        "a": "At the brief, before launch. Groups are matched first, so lift is the difference between test and control."
+      }
+    ],
+    "cta": {
+      "title": "Bring us your brief.",
+      "text": "We will show where whitespace sits and how we would measure the result."
+    },
+    "related": [
+      "omnichannel-activation",
+      "media-planning-operations",
+      "lifecycle-optimization"
+    ],
+    "metricLabel": "Planning and measurement",
+    "facts": [],
+    "imageId": "IMG-02"
+  },
+  {
+    "slug": "omnichannel-activation",
+    "name": "Omnichannel Activation",
+    "short": "Activation",
+    "icon": "golive",
+    "menuDesc": "Every channel live, with your field team",
+    "seo": {
+      "title": "Omnichannel activation for HCP campaigns",
+      "description": "Take the plan live across email, rep-triggered email, web, HCP portals, social and events, sequenced by response and coordinated with your field team."
+    },
+    "oneLiner": "We take your pharma brand's omnichannel plan live across owned channels, change the sequence as HCPs respond and keep your field team in step.",
+    "problemLine": "The plan is approved, but each channel goes live on its own calendar, and your field team hears about engaged HCPs too late.",
+    "intro": "We take your pharma brand's omnichannel plan live across owned channels, change the sequence as HCPs respond and keep your field team in step.",
+    "stages": [
+      "deploy",
+      "field"
+    ],
+    "stageLine": "Go live → Field handoff & follow-up",
+    "problem": [
+      {
+        "title": "Channels go live out of step",
+        "text": "Email, web, portals and events launch on separate calendars.",
+        "change": "One team sequences the channels against the plan, segment by segment."
+      },
+      {
+        "title": "Sequences don't react",
+        "text": "The next touch stays fixed while response data says otherwise.",
+        "change": "We change the next touch as HCPs open, click, attend or go quiet."
+      },
+      {
+        "title": "Interest goes unanswered",
+        "text": "HCPs engage with a campaign or event and get no timely follow-up.",
+        "change": "Your field team gets rep-triggered email, CRM suggestions and alerts for HCPs who engaged."
+      }
+    ],
+    "how": {
+      "title": "Each response decides the next touch",
+      "lede": "Responses come back from each channel. Either the next digital touch changes, or your field team gets an alert.",
+      "drawing": "fieldHandoff",
+      "channels": [
+        "Email",
+        "Rep-triggered email",
+        "Web and microsites",
+        "HCP portals such as Doximity",
+        "Social",
+        "Mobile, SMS and WhatsApp, subject to your consent records",
+        "Webinars, virtual and hybrid events through EventOps",
+        "Paid media through Media Planning & Operations"
+      ],
+      "ai": [
+        "Next best action recommendations support your field team. The rep decides."
+      ]
+    },
+    "field": {
+      "id": "field",
+      "title": "Coordinated with your field team",
+      "text": "Field coverage stays with your team. We set up rep-triggered email, CRM suggestions and alerts, and hand off HCPs who engaged with a campaign or event. Calls and outcomes are logged in your CRM, so field and digital teams see the same history."
+    },
+    "runBy": "Omnichannel orchestrators run the sequence with channel and activation specialists. An engagement manager owns delivery and KPIs.",
+    "tools": [
+      "Salesforce",
+      "Adobe",
+      "Infobip"
+    ],
+    "whatWeDo": [
+      {
+        "title": "Channel activation",
+        "text": "Email, web and microsites, HCP portals, social and mobile, live against the plan."
+      },
+      {
+        "title": "Rep-triggered email",
+        "text": "Approved emails your field team sends from your CRM, with responses tracked."
+      },
+      {
+        "title": "Field suggestions and alerts",
+        "text": "CRM suggestions and alerts when an HCP engages with a campaign or event."
+      },
+      {
+        "title": "Engaged-HCP handoff",
+        "text": "HCPs who engaged, passed to your field team with their history."
+      },
+      {
+        "title": "In-flight sequencing",
+        "text": "Next touches changed by response, inside guardrails your brand team approved."
+      },
+      {
+        "title": "Patient awareness campaigns",
+        "text": "Awareness campaigns for patients and caregivers, where the brand runs them."
+      }
+    ],
+    "proof": {
+      "featured": "urology-whitespace-primary-care",
+      "figures": [
+        "1.9x",
+        "3,767",
+        "99%"
+      ],
+      "line": "We activated a four-channel journey across email, programmatic, social and EHR for a urology brand moving into primary care. Messaging stayed unified across channels. 3,767 new writers were activated, at 1.9x incremental ROI.",
+      "also": [
+        {
+          "slug": "pediatric-rare-disease-awareness",
+          "value": "$7M"
+        },
+        {
+          "slug": "segment-led-hcp-journeys",
+          "value": "28%"
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "How is this different from Campaign Operations?",
+        "a": "Campaign Operations builds, checks and releases each asset. Activation decides which channels go live, for whom and in what order, and changes the sequence as HCPs respond."
+      },
+      {
+        "q": "Do you provide field reps?",
+        "a": "No. We coordinate with your field team through rep-triggered email, CRM suggestions, alerts and handoffs. Medical requests go to your medical team, and safety reports go to your pharmacovigilance process."
+      },
+      {
+        "q": "Can you run SMS and WhatsApp?",
+        "a": "Yes, where your consent records allow it. You hold the opt-in, under local rules."
+      },
+      {
+        "q": "Do you run paid media too?",
+        "a": "Yes, through Media Planning & Operations. Paid media is one input to the activation plan."
+      }
+    ],
+    "cta": {
+      "title": "Tell us what needs to go live.",
+      "text": "We will show how your channels and your field team would run as one sequence."
+    },
+    "related": [
+      "omnichannel-strategy-orchestration",
+      "campaign-operations",
+      "media-planning-operations"
+    ],
+    "metricLabel": "Channel activation",
+    "facts": [],
+    "imageId": "IMG-15"
+  },
+  {
+    "slug": "media-planning-operations",
+    "name": "Media Planning & Operations",
+    "short": "Media",
+    "icon": "megaphone",
+    "menuDesc": "Media planned, bought and optimized",
+    "seo": {
+      "title": "Pharma media planning, buying and operations",
+      "description": "We plan, buy, traffic and optimize programmatic, EHR, search, social and endemic HCP media for pharma brands, in full or alongside your media agency."
+    },
+    "oneLiner": "We plan, buy, traffic and optimize HCP media for pharma and biotech brands, in full or alongside your media agency.",
+    "problemLine": "Media is planned in one place, bought in another and trafficked by a third, so spend keeps running after the response has changed.",
+    "intro": "We plan, buy, traffic and optimize HCP media for pharma and biotech brands, in full or alongside your media agency.",
+    "stages": [
+      "journey",
+      "build",
+      "deploy"
+    ],
+    "stageLine": "Journey & channel mix → Build → Go live",
+    "problem": [
+      {
+        "title": "Media sits outside the plan",
+        "text": "Paid media is planned apart from email, field and events.",
+        "change": "The media plan is built from the same segments and journeys as the rest of the program."
+      },
+      {
+        "title": "Spend runs on a fixed plan",
+        "text": "Budgets stay fixed while response data says otherwise.",
+        "change": "We pace and reallocate spend while campaigns are live."
+      },
+      {
+        "title": "Too many hands on one campaign",
+        "text": "Planning, buying and trafficking sit with different partners.",
+        "change": "One team plans, buys and runs the media, or works inside the split you have with your agency."
+      }
+    ],
+    "how": {
+      "title": "Four steps, one team",
+      "drawing": "mediaFlow",
+      "steps": [
+        {
+          "title": "Plan",
+          "text": "Audiences, channels, budget and flighting, taken from the omnichannel plan."
+        },
+        {
+          "title": "Buy",
+          "text": "Inventory bought across programmatic, EHR, search, social and endemic HCP platforms."
+        },
+        {
+          "title": "Traffic",
+          "text": "Approved creative trafficked, tagged and checked before launch."
+        },
+        {
+          "title": "Optimize",
+          "text": "Pacing, bids and budgets adjusted while campaigns run."
+        }
+      ],
+      "channels": [
+        "Programmatic display",
+        "EHR messaging",
+        "Paid search",
+        "Paid social",
+        "Endemic HCP platforms and portals such as Doximity"
+      ],
+      "creative": "Creative comes from your agency or Indegene's Content team and runs only after approval in your review system.",
+      "ai": [
+        "The promotional mix optimizer and channel effectiveness model inform budget splits. Your brand team approves the plan."
+      ]
+    },
+    "runBy": "Media planning and operations specialists run the media with an omnichannel orchestrator. An engagement manager owns delivery and reporting.",
+    "tools": [],
+    "whatWeDo": [
+      {
+        "title": "Media strategy and plan",
+        "text": "Channel mix, budget and flighting by segment, tied to the omnichannel plan."
+      },
+      {
+        "title": "Media buying",
+        "text": "Programmatic, EHR, paid search, paid social and endemic HCP media."
+      },
+      {
+        "title": "Trafficking and setup",
+        "text": "Approved creative versions trafficked, tagged and quality-checked before launch."
+      },
+      {
+        "title": "Pacing and optimization",
+        "text": "Spend paced and reallocated while campaigns run."
+      },
+      {
+        "title": "Agency coordination",
+        "text": "We work alongside your media agency of record where you have one."
+      },
+      {
+        "title": "Media reporting",
+        "text": "Delivery and response reported against the measurement plan."
+      }
+    ],
+    "proof": {
+      "featured": "npi-level-media-eye-care-launch",
+      "figures": [
+        "8",
+        "62,000"
+      ],
+      "line": "A leading pharma company launched several eye care brands to 62,000 US HCPs. We planned the media, negotiated data CPMs with 8 data providers and selected one on match rate and CPM. Campaigns ran on programmatic and social, targeted at NPI level.",
+      "also": [
+        {
+          "slug": "hcp-consents-paid-social",
+          "value": "2.1K"
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "Do you buy media, or only run it?",
+        "a": "Both. We plan, buy, traffic and optimize, in full or alongside your media agency."
+      },
+      {
+        "q": "Can you work with our media agency?",
+        "a": "Yes. We can take planning, buying or operations, or coordinate with your agency so all paid media follows one plan."
+      },
+      {
+        "q": "Who approves the creative?",
+        "a": "Your reviewers. Creative comes from your agency or Indegene's Content team and runs only after approval in your review system."
+      },
+      {
+        "q": "How do you report results?",
+        "a": "Against the measurement plan set at the brief. Media sits next to the other channels, so you can see what each one added."
+      }
+    ],
+    "cta": {
+      "title": "Bring us your media plan.",
+      "text": "We will show how planning, buying and operations would run with the rest of your program."
+    },
+    "related": [
+      "marketing-operations",
+      "omnichannel-activation",
+      "omnichannel-strategy-orchestration"
+    ],
+    "metricLabel": "Media operations",
+    "facts": [],
+    "imageId": "IMG-07"
+  },
+  {
+    "slug": "marketing-operations",
+    "name": "Marketing Operations",
+    "short": "Marketing Ops",
+    "icon": "ops",
+    "menuDesc": "Platforms, data, intake and SLAs",
+    "seo": {
+      "title": "Pharma marketing operations and CRM integration",
+      "description": "HCP marketing operations for pharma: CRM and marketing automation integration, consent-aware data, intake, workflow and SLA reporting on your platforms."
+    },
+    "oneLiner": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
+    "problemLine": "Platforms don't talk to each other, HCP data sits in silos, and requests reach the team through email threads.",
+    "intro": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
+    "stages": [
+      "platform"
+    ],
+    "stageLine": "Platform readiness & integration",
+    "problem": [
+      {
+        "title": "HCP data sits in silos",
+        "text": "CRM, automation and partner data each hold part of the picture.",
+        "change": "We connect HCP data from CRM, automation and partner sources into the view your campaigns run on, with Indegene's data teams where a warehouse is needed."
+      },
+      {
+        "title": "Calls and campaigns don't connect",
+        "text": "Rep activity and automated campaigns don't inform each other.",
+        "change": "CRM and marketing automation are connected, so calls and campaigns share one record."
+      },
+      {
+        "title": "Work arrives in pieces",
+        "text": "Requests come through email threads, and nobody can see turnaround.",
+        "change": "One intake path, one workflow and service levels you can track."
+      }
+    ],
+    "how": {
+      "title": "We work in your systems",
+      "lede": "Your CRM, marketing automation, consent and data stay yours. We connect channels, events and media back to them.",
+      "drawing": "systemContext",
+      "ai": [
+        "Agentic workflows route tasks and stop at role-based checkpoints."
+      ]
+    },
+    "runBy": "Marketing technology and automation specialists do the work. A liaison coordinates your brand, market and technical teams. An engagement manager owns service levels and escalation.",
+    "tools": [
+      "Salesforce",
+      "Adobe",
+      "Microsoft",
+      "Infobip",
+      "Jira",
+      {
+        "name": "NEXT Commercial Data Warehouse"
+      }
+    ],
+    "whatWeDo": [
+      {
+        "title": "CRM and automation integration",
+        "text": "CRM connected to marketing automation for call follow-up and automated campaigns."
+      },
+      {
+        "title": "Consent and preference setup",
+        "text": "Your consent system stays the source of record, and audiences are checked against it before each build."
+      },
+      {
+        "title": "Data capture",
+        "text": "Capture that feeds live campaign optimization."
+      },
+      {
+        "title": "Connected HCP view",
+        "text": "HCP data from CRM, automation and partner sources connected into the view your campaigns run on."
+      },
+      {
+        "title": "Intake and workflow",
+        "text": "One request path, with tasks routed and tracked in your workflow tools."
+      },
+      {
+        "title": "Operations hub and SLAs",
+        "text": "Defined roles, a campaign journey and service levels reported to you."
+      }
+    ],
+    "proof": {
+      "featured": "campaign-operations-hub-european-markets",
+      "figures": [
+        "25+"
+      ],
+      "line": "A global pharma company ran content, campaign and data services in silos across Europe. We set up one hub with tool-driven intake, one data taxonomy and a consent desk. It supports 25+ markets from one hub.",
+      "also": [
+        {
+          "slug": "launch-ready-marketing-operations",
+          "value": "75+"
+        },
+        {
+          "slug": "multiple-sclerosis-launch-whitespace",
+          "value": "12%"
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "Can we use only this service?",
+        "a": "Yes. Platform work at {stages} can be a standalone project, or the base for campaigns we run on top."
+      },
+      {
+        "q": "Do you replace our platforms?",
+        "a": "No. We work in the platforms you license, such as Salesforce, Adobe and Microsoft. Your data, consent records and configuration stay yours."
+      },
+      {
+        "q": "How do you handle consent?",
+        "a": "Your consent and preference system stays the source of record. Audiences are checked against it before each build. Paid media can add consents too. One paid social program for an HCP education platform collected consents through its site forms."
+      },
+      {
+        "q": "What does the operations hub include?",
+        "a": "A defined team and roles, one intake path and a campaign journey, with service levels agreed at the start and reported to you."
+      }
+    ],
+    "cta": {
+      "title": "Show us your stack.",
+      "text": "We will map where data, consent and requests break down, and what we would connect first."
+    },
+    "related": [
+      "media-planning-operations",
+      "campaign-operations",
+      "omnichannel-activation"
+    ],
+    "metricLabel": "Platforms and data",
+    "facts": [],
+    "imageId": "IMG-06"
+  },
+  {
+    "slug": "lifecycle-optimization",
+    "name": "Lifecycle Optimization",
+    "short": "Lifecycle",
+    "icon": "secondcurve",
+    "menuDesc": "Growth for mature and pre-LOE brands",
+    "seo": {
+      "title": "Mature and pre-LOE brand growth for pharma",
+      "description": "Lifecycle management for mature and pre-LOE pharma brands: reactivate lapsed writers, reach whitespace HCPs and measure results against a control group."
+    },
+    "oneLiner": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
+    "problemLine": "Your field team moves to new launches, and a mature brand that still has room to grow loses its support.",
+    "intro": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
+    "stages": [
+      "brief",
+      "audience",
+      "journey",
+      "deploy",
+      "field",
+      "measure"
+    ],
+    "stageLine": "",
+    "problem": [
+      {
+        "title": "The field moves on",
+        "text": "Reps move to pipeline launches, and mature brands lose support.",
+        "change": "Coordinated digital coverage keeps HCP contact going, valued in rep-call terms."
+      },
+      {
+        "title": "Loyal writers lapse",
+        "text": "Prescribers drift away, and the same messages stop working.",
+        "change": "We find dormant and inactive writers and reach them again with refreshed, approved content."
+      },
+      {
+        "title": "Spend is hard to defend",
+        "text": "Budgets shrink as the brand ages.",
+        "change": "Results are measured against a matched control group, so you can show what the program added."
+      }
+    ],
+    "how": {
+      "title": "Target, run, measure, repeat",
+      "steps": [
+        {
+          "title": "Target",
+          "text": "Rank lapsed writers and whitespace HCPs by potential and channel affinity."
+        },
+        {
+          "title": "Run",
+          "text": "Email, rep-triggered email, media and events, coordinated with the field support that remains."
+        },
+        {
+          "title": "Measure",
+          "text": "Read lift against a matched control and feed it into the next cycle."
+        }
+      ],
+      "ai": [
+        "NEXT HCP Journey Optimization proposes the channel mix and next best action. Your brand team approves."
+      ]
+    },
+    "runBy": "Omnichannel orchestrators run the program with activation and campaign teams. An engagement manager owns the account and the commercial model.",
+    "tools": [
+      "Invisage™ HCP Insights",
+      "NEXT HCP Journey Optimization",
+      "Digital Rep Equivalence",
+      "Customer Scoring"
+    ],
+    "whatWeDo": [
+      {
+        "title": "Lapsed-writer reactivation",
+        "text": "Dormant and inactive prescribers found, prioritized and reached again."
+      },
+      {
+        "title": "Whitespace growth",
+        "text": "HCPs with potential outside the current target list, reached through digital channels."
+      },
+      {
+        "title": "Coverage in rep equivalents",
+        "text": "Digital and non-personal coverage measured with Digital Rep Equivalence (DRE)."
+      },
+      {
+        "title": "Retention journeys",
+        "text": "Approved, educational follow-up for HCPs already treating with the brand."
+      },
+      {
+        "title": "Closed-loop measurement",
+        "text": "Lift read against matched controls and fed into the next targeting cycle."
+      },
+      {
+        "title": "LOE defense",
+        "text": "Always-on engagement that keeps HCPs reached as field coverage falls before loss of exclusivity, measured against a holdout control."
+      },
+      {
+        "title": "Managed brand operations",
+        "text": "Where it fits, we run a mature brand's omnichannel marketing program, including on gain-share terms."
+      }
+    ],
+    "proof": {
+      "featured": "restless-legs-syndrome-mature-brand",
+      "figures": [
+        "32%",
+        "8,300"
+      ],
+      "line": "With its sales force moved to new launches, a mature neurology brand needed its prescription decline reversed. We identified 1,065 whitespace HCPs and orchestrated digital channels, measured with Digital Rep Equivalence. Prescriptions stabilized, then rose 32%.",
+      "also": [
+        {
+          "slug": "white-space-npp-mature-respiratory",
+          "value": "4.7–7:1"
+        },
+        {
+          "slug": "ppi-mature-brand-revitalization",
+          "value": "1,715"
+        }
+      ]
+    },
+    "faq": [
+      {
+        "q": "When does a brand need this?",
+        "a": "When field support moves to new launches, when prescribing plateaus, or in the years before loss of exclusivity."
+      },
+      {
+        "q": "How do you compare digital and field coverage?",
+        "a": "Digital Rep Equivalence values each digital touch in rep-call terms. You can then plan coverage in one unit. How much field coverage to keep is your decision."
+      },
+      {
+        "q": "How do you show the result?",
+        "a": "Against a matched control group, set before launch. Each result states its method."
+      },
+      {
+        "q": "Can you run the whole marketing program for a mature brand?",
+        "a": "Where it fits, yes. We plan and run the omnichannel program, and some programs link fees to results. Field coverage stays with your team."
+      }
+    ],
+    "cta": {
+      "title": "Tell us about your mature brands.",
+      "text": "We will show where lapsed writers and whitespace sit, and how we would measure the result."
+    },
+    "related": [
+      "ai-search-optimization",
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation"
+    ],
+    "metricLabel": "Mature-brand growth",
+    "facts": [],
+    "imageId": "IMG-02"
+  },
+  {
+    "slug": "ai-search-optimization",
+    "name": "AI Search Optimization",
+    "short": "AI search",
+    "icon": "aisearch",
+    "menuDesc": "With Indegene's AI search specialists",
+    "seo": {
+      "title": "Pharma AI search visibility and monitoring",
+      "description": "With Indegene’s AI search (GEO) specialists, we baseline how AI assistants answer HCP and patient questions and improve the approved content behind them."
+    },
+    "oneLiner": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
+    "problemLine": "HCPs and patients now ask AI assistants about your disease area. You may not know what those answers say about your brand.",
+    "intro": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
+    "stages": [
+      "audience",
+      "content",
+      "measure"
+    ],
+    "stageLine": "Runs alongside the lifecycle",
+    "stageAll": true,
+    "lean": true,
+    "problem": [
+      {
+        "title": "You can't see the answer",
+        "text": "AI answers can leave out your brand or repeat outdated information.",
+        "change": "We record whether your brand appears, how accurate the answer is, what it cites and how it compares with competitors."
+      },
+      {
+        "title": "Approved content is hard to read",
+        "text": "Owned pages aren't built for AI tools to quote.",
+        "change": "With Indegene's Content team, approved content is restructured as questions and answers, through your review."
+      },
+      {
+        "title": "Findings stay in a report",
+        "text": "AI-answer findings rarely reach search or media plans.",
+        "change": "We feed them into your omnichannel plan."
+      }
+    ],
+    "how": {
+      "title": "Baseline, improve, monitor",
+      "steps": [
+        {
+          "title": "Baseline",
+          "text": "Run your priority HCP and patient questions and record what the answers say."
+        },
+        {
+          "title": "Improve",
+          "text": "Fix approved owned content and structured data, through your review."
+        },
+        {
+          "title": "Monitor",
+          "text": "Track accuracy over time and route wrong answers for correction."
+        }
+      ]
+    },
+    "runBy": "Delivered with Indegene's AI search specialists. An omnichannel orchestrator connects the work to your plan.",
+    "tools": [],
+    "whatWeDo": [
+      {
+        "title": "AI visibility baseline",
+        "text": "Whether your brand appears, how accurate the answer is, which sources are cited and how it ranks against competitors."
+      },
+      {
+        "title": "Priority question set",
+        "text": "Real HCP and patient questions mapped to your approved narrative."
+      },
+      {
+        "title": "Owned-content fixes",
+        "text": "Question-and-answer structure, structured data and crawlability on your owned sites."
+      },
+      {
+        "title": "Monitoring and correction routing",
+        "text": "Wrong or outdated answers routed into your review process."
+      }
+    ],
+    "complianceNote": "We don't write or approve medical claims. Content changes are made with Indegene's Content team and go through your medical, legal and regulatory (MLR) review. Clinical evidence stays with your Medical Affairs team.",
+    "proof": {
+      "pending": {
+        "title": "No published program yet",
+        "text": "No AI search program is published as a case study. We do not promise placement in AI answers.",
+        "links": [
+          {
+            "href": "/case-studies/",
+            "label": "Browse all case studies"
+          }
+        ]
+      }
+    },
+    "faq": [
+      {
+        "q": "Can you guarantee our brand appears in AI answers?",
+        "a": "No. No one controls how AI assistants answer. We measure whether your brand appears and is described accurately, and improve the chance that AI tools find your approved content."
+      },
+      {
+        "q": "Is this the same as generative engine optimization (GEO)?",
+        "a": "Yes. GEO is the method Indegene's AI search specialists lead. We connect it to your omnichannel plan and your review process. We don't promise placement in AI answers."
+      },
+      {
+        "q": "Who does the work?",
+        "a": "Indegene's AI search specialists, with an omnichannel orchestrator from our team."
+      },
+      {
+        "q": "Does this change our content?",
+        "a": "Only approved content, and only through your review. Rewrites come from Indegene's Content team."
+      }
+    ],
+    "cta": {
+      "title": "Start with a baseline.",
+      "text": "We will run your priority HCP and patient questions and show what the answers say today."
+    },
+    "related": [
+      "lifecycle-optimization",
+      "omnichannel-strategy-orchestration"
+    ],
+    "metricLabel": "AI answer visibility",
+    "facts": [],
+    "imageId": "IMG-10"
+  }
+]

@@ -1,0 +1,244 @@
+<title>Homepage Draft, Lighter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+<style>
+/* Layout: the proposed homepage drawn at near-real scale, one band per section, with a margin note on each band saying what it replaces. */
+:root { --bg: #EEF0F4; --surface: #FFFFFF; --ink: #0F172A; --text: #334155; --muted: #5D6A7E; --line: #E2E8F0; --brand: #003EA1;
+  --hero: "Outfit", "Segoe UI", system-ui, sans-serif; --head: "Nunito Sans", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg: #0B1120; --surface: #121A2E; --ink: #EEF2F9; --text: #C3CDE0; --muted: #A2AFC7; --line: #263252; --brand: #7FB7F0; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #0B1120; --surface: #121A2E; --ink: #EEF2F9; --text: #C3CDE0; --muted: #A2AFC7; --line: #263252; --brand: #7FB7F0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--hero); padding-inline: 20px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 48px 96px; display: grid; gap: 40px; }
+.col { max-width: 760px; }
+h1, h2 { font-family: var(--head); color: var(--ink); margin: 0; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.7rem); line-height: 1.1; }
+h2 { font-size: 1.4rem; }
+p { margin: 0; text-wrap: pretty; }
+.eyebrow { font-weight: 600; font-size: .875rem; color: var(--brand); }
+.stack { display: grid; gap: 12px; }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.counts div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; }
+.counts b { font-family: var(--head); font-weight: 800; font-size: 1.5rem; color: var(--ink); }
+.counts span { font-size: .875rem; color: var(--muted); }
+.voice { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.voice div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; font-size: .9375rem; }
+.voice small { font-weight: 600; color: var(--muted); }
+.voice s { color: var(--muted); }
+.voice q { quotes: "“" "”"; color: var(--ink); font-weight: 600; }
+
+/* page mock: the site's own colours, fixed in both themes */
+.page { border-radius: 16px; overflow: hidden; background: #fff; color: #0F172A; box-shadow: 0 30px 60px -40px rgba(15,23,42,.35); }
+.band { position: relative; padding: 72px 56px; display: grid; gap: 22px; }
+@media (max-width: 760px) { .band { padding: 48px 24px; } }
+.note { position: absolute; top: 14px; right: 16px; font: 600 11.5px/1.3 var(--hero); color: #5D6A7E; background: #FFF4CC; border: 1px solid #E8D27F; border-radius: 6px; padding: 4px 8px; max-width: 46%; text-align: right; }
+.dark { background: linear-gradient(140deg, #07091D 0%, #11154B 46%, #07091D 100%); color: #fff; }
+.dark .note { background: #2A2410; color: #F0D08A; border-color: #5C4A14; }
+.k { font: 600 13px/1 var(--hero); background: linear-gradient(135deg, #0086C2, #C5007C); -webkit-background-clip: text; background-clip: text; color: transparent; justify-self: start; }
+.dark .k { background-image: linear-gradient(135deg, #00C0F3, #ED0677); }
+.grad { background: linear-gradient(135deg, #0086C2, #C5007C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dark .grad { background-image: linear-gradient(135deg, #00C0F3, #ED0677); }
+.statement { font: 300 clamp(2.4rem, 1.2rem + 4.4vw, 5rem)/1 var(--hero); letter-spacing: -0.045em; margin: 0; max-width: 19ch; }
+.statement strong { font-weight: 700; }
+.soft { color: #8D99B3; }
+.lead { font-size: 1.1875rem; line-height: 1.5; max-width: 54ch; color: #334155; }
+.dark .lead { color: #C3CDE0; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: 600 15px/1 var(--hero); padding: 14px 26px; border-radius: 999px; }
+.btn--w { background: #fff; color: #0A0828; } .btn--o { border: 1px solid rgba(255,255,255,.32); color: #fff; }
+.btn--b { background: #0047AB; color: #fff; } .btn--l { border: 1px solid rgba(15,23,42,.22); color: #0F172A; }
+.h2 { font: 800 clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem)/1.12 var(--head); letter-spacing: -0.025em; margin: 0; max-width: 22ch; }
+.dark .h2 { color: #fff; }
+.body { font-size: 1.0625rem; color: #334155; max-width: 56ch; }
+.dark .body { color: #C3CDE0; }
+.three { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 8px; }
+.three div { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid #E2E8F0; }
+.dark .three div { border-color: rgba(255,255,255,.14); }
+.three b { font: 800 1.15rem/1.2 var(--head); color: #0F172A; }
+.dark .three b { color: #fff; }
+.three span { font-size: .9375rem; color: #5D6A7E; }
+.dark .three span { color: #A9B6CF; }
+.three small { font-size: .8125rem; color: #003EA1; font-weight: 600; }
+.lines { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.lines li { font: 400 clamp(1.2rem, 1rem + .8vw, 1.6rem)/1.3 var(--hero); color: #fff; letter-spacing: -0.01em; }
+.lines li span { color: #8D99B3; }
+.logos { display: flex; flex-wrap: wrap; gap: 10px 28px; font: 600 14px var(--hero); color: #A9B6CF; }
+.proof { display: grid; gap: 18px; }
+@media (min-width: 860px) { .proof { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
+.big { font: 300 clamp(3rem, 2rem + 4vw, 5.5rem)/1 var(--hero); letter-spacing: -0.04em; color: #0F172A; }
+.big small { display: block; font: 400 1rem/1.4 var(--hero); color: #5D6A7E; letter-spacing: 0; margin-top: 10px; }
+.cta { background: linear-gradient(135deg, #07091D 0%, #11154B 40%, #1D32B6 75%, #268DFF 100%); color: #fff; text-align: center; justify-items: center; }
+.removed { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; }
+.removed ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: .9375rem; }
+.removed b { color: var(--ink); }
+.ask { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; }
+.ask b { color: var(--ink); }
+.ask ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.acc { border-top: 1px solid #E2E8F0; }
+.acc__item { border-bottom: 1px solid #E2E8F0; }
+.acc__btn { width: 100%; display: grid; grid-template-columns: 3rem minmax(0, 1fr) 24px; align-items: center; gap: 12px; padding: 22px 0; background: none; border: 0; cursor: pointer; text-align: left; font: inherit; color: #0F172A; }
+.acc__n { font: 600 13px var(--hero); color: #003EA1; }
+.acc__t { font: 800 clamp(1.15rem, 1rem + .6vw, 1.45rem)/1.25 var(--head); letter-spacing: -0.01em; }
+.acc__i { width: 11px; height: 11px; border-right: 2px solid #003EA1; border-bottom: 2px solid #003EA1; transform: rotate(45deg); transition: transform 240ms ease; justify-self: center; }
+.acc__btn[aria-expanded="true"] .acc__i { transform: rotate(-135deg); }
+.acc__btn:focus-visible, .tabs__tab:focus-visible { outline: 3px solid #003EA1; outline-offset: 3px; border-radius: 6px; }
+.acc__body { padding: 0 0 24px 3.75rem; display: grid; gap: 8px; max-width: 70ch; color: #334155; }
+.acc__body[hidden] { display: none; }
+.acc__us { color: #0F172A; font-weight: 600; }
+.tabs { display: grid; gap: 16px; }
+@media (min-width: 860px) { .tabs { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } }
+.tabs__list { display: grid; gap: 8px; }
+.tabs__tab { display: grid; gap: 2px; text-align: left; padding: 16px 18px; border-radius: 14px; border: 1.5px solid #E2E8F0; background: #fff; cursor: pointer; font: 800 1.1rem/1.2 var(--head); color: #0F172A; }
+.tabs__n { font: 600 12.5px var(--hero); color: #5D6A7E; }
+.tabs__tab[aria-selected="true"] { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #00C0F3, #ED0677) border-box; }
+.tabs__panel { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; display: grid; gap: 10px; min-height: 220px; align-content: start; }
+.tabs__panel[hidden] { display: none; }
+.tabs__panel b { font: 800 1.35rem/1.2 var(--head); color: #0F172A; }
+.tabs__panel p { color: #334155; max-width: 60ch; }
+.tabs__panel .tabs__svc { color: #003EA1; font-size: .9375rem; font-weight: 600; }
+.tabs__go { font-weight: 600; color: #0F172A; margin-top: 6px; }
+</style>
+
+<div class="wrap">
+  <header class="stack col">
+    <p class="eyebrow">Homepage draft for approval · copy and structure</p>
+    <h1>Lighter, in Indegene’s voice</h1>
+    <p>Six sections instead of ten, one idea each, in short declarative lines, with two calm interactions borrowed from indegene.com: a numbered accordion and side tabs. The draft below is the proposed homepage with its real copy; the yellow notes say what each band replaces.</p>
+  </header>
+
+  <div class="counts">
+    <div><b>10 → 6</b><span>sections</span></div>
+    <div><b>~1,070 → ~480</b><span>words visible on load</span></div>
+    <div><b>36 → ~16</b><span>links in the content</span></div>
+    <div><b>1 idea</b><span>per section</span></div>
+  </div>
+
+  <div class="voice">
+    <div><small>Voice: from inventory to point of view</small><p><s>“Audience strategy, content and MLR, activation, events, virtual engagement and measurement.”</s></p><p><q>Campaigns run on calendars. HCPs and patients don’t.</q></p></div>
+    <div><small>Voice: short declarative pairs, as on indegene.com</small><p><q>One team runs the whole operation.</q> <q>People approve every step.</q> <q>Every release passes the same checks.</q></p></div>
+  </div>
+
+  <article class="page" aria-label="Proposed homepage">
+    <section class="band dark">
+      <span class="note">Hero · unchanged (concept B)</span>
+      <span class="k">Omnichannel Campaign Operations</span>
+      <p class="statement">Every campaign, <span class="soft">every event,</span> <strong class="grad">run well.</strong></p>
+      <p class="lead">We run the operations behind life sciences campaigns and events, for HCP and patient audiences.</p>
+      <div class="acts"><span class="btn btn--w">Talk to our team</span><span class="btn btn--o">See how we work</span></div>
+    </section>
+
+    <section class="band">
+      <span class="note">New · what’s changing. Numbered accordion, first item open (as on indegene.com)</span>
+      <span class="k">What’s changing</span>
+      <p class="h2">The shifts shaping campaign <span class="grad">operations.</span></p>
+      <div class="acc" data-acc>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="true" aria-controls="acc-1"><span class="acc__n">01</span><span class="acc__t">Always-on replaces the campaign wave</span><span class="acc__i" aria-hidden="true"></span></button><div class="acc__body" id="acc-1"><p>Engagement now happens between waves: after a webinar, between rep visits, in a patient’s first weeks on therapy.</p><p class="acc__us">We run campaigns and events as one continuous operation.</p></div></div>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-2"><span class="acc__n">02</span><span class="acc__t">Patients matter as much as HCPs</span><span class="acc__i" aria-hidden="true"></span></button><div class="acc__body" id="acc-2" hidden><p>Journeys now span physicians, nurses and the patients they treat.</p><p class="acc__us">One team runs HCP and patient programs on the same controls.</p></div></div>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-3"><span class="acc__n">03</span><span class="acc__t">AI does more of the work. People still decide.</span><span class="acc__i" aria-hidden="true"></span></button><div class="acc__body" id="acc-3" hidden><p>Models can now draft content, suggest timing and route tasks.</p><p class="acc__us">Indegene Cortex drafts and routes the work; your teams approve every release.</p></div></div>
+        <div class="acc__item"><button type="button" class="acc__btn" aria-expanded="false" aria-controls="acc-4"><span class="acc__n">04</span><span class="acc__t">Compliance moves into the workflow</span><span class="acc__i" aria-hidden="true"></span></button><div class="acc__body" id="acc-4" hidden><p>Speed only helps if every asset stays approved and traceable.</p><p class="acc__us">Checks are built into every build and release, not added at the end.</p></div></div>
+      </div>
+    </section>
+
+    <section class="band" style="background:#F8F8F8">
+      <span class="note">What we do · side tabs, one phase at a time (as in indegene.com’s Engine section). Replaces the 7-row service list</span>
+      <span class="k">What we do</span>
+      <p class="h2">One team runs the whole <span class="grad">operation.</span></p>
+      <div class="tabs" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="Phases">
+          <button type="button" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="true" class="tabs__tab"><span class="tabs__n">01–03</span>Plan</button>
+          <button type="button" role="tab" id="t-build" aria-controls="p-build" aria-selected="false" tabindex="-1" class="tabs__tab"><span class="tabs__n">04–06</span>Build &amp; release</button>
+          <button type="button" role="tab" id="t-run" aria-controls="p-run" aria-selected="false" tabindex="-1" class="tabs__tab"><span class="tabs__n">07–09</span>Run &amp; measure</button>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan"><b>Who to reach, and how</b><p>The brief, audiences and journeys, with the measurement plan set before anything is built.</p><p class="tabs__svc">Audience &amp; Journey Strategy</p><span class="tabs__go">Explore Plan →</span></div>
+        <div class="tabs__panel" role="tabpanel" id="p-build" aria-labelledby="t-build" hidden><b>Ready, built and checked</b><p>Platforms ready, content created, campaigns and event assets built and released through the same checks every time.</p><p class="tabs__svc">Platform Integration &amp; Automation · Content &amp; MLR Operations · Campaign Operations &amp; Activation</p><span class="tabs__go">Explore Build &amp; release →</span></div>
+        <div class="tabs__panel" role="tabpanel" id="p-run" aria-labelledby="t-run" hidden><b>Live, followed up, measured</b><p>Campaigns and events go live, field and virtual teams follow up in parallel, and results are read against control.</p><p class="tabs__svc">Event Operations · Field &amp; Virtual Engagement · Measurement &amp; Analytics</p><span class="tabs__go">Explore Run &amp; measure →</span></div>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <span class="note">Merges the AI band, the platform logos and the exploded drawing (the full drawing moves to How we work)</span>
+      <span class="k">How it runs</span>
+      <p class="h2">Always on. Never out of <span class="grad">control.</span></p>
+      <ul class="lines">
+        <li>Every release passes the same checks.</li>
+        <li>People approve every step that reaches an HCP or patient.</li>
+        <li>Indegene Cortex drafts and routes the work. <span>Your teams decide.</span></li>
+      </ul>
+      <p class="logos" aria-label="Platforms">Salesforce · Adobe · Microsoft · Infobip · Cvent · ON24 · SpotMe</p>
+      <div class="acts"><span class="btn btn--o">See how we work</span></div>
+    </section>
+
+    <section class="band">
+      <span class="note">Event Operations · one line, one link. Replaces the four-format list</span>
+      <span class="k">EventOps</span>
+      <p class="h2">Events that keep working after the session <span class="grad">ends.</span></p>
+      <p class="body">Webinars, congresses, speaker programs and HCP meetings, with the follow-up that turns attendance into engagement.</p>
+      <div class="acts"><span class="btn btn--l">Explore EventOps</span></div>
+    </section>
+
+    <section class="band" style="background:#F8F8F8">
+      <span class="note">One featured result. Replaces three case rows and the “Who we work with” tiles</span>
+      <span class="k">Proof</span>
+      <div class="proof">
+        <p class="big">$87M<small>incremental revenue over 24 months for a multiple sclerosis launch, measured against a control group.</small></p>
+        <div class="stack"><p class="body">A new therapy was underperforming with HCPs who had little face-to-face contact. We reached them with coordinated digital and virtual engagement, and measured the lift against a control group.</p><div class="acts"><span class="btn btn--b">Read the case</span><span class="btn btn--l">All case studies</span></div></div>
+      </div>
+    </section>
+
+    <section class="band cta">
+      <span class="note">Closing band · unchanged</span>
+      <p class="h2" style="color:#fff">Tell us what you need to run.</p>
+      <div class="acts"><span class="btn btn--w">Talk to our team</span><span class="btn btn--o">Planning an RFP?</span></div>
+    </section>
+  </article>
+
+  <section class="removed col" aria-labelledby="rm-h">
+    <h2 id="rm-h">Also lighter across the site</h2>
+    <ul>
+      <li><b>Header:</b> the utility bar goes; “a practice of Indegene” stays in the logo lockup.</li>
+      <li><b>Inner pages:</b> no jump-link bars, fewer chips and labels, larger type and more space.</li>
+      <li><b>How we work:</b> about half the words (2,650 → ~1,300); it becomes the home of the full exploded lifecycle drawing.</li>
+      <li><b>Recognitions:</b> move to About and the footer, sourced as today.</li>
+    </ul>
+  </section>
+
+  <section class="ask col" aria-labelledby="ask-h">
+    <h2 id="ask-h">Decisions</h2>
+    <ol>
+      <li>Approve this homepage structure and copy?</li>
+      <li>The exploded lifecycle drawing moves from the homepage to How we work. Agree?</li>
+      <li>“Always on” echoes Indegene’s Campaign Operations page. Use it now, or wait for corporate agreement on the shared story?</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-acc]').forEach(function (acc) {
+    var btns = acc.querySelectorAll('.acc__btn');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') === 'true';
+        btns.forEach(function (o) { o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
+        if (!open) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
+      });
+    });
+  });
+  document.querySelectorAll('[data-tabs]').forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(t, focus) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+})();
+</script>

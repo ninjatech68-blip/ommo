@@ -1,0 +1,873 @@
+{
+ "1440/what-we-do/campaign-operations/": {
+  "blocks": [
+   [
+    "phero",
+    551,
+    "grad",
+    "0/0",
+    "H1 Campaign Operations"
+   ],
+   [
+    "band",
+    537,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1166,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Each release passes the same gates"
+   ],
+   [
+    "band",
+    494,
+    "-",
+    "93/93",
+    "H2 Content adaptation and review"
+   ],
+   [
+    "band.band--mist",
+    479,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band",
+    824,
+    "-",
+    "93/93",
+    "H2 A program that shows it"
+   ],
+   [
+    "band.band--mist",
+    443,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "1440/what-we-do/omnichannel-strategy-orchestration/": {
+  "blocks": [
+   [
+    "phero",
+    532,
+    "grad",
+    "0/0",
+    "H1 Omnichannel Strategy & Orchestration"
+   ],
+   [
+    "band",
+    593,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    977,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Plan first, then measure against it"
+   ],
+   [
+    "band",
+    949,
+    "-",
+    "93/93",
+    "H2 How we measure"
+   ],
+   [
+    "band.band--mist",
+    528,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band",
+    848,
+    "-",
+    "93/93",
+    "H2 A program that shows it"
+   ],
+   [
+    "band.band--mist",
+    443,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "1440/what-we-do/omnichannel-activation/": {
+  "blocks": [
+   [
+    "phero",
+    478,
+    "grad",
+    "0/0",
+    "H1 Omnichannel Activation"
+   ],
+   [
+    "band",
+    537,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1278,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Each response decides the next touch"
+   ],
+   [
+    "band",
+    426,
+    "-",
+    "93/93",
+    "H2 Coordinated with your field team"
+   ],
+   [
+    "band.band--mist",
+    503,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band",
+    848,
+    "-",
+    "93/93",
+    "H2 A program that shows it"
+   ],
+   [
+    "band.band--mist",
+    443,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "1440/what-we-do/media-planning-operations/": {
+  "blocks": [
+   [
+    "phero",
+    509,
+    "grad",
+    "0/0",
+    "H1 Media Planning & Operations"
+   ],
+   [
+    "band",
+    565,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1058,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Four steps, one team"
+   ],
+   [
+    "band",
+    478,
+    "-",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    443,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "1440/what-we-do/marketing-operations/": {
+  "blocks": [
+   [
+    "phero",
+    478,
+    "grad",
+    "0/0",
+    "H1 Marketing Operations"
+   ],
+   [
+    "band",
+    537,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1318,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 We work in your systems"
+   ],
+   [
+    "band",
+    503,
+    "-",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    848,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 A program that shows it"
+   ],
+   [
+    "band",
+    443,
+    "-",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "1440/what-we-do/lifecycle-optimization/": {
+  "blocks": [
+   [
+    "phero",
+    543,
+    "grad",
+    "0/0",
+    "H1 Lifecycle Optimization"
+   ],
+   [
+    "band",
+    537,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    879,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Target, run, measure, repeat"
+   ],
+   [
+    "band",
+    553,
+    "-",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    899,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 A program that shows it"
+   ],
+   [
+    "band",
+    534,
+    "-",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 0,
+  "orphans": [
+   "P: ...(compliance P2-11). (32px)"
+  ]
+ },
+ "1440/what-we-do/ai-search-optimization/": {
+  "blocks": [
+   [
+    "phero",
+    518,
+    "grad",
+    "0/0",
+    "H1 AI Search Optimization"
+   ],
+   [
+    "band",
+    565,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    737,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Baseline, improve, monitor"
+   ],
+   [
+    "band",
+    566,
+    "-",
+    "93/93",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    377,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 0,
+  "orphans": []
+ },
+ "1440/eventops/": {
+  "blocks": [
+   [
+    "phero",
+    528,
+    "grad",
+    "0/0",
+    "H1 HCP event operations, from registration to fo"
+   ],
+   [
+    "band",
+    537,
+    "-",
+    "93/93",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1096,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Four event formats, one operations team"
+   ],
+   [
+    "band",
+    1028,
+    "-",
+    "93/93",
+    "H2 Every event runs as one connected workflow"
+   ],
+   [
+    "band.band--mist",
+    762,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 A program that shows it"
+   ],
+   [
+    "band",
+    443,
+    "-",
+    "93/93",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": [
+   "P: ...· Plan (29px)",
+   "P: ...· Run (25px)"
+  ]
+ },
+ "1440/ai/": {
+  "blocks": [
+   [
+    "phero.phero--deep",
+    473,
+    "grad",
+    "0/0",
+    "H1 AI inside campaign operations, powered by Ind"
+   ],
+   [
+    "band",
+    987,
+    "-",
+    "93/93",
+    "H2 One context layer, three jobs in the workflow"
+   ],
+   [
+    "band.band--mist",
+    1135,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 What each layer uses"
+   ],
+   [
+    "band",
+    918,
+    "-",
+    "93/93",
+    "H2 How the tools fit together, step by step"
+   ],
+   [
+    "band.band--mist",
+    410,
+    "rgb(248, 248, 248)",
+    "93/93",
+    "H2 Three rules for every AI workflow"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/what-we-do/campaign-operations/": {
+  "blocks": [
+   [
+    "phero",
+    785,
+    "grad",
+    "0/0",
+    "H1 Campaign Operations"
+   ],
+   [
+    "band",
+    616,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1815,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Each release passes the same gates"
+   ],
+   [
+    "band",
+    651,
+    "-",
+    "56/56",
+    "H2 Content adaptation and review"
+   ],
+   [
+    "band.band--mist",
+    757,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band",
+    1313,
+    "-",
+    "56/56",
+    "H2 A program that shows it"
+   ],
+   [
+    "band.band--mist",
+    484,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/what-we-do/omnichannel-strategy-orchestration/": {
+  "blocks": [
+   [
+    "phero",
+    797,
+    "grad",
+    "0/0",
+    "H1 Omnichannel Strategy & Orchestration"
+   ],
+   [
+    "band",
+    672,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1541,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Plan first, then measure against it"
+   ],
+   [
+    "band",
+    1238,
+    "-",
+    "56/56",
+    "H2 How we measure"
+   ],
+   [
+    "band.band--mist",
+    756,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band",
+    1416,
+    "-",
+    "56/56",
+    "H2 A program that shows it"
+   ],
+   [
+    "band.band--mist",
+    508,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/what-we-do/omnichannel-activation/": {
+  "blocks": [
+   [
+    "phero",
+    713,
+    "grad",
+    "0/0",
+    "H1 Omnichannel Activation"
+   ],
+   [
+    "band",
+    616,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1840,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Each response decides the next touch"
+   ],
+   [
+    "band",
+    420,
+    "-",
+    "56/56",
+    "H2 Coordinated with your field team"
+   ],
+   [
+    "band.band--mist",
+    756,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band",
+    1405,
+    "-",
+    "56/56",
+    "H2 A program that shows it"
+   ],
+   [
+    "band.band--mist",
+    508,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/what-we-do/media-planning-operations/": {
+  "blocks": [
+   [
+    "phero",
+    798,
+    "grad",
+    "0/0",
+    "H1 Media Planning & Operations"
+   ],
+   [
+    "band",
+    667,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1400,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Four steps, one team"
+   ],
+   [
+    "band",
+    732,
+    "-",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    508,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/what-we-do/marketing-operations/": {
+  "blocks": [
+   [
+    "phero",
+    708,
+    "grad",
+    "0/0",
+    "H1 Marketing Operations"
+   ],
+   [
+    "band",
+    639,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    2298,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 We work in your systems"
+   ],
+   [
+    "band",
+    711,
+    "-",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    1245,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 A program that shows it"
+   ],
+   [
+    "band",
+    508,
+    "-",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/what-we-do/lifecycle-optimization/": {
+  "blocks": [
+   [
+    "phero",
+    794,
+    "grad",
+    "0/0",
+    "H1 Lifecycle Optimization"
+   ],
+   [
+    "band",
+    616,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1451,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Target, run, measure, repeat"
+   ],
+   [
+    "band",
+    756,
+    "-",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    1467,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 A program that shows it"
+   ],
+   [
+    "band",
+    583,
+    "-",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 0,
+  "orphans": [
+   "P: ...(compliance P2-11). (32px)"
+  ]
+ },
+ "390/what-we-do/ai-search-optimization/": {
+  "blocks": [
+   [
+    "phero",
+    719,
+    "grad",
+    "0/0",
+    "H1 AI Search Optimization"
+   ],
+   [
+    "band",
+    667,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    993,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Baseline, improve, monitor"
+   ],
+   [
+    "band",
+    850,
+    "-",
+    "56/56",
+    "H2 What this service delivers."
+   ],
+   [
+    "band.band--mist",
+    442,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 0,
+  "orphans": []
+ },
+ "390/eventops/": {
+  "blocks": [
+   [
+    "phero",
+    844,
+    "grad",
+    "0/0",
+    "H1 HCP event operations, from registration to fo"
+   ],
+   [
+    "band",
+    662,
+    "-",
+    "56/56",
+    "H2 Why teams bring us in"
+   ],
+   [
+    "band.band--mist",
+    1827,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Four event formats, one operations team"
+   ],
+   [
+    "band",
+    1829,
+    "-",
+    "56/56",
+    "H2 Every event runs as one connected workflow"
+   ],
+   [
+    "band.band--mist",
+    1009,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 A program that shows it"
+   ],
+   [
+    "band",
+    580,
+    "-",
+    "56/56",
+    "H2 Questions buyers ask"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ },
+ "390/ai/": {
+  "blocks": [
+   [
+    "phero.phero--deep",
+    777,
+    "grad",
+    "0/0",
+    "H1 AI inside campaign operations, powered by Ind"
+   ],
+   [
+    "band",
+    2084,
+    "-",
+    "56/56",
+    "H2 One context layer, three jobs in the workflow"
+   ],
+   [
+    "band.band--mist",
+    1608,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 What each layer uses"
+   ],
+   [
+    "band",
+    1767,
+    "-",
+    "56/56",
+    "H2 How the tools fit together, step by step"
+   ],
+   [
+    "band.band--mist",
+    587,
+    "rgb(248, 248, 248)",
+    "56/56",
+    "H2 Three rules for every AI workflow"
+   ]
+  ],
+  "drawings": 1,
+  "orphans": []
+ }
+}

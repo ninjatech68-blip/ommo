@@ -1,0 +1,7 @@
+  content source: database (published) C:\Users\Piyush.Sharma\Projects\oco-future-site\docs\audit-2026-10\scripts\eng\data\oco.db
+  Note: BACKEND_URL not set, so _redirects has no /api proxy rule (forms need the Node server on static hosts).
+  Pre-compressed 62 text files: 2765 KB -> 493 KB (Brotli)
+Built 51 pages in 35577 ms (review mode)
+  CSS 123.7 KB · JS 57.9 KB · font 31.5 KB
+  42 placeholders, 115 verification flags -> docs/CONTENT-STATUS.md
+  Forms: expert, rfp, download, security, subscribe

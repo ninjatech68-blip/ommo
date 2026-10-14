@@ -1,0 +1,3255 @@
+{
+ "home-1440": {
+  "initial": {
+   "ready": true,
+   "row": {
+    "x": 175.984375,
+    "y": 180.890625,
+    "width": 1088.03125,
+    "height": 633.59375,
+    "top": 180.890625,
+    "right": 1264.015625,
+    "bottom": 814.484375,
+    "left": 175.984375
+   },
+   "items": [
+    {
+     "id": "home-operations",
+     "open": true,
+     "w": 798,
+     "h": 634,
+     "expanded": "true",
+     "disabled": "true",
+     "hidden": false,
+     "label": "Campaign & Event Operations",
+     "labelClip": true,
+     "labelSH": 39,
+     "labelCH": 37,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 355,
+       "h": 150,
+       "titleLines": 1,
+       "eyebrow": "Campaign Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 355,
+       "h": 150,
+       "titleLines": 1,
+       "eyebrow": "EventOps"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 355,
+       "h": 150,
+       "titleLines": 2,
+       "eyebrow": "Case study · Mature brand"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 355,
+       "h": 150,
+       "titleLines": 1,
+       "eyebrow": "With Indegene's Content team"
+      }
+     ],
+     "strip": {
+      "w": 733,
+      "h": 160,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-strategy-activation",
+     "open": false,
+     "w": 81,
+     "h": 634,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Omnichannel Strategy & Activation",
+     "labelClip": false,
+     "labelSH": 328,
+     "labelCH": 328,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Strategy & Orchestration"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Omnichannel Activation"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Urology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "How we work"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-marketing-media",
+     "open": false,
+     "w": 81,
+     "h": 634,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Marketing & Media Operations",
+     "labelClip": false,
+     "labelSH": 284,
+     "labelCH": 284,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Media Planning & Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Marketing Operations"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Launch"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Built on"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-growth",
+     "open": false,
+     "w": 81,
+     "h": 634,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Growth & Visibility",
+     "labelClip": false,
+     "labelSH": 177,
+     "labelCH": 177,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Lifecycle Optimization"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "AI Search Optimization"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Oncology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Indegene's view"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "home-strategy-activation",
+    "open": true,
+    "w": 798,
+    "h": 634,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Omnichannel Strategy & Activation",
+    "labelClip": true,
+    "labelSH": 39,
+    "labelCH": 37,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Strategy & Orchestration"
+     },
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Omnichannel Activation"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 355,
+      "h": 150,
+      "titleLines": 2,
+      "eyebrow": "Case study · Urology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "How we work"
+     }
+    ],
+    "strip": {
+     "w": 733,
+     "h": 160,
+     "disp": "grid"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "home-marketing-media",
+    "open": true,
+    "w": 798,
+    "h": 634,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Marketing & Media Operations",
+    "labelClip": true,
+    "labelSH": 39,
+    "labelCH": 37,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Media Planning & Operations"
+     },
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Marketing Operations"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 355,
+      "h": 150,
+      "titleLines": 2,
+      "eyebrow": "Case study · Launch"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Built on"
+     }
+    ],
+    "strip": {
+     "w": 733,
+     "h": 160,
+     "disp": "grid"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "home-growth",
+    "open": true,
+    "w": 798,
+    "h": 634,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Growth & Visibility",
+    "labelClip": true,
+    "labelSH": 39,
+    "labelCH": 37,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "Lifecycle Optimization"
+     },
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "AI Search Optimization"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "Case study · Oncology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "Indegene's view"
+     }
+    ],
+    "strip": {
+     "w": 733,
+     "h": 204,
+     "disp": "grid"
+    },
+    "panelOverflow": false
+   }
+  ],
+  "hash1": "#home-strategy-activation",
+  "hash2": "#home-marketing-media",
+  "hash3": "#home-growth",
+  "motion": [
+   359,
+   732,
+   793,
+   798,
+   798,
+   798,
+   798
+  ],
+  "kb": [
+   [
+    "focus0",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "none 3px rgb(15, 23, 42)",
+     "top": 952,
+     "bottom": 996,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "home-strategy-activation-btn",
+     "txt": "02Omnichannel Strategy & Activation",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 608,
+     "bottom": 1241,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "home-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 606,
+     "bottom": 1239,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "End",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 571,
+     "bottom": 1204,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Home",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 391,
+     "bottom": 435,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowLeft",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 294,
+     "bottom": 927,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 308,
+     "bottom": 352,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Space",
+    {
+     "id": "home-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 300,
+     "bottom": 344,
+     "headerBottom": 69
+    },
+    2
+   ],
+   [
+    "Enter",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 300,
+     "bottom": 344,
+     "headerBottom": 69
+    },
+    3
+   ],
+   [
+    "tabs",
+    [
+     {
+      "id": "offer-card",
+      "txt": "Lifecycle OptimizationNew growth for mat",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 362,
+      "bottom": 490,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card",
+      "txt": "AI Search OptimizationAccurate answers i",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 362,
+      "bottom": 490,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--proof",
+      "txt": "Case study · Oncology$28.4M from lapsed ",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 513,
+      "bottom": 641,
+      "headerBottom": 69
+     },
+     {
+      "id": "vf__btn",
+      "txt": "Verify",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 560,
+      "bottom": 583,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--context",
+      "txt": "Indegene's viewAI Search Optimization at",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 513,
+      "bottom": 641,
+      "headerBottom": 69
+     },
+     {
+      "id": "link-arrow",
+      "txt": "Explore what we do",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 936,
+      "bottom": 963,
+      "headerBottom": 69
+     },
+     {
+      "id": "btn btn--secondary",
+      "txt": "See how we work",
+      "outline": "solid 3px rgb(127, 220, 255)",
+      "top": 1658,
+      "bottom": 1704,
+      "headerBottom": 69
+     }
+    ]
+   ]
+  ]
+ },
+ "home-1024": {
+  "initial": {
+   "ready": true,
+   "row": {
+    "x": 44.96875,
+    "y": 113.78125,
+    "width": 934.0625,
+    "height": 540,
+    "top": 113.78125,
+    "right": 979.03125,
+    "bottom": 653.78125,
+    "left": 44.96875
+   },
+   "items": [
+    {
+     "id": "home-operations",
+     "open": true,
+     "w": 670,
+     "h": 540,
+     "expanded": "true",
+     "disabled": "true",
+     "hidden": false,
+     "label": "Campaign & Event Operations",
+     "labelClip": true,
+     "labelSH": 35,
+     "labelCH": 32,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 303,
+       "h": 137,
+       "titleLines": 1,
+       "eyebrow": "Campaign Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 303,
+       "h": 137,
+       "titleLines": 1,
+       "eyebrow": "EventOps"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 303,
+       "h": 137,
+       "titleLines": 2,
+       "eyebrow": "Case study · Mature brand"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 303,
+       "h": 137,
+       "titleLines": 1,
+       "eyebrow": "With Indegene's Content team"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-strategy-activation",
+     "open": false,
+     "w": 72,
+     "h": 540,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Omnichannel Strategy & Activation",
+     "labelClip": false,
+     "labelSH": 295,
+     "labelCH": 295,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Strategy & Orchestration"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Omnichannel Activation"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Urology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "How we work"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-marketing-media",
+     "open": false,
+     "w": 72,
+     "h": 540,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Marketing & Media Operations",
+     "labelClip": false,
+     "labelSH": 256,
+     "labelCH": 256,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Media Planning & Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Marketing Operations"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Launch"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Built on"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-growth",
+     "open": false,
+     "w": 72,
+     "h": 540,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Growth & Visibility",
+     "labelClip": false,
+     "labelSH": 159,
+     "labelCH": 159,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Lifecycle Optimization"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "AI Search Optimization"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Oncology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Indegene's view"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "home-strategy-activation",
+    "open": true,
+    "w": 670,
+    "h": 540,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Omnichannel Strategy & Activation",
+    "labelClip": true,
+    "labelSH": 35,
+    "labelCH": 32,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Strategy & Orchestration"
+     },
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Omnichannel Activation"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Urology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "How we work"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "home-marketing-media",
+    "open": true,
+    "w": 670,
+    "h": 540,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Marketing & Media Operations",
+    "labelClip": true,
+    "labelSH": 35,
+    "labelCH": 32,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Media Planning & Operations"
+     },
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Marketing Operations"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Launch"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Built on"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "home-growth",
+    "open": true,
+    "w": 670,
+    "h": 540,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Growth & Visibility",
+    "labelClip": true,
+    "labelSH": 35,
+    "labelCH": 32,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Lifecycle Optimization"
+     },
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "AI Search Optimization"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Oncology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Indegene's view"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   }
+  ],
+  "hash1": "#home-strategy-activation",
+  "hash2": "#home-marketing-media",
+  "hash3": "#home-growth",
+  "motion": [
+   156,
+   562,
+   643,
+   668,
+   670,
+   670,
+   670
+  ],
+  "kb": [
+   [
+    "focus0",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "none 3px rgb(15, 23, 42)",
+     "top": 147,
+     "bottom": 191,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "home-strategy-activation-btn",
+     "txt": "02Omnichannel Strategy & Activation",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 137,
+     "bottom": 677,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "home-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 160,
+     "bottom": 700,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "End",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 145,
+     "bottom": 685,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Home",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 151,
+     "bottom": 195,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowLeft",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 125,
+     "bottom": 665,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 147,
+     "bottom": 191,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Space",
+    {
+     "id": "home-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 147,
+     "bottom": 191,
+     "headerBottom": 69
+    },
+    2
+   ],
+   [
+    "Enter",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 147,
+     "bottom": 191,
+     "headerBottom": 69
+    },
+    3
+   ],
+   [
+    "tabs",
+    [
+     {
+      "id": "offer-card",
+      "txt": "Lifecycle OptimizationNew growth for mat",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 209,
+      "bottom": 346,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card",
+      "txt": "AI Search OptimizationAccurate answers i",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 209,
+      "bottom": 346,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--proof",
+      "txt": "Case study · Oncology$28.4M from lapsed ",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 363,
+      "bottom": 500,
+      "headerBottom": 69
+     },
+     {
+      "id": "vf__btn",
+      "txt": "Verify",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 426,
+      "bottom": 449,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--context",
+      "txt": "Indegene's viewAI Search Optimization at",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 363,
+      "bottom": 500,
+      "headerBottom": 69
+     },
+     {
+      "id": "link-arrow",
+      "txt": "Explore what we do",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 700,
+      "bottom": 726,
+      "headerBottom": 69
+     },
+     {
+      "id": "btn btn--secondary",
+      "txt": "See how we work",
+      "outline": "solid 3px rgb(127, 220, 255)",
+      "top": 1320,
+      "bottom": 1366,
+      "headerBottom": 69
+     }
+    ]
+   ]
+  ]
+ },
+ "home-390": {
+  "initial": {
+   "ready": true,
+   "row": {
+    "x": 16,
+    "y": -18.71875,
+    "width": 358,
+    "height": 881.484375,
+    "top": -18.71875,
+    "right": 374,
+    "bottom": 862.765625,
+    "left": 16
+   },
+   "items": [
+    {
+     "id": "home-operations",
+     "open": true,
+     "w": 358,
+     "h": 633,
+     "expanded": "true",
+     "disabled": "true",
+     "hidden": false,
+     "label": "Campaign & Event Operations",
+     "labelClip": true,
+     "labelSH": 57,
+     "labelCH": 55,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 316,
+       "h": 110,
+       "titleLines": 1,
+       "eyebrow": "Campaign Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 316,
+       "h": 110,
+       "titleLines": 1,
+       "eyebrow": "EventOps"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 316,
+       "h": 137,
+       "titleLines": 2,
+       "eyebrow": "Case study · Mature brand"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 316,
+       "h": 112,
+       "titleLines": 1,
+       "eyebrow": "With Indegene's Content team"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-strategy-activation",
+     "open": false,
+     "w": 358,
+     "h": 73,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Omnichannel Strategy & Activation",
+     "labelClip": false,
+     "labelSH": 46,
+     "labelCH": 45,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Strategy & Orchestration"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Omnichannel Activation"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Urology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "How we work"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-marketing-media",
+     "open": false,
+     "w": 358,
+     "h": 73,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Marketing & Media Operations",
+     "labelClip": false,
+     "labelSH": 46,
+     "labelCH": 45,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Media Planning & Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Marketing Operations"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Launch"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Built on"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "home-growth",
+     "open": false,
+     "w": 358,
+     "h": 66,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Growth & Visibility",
+     "labelClip": false,
+     "labelSH": 23,
+     "labelCH": 23,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Lifecycle Optimization"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "AI Search Optimization"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Oncology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Indegene's view"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "home-strategy-activation",
+    "open": true,
+    "w": 358,
+    "h": 633,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Omnichannel Strategy & Activation",
+    "labelClip": true,
+    "labelSH": 57,
+    "labelCH": 55,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Strategy & Orchestration"
+     },
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Omnichannel Activation"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 316,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Urology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 316,
+      "h": 112,
+      "titleLines": 1,
+      "eyebrow": "How we work"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "home-marketing-media",
+    "open": true,
+    "w": 358,
+    "h": 633,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Marketing & Media Operations",
+    "labelClip": true,
+    "labelSH": 57,
+    "labelCH": 55,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Media Planning & Operations"
+     },
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Marketing Operations"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 316,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Launch"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 316,
+      "h": 112,
+      "titleLines": 1,
+      "eyebrow": "Built on"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "home-growth",
+    "open": true,
+    "w": 358,
+    "h": 643,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Growth & Visibility",
+    "labelClip": false,
+    "labelSH": 29,
+    "labelCH": 28,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Lifecycle Optimization"
+     },
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "AI Search Optimization"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 316,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Oncology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 316,
+      "h": 133,
+      "titleLines": 2,
+      "eyebrow": "Indegene's view"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   }
+  ],
+  "hash1": "#home-strategy-activation",
+  "hash2": "#home-marketing-media",
+  "hash3": "#home-growth",
+  "kb": [
+   [
+    "focus0",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "none 3px rgb(255, 255, 255)",
+     "top": -158,
+     "bottom": -85,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "home-strategy-activation-btn",
+     "txt": "02Omnichannel Strategy & Activation",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": -69,
+     "bottom": 4,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "home-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 19,
+     "bottom": 92,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "End",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 127,
+     "bottom": 171,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Home",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": -139,
+     "bottom": -66,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowLeft",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 139,
+     "bottom": 183,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "id": "home-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": -137,
+     "bottom": -64,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Space",
+    {
+     "id": "home-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 117,
+     "bottom": 172,
+     "headerBottom": 69
+    },
+    2
+   ],
+   [
+    "Enter",
+    {
+     "id": "home-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 152,
+     "bottom": 196,
+     "headerBottom": 69
+    },
+    3
+   ],
+   [
+    "tabs",
+    [
+     {
+      "id": "offer-card",
+      "txt": "Lifecycle OptimizationNew growth for mat",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 214,
+      "bottom": 325,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card",
+      "txt": "AI Search OptimizationAccurate answers i",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 337,
+      "bottom": 447,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--proof",
+      "txt": "Case study · Oncology$28.4M from lapsed ",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 467,
+      "bottom": 604,
+      "headerBottom": 69
+     },
+     {
+      "id": "vf__btn",
+      "txt": "Verify",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 530,
+      "bottom": 553,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--context",
+      "txt": "Indegene's viewAI Search Optimization at",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 613,
+      "bottom": 746,
+      "headerBottom": 69
+     },
+     {
+      "id": "link-arrow",
+      "txt": "Explore what we do",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 798,
+      "bottom": 825,
+      "headerBottom": 69
+     },
+     {
+      "id": "btn btn--secondary",
+      "txt": "See how we work",
+      "outline": "solid 3px rgb(127, 220, 255)",
+      "top": 1405,
+      "bottom": 1451,
+      "headerBottom": 69
+     }
+    ]
+   ]
+  ]
+ },
+ "home-deeplink-1440": {
+  "open": true,
+  "top": 96,
+  "headerBottom": 69,
+  "scrollY": 1836
+ },
+ "home-hashchange-1440": 0,
+ "home-deeplink-390": {
+  "open": true,
+  "top": 96,
+  "headerBottom": 69,
+  "scrollY": 1860
+ },
+ "home-hashchange-390": 0,
+ "home-reduced": [
+  81,
+  81,
+  798,
+  81
+ ],
+ "home-loadanim": [],
+ "wwd-1440": {
+  "initial": {
+   "ready": true,
+   "row": {
+    "x": 175.984375,
+    "y": 266.109375,
+    "width": 1088.03125,
+    "height": 633.59375,
+    "top": 266.109375,
+    "right": 1264.015625,
+    "bottom": 899.703125,
+    "left": 175.984375
+   },
+   "items": [
+    {
+     "id": "wwd-operations",
+     "open": true,
+     "w": 798,
+     "h": 634,
+     "expanded": "true",
+     "disabled": "true",
+     "hidden": false,
+     "label": "Campaign & Event Operations",
+     "labelClip": true,
+     "labelSH": 39,
+     "labelCH": 37,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 355,
+       "h": 150,
+       "titleLines": 1,
+       "eyebrow": "Campaign Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 355,
+       "h": 150,
+       "titleLines": 1,
+       "eyebrow": "EventOps"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 355,
+       "h": 150,
+       "titleLines": 2,
+       "eyebrow": "Case study · Mature brand"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 355,
+       "h": 150,
+       "titleLines": 1,
+       "eyebrow": "With Indegene's Content team"
+      }
+     ],
+     "strip": {
+      "w": 733,
+      "h": 160,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-strategy-activation",
+     "open": false,
+     "w": 81,
+     "h": 634,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Omnichannel Strategy & Activation",
+     "labelClip": false,
+     "labelSH": 328,
+     "labelCH": 328,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Strategy & Orchestration"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Omnichannel Activation"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Urology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "How we work"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-marketing-media",
+     "open": false,
+     "w": 81,
+     "h": 634,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Marketing & Media Operations",
+     "labelClip": false,
+     "labelSH": 284,
+     "labelCH": 284,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Media Planning & Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Marketing Operations"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Launch"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Built on"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-growth",
+     "open": false,
+     "w": 81,
+     "h": 634,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Growth & Visibility",
+     "labelClip": false,
+     "labelSH": 177,
+     "labelCH": 177,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Lifecycle Optimization"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "AI Search Optimization"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Oncology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Indegene's view"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "grid"
+     },
+     "panelOverflow": false
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "wwd-strategy-activation",
+    "open": true,
+    "w": 798,
+    "h": 634,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Omnichannel Strategy & Activation",
+    "labelClip": true,
+    "labelSH": 39,
+    "labelCH": 37,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Strategy & Orchestration"
+     },
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Omnichannel Activation"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 355,
+      "h": 150,
+      "titleLines": 2,
+      "eyebrow": "Case study · Urology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "How we work"
+     }
+    ],
+    "strip": {
+     "w": 733,
+     "h": 160,
+     "disp": "grid"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "wwd-marketing-media",
+    "open": true,
+    "w": 798,
+    "h": 634,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Marketing & Media Operations",
+    "labelClip": true,
+    "labelSH": 39,
+    "labelCH": 37,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Media Planning & Operations"
+     },
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Marketing Operations"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 355,
+      "h": 150,
+      "titleLines": 2,
+      "eyebrow": "Case study · Launch"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 355,
+      "h": 150,
+      "titleLines": 1,
+      "eyebrow": "Built on"
+     }
+    ],
+    "strip": {
+     "w": 733,
+     "h": 160,
+     "disp": "grid"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "wwd-growth",
+    "open": true,
+    "w": 798,
+    "h": 634,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Growth & Visibility",
+    "labelClip": true,
+    "labelSH": 39,
+    "labelCH": 37,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "Lifecycle Optimization"
+     },
+     {
+      "cls": "offer-card",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "AI Search Optimization"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "Case study · Oncology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 355,
+      "h": 128,
+      "titleLines": 1,
+      "eyebrow": "Indegene's view"
+     }
+    ],
+    "strip": {
+     "w": 733,
+     "h": 204,
+     "disp": "grid"
+    },
+    "panelOverflow": false
+   }
+  ],
+  "hash1": "#wwd-strategy-activation",
+  "hash2": "#wwd-marketing-media",
+  "hash3": "#wwd-growth",
+  "motion": [
+   359,
+   694,
+   779,
+   797,
+   798,
+   798,
+   798
+  ],
+  "kb": [
+   [
+    "focus0",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "none 3px rgb(15, 23, 42)",
+     "top": 310,
+     "bottom": 354,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "wwd-strategy-activation-btn",
+     "txt": "02Omnichannel Strategy & Activation",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 297,
+     "bottom": 931,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "wwd-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 293,
+     "bottom": 927,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "End",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 267,
+     "bottom": 901,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Home",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 299,
+     "bottom": 343,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowLeft",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 266,
+     "bottom": 900,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 299,
+     "bottom": 343,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Space",
+    {
+     "id": "wwd-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 299,
+     "bottom": 343,
+     "headerBottom": 69
+    },
+    2
+   ],
+   [
+    "Enter",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 299,
+     "bottom": 343,
+     "headerBottom": 69
+    },
+    3
+   ],
+   [
+    "tabs",
+    [
+     {
+      "id": "offer-card",
+      "txt": "Lifecycle OptimizationNew growth for mat",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 361,
+      "bottom": 489,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card",
+      "txt": "AI Search OptimizationAccurate answers i",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 361,
+      "bottom": 489,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--proof",
+      "txt": "Case study · Oncology$28.4M from lapsed ",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 512,
+      "bottom": 640,
+      "headerBottom": 69
+     },
+     {
+      "id": "vf__btn",
+      "txt": "Verify",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 559,
+      "bottom": 582,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--context",
+      "txt": "Indegene's viewAI Search Optimization at",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 512,
+      "bottom": 640,
+      "headerBottom": 69
+     },
+     {
+      "id": "",
+      "txt": "Campaign Operations",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 1282,
+      "bottom": 1309,
+      "headerBottom": 69
+     },
+     {
+      "id": "",
+      "txt": "EventOps",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 1382,
+      "bottom": 1409,
+      "headerBottom": 69
+     }
+    ]
+   ]
+  ]
+ },
+ "wwd-1024": {
+  "initial": {
+   "ready": true,
+   "row": {
+    "x": 44.96875,
+    "y": 113.71875,
+    "width": 934.0625,
+    "height": 540,
+    "top": 113.71875,
+    "right": 979.03125,
+    "bottom": 653.71875,
+    "left": 44.96875
+   },
+   "items": [
+    {
+     "id": "wwd-operations",
+     "open": true,
+     "w": 670,
+     "h": 540,
+     "expanded": "true",
+     "disabled": "true",
+     "hidden": false,
+     "label": "Campaign & Event Operations",
+     "labelClip": true,
+     "labelSH": 35,
+     "labelCH": 32,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 303,
+       "h": 137,
+       "titleLines": 1,
+       "eyebrow": "Campaign Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 303,
+       "h": 137,
+       "titleLines": 1,
+       "eyebrow": "EventOps"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 303,
+       "h": 137,
+       "titleLines": 2,
+       "eyebrow": "Case study · Mature brand"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 303,
+       "h": 137,
+       "titleLines": 1,
+       "eyebrow": "With Indegene's Content team"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-strategy-activation",
+     "open": false,
+     "w": 72,
+     "h": 540,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Omnichannel Strategy & Activation",
+     "labelClip": false,
+     "labelSH": 295,
+     "labelCH": 295,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Strategy & Orchestration"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Omnichannel Activation"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Urology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "How we work"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-marketing-media",
+     "open": false,
+     "w": 72,
+     "h": 540,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Marketing & Media Operations",
+     "labelClip": false,
+     "labelSH": 256,
+     "labelCH": 256,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Media Planning & Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Marketing Operations"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Launch"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Built on"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-growth",
+     "open": false,
+     "w": 72,
+     "h": 540,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Growth & Visibility",
+     "labelClip": false,
+     "labelSH": 159,
+     "labelCH": 159,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Lifecycle Optimization"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "AI Search Optimization"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Oncology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Indegene's view"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "wwd-strategy-activation",
+    "open": true,
+    "w": 670,
+    "h": 540,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Omnichannel Strategy & Activation",
+    "labelClip": true,
+    "labelSH": 35,
+    "labelCH": 32,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Strategy & Orchestration"
+     },
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Omnichannel Activation"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Urology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "How we work"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "wwd-marketing-media",
+    "open": true,
+    "w": 670,
+    "h": 540,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Marketing & Media Operations",
+    "labelClip": true,
+    "labelSH": 35,
+    "labelCH": 32,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Media Planning & Operations"
+     },
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Marketing Operations"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Launch"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Built on"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "wwd-growth",
+    "open": true,
+    "w": 670,
+    "h": 540,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Growth & Visibility",
+    "labelClip": true,
+    "labelSH": 35,
+    "labelCH": 32,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "Lifecycle Optimization"
+     },
+     {
+      "cls": "offer-card",
+      "w": 303,
+      "h": 137,
+      "titleLines": 1,
+      "eyebrow": "AI Search Optimization"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Oncology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 303,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Indegene's view"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   }
+  ],
+  "hash1": "#wwd-strategy-activation",
+  "hash2": "#wwd-marketing-media",
+  "hash3": "#wwd-growth",
+  "motion": [
+   156,
+   504,
+   636,
+   664,
+   670,
+   670,
+   670
+  ],
+  "kb": [
+   [
+    "focus0",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "none 3px rgb(15, 23, 42)",
+     "top": 158,
+     "bottom": 202,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "wwd-strategy-activation-btn",
+     "txt": "02Omnichannel Strategy & Activation",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 137,
+     "bottom": 677,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "wwd-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 137,
+     "bottom": 677,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "End",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 137,
+     "bottom": 677,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Home",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 160,
+     "bottom": 204,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowLeft",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 137,
+     "bottom": 677,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 160,
+     "bottom": 204,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Space",
+    {
+     "id": "wwd-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 160,
+     "bottom": 204,
+     "headerBottom": 69
+    },
+    2
+   ],
+   [
+    "Enter",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 160,
+     "bottom": 204,
+     "headerBottom": 69
+    },
+    3
+   ],
+   [
+    "tabs",
+    [
+     {
+      "id": "offer-card",
+      "txt": "Lifecycle OptimizationNew growth for mat",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 222,
+      "bottom": 359,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card",
+      "txt": "AI Search OptimizationAccurate answers i",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 222,
+      "bottom": 359,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--proof",
+      "txt": "Case study · Oncology$28.4M from lapsed ",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 376,
+      "bottom": 513,
+      "headerBottom": 69
+     },
+     {
+      "id": "vf__btn",
+      "txt": "Verify",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 439,
+      "bottom": 462,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--context",
+      "txt": "Indegene's viewAI Search Optimization at",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 376,
+      "bottom": 513,
+      "headerBottom": 69
+     },
+     {
+      "id": "",
+      "txt": "Campaign Operations",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 1015,
+      "bottom": 1041,
+      "headerBottom": 69
+     },
+     {
+      "id": "",
+      "txt": "EventOps",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 1153,
+      "bottom": 1179,
+      "headerBottom": 69
+     }
+    ]
+   ]
+  ]
+ },
+ "wwd-390": {
+  "initial": {
+   "ready": true,
+   "row": {
+    "x": 16,
+    "y": -18.96875,
+    "width": 358,
+    "height": 881.484375,
+    "top": -18.96875,
+    "right": 374,
+    "bottom": 862.515625,
+    "left": 16
+   },
+   "items": [
+    {
+     "id": "wwd-operations",
+     "open": true,
+     "w": 358,
+     "h": 633,
+     "expanded": "true",
+     "disabled": "true",
+     "hidden": false,
+     "label": "Campaign & Event Operations",
+     "labelClip": true,
+     "labelSH": 57,
+     "labelCH": 55,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 316,
+       "h": 110,
+       "titleLines": 1,
+       "eyebrow": "Campaign Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 316,
+       "h": 110,
+       "titleLines": 1,
+       "eyebrow": "EventOps"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 316,
+       "h": 137,
+       "titleLines": 2,
+       "eyebrow": "Case study · Mature brand"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 316,
+       "h": 112,
+       "titleLines": 1,
+       "eyebrow": "With Indegene's Content team"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-strategy-activation",
+     "open": false,
+     "w": 358,
+     "h": 73,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Omnichannel Strategy & Activation",
+     "labelClip": false,
+     "labelSH": 46,
+     "labelCH": 45,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Strategy & Orchestration"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Omnichannel Activation"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Urology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "How we work"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-marketing-media",
+     "open": false,
+     "w": 358,
+     "h": 73,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Marketing & Media Operations",
+     "labelClip": false,
+     "labelSH": 46,
+     "labelCH": 45,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Media Planning & Operations"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Marketing Operations"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Launch"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Built on"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    },
+    {
+     "id": "wwd-growth",
+     "open": false,
+     "w": 358,
+     "h": 66,
+     "expanded": "false",
+     "disabled": null,
+     "hidden": true,
+     "label": "Growth & Visibility",
+     "labelClip": false,
+     "labelSH": 23,
+     "labelCH": 23,
+     "cards": [
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Lifecycle Optimization"
+      },
+      {
+       "cls": "offer-card",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "AI Search Optimization"
+      },
+      {
+       "cls": "offer-card offer-card--proof",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Case study · Oncology"
+      },
+      {
+       "cls": "offer-card offer-card--context",
+       "w": 0,
+       "h": 0,
+       "titleLines": 0,
+       "eyebrow": "Indegene's view"
+      }
+     ],
+     "strip": {
+      "w": 0,
+      "h": 0,
+      "disp": "none"
+     },
+     "panelOverflow": false
+    }
+   ]
+  },
+  "groups": [
+   {
+    "id": "wwd-strategy-activation",
+    "open": true,
+    "w": 358,
+    "h": 633,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Omnichannel Strategy & Activation",
+    "labelClip": true,
+    "labelSH": 57,
+    "labelCH": 55,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Strategy & Orchestration"
+     },
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Omnichannel Activation"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 316,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Urology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 316,
+      "h": 112,
+      "titleLines": 1,
+      "eyebrow": "How we work"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "wwd-marketing-media",
+    "open": true,
+    "w": 358,
+    "h": 633,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Marketing & Media Operations",
+    "labelClip": true,
+    "labelSH": 57,
+    "labelCH": 55,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Media Planning & Operations"
+     },
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Marketing Operations"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 316,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Launch"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 316,
+      "h": 112,
+      "titleLines": 1,
+      "eyebrow": "Built on"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   },
+   {
+    "id": "wwd-growth",
+    "open": true,
+    "w": 358,
+    "h": 643,
+    "expanded": "true",
+    "disabled": "true",
+    "hidden": false,
+    "label": "Growth & Visibility",
+    "labelClip": false,
+    "labelSH": 29,
+    "labelCH": 28,
+    "cards": [
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "Lifecycle Optimization"
+     },
+     {
+      "cls": "offer-card",
+      "w": 316,
+      "h": 110,
+      "titleLines": 1,
+      "eyebrow": "AI Search Optimization"
+     },
+     {
+      "cls": "offer-card offer-card--proof",
+      "w": 316,
+      "h": 137,
+      "titleLines": 2,
+      "eyebrow": "Case study · Oncology"
+     },
+     {
+      "cls": "offer-card offer-card--context",
+      "w": 316,
+      "h": 133,
+      "titleLines": 2,
+      "eyebrow": "Indegene's view"
+     }
+    ],
+    "strip": {
+     "w": 0,
+     "h": 0,
+     "disp": "none"
+    },
+    "panelOverflow": false
+   }
+  ],
+  "hash1": "#wwd-strategy-activation",
+  "hash2": "#wwd-marketing-media",
+  "hash3": "#wwd-growth",
+  "kb": [
+   [
+    "focus0",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "none 3px rgb(255, 255, 255)",
+     "top": 706,
+     "bottom": 779,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "wwd-strategy-activation-btn",
+     "txt": "02Omnichannel Strategy & Activation",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 510,
+     "bottom": 583,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowRight",
+    {
+     "id": "wwd-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 540,
+     "bottom": 613,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "End",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 608,
+     "bottom": 652,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Home",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 332,
+     "bottom": 405,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowLeft",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 608,
+     "bottom": 652,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "ArrowDown",
+    {
+     "id": "wwd-operations-btn",
+     "txt": "01Campaign & Event Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 332,
+     "bottom": 405,
+     "headerBottom": 69
+    }
+   ],
+   [
+    "Space",
+    {
+     "id": "wwd-marketing-media-btn",
+     "txt": "03Marketing & Media Operations",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": 523,
+     "bottom": 578,
+     "headerBottom": 69
+    },
+    2
+   ],
+   [
+    "Enter",
+    {
+     "id": "wwd-growth-btn",
+     "txt": "04Growth & Visibility",
+     "outline": "solid 3px rgb(0, 78, 157)",
+     "top": -119,
+     "bottom": -75,
+     "headerBottom": 69
+    },
+    3
+   ],
+   [
+    "tabs",
+    [
+     {
+      "id": "offer-card",
+      "txt": "Lifecycle OptimizationNew growth for mat",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": -57,
+      "bottom": 53,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card",
+      "txt": "AI Search OptimizationAccurate answers i",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 94,
+      "bottom": 205,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--proof",
+      "txt": "Case study · Oncology$28.4M from lapsed ",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 223,
+      "bottom": 360,
+      "headerBottom": 69
+     },
+     {
+      "id": "vf__btn",
+      "txt": "Verify",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 286,
+      "bottom": 309,
+      "headerBottom": 69
+     },
+     {
+      "id": "offer-card offer-card--context",
+      "txt": "Indegene's viewAI Search Optimization at",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 372,
+      "bottom": 505,
+      "headerBottom": 69
+     },
+     {
+      "id": "",
+      "txt": "Campaign Operations",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 868,
+      "bottom": 894,
+      "headerBottom": 69
+     },
+     {
+      "id": "",
+      "txt": "EventOps",
+      "outline": "solid 3px rgb(0, 78, 157)",
+      "top": 1001,
+      "bottom": 1028,
+      "headerBottom": 69
+     }
+    ]
+   ]
+  ]
+ },
+ "wwd-deeplink-1440": {
+  "open": true,
+  "top": 160,
+  "headerBottom": 69,
+  "scrollY": 615
+ },
+ "wwd-hashchange-1440": 0,
+ "wwd-deeplink-390": {
+  "open": true,
+  "top": 160,
+  "headerBottom": 69,
+  "scrollY": 1107
+ },
+ "wwd-hashchange-390": 0,
+ "wwd-reduced": [
+  81,
+  81,
+  798,
+  81
+ ],
+ "wwd-loadanim": [],
+ "aria": "- heading \"Campaign & Event Operations\" [level=3]:\n  - button \"Campaign & Event Operations\" [disabled] [expanded]\n- region \"Campaign & Event Operations\":\n  - list:\n    - listitem:\n      - link \"Campaign Operations Every release built and checked\":\n        - /url: /what-we-do/campaign-operations/\n    - listitem:\n      - link \"EventOps Events, run and followed up\":\n        - /url: /eventops/\n    - listitem:\n      - link \"Case study · Mature brand 1,715 new prescribers activated Verify\":\n        - /url: /case-studies/ppi-mature-brand-revitalization/\n        - text: Case study · Mature brand 1,715 new prescribers activated\n        - button \"Verify\"\n    - listitem:\n      - link \"With Indegene's Content team Content adaptation and review (indegene.com)\":\n        - /url: https://www.indegene.com/solutions/ai-content-operations\n  - figure \"IMG-04 Campaign build and QA desk Photograph to be produced · strip crop 4:1 · see docs/IMAGE-SPECS.md\"\n- heading \"Omnichannel Strategy & Activation\" [level=3]:\n  - button \"Omnichannel Strategy & Activation\"\n- heading \"Marketing & Media Operations\" [level=3]:\n  - button \"Marketing & Media Operations\"\n- heading \"Growth & Visibility\" [level=3]:\n  - button \"Growth & Visibility\""
+}

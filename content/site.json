@@ -1,0 +1,141 @@
+{
+  "name": "Omnichannel Campaign Operations, a practice of Indegene",
+  "practiceName": "Omnichannel Campaign Operations",
+  "descriptor": "Omnichannel campaign and event operations for life sciences",
+  "positioning": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+  "positioningLong": "Omnichannel Campaign Operations, a practice of Indegene, runs the campaigns, events and media behind life sciences brands, from the plan to the measured result, inside the platforms you already use.",
+  "titleSuffix": "Indegene",
+  "baseUrl": "https://oco.indegene.com",
+  "parentSite": "https://www.indegene.com",
+  "logo": "/assets/img/logo.webp",
+  "defaultOgImage": "/assets/img/og-default.png",
+  "ogImageAlt": "Omnichannel Campaign Operations, a practice of Indegene",
+  "locale": "en-US",
+  "scale": [
+    {
+      "value": "80+",
+      "label": "markets operational (Indegene)",
+      "source": "https://www.indegene.com/about/our-story"
+    }
+  ],
+  "testimonials": [],
+  "partners": [
+    {
+      "name": "Salesforce",
+      "logo": "salesforce.svg"
+    },
+    {
+      "name": "Adobe",
+      "logo": "adobe.svg"
+    },
+    {
+      "name": "Microsoft",
+      "logo": "microsoft.svg"
+    },
+    {
+      "name": "Infobip",
+      "logo": "infobip.svg"
+    },
+    {
+      "name": "Cvent",
+      "logo": "cvent.png"
+    },
+    {
+      "name": "Zoom",
+      "logo": null
+    },
+    {
+      "name": "Microsoft Teams",
+      "logo": null
+    },
+    {
+      "name": "ON24",
+      "logo": null
+    },
+    {
+      "name": "SpotMe",
+      "logo": "spotme.svg"
+    },
+    {
+      "name": "Jira",
+      "logo": "jira.svg"
+    }
+  ],
+  "contacts": {
+    "privacy": "privacyofficers@indegene.com"
+  },
+  "nav": {
+    "primary": [
+      {
+        "label": "What we do",
+        "href": "/what-we-do/",
+        "menu": "services"
+      },
+      {
+        "label": "AI & Cortex",
+        "href": "/ai/"
+      },
+      {
+        "label": "Who we serve",
+        "href": "/who-we-serve/",
+        "menu": "industries"
+      },
+      {
+        "label": "How we work",
+        "href": "/how-we-work/"
+      },
+      {
+        "label": "Case studies",
+        "href": "/case-studies/"
+      }
+    ],
+    "utility": [
+      {
+        "label": "Planning an RFP?",
+        "href": "/rfp/"
+      },
+      {
+        "label": "Trust Center",
+        "href": "/trust/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      }
+    ],
+    "cta": {
+      "label": "Talk to our team",
+      "href": "/contact/"
+    }
+  },
+  "analytics": {
+    "gtmId": null,
+    "consentVersion": "2026-10-v1",
+    "collector": "/api/events"
+  },
+  "consentText": {
+    "version": "2026-10-v2",
+    "privacy": "I have read the Indegene Privacy Policy, which explains how my details are used to respond to this request.",
+    "marketing": "Send me occasional insights and event invitations from Indegene. I can unsubscribe at any time."
+  },
+  "copyright": "Indegene",
+  "featuredCases": {
+    "home": [
+      "cardiovascular-digital-first-transition",
+      "multiple-sclerosis-launch-whitespace",
+      "type-2-diabetes-nbrx-whitespace"
+    ],
+    "menu": [
+      "cardiovascular-digital-first-transition",
+      "multiple-sclerosis-launch-whitespace",
+      "type-2-diabetes-nbrx-whitespace"
+    ]
+  },
+  "policies": {
+    "privacy": "https://www.indegene.com/policies/privacy-policy",
+    "cookies": "https://www.indegene.com/indegene-cookie-policy",
+    "all": "https://www.indegene.com/policies",
+    "accessibility": "https://www.indegene.com/policies/accessibility-statement"
+  },
+  "copyrightYear": 2026
+}

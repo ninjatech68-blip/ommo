@@ -1,0 +1,3 @@
+  content source: database (published) C:\Users\Piyush.Sharma\Projects\oco-future-site\docs\audit-2026-10\scripts\eng\data\oco.db
+
+Production build blocked: 41 placeholders and 114 verification flags unresolved (run a review build to list them in docs/CONTENT-STATUS.md). buildp/ was left unchanged.

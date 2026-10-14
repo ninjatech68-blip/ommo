@@ -1,0 +1,748 @@
+[
+ {
+  "name": "desktop menu open /",
+  "cpu": 1,
+  "totals": {
+   "PrePaint": {
+    "n": 25,
+    "ms": 3.1,
+    "max": 0.5
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "n": 26,
+    "ms": 0.7,
+    "max": 0.1
+   },
+   "Paint": {
+    "n": 20,
+    "ms": 7.1,
+    "max": 1.7
+   },
+   "Layerize": {
+    "n": 13,
+    "ms": 2.8,
+    "max": 1
+   },
+   "Commit": {
+    "n": 13,
+    "ms": 5.3,
+    "max": 0.9
+   },
+   "UpdateLayer": {
+    "n": 147,
+    "ms": 0.4,
+    "max": 0
+   },
+   "HitTest": {
+    "n": 14,
+    "ms": 1.5,
+    "max": 0.3
+   },
+   "EventDispatch": {
+    "n": 26,
+    "ms": 4.5,
+    "max": 1.1
+   },
+   "FireAnimationFrame": {
+    "n": 3,
+    "ms": 5.4,
+    "max": 2.6
+   },
+   "FunctionCall": {
+    "n": 20,
+    "ms": 6.8,
+    "max": 1.9
+   },
+   "UpdateLayoutTree": {
+    "n": 10,
+    "ms": 5.9,
+    "max": 3.6
+   },
+   "Layout": {
+    "n": 1,
+    "ms": 22.6,
+    "max": 22.6
+   },
+   "TimerFire": {
+    "n": 3,
+    "ms": 2,
+    "max": 0.8
+   }
+  },
+  "styleRecalcs": [
+   {
+    "ms": 0.6,
+    "elements": 2
+   },
+   {
+    "ms": 0.3,
+    "elements": 2
+   },
+   {
+    "ms": 0.1,
+    "elements": 2
+   },
+   {
+    "ms": 3.6,
+    "elements": 102
+   },
+   {
+    "ms": 0,
+    "elements": 0
+   },
+   {
+    "ms": 0.2,
+    "elements": 2
+   },
+   {
+    "ms": 0.3,
+    "elements": 2
+   },
+   {
+    "ms": 0.3,
+    "elements": 3
+   },
+   {
+    "ms": 0.2,
+    "elements": 2
+   },
+   {
+    "ms": 0.2,
+    "elements": 2
+   }
+  ],
+  "eventDispatch": [
+   {
+    "type": "pointerdown",
+    "ms": 1.1
+   }
+  ],
+  "offMainRasterMs": 81.3
+ },
+ {
+  "name": "desktop offer click /what-we-do/",
+  "cpu": 1,
+  "totals": {
+   "FireAnimationFrame": {
+    "n": 61,
+    "ms": 7,
+    "max": 0.6
+   },
+   "FunctionCall": {
+    "n": 137,
+    "ms": 13.5,
+    "max": 0.5
+   },
+   "PrePaint": {
+    "n": 74,
+    "ms": 6.5,
+    "max": 0.6
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "n": 80,
+    "ms": 1.4,
+    "max": 0.6
+   },
+   "Layerize": {
+    "n": 40,
+    "ms": 6.8,
+    "max": 1
+   },
+   "Commit": {
+    "n": 40,
+    "ms": 8.7,
+    "max": 1
+   },
+   "EventDispatch": {
+    "n": 76,
+    "ms": 9.3,
+    "max": 0.9
+   },
+   "Paint": {
+    "n": 39,
+    "ms": 8.9,
+    "max": 1.1
+   },
+   "UpdateLayer": {
+    "n": 528,
+    "ms": 0.8,
+    "max": 0.1
+   },
+   "HitTest": {
+    "n": 37,
+    "ms": 4.6,
+    "max": 0.3
+   },
+   "UpdateLayoutTree": {
+    "n": 22,
+    "ms": 11.9,
+    "max": 3.6
+   },
+   "Layout": {
+    "n": 2,
+    "ms": 4,
+    "max": 3.6
+   },
+   "TimerFire": {
+    "n": 2,
+    "ms": 0.4,
+    "max": 0.2
+   }
+  },
+  "styleRecalcs": [
+   {
+    "ms": 0.2,
+    "elements": 2
+   },
+   {
+    "ms": 0.1,
+    "elements": 2
+   },
+   {
+    "ms": 0.2,
+    "elements": 5
+   },
+   {
+    "ms": 3.1,
+    "elements": 51
+   },
+   {
+    "ms": 0.4,
+    "elements": 9
+   },
+   {
+    "ms": 3.6,
+    "elements": 86
+   },
+   {
+    "ms": 0.4,
+    "elements": 6
+   },
+   {
+    "ms": 0.1,
+    "elements": 6
+   },
+   {
+    "ms": 0.4,
+    "elements": 12
+   },
+   {
+    "ms": 0.2,
+    "elements": 6
+   },
+   {
+    "ms": 0.2,
+    "elements": 6
+   },
+   {
+    "ms": 0.2,
+    "elements": 6
+   }
+  ],
+  "eventDispatch": [],
+  "offMainRasterMs": 78.5
+ },
+ {
+  "name": "desktop menu open /",
+  "cpu": 4,
+  "totals": {
+   "PrePaint": {
+    "n": 22,
+    "ms": 5.9,
+    "max": 1.9
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "n": 20,
+    "ms": 1.6,
+    "max": 0.4
+   },
+   "Paint": {
+    "n": 20,
+    "ms": 18.4,
+    "max": 5.2
+   },
+   "Layerize": {
+    "n": 10,
+    "ms": 7.4,
+    "max": 2.5
+   },
+   "Commit": {
+    "n": 10,
+    "ms": 8.4,
+    "max": 1.7
+   },
+   "UpdateLayer": {
+    "n": 105,
+    "ms": 0.8,
+    "max": 0.2
+   },
+   "HitTest": {
+    "n": 12,
+    "ms": 3.9,
+    "max": 1.1
+   },
+   "EventDispatch": {
+    "n": 25,
+    "ms": 16.2,
+    "max": 3.8
+   },
+   "FireAnimationFrame": {
+    "n": 3,
+    "ms": 5.9,
+    "max": 2.8
+   },
+   "FunctionCall": {
+    "n": 20,
+    "ms": 16.5,
+    "max": 2.7
+   },
+   "UpdateLayoutTree": {
+    "n": 9,
+    "ms": 9.6,
+    "max": 5
+   },
+   "Layout": {
+    "n": 1,
+    "ms": 61,
+    "max": 61
+   },
+   "TimerFire": {
+    "n": 3,
+    "ms": 3.1,
+    "max": 1.4
+   }
+  },
+  "styleRecalcs": [
+   {
+    "ms": 1.6,
+    "elements": 2
+   },
+   {
+    "ms": 0.6,
+    "elements": 2
+   },
+   {
+    "ms": 0.4,
+    "elements": 2
+   },
+   {
+    "ms": 5,
+    "elements": 102
+   },
+   {
+    "ms": 0,
+    "elements": 0
+   },
+   {
+    "ms": 0.7,
+    "elements": 2
+   },
+   {
+    "ms": 1,
+    "elements": 3
+   },
+   {
+    "ms": 0.1,
+    "elements": 2
+   },
+   {
+    "ms": 0.1,
+    "elements": 2
+   }
+  ],
+  "eventDispatch": [
+   {
+    "type": "mouseenter",
+    "ms": 2.1
+   },
+   {
+    "type": "mousemove",
+    "ms": 1.7
+   },
+   {
+    "type": "pointerdown",
+    "ms": 3.1
+   },
+   {
+    "type": "focusin",
+    "ms": 3
+   },
+   {
+    "type": "click",
+    "ms": 3.8
+   }
+  ],
+  "offMainRasterMs": 12.5
+ },
+ {
+  "name": "desktop offer click /what-we-do/",
+  "cpu": 4,
+  "totals": {
+   "FireAnimationFrame": {
+    "n": 61,
+    "ms": 32.8,
+    "max": 3.1
+   },
+   "FunctionCall": {
+    "n": 136,
+    "ms": 55.8,
+    "max": 3.1
+   },
+   "PrePaint": {
+    "n": 73,
+    "ms": 20.2,
+    "max": 3.7
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "n": 78,
+    "ms": 3.1,
+    "max": 0.6
+   },
+   "Layerize": {
+    "n": 39,
+    "ms": 24,
+    "max": 9.7
+   },
+   "Commit": {
+    "n": 39,
+    "ms": 30.5,
+    "max": 2.4
+   },
+   "EventDispatch": {
+    "n": 76,
+    "ms": 38.6,
+    "max": 4.9
+   },
+   "Paint": {
+    "n": 55,
+    "ms": 48.6,
+    "max": 5
+   },
+   "UpdateLayer": {
+    "n": 536,
+    "ms": 3.5,
+    "max": 0.4
+   },
+   "HitTest": {
+    "n": 35,
+    "ms": 16.7,
+    "max": 1.4
+   },
+   "UpdateLayoutTree": {
+    "n": 24,
+    "ms": 79.7,
+    "max": 30.2
+   },
+   "Layout": {
+    "n": 2,
+    "ms": 12.8,
+    "max": 11.4
+   },
+   "TimerFire": {
+    "n": 1,
+    "ms": 0.6,
+    "max": 0.6
+   }
+  },
+  "styleRecalcs": [
+   {
+    "ms": 0.9,
+    "elements": 2
+   },
+   {
+    "ms": 1,
+    "elements": 2
+   },
+   {
+    "ms": 1.1,
+    "elements": 5
+   },
+   {
+    "ms": 14,
+    "elements": 51
+   },
+   {
+    "ms": 30.2,
+    "elements": 120
+   },
+   {
+    "ms": 0.2,
+    "elements": 0
+   },
+   {
+    "ms": 10.2,
+    "elements": 18
+   },
+   {
+    "ms": 0.8,
+    "elements": 5
+   },
+   {
+    "ms": 2.3,
+    "elements": 5
+   },
+   {
+    "ms": 1.4,
+    "elements": 6
+   },
+   {
+    "ms": 0.4,
+    "elements": 6
+   },
+   {
+    "ms": 2.1,
+    "elements": 11
+   }
+  ],
+  "eventDispatch": [
+   {
+    "type": "mousemove",
+    "ms": 4.3
+   },
+   {
+    "type": "pointerdown",
+    "ms": 1.1
+   },
+   {
+    "type": "click",
+    "ms": 4.9
+   },
+   {
+    "type": "scroll",
+    "ms": 1.3
+   },
+   {
+    "type": "scroll",
+    "ms": 1.7
+   },
+   {
+    "type": "scroll",
+    "ms": 1.2
+   },
+   {
+    "type": "scroll",
+    "ms": 2.3
+   },
+   {
+    "type": "scroll",
+    "ms": 2.3
+   },
+   {
+    "type": "scroll",
+    "ms": 2.9
+   },
+   {
+    "type": "scroll",
+    "ms": 2.2
+   },
+   {
+    "type": "scroll",
+    "ms": 2.7
+   }
+  ],
+  "offMainRasterMs": 31.4
+ },
+ {
+  "name": "mobile drawer open /",
+  "cpu": 1,
+  "totals": {
+   "PrePaint": {
+    "n": 23,
+    "ms": 1.3,
+    "max": 0.5
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "n": 15,
+    "ms": 0.1,
+    "max": 0
+   },
+   "Paint": {
+    "n": 11,
+    "ms": 4.1,
+    "max": 1
+   },
+   "Layerize": {
+    "n": 8,
+    "ms": 0.8,
+    "max": 0.3
+   },
+   "Commit": {
+    "n": 7,
+    "ms": 1.5,
+    "max": 0.4
+   },
+   "UpdateLayer": {
+    "n": 21,
+    "ms": 0.1,
+    "max": 0
+   },
+   "HitTest": {
+    "n": 13,
+    "ms": 1,
+    "max": 0.3
+   },
+   "EventDispatch": {
+    "n": 29,
+    "ms": 15.3,
+    "max": 13.1
+   },
+   "FireAnimationFrame": {
+    "n": 4,
+    "ms": 3,
+    "max": 1.8
+   },
+   "FunctionCall": {
+    "n": 22,
+    "ms": 16.4,
+    "max": 12.7
+   },
+   "UpdateLayoutTree": {
+    "n": 5,
+    "ms": 7.2,
+    "max": 5.4
+   },
+   "Layout": {
+    "n": 1,
+    "ms": 6,
+    "max": 6
+   },
+   "TimerFire": {
+    "n": 2,
+    "ms": 0.7,
+    "max": 0.4
+   }
+  },
+  "styleRecalcs": [
+   {
+    "ms": 0.2,
+    "elements": 1
+   },
+   {
+    "ms": 0.9,
+    "elements": 7
+   },
+   {
+    "ms": 5.4,
+    "elements": 461
+   },
+   {
+    "ms": 0.5,
+    "elements": 7
+   },
+   {
+    "ms": 0.3,
+    "elements": 7
+   }
+  ],
+  "eventDispatch": [
+   {
+    "type": "click",
+    "ms": 13.1
+   }
+  ],
+  "offMainRasterMs": 11.2
+ },
+ {
+  "name": "mobile drawer open /",
+  "cpu": 6,
+  "totals": {
+   "PrePaint": {
+    "n": 23,
+    "ms": 6,
+    "max": 2.5
+   },
+   "IntersectionObserverController::computeIntersections": {
+    "n": 15,
+    "ms": 0.3,
+    "max": 0.2
+   },
+   "Paint": {
+    "n": 11,
+    "ms": 17.1,
+    "max": 6.3
+   },
+   "Layerize": {
+    "n": 8,
+    "ms": 2.8,
+    "max": 1.6
+   },
+   "Commit": {
+    "n": 7,
+    "ms": 2.8,
+    "max": 1.6
+   },
+   "UpdateLayer": {
+    "n": 18,
+    "ms": 0.3,
+    "max": 0.2
+   },
+   "HitTest": {
+    "n": 13,
+    "ms": 2.6,
+    "max": 1.7
+   },
+   "EventDispatch": {
+    "n": 29,
+    "ms": 73.4,
+    "max": 65.6
+   },
+   "FireAnimationFrame": {
+    "n": 4,
+    "ms": 8.4,
+    "max": 4.6
+   },
+   "FunctionCall": {
+    "n": 20,
+    "ms": 73.9,
+    "max": 63.8
+   },
+   "UpdateLayoutTree": {
+    "n": 5,
+    "ms": 36,
+    "max": 27.5
+   },
+   "Layout": {
+    "n": 1,
+    "ms": 31.4,
+    "max": 31.4
+   }
+  },
+  "styleRecalcs": [
+   {
+    "ms": 1.8,
+    "elements": 1
+   },
+   {
+    "ms": 3.5,
+    "elements": 7
+   },
+   {
+    "ms": 27.5,
+    "elements": 461
+   },
+   {
+    "ms": 1.3,
+    "elements": 7
+   },
+   {
+    "ms": 1.8,
+    "elements": 7
+   }
+  ],
+  "eventDispatch": [
+   {
+    "type": "pointerdown",
+    "ms": 4.1
+   },
+   {
+    "type": "focusin",
+    "ms": 1.7
+   },
+   {
+    "type": "click",
+    "ms": 65.6
+   }
+  ],
+  "offMainRasterMs": 10.6
+ }
+]

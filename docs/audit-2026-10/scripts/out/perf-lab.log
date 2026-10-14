@@ -1,0 +1,97 @@
+desktop/fast4g / #0 LCP 6768 FCP 4600 TBT 207 CLS 0.000 scrollCLS 0.020 2174KB/8req 
+desktop/fast4g / #1 LCP 4824 FCP 3992 TBT 35 CLS 0.000  2174KB/8req 
+desktop/fast4g / #2 LCP 5844 FCP 5224 TBT 28 CLS 0.000  2174KB/8req SI 4288
+desktop/fast4g /what-we-do/ #0 LCP 4664 FCP 4664 TBT 0 CLS 0.000 scrollCLS 0.022 148KB/7req 
+desktop/fast4g /what-we-do/ #1 LCP 1804 FCP 1804 TBT 0 CLS 0.006  148KB/7req 
+desktop/fast4g /what-we-do/ #2 LCP 1872 FCP 1872 TBT 0 CLS 0.006  148KB/7req SI 1677
+desktop/fast4g /what-we-do/campaign-operations/ #0 LCP 4044 FCP 4044 TBT 0 CLS 0.001 scrollCLS 0.000 150KB/7req 
+desktop/fast4g /what-we-do/campaign-operations/ #1 LCP 4164 FCP 4164 TBT 0 CLS 0.000  150KB/7req 
+desktop/fast4g /what-we-do/campaign-operations/ #2 LCP 3188 FCP 3188 TBT 0 CLS 0.000  150KB/7req SI 6749
+desktop/fast4g /eventops/ #0 LCP 6808 FCP 6808 TBT 0 CLS 0.000 scrollCLS 0.000 149KB/7req 
+desktop/fast4g /eventops/ #1 LCP 2020 FCP 2020 TBT 0 CLS 0.000  149KB/7req 
+desktop/fast4g /eventops/ #2 LCP 1144 FCP 1144 TBT 16 CLS 0.043  149KB/7req SI 2099
+desktop/fast4g /how-we-work/ #0 LCP 3948 FCP 3948 TBT 212 CLS 0.000 scrollCLS 0.000 196KB/10req 
+desktop/fast4g /how-we-work/ #1 LCP 1396 FCP 1396 TBT 2021 CLS 0.000  196KB/10req 
+desktop/fast4g /how-we-work/ #2 LCP 3564 FCP 3564 TBT 2568 CLS 0.000  196KB/10req SI 7378
+desktop/fast4g /case-studies/ #0 LCP 3696 FCP 3696 TBT 27 CLS 0.010 scrollCLS 0.000 150KB/7req 
+desktop/fast4g /case-studies/ #1 LCP 2812 FCP 2812 TBT 11 CLS 0.000  150KB/7req 
+desktop/fast4g /case-studies/ #2 LCP 4400 FCP 4400 TBT 0 CLS 0.000  150KB/7req SI 2727
+desktop/fast4g /case-studies/oncology-co-commercialized-launch/ #0 LCP 4188 FCP 4188 TBT 0 CLS 0.000 scrollCLS 0.000 147KB/7req 
+desktop/fast4g /case-studies/oncology-co-commercialized-launch/ #1 LCP 1936 FCP 1936 TBT 0 CLS 0.000  147KB/7req 
+desktop/fast4g /case-studies/oncology-co-commercialized-launch/ #2 LCP 3132 FCP 3132 TBT 0 CLS 0.000  147KB/7req SI 3050
+desktop/fast4g /contact/ #0 LCP 2564 FCP 2564 TBT 0 CLS 0.000 scrollCLS 0.000 147KB/7req 
+desktop/fast4g /contact/ #1 LCP 5252 FCP 5252 TBT 1441 CLS 0.005  147KB/7req 
+desktop/fast4g /contact/ #2 LCP 6224 FCP 6224 TBT 0 CLS 0.000  147KB/7req SI 3322
+desktop/slow4g / #0 LCP 6152 FCP 3852 TBT 507 CLS 0.000 scrollCLS 0.026 148KB/8req 
+desktop/slow4g / #1 LCP 5564 FCP 3520 TBT 102 CLS 0.000  148KB/8req 
+desktop/slow4g / #2 LCP 6248 FCP 4204 TBT 174 CLS 0.000  148KB/8req SI 5279
+desktop/slow4g /what-we-do/ #0 LCP 8488 FCP 8488 TBT 2149 CLS 0.006 scrollCLS 0.021 148KB/7req 
+desktop/slow4g /what-we-do/ #1 LCP 3988 FCP 3988 TBT 594 CLS 0.006  148KB/7req 
+desktop/slow4g /what-we-do/ #2 LCP 4060 FCP 4060 TBT 543 CLS 0.006  148KB/7req SI 2690
+desktop/slow4g /what-we-do/campaign-operations/ #0 LCP 4996 FCP 4996 TBT 101 CLS 0.001 scrollCLS 0.000 150KB/7req 
+desktop/slow4g /what-we-do/campaign-operations/ #1 LCP 2804 FCP 2804 TBT 298 CLS 0.001  150KB/7req 
+desktop/slow4g /what-we-do/campaign-operations/ #2 LCP 3092 FCP 3092 TBT 0 CLS 0.001  150KB/7req SI 4629
+desktop/slow4g /eventops/ #0 LCP 5104 FCP 5104 TBT 1169 CLS 0.043 scrollCLS 0.000 149KB/7req 
+desktop/slow4g /eventops/ #1 LCP 5436 FCP 5436 TBT 1869 CLS 0.043  149KB/7req 
+desktop/slow4g /eventops/ #2 LCP 5672 FCP 5672 TBT 881 CLS 0.043  149KB/7req SI 3485
+desktop/slow4g /how-we-work/ #0 LCP 4528 FCP 4528 TBT 1902 CLS 0.000 scrollCLS 0.000 196KB/10req 
+desktop/slow4g /how-we-work/ #1 LCP 4188 FCP 4188 TBT 5436 CLS 0.000  196KB/10req 
+desktop/slow4g /how-we-work/ #2 LCP 5776 FCP 5776 TBT 7600 CLS 0.000  196KB/10req SI 3856
+desktop/slow4g /case-studies/ #0 LCP 2872 FCP 2872 TBT 538 CLS 0.010 scrollCLS 0.000 150KB/7req 
+desktop/slow4g /case-studies/ #1 LCP 4764 FCP 4764 TBT 570 CLS 0.010  150KB/7req 
+desktop/slow4g /case-studies/ #2 LCP 2084 FCP 2084 TBT 23 CLS 0.010  150KB/7req SI 4297
+desktop/slow4g /case-studies/oncology-co-commercialized-launch/ #0 LCP 5004 FCP 5004 TBT 550 CLS 0.000 scrollCLS 0.000 147KB/7req 
+desktop/slow4g /case-studies/oncology-co-commercialized-launch/ #1 LCP 3520 FCP 3520 TBT 670 CLS 0.000  147KB/7req 
+desktop/slow4g /case-studies/oncology-co-commercialized-launch/ #2 LCP 2868 FCP 2868 TBT 238 CLS 0.000  147KB/7req SI 3611
+desktop/slow4g /contact/ #0 LCP 2352 FCP 2288 TBT 37 CLS 0.005 scrollCLS 0.000 147KB/7req 
+desktop/slow4g /contact/ #1 LCP 2444 FCP 2328 TBT 102 CLS 0.005  147KB/7req 
+desktop/slow4g /contact/ #2 LCP 2384 FCP 2300 TBT 133 CLS 0.005  147KB/7req SI 2140
+mobile/fast4g / #0 LCP 2876 FCP 2876 TBT 0 CLS 0.000 scrollCLS 0.000 148KB/7req 
+mobile/fast4g / #1 LCP 1092 FCP 1092 TBT 0 CLS 0.000  148KB/7req 
+mobile/fast4g / #2 LCP 1468 FCP 1468 TBT 0 CLS 0.000  148KB/7req SI 992
+mobile/fast4g /what-we-do/ #0 LCP 1416 FCP 1416 TBT 0 CLS 0.000 scrollCLS 0.000 148KB/7req 
+mobile/fast4g /what-we-do/ #1 LCP 1520 FCP 1520 TBT 21 CLS 0.000  148KB/7req 
+mobile/fast4g /what-we-do/ #2 LCP 3092 FCP 3092 TBT 40 CLS 0.000  148KB/7req SI 1110
+mobile/fast4g /what-we-do/campaign-operations/ #0 LCP 1396 FCP 1396 TBT 0 CLS 0.000 scrollCLS 0.000 150KB/7req 
+mobile/fast4g /what-we-do/campaign-operations/ #1 LCP 1816 FCP 1816 TBT 0 CLS 0.000  150KB/7req 
+mobile/fast4g /what-we-do/campaign-operations/ #2 LCP 1524 FCP 1524 TBT 0 CLS 0.000  150KB/7req SI 2137
+mobile/fast4g /eventops/ #0 LCP 1480 FCP 1480 TBT 0 CLS 0.000 scrollCLS 0.000 149KB/7req 
+mobile/fast4g /eventops/ #1 LCP 1884 FCP 1884 TBT 0 CLS 0.025  149KB/7req 
+mobile/fast4g /eventops/ #2 LCP 2740 FCP 2740 TBT 0 CLS 0.000  149KB/7req SI 1466
+mobile/fast4g /how-we-work/ #0 LCP 3056 FCP 3056 TBT 0 CLS 0.000 scrollCLS 0.000 196KB/10req 
+mobile/fast4g /how-we-work/ #1 LCP 3024 FCP 3024 TBT 0 CLS 0.000  196KB/10req 
+mobile/fast4g /how-we-work/ #2 LCP 1760 FCP 1760 TBT 0 CLS 0.000  196KB/10req SI 2853
+mobile/fast4g /case-studies/ #0 LCP 3104 FCP 3104 TBT 0 CLS 0.000 scrollCLS 0.000 150KB/7req 
+mobile/fast4g /case-studies/ #1 LCP 2764 FCP 2764 TBT 0 CLS 0.000  150KB/7req 
+mobile/fast4g /case-studies/ #2 LCP 1676 FCP 1676 TBT 0 CLS 0.000  150KB/7req SI 2293
+mobile/fast4g /case-studies/oncology-co-commercialized-launch/ #0 LCP 876 FCP 876 TBT 0 CLS 0.000 scrollCLS 0.000 147KB/7req 
+mobile/fast4g /case-studies/oncology-co-commercialized-launch/ #1 LCP 1440 FCP 1440 TBT 0 CLS 0.000  147KB/7req 
+mobile/fast4g /case-studies/oncology-co-commercialized-launch/ #2 LCP 1620 FCP 1620 TBT 0 CLS 0.000  147KB/7req SI 1549
+mobile/fast4g /contact/ #0 LCP 2664 FCP 2664 TBT 0 CLS 0.000 scrollCLS 0.000 147KB/7req 
+mobile/fast4g /contact/ #1 LCP 1044 FCP 1044 TBT 0 CLS 0.000  147KB/7req 
+mobile/fast4g /contact/ #2 LCP 2536 FCP 2536 TBT 0 CLS 0.000  147KB/7req SI 1919
+mobile/slow4g / #0 LCP 3716 FCP 3716 TBT 936 CLS 0.000 scrollCLS 0.000 148KB/7req 
+mobile/slow4g / #1 LCP 2604 FCP 2604 TBT 0 CLS 0.000  148KB/7req 
+mobile/slow4g / #2 LCP 3196 FCP 3196 TBT 536 CLS 0.000  148KB/7req SI 3115
+mobile/slow4g /what-we-do/ #0 LCP 3084 FCP 3084 TBT 17 CLS 0.000 scrollCLS 0.000 148KB/7req 
+mobile/slow4g /what-we-do/ #1 LCP 5008 FCP 5008 TBT 619 CLS 0.000  148KB/7req 
+mobile/slow4g /what-we-do/ #2 LCP 5908 FCP 5908 TBT 534 CLS 0.000  148KB/7req SI 4780
+mobile/slow4g /what-we-do/campaign-operations/ #0 LCP 4352 FCP 4352 TBT 831 CLS 0.000 scrollCLS 0.000 150KB/7req 
+mobile/slow4g /what-we-do/campaign-operations/ #1 LCP 4752 FCP 4752 TBT 1081 CLS 0.000  150KB/7req 
+mobile/slow4g /what-we-do/campaign-operations/ #2 LCP 4844 FCP 4844 TBT 50 CLS 0.000  150KB/7req SI 7164
+mobile/slow4g /eventops/ #0 LCP 5616 FCP 5616 TBT 1210 CLS 0.025 scrollCLS 0.000 149KB/7req 
+mobile/slow4g /eventops/ #1 LCP 4044 FCP 4044 TBT 922 CLS 0.000  149KB/7req 
+mobile/slow4g /eventops/ #2 LCP 4740 FCP 4740 TBT 0 CLS 0.000  149KB/7req SI 4159
+mobile/slow4g /how-we-work/ #0 LCP 4376 FCP 4376 TBT 1587 CLS 0.000 scrollCLS 0.000 196KB/10req 
+mobile/slow4g /how-we-work/ #1 LCP 3916 FCP 3916 TBT 905 CLS 0.000  196KB/10req 
+mobile/slow4g /how-we-work/ #2 LCP 4924 FCP 4924 TBT 1748 CLS 0.000  196KB/10req SI 5196
+mobile/slow4g /case-studies/ #0 LCP 5584 FCP 5584 TBT 1461 CLS 0.000 scrollCLS 0.000 150KB/7req 
+mobile/slow4g /case-studies/ #1 LCP 5376 FCP 5376 TBT 0 CLS 0.000  150KB/7req 
+mobile/slow4g /case-studies/ #2 LCP 6824 FCP 6824 TBT 391 CLS 0.000  150KB/7req SI 4363
+mobile/slow4g /case-studies/oncology-co-commercialized-launch/ #0 LCP 4656 FCP 4656 TBT 975 CLS 0.000 scrollCLS 0.000 147KB/7req 
+mobile/slow4g /case-studies/oncology-co-commercialized-launch/ #1 LCP 5772 FCP 5772 TBT 853 CLS 0.000  147KB/7req 
+mobile/slow4g /case-studies/oncology-co-commercialized-launch/ #2 LCP 4540 FCP 4540 TBT 448 CLS 0.000  147KB/7req SI 5835
+mobile/slow4g /contact/ #0 LCP 28852 FCP 28852 TBT 480 CLS 0.000 scrollCLS 0.000 147KB/7req 
+mobile/slow4g /contact/ #1 LCP 5588 FCP 5588 TBT 0 CLS 0.000  147KB/7req 
+mobile/slow4g /contact/ #2 LCP 4468 FCP 4468 TBT 749 CLS 0.001  147KB/7req SI 5216
+done

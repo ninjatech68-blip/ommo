@@ -1,0 +1,96 @@
+public 1440x900 banner / stops 72 noInd 0 fullCover 0 partCover 3 offscreen 0
+   part: button#home-strategy-activation-btn.offer__trigger "02 Omnichannel Strategy & Activation" 2/5 by header.hdr | button#home-marketing-media-btn.offer__trigger "03 Marketing & Media Operations" 2/5 by header.hdr | button#home-growth-btn.offer__trigger "04 Growth & Visibility" 2/5 by header.hdr
+public 1440x900 banner /what-we-do/ stops 81 noInd 0 fullCover 0 partCover 3 offscreen 0
+   part: button#wwd-strategy-activation-btn.offer__trigger "02 Omnichannel Strategy & Activation" 2/5 by header.hdr | button#wwd-marketing-media-btn.offer__trigger "03 Marketing & Media Operations" 2/5 by header.hdr | button#wwd-growth-btn.offer__trigger "04 Growth & Visibility" 2/5 by header.hdr
+public 1440x900 banner /what-we-do/campaign-operations/ stops 81 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /eventops/ stops 68 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /ai/ stops 65 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /who-we-serve/pharmaceuticals/ stops 62 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /how-we-work/ stops 39 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /about/ stops 76 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /case-studies/ stops 78 noInd 3 fullCover 0 partCover 0 offscreen 0
+   noInd: select#service. "All services Campaign Operations EventOp" | select#therapy. "All therapy areas Cardiovascular Diabete" | select#stage. "All stages Launch Growth In-market Matur"
+public 1440x900 banner /case-studies/pain-relief-portfolio-market-share/ stops 68 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 banner /rfp/ stops 121 noInd 22 fullCover 0 partCover 0 offscreen 0
+   noInd: input#rfp-fullName. "" | input#rfp-email. "" | input#rfp-company. "" | select#rfp-role. "Select… VP, SVP or C-level Director or H" | select#rfp-rfpStage. "Select… Exploring the market RFI issued "
+public 1440x900 banner /trust/ stops 73 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#security-fullName. "" | input#security-email. "" | input#security-company. "" | select#security-role. "Select… VP, SVP or C-level Director or H" | input#security-nda-0. "yes"
+public 1440x900 banner /contact/ stops 64 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#expert-fullName. "" | input#expert-email. "" | input#expert-company. "" | select#expert-role. "Select… VP, SVP or C-level Director or H" | textarea#expert-message. ""
+public 1440x900 banner /partner-access/ stops 53 noInd 1 fullCover 0 partCover 0 offscreen 0
+   noInd: input#pa-username. ""
+public 1440x900 banner /nope-404/ stops 55 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner / stops 69 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /what-we-do/ stops 78 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /what-we-do/campaign-operations/ stops 78 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /eventops/ stops 65 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /ai/ stops 62 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /who-we-serve/pharmaceuticals/ stops 59 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /how-we-work/ stops 36 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /about/ stops 73 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /case-studies/ stops 75 noInd 3 fullCover 0 partCover 0 offscreen 0
+   noInd: select#service. "All services Campaign Operations EventOp" | select#therapy. "All therapy areas Cardiovascular Diabete" | select#stage. "All stages Launch Growth In-market Matur"
+public 1440x900 nobanner /case-studies/pain-relief-portfolio-market-share/ stops 65 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 1440x900 nobanner /rfp/ stops 118 noInd 22 fullCover 0 partCover 0 offscreen 0
+   noInd: input#rfp-fullName. "" | input#rfp-email. "" | input#rfp-company. "" | select#rfp-role. "Select… VP, SVP or C-level Director or H" | select#rfp-rfpStage. "Select… Exploring the market RFI issued "
+public 1440x900 nobanner /trust/ stops 70 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#security-fullName. "" | input#security-email. "" | input#security-company. "" | select#security-role. "Select… VP, SVP or C-level Director or H" | input#security-nda-0. "yes"
+public 1440x900 nobanner /contact/ stops 61 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#expert-fullName. "" | input#expert-email. "" | input#expert-company. "" | select#expert-role. "Select… VP, SVP or C-level Director or H" | textarea#expert-message. ""
+public 1440x900 nobanner /partner-access/ stops 50 noInd 2 fullCover 0 partCover 0 offscreen 0
+   noInd: input#pa-username. "" | input#pa-password. ""
+public 1440x900 nobanner /nope-404/ stops 52 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner / stops 78 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /what-we-do/ stops 87 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /what-we-do/campaign-operations/ stops 76 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /eventops/ stops 63 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /ai/ stops 60 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /who-we-serve/pharmaceuticals/ stops 57 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /how-we-work/ stops 34 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /about/ stops 69 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /case-studies/ stops 73 noInd 3 fullCover 0 partCover 0 offscreen 0
+   noInd: select#service. "All services Campaign Operations EventOp" | select#therapy. "All therapy areas Cardiovascular Diabete" | select#stage. "All stages Launch Growth In-market Matur"
+public 390x844 banner /case-studies/pain-relief-portfolio-market-share/ stops 63 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 banner /rfp/ stops 116 noInd 21 fullCover 0 partCover 0 offscreen 1
+   noInd: input#rfp-fullName. "" | input#rfp-email. "" | input#rfp-company. "" | select#rfp-role. "Select… VP, SVP or C-level Director or H" | select#rfp-rfpStage. "Select… Exploring the market RFI issued "
+   off: a.skip "Skip to content"
+public 390x844 banner /trust/ stops 68 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#security-fullName. "" | input#security-email. "" | input#security-company. "" | select#security-role. "Select… VP, SVP or C-level Director or H" | input#security-nda-0. "yes"
+public 390x844 banner /contact/ stops 59 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#expert-fullName. "" | input#expert-email. "" | input#expert-company. "" | select#expert-role. "Select… VP, SVP or C-level Director or H" | textarea#expert-message. ""
+public 390x844 banner /partner-access/ stops 48 noInd 2 fullCover 0 partCover 0 offscreen 0
+   noInd: input#pa-username. "" | input#pa-password. ""
+public 390x844 banner /nope-404/ stops 50 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner / stops 76 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /what-we-do/ stops 85 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /what-we-do/campaign-operations/ stops 74 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /eventops/ stops 61 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /ai/ stops 58 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /who-we-serve/pharmaceuticals/ stops 55 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /how-we-work/ stops 31 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /about/ stops 67 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /case-studies/ stops 71 noInd 2 fullCover 0 partCover 0 offscreen 0
+   noInd: select#service. "All services Campaign Operations EventOp" | select#therapy. "All therapy areas Cardiovascular Diabete"
+public 390x844 nobanner /case-studies/pain-relief-portfolio-market-share/ stops 61 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 390x844 nobanner /rfp/ stops 114 noInd 22 fullCover 0 partCover 0 offscreen 0
+   noInd: input#rfp-fullName. "" | input#rfp-email. "" | input#rfp-company. "" | select#rfp-role. "Select… VP, SVP or C-level Director or H" | select#rfp-rfpStage. "Select… Exploring the market RFI issued "
+public 390x844 nobanner /trust/ stops 66 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#security-fullName. "" | input#security-email. "" | input#security-company. "" | select#security-role. "Select… VP, SVP or C-level Director or H" | input#security-nda-0. "yes"
+public 390x844 nobanner /contact/ stops 56 noInd 7 fullCover 0 partCover 0 offscreen 0
+   noInd: input#expert-fullName. "" | input#expert-email. "" | input#expert-company. "" | select#expert-role. "Select… VP, SVP or C-level Director or H" | textarea#expert-message. ""
+public 390x844 nobanner /partner-access/ stops 45 noInd 1 fullCover 0 partCover 0 offscreen 0
+   noInd: input#pa-username. ""
+public 390x844 nobanner /nope-404/ stops 47 noInd 0 fullCover 0 partCover 0 offscreen 0
+public 320x256 banner / stops 78 noInd 0 fullCover 70 partCover 0 offscreen 0
+   FULL: a.btn "Talk to our team" by header.hdr | a.btn "See how we work" by header.hdr | summary. "01 Always-on replaces the campaign wave" by header.hdr | summary. "02 Patients matter as much as HCPs" by header.hdr | summary. "03 AI does more of the work. People stil" by header.hdr
+public 320x256 banner /what-we-do/ stops 87 noInd 0 fullCover 79 partCover 0 offscreen 0
+   FULL: a. "Home" by header.hdr | a.btn "Talk to our team" by header.hdr | a. "01 Campaign & Event Operations" by header.hdr | a. "02 Omnichannel Strategy & Activation" by header.hdr | a. "03 Marketing & Media Operations" by header.hdr
+public 320x256 banner /contact/ stops 59 noInd 7 fullCover 51 partCover 0 offscreen 0
+   noInd: input#expert-fullName. "" | input#expert-email. "" | input#expert-company. "" | textarea#expert-message. "" | input#expert-privacy. "on"
+   FULL: a. "Home" by header.hdr | a. "RFP desk" by header.hdr | a. "indegene.com/careers" by header.hdr | a. "privacyofficers@indegene.com" by header.hdr | input#expert-topic-0. "campaign-operations" by header.hdr
+public 320x256 nobanner / stops 76 noInd 0 fullCover 0 partCover 15 offscreen 0
+   part: a.offer-card "Campaign Operations Every release built " 2/5 by header.hdr | a.offer-card "EventOps Events, run and followed up" 2/5 by header.hdr | a.offer-card "Case study · Vendor switch Mid-year swit" 2/5 by header.hdr | a.offer-card "With Indegene's Content team Content ada" 2/5 by header.hdr
+public 320x256 nobanner /what-we-do/ stops 85 noInd 0 fullCover 0 partCover 15 offscreen 0
+   part: a.offer-card "Campaign Operations Every release built " 2/5 by header.hdr | a.offer-card "EventOps Events, run and followed up" 2/5 by header.hdr | a.offer-card "Case study · Vendor switch Mid-year swit" 2/5 by header.hdr | a.offer-card "With Indegene's Content team Content ada" 2/5 by header.hdr
+public 320x256 nobanner /contact/ stops 56 noInd 8 fullCover 0 partCover 0 offscreen 0
+   noInd: input#expert-fullName. "" | input#expert-email. "" | input#expert-company. "" | select#expert-role. "Select… VP, SVP or C-level Director or H" | textarea#expert-message. ""

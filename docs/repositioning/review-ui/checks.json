@@ -1,0 +1,1485 @@
+{
+ "consent-footer-1440": {
+  "txt": "Cookie settings",
+  "top": 854,
+  "bottom": 876,
+  "consentTop": 692,
+  "stickyTop": 0,
+  "vh": 900,
+  "hdr": 69
+ },
+ "consent-footer-390": {
+  "txt": "Cookie settings",
+  "top": 711,
+  "bottom": 732,
+  "consentTop": 671,
+  "stickyTop": 851,
+  "vh": 844,
+  "hdr": 69
+ },
+ "stack-open4-/what-we-do/": {
+  "txt": "04Growth & Visibility",
+  "top": 152,
+  "bottom": 196,
+  "consentTop": null,
+  "stickyTop": 774,
+  "vh": 844,
+  "hdr": 69
+ },
+ "stack-open4-tab-/what-we-do/": {
+  "txt": "Lifecycle OptimizationNew grow",
+  "top": 214,
+  "bottom": 324,
+  "consentTop": null,
+  "stickyTop": 774,
+  "vh": 844,
+  "hdr": 69
+ },
+ "stack-open4-/": {
+  "txt": "04Growth & Visibility",
+  "top": 152,
+  "bottom": 196,
+  "consentTop": null,
+  "stickyTop": 774,
+  "vh": 844,
+  "hdr": 69
+ },
+ "stack-open4-tab-/": {
+  "txt": "Lifecycle OptimizationNew grow",
+  "top": 214,
+  "bottom": 325,
+  "consentTop": null,
+  "stickyTop": 774,
+  "vh": 844,
+  "hdr": 69
+ },
+ "filterKb": {
+  "focus": "therapy",
+  "val": "Cardiovascular",
+  "status": "Showing 2 of 15 case studies",
+  "url": "?therapy=Cardiovascular"
+ },
+ "filterOpts": [
+  "service:All services|Campaign Operations|EventOps|Omnichannel Strategy & Orchestration|Omnichannel Activation|Media Planning & Operations|Marketing Operations|Lifecycle Optimization",
+  "therapy:All therapy areas|Cardiovascular|Diabetes|Gastroenterology|Multiple therapy areas|Nephrology|Neurology|Oncology|Ophthalmology|Pain and inflammation|Rare disease|Urology",
+  "stage:All stages|Launch|Growth|In-market|Mature|Pre-LOE",
+  "industry:All industries|Pharmaceuticals|Medical devices & diagnostics"
+ ],
+ "filterEmpty": {
+  "status": "Showing 0 of 15 case studies",
+  "visible": 0
+ },
+ "grad-/": {
+  "out": [
+   {
+    "cls": "hero__line grad-text",
+    "txt": "run well.",
+    "img": "linear-gradient(135deg, rgb(0, 192, 243) 0%, rgb(237, 6, 119) 100%)",
+    "fs": "79.36px",
+    "fw": "700",
+    "bg": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "operations.",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "operation.",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "control.",
+    "img": "linear-gradient(135deg, rgb(0, 192, 243) 0%, rgb(237, 6, 119) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "ends.",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "Omnichannel Campaign",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "What’s changing",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "What we do",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "01",
+    "color": "rgb(255, 255, 255)",
+    "bg": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "17px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "02",
+    "color": "rgb(0, 71, 171)",
+    "bg": "rgb(255, 255, 255)",
+    "par": "rgb(0, 71, 171)",
+    "fs": "17px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "03",
+    "color": "rgb(0, 71, 171)",
+    "bg": "rgb(255, 255, 255)",
+    "par": "rgb(0, 71, 171)",
+    "fs": "17px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "04",
+    "color": "rgb(0, 71, 171)",
+    "bg": "rgb(255, 255, 255)",
+    "par": "rgb(0, 71, 171)",
+    "fs": "17px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "How it runs",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "EventOps",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Proof",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "grad-/what-we-do/": {
+  "out": [
+   {
+    "cls": "offer__accent",
+    "txt": "offer",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "line",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "service",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "programs",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "Omnichannel Campaign",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Four groups",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgba(255, 255, 255, 0.04)",
+    "fs": "14px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "01",
+    "color": "rgb(255, 255, 255)",
+    "bg": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "17px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "02",
+    "color": "rgb(0, 71, 171)",
+    "bg": "rgb(255, 255, 255)",
+    "par": "rgb(0, 71, 171)",
+    "fs": "17px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "03",
+    "color": "rgb(0, 71, 171)",
+    "bg": "rgb(255, 255, 255)",
+    "par": "rgb(0, 71, 171)",
+    "fs": "17px"
+   },
+   {
+    "cls": "offer__num",
+    "txt": "04",
+    "color": "rgb(0, 71, 171)",
+    "bg": "rgb(255, 255, 255)",
+    "par": "rgb(0, 71, 171)",
+    "fs": "17px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "All services",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Built on",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Proof",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Urology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Pain and inflammatio",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Oncology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   }
+  ]
+ },
+ "grad-/what-we-do/campaign-operations/": {
+  "out": [
+   {
+    "cls": "grad-text",
+    "txt": "gates",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "it",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "01 · Campaign & Even",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "The problem",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "How it runs",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "With Indegene's Cont",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "What you get",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Proof",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Gastroenterology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Diabetes",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Urology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "FAQ",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "grad-/how-we-work/": {
+  "out": [
+   {
+    "cls": "grad-text",
+    "txt": "program",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "us",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "platforms.",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "How we work",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "The lifecycle",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Your team",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Engagement models",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Governance and platf",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "grad-/case-studies/": {
+  "out": [
+   {
+    "cls": "grad-text",
+    "txt": "report",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "Insights & proof",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Cardiovascular",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Growth",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Cardiovascular",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Pre-LOE",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Urology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "In-market",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Diabetes",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "In-market",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Neurology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Launch",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Ophthalmology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Pain and inflammatio",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Rare disease",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Launch",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Oncology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Oncology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Neurology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Gastroenterology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Multiple therapy are",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "In-market",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Oncology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Launch",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Nephrology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "In-market",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Outcomes at a glance",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "grad-/ai/": {
+  "out": [
+   {
+    "cls": "grad-text",
+    "txt": "uses",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "step",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "Powered by Indegene ",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Indegene Cortex",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Tools by layer",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "AI at work",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Scenario 01 · Illust",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Scenario 02 · Illust",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Scenario 03 · Illust",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Governance",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "grad-/eventops/": {
+  "out": [
+   {
+    "cls": "grad-text",
+    "txt": "team",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "workflow",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "it",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "01 · Campaign & Even",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "The problem",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Formats",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "How it runs",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Proof",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Pain and inflammatio",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag tag--muted",
+    "txt": "Mature",
+    "color": "rgb(51, 65, 85)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "tag",
+    "txt": "Oncology",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgb(232, 238, 247)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "13px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "FAQ",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "grad-/about/": {
+  "out": [
+   {
+    "cls": "grad-text",
+    "txt": "does",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "cls": "grad-text",
+    "txt": "practice",
+    "img": "linear-gradient(135deg, rgb(0, 119, 176) 0%, rgb(197, 0, 124) 100%)",
+    "fs": "42px",
+    "fw": "800",
+    "bg": "rgb(248, 248, 248)"
+   }
+  ],
+  "badges": [
+   {
+    "cls": "kicker",
+    "txt": "About us",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100%)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Parent company",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgba(255, 255, 255, 0.03)",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Practice",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "IMG:linear-gradient(rgb(10, 21, 48), rgb(10, 21, 48)), linear-gradient(135deg, rgb(0, 192, 243",
+    "fs": "14px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "Who we are",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(255, 255, 255)",
+    "fs": "14px"
+   },
+   {
+    "cls": "badges-wrap",
+    "txt": "Leader in Everest Gr",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badges",
+    "txt": "Leader in Everest Gr",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badge",
+    "txt": "Leader in Everest Gr",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badge__title",
+    "txt": "Leader",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "15px"
+   },
+   {
+    "cls": "badge__detail",
+    "txt": "Everest Group's PEAK",
+    "color": "rgb(195, 205, 224)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge__year",
+    "txt": "2025 · Indegene · so",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge",
+    "txt": "Leader, ISG Provider",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badge__title",
+    "txt": "Leader",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "15px"
+   },
+   {
+    "cls": "badge__detail",
+    "txt": "ISG Provider Lens™ L",
+    "color": "rgb(195, 205, 224)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge__year",
+    "txt": "2026 · Indegene · so",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge",
+    "txt": "Front-runner in Oper",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badge__title",
+    "txt": "Front-runner",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "15px"
+   },
+   {
+    "cls": "badge__detail",
+    "txt": "Everest Group, Opera",
+    "color": "rgb(195, 205, 224)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge__year",
+    "txt": "2025 · Indegene · so",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge",
+    "txt": "CertifiedISO/IEC 270",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badge__title",
+    "txt": "Certified",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "15px"
+   },
+   {
+    "cls": "badge__detail",
+    "txt": "ISO/IEC 27001:2022 a",
+    "color": "rgb(195, 205, 224)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge__year",
+    "txt": "Indegene · source 4",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge",
+    "txt": "CMMI Level 5Capabili",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "16px"
+   },
+   {
+    "cls": "badge__title",
+    "txt": "CMMI Level 5",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "15px"
+   },
+   {
+    "cls": "badge__detail",
+    "txt": "Capability Maturity ",
+    "color": "rgb(195, 205, 224)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "badge__year",
+    "txt": "Indegene · source 3",
+    "color": "rgb(127, 220, 255)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(10, 21, 48)",
+    "fs": "13px"
+   },
+   {
+    "cls": "kicker",
+    "txt": "People",
+    "color": "rgb(0, 62, 161)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "par": "rgb(248, 248, 248)",
+    "fs": "14px"
+   }
+  ]
+ },
+ "tpl-/what-we-do/campaign-operations/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    4495,
+    "-",
+    "0px",
+    "Campaign Operations"
+   ],
+   [
+    "nav.svc-rel",
+    91,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    416,
+    "grad",
+    "93.44px",
+    "Tell us what you need to release."
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-04: Campaign build and QA desk"
+  ]
+ },
+ "tpl-/what-we-do/omnichannel-strategy-orchestration/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    4870,
+    "-",
+    "0px",
+    "Omnichannel Strategy & Orchestration"
+   ],
+   [
+    "nav.svc-rel",
+    126,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    368,
+    "grad",
+    "93.44px",
+    "Bring us your brief."
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-02: Planning session: segmentation "
+  ]
+ },
+ "tpl-/what-we-do/omnichannel-activation/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    4513,
+    "-",
+    "0px",
+    "Omnichannel Activation"
+   ],
+   [
+    "nav.svc-rel",
+    126,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    416,
+    "grad",
+    "93.44px",
+    "Tell us what needs to go live."
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-15: Delivery team stand-up"
+  ]
+ },
+ "tpl-/what-we-do/media-planning-operations/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    3054,
+    "-",
+    "0px",
+    "Media Planning & Operations"
+   ],
+   [
+    "nav.svc-rel",
+    126,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    394,
+    "grad",
+    "93.44px",
+    "Bring us your media plan."
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-07: Analyst reviewing test-versus-c"
+  ]
+ },
+ "tpl-/what-we-do/marketing-operations/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    4127,
+    "-",
+    "0px",
+    "Marketing Operations"
+   ],
+   [
+    "nav.svc-rel",
+    126,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    394,
+    "grad",
+    "93.44px",
+    "Show us your stack."
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-06: Engineers connecting CRM and au"
+  ]
+ },
+ "tpl-/what-we-do/lifecycle-optimization/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    3944,
+    "-",
+    "0px",
+    "Lifecycle Optimization"
+   ],
+   [
+    "nav.svc-rel",
+    126,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    442,
+    "grad",
+    "93.44px",
+    "Tell us about your mature brands."
+   ]
+  ],
+  "bigSvgs": [],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-02: Planning session: segmentation "
+  ]
+ },
+ "tpl-/what-we-do/ai-search-optimization/": {
+  "secs": [
+   [
+    "div.svx.svx--v4.svx--lean",
+    2763,
+    "-",
+    "0px",
+    "AI Search Optimization"
+   ],
+   [
+    "nav.svc-rel",
+    91,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    394,
+    "grad",
+    "93.44px",
+    "Start with a baseline."
+   ]
+  ],
+  "bigSvgs": [],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-10: Content lead reviewing AI-draft"
+  ]
+ },
+ "tpl-/eventops/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    4394,
+    "-",
+    "0px",
+    "HCP event operations, from registration "
+   ],
+   [
+    "nav.svc-rel",
+    161,
+    "rgb(255, 255, 255)",
+    "0px",
+    ""
+   ],
+   [
+    "section.cta-band",
+    416,
+    "grad",
+    "93.44px",
+    "Tell us about your next event."
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-08: Webinar production control desk"
+  ]
+ },
+ "tpl-/ai/": {
+  "secs": [
+   [
+    "div.svx.svx--v4",
+    3922,
+    "-",
+    "0px",
+    "AI inside campaign operations, powered b"
+   ],
+   [
+    "section.cta-band",
+    416,
+    "grad",
+    "93.44px",
+    "See how AI would work in your operation"
+   ]
+  ],
+  "bigSvgs": [
+   "bp-svg "
+  ],
+  "orphans": [],
+  "ph": [
+   "Photograph IMG-10: Content lead reviewing AI-draft"
+  ]
+ }
+}

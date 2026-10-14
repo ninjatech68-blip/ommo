@@ -1,0 +1,354 @@
+{
+  "live": {
+    "hosts": [
+      "127.0.0.1:4173"
+    ],
+    "postsBeforeConsent": [],
+    "cookies": [],
+    "localStorage": [],
+    "bannerVisible": true,
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "referrerPolicy": "strict-origin-when-cross-origin",
+    "privacyRedirect": [
+      301,
+      "https://www.indegene.com/policies/privacy-policy"
+    ],
+    "footerLegal": [
+      [
+        "Privacy Policy",
+        "https://www.indegene.com/policies/privacy-policy"
+      ],
+      [
+        "Cookie Policy",
+        "/cookies/"
+      ],
+      [
+        "Policies",
+        "https://www.indegene.com/policies"
+      ],
+      [
+        "Accessibility Statement",
+        "https://www.indegene.com/policies/accessibility-statement"
+      ],
+      [
+        "Cookie settings",
+        null
+      ]
+    ],
+    "footerCopyright": "© 2026 Indegene. All rights reserved.",
+    "contactForm": {
+      "checkboxes": [
+        {
+          "name": "privacy",
+          "checked": false,
+          "required": true,
+          "label": "I have read the Indegene Privacy Policy, which explains how my details are used to respond to this request."
+        },
+        {
+          "name": "marketing",
+          "checked": false,
+          "required": false,
+          "label": "Send me occasional insights and event invitations from Indegene. I can unsubscribe at any time. (optional)"
+        },
+        {
+          "name": "expert-remember",
+          "checked": false,
+          "required": false,
+          "label": "Remember my name, email and company on this device for 90 days (optional)"
+        }
+      ],
+      "fine": "We use these details to respond to your request and route it to the right team. If you tick the marketing box, we will also send occasional insights. See the Privacy Policy.",
+      "notice": "Please do not include patient information or other health data. To report a side effect or product complaint, contact the product’s manufacturer or your local regulator.",
+      "privacyHref": "https://www.indegene.com/policies/privacy-policy",
+      "hiddenVersions": [
+        [
+          "privacyVersion",
+          "2026-10-v2"
+        ],
+        [
+          "marketingVersion",
+          "2026-10-v2"
+        ]
+      ]
+    }
+  },
+  "priv": {
+    "buttons": [
+      {
+        "text": "Reject",
+        "w": 164,
+        "h": 46,
+        "bg": "rgb(0, 71, 171)",
+        "color": "rgb(255, 255, 255)",
+        "cls": "btn btn--primary"
+      },
+      {
+        "text": "Accept analytics",
+        "w": 234,
+        "h": 46,
+        "bg": "rgb(0, 71, 171)",
+        "color": "rgb(255, 255, 255)",
+        "cls": "btn btn--primary"
+      }
+    ],
+    "bannerText": "Analytics cookies\n\nWe would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. How this site uses cookies.\n\nReject\nAccept analytics",
+    "bannerRole": {
+      "tag": "SECTION",
+      "role": null,
+      "modal": null
+    },
+    "beaconsBeforeChoice": 0,
+    "bannerOnSecondPage": true,
+    "afterReject": {
+      "storage": "{\"analytics\":\"denied\",\"version\":\"2026-10-v1\",\"at\":\"2026-10-13T09:58:24.886Z\"}",
+      "banner": false
+    },
+    "beaconsAfterReject": 0,
+    "reopenFocus": "denied",
+    "beaconsAfterAccept": 6,
+    "eventsStoredAfterAccept": 6,
+    "eventKeys": [
+      "event",
+      "page",
+      "ts",
+      "analytics",
+      "title",
+      "page_type",
+      "percent"
+    ],
+    "eventLeak": [],
+    "sampleEvent": {
+      "event": "consent_update",
+      "page": "/case-studies/",
+      "ts": "2026-10-13T09:58:27.482Z",
+      "analytics": "granted"
+    },
+    "beaconsAfterWithdraw": 0,
+    "cookiesAll": [],
+    "gpc": {
+      "bannerShown": true,
+      "stored": null
+    },
+    "mobileBanner": {
+      "h": 157,
+      "vh": 844
+    },
+    "formNoPrivacy": {
+      "summary": "Please fix the following:\n\nPlease confirm you have read the Privacy Policy so we can respond.",
+      "ok": false,
+      "ref": null
+    },
+    "formFreeEmail": {
+      "summary": "Please fix the following:\n\nPlease use your work email address so we can verify your organization.",
+      "ok": false,
+      "ref": null
+    },
+    "formPHI": {
+      "summary": null,
+      "ok": true,
+      "ref": "IND-261013-5FD42A"
+    },
+    "apiStaleVersion": [
+      422,
+      {
+        "ok": false,
+        "errors": {
+          "privacy": "The privacy wording on this form has been updated. Please reload the page and confirm again."
+        }
+      }
+    ],
+    "apiNoPrivacy": [
+      422,
+      {
+        "ok": false,
+        "errors": {
+          "privacy": "Please confirm you have read the Privacy Policy so we can respond."
+        }
+      }
+    ],
+    "apiOk": [
+      200,
+      {
+        "ok": true,
+        "reference": "IND-261013-258EF9",
+        "route": "practice:other",
+        "download": null
+      }
+    ],
+    "apiDownloadGmail": [
+      200,
+      {
+        "ok": true,
+        "reference": "IND-261013-BCB85D",
+        "route": "download:case-study-compendium",
+        "download": {
+          "id": "case-study-compendium",
+          "url": "/api/download/case-study-compendium?exp=1791886466955&sig=1ff0c71f62dd24b00e9510f279f2840a9d22f1f626ae6f9cdaf5dcea02e54406"
+        }
+      }
+    ],
+    "stored": [
+      {
+        "ref": "IND-261013-5FD42A",
+        "form": "expert",
+        "data": {
+          "topic": "campaign-operations",
+          "fullName": "Audit Tester",
+          "email": "a.tester@audit-pharma.example",
+          "company": "Audit Pharma",
+          "role": "director",
+          "message": "Patient John Doe, DOB 01/02/1960, MRN 12345, had a severe rash after taking the drug.",
+          "industry": "",
+          "src": "",
+          "caseRef": "",
+          "persona": ""
+        },
+        "consent": {
+          "privacy": {
+            "given": true,
+            "version": "2026-10-v2",
+            "at": "2026-10-13T09:59:23.335Z"
+          },
+          "marketing": {
+            "given": false,
+            "version": "2026-10-v2",
+            "at": null
+          }
+        },
+        "source": {
+          "page": "/contact/",
+          "referer": "/contact/",
+          "utm": {},
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36"
+        },
+        "spam": {
+          "fillMs": 6068,
+          "suspect": false,
+          "verifier": "mock",
+          "score": 0.9
+        }
+      },
+      {
+        "ref": "IND-261013-258EF9",
+        "form": "expert",
+        "data": {
+          "topic": "other",
+          "fullName": "Forged Test",
+          "email": "x@audit-pharma.example",
+          "company": "Audit Pharma",
+          "role": "other",
+          "message": "",
+          "industry": "",
+          "src": "",
+          "caseRef": "",
+          "persona": ""
+        },
+        "consent": {
+          "privacy": {
+            "given": true,
+            "version": "2026-10-v2",
+            "at": "2026-10-13T09:59:26.912Z"
+          },
+          "marketing": {
+            "given": true,
+            "version": "2026-10-v2",
+            "at": "2026-10-13T09:59:26.912Z"
+          }
+        },
+        "source": {
+          "page": "/contact/",
+          "referer": null,
+          "utm": {
+            "utm_source": "li"
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36"
+        },
+        "spam": {
+          "fillMs": 9000,
+          "suspect": false,
+          "verifier": "mock",
+          "score": 0.9
+        }
+      },
+      {
+        "ref": "IND-261013-BCB85D",
+        "form": "download",
+        "data": {
+          "email": "someone@gmail.com",
+          "company": "",
+          "asset": "case-study-compendium"
+        },
+        "consent": {
+          "privacy": {
+            "given": true,
+            "version": "2026-10-v2",
+            "at": "2026-10-13T09:59:27.028Z"
+          },
+          "marketing": {
+            "given": false,
+            "version": null,
+            "at": null
+          }
+        },
+        "source": {
+          "page": "/",
+          "referer": null,
+          "utm": {},
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36"
+        },
+        "spam": {
+          "fillMs": 9000,
+          "suspect": false,
+          "verifier": "mock",
+          "score": 0.9
+        }
+      }
+    ],
+    "auditActions": [
+      {
+        "action": "content.import",
+        "n": 1
+      },
+      {
+        "action": "leads.import",
+        "n": 2
+      },
+      {
+        "action": "login.success",
+        "n": 1
+      },
+      {
+        "action": "partner.create",
+        "n": 1
+      },
+      {
+        "action": "password.changed",
+        "n": 1
+      },
+      {
+        "action": "user.create",
+        "n": 1
+      }
+    ],
+    "accessLogRows": {
+      "n": 0,
+      "first": null
+    },
+    "sessionsWithIp": {
+      "n": 0
+    },
+    "pragmaSecureDelete": {
+      "secure_delete": 0
+    },
+    "settings": [
+      {
+        "key": "leads_jsonl_imported",
+        "value": "3318:1791885343558"
+      },
+      {
+        "key": "retention_last_run",
+        "value": "1791885412730"
+      }
+    ]
+  }
+}

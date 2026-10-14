@@ -1,0 +1,462 @@
+[
+ {
+  "p": "/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/audience-journey-strategy/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/content-mlr-operations/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/campaign-operations/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/field-virtual-engagement/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/platform-integration-automation/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/what-we-do/measurement-analytics/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/eventops/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/ai/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/who-we-serve/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [
+   "table-wrap"
+  ],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/who-we-serve/pharmaceuticals/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 17,
+   "clip": []
+  }
+ },
+ {
+  "p": "/who-we-serve/emerging-biotech/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/who-we-serve/medtech-diagnostics/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/who-we-serve/animal-health/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 21,
+   "clip": []
+  }
+ },
+ {
+  "p": "/how-we-work/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/about/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [
+   "badges-wrap"
+  ],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/outcomes/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [
+   "table-wrap"
+  ],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/cardiovascular-digital-first-transition/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/cardiovascular-loe-digital-rep-equivalence/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/urology-whitespace-primary-care/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/ophthalmology-co-promotion/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/pain-relief-portfolio-market-share/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/pediatric-rare-disease-awareness/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/oncology-dormant-writer-reactivation/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/ppi-mature-brand-revitalization/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/eu-channel-mix-optimization/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/dlbcl-launch-360-customer-view/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/case-studies/specialty-diagnostic-lead-generation/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/insights/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/insights/digital-rep-equivalence-explained/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/insights/whitespace-is-where-growth-hides/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/insights/governed-genai-in-content-operations/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/rfp/",
+  "w": 0,
+  "wide": [
+   "LI. r=331",
+   "A. r=331",
+   "LI. r=494",
+   "A. r=494"
+  ],
+  "scrollers": [
+   "table-wrap"
+  ],
+  "ts": {
+   "doc": 5,
+   "clip": []
+  }
+ },
+ {
+  "p": "/trust/",
+  "w": 0,
+  "wide": [
+   "LI. r=344",
+   "A. r=344",
+   "LI. r=635",
+   "A. r=635"
+  ],
+  "scrollers": [
+   "badges-wrap"
+  ],
+  "ts": {
+   "doc": 20,
+   "clip": []
+  }
+ },
+ {
+  "p": "/contact/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ },
+ {
+  "p": "/privacy/",
+  "w": 10,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 92,
+   "clip": []
+  }
+ },
+ {
+  "p": "/cookies/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 33,
+   "clip": []
+  }
+ },
+ {
+  "p": "/thanks/",
+  "w": 0,
+  "wide": [],
+  "scrollers": [],
+  "ts": {
+   "doc": 0,
+   "clip": []
+  }
+ }
+]

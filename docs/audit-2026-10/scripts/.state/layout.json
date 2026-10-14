@@ -1,0 +1,4283 @@
+{
+ "reflow": [
+  {
+   "surface": "public",
+   "p": "/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 139,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 256
+  },
+  {
+   "surface": "public",
+   "p": "/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 69,
+   "vh": 450
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "vp": 320,
+   "vw": 320,
+   "sw": 658,
+   "offenders": [
+    "nav.side right=658",
+    "ul. right=646",
+    "ul. right=646",
+    "li. right=347",
+    "a. right=347",
+    "li. right=425",
+    "a. right=425"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "vp": 320,
+   "vw": 320,
+   "sw": 461,
+   "offenders": [
+    "nav.side right=461",
+    "ul. right=449",
+    "ul. right=449",
+    "li. right=347",
+    "a. right=347",
+    "li. right=425",
+    "a. right=425"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "vp": 320,
+   "vw": 320,
+   "sw": 342,
+   "offenders": [
+    "nav.side right=342",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "main. right=342"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "vp": 320,
+   "vw": 320,
+   "sw": 774,
+   "offenders": [
+    "nav.side right=774",
+    "ul. right=762",
+    "ul. right=762",
+    "li. right=345",
+    "a. right=345",
+    "li. right=423",
+    "a. right=423"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "vp": 320,
+   "vw": 320,
+   "sw": 513,
+   "offenders": [
+    "nav.side right=513",
+    "ul. right=501",
+    "ul. right=501",
+    "li. right=345",
+    "a. right=345",
+    "li. right=423",
+    "a. right=423"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "vp": 320,
+   "vw": 320,
+   "sw": 342,
+   "offenders": [
+    "nav.side right=342",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "main. right=342"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "vp": 320,
+   "vw": 320,
+   "sw": 614,
+   "offenders": [
+    "nav.side right=614",
+    "ul. right=602",
+    "ul. right=602",
+    "li. right=345",
+    "a. right=345",
+    "li. right=423",
+    "a. right=423"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "vp": 320,
+   "vw": 320,
+   "sw": 342,
+   "offenders": [
+    "nav.side right=342",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "ul. right=330",
+    "main. right=342"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "vp": 320,
+   "vw": 320,
+   "sw": 418,
+   "offenders": [
+    "nav.side right=418",
+    "ul. right=406",
+    "ul. right=406",
+    "li. right=345",
+    "a. right=345",
+    "ul. right=406",
+    "ul. right=406"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "vp": 320,
+   "vw": 320,
+   "sw": 428,
+   "offenders": [
+    "nav.side right=428",
+    "ul. right=416",
+    "ul. right=416",
+    "li. right=345",
+    "a. right=345",
+    "ul. right=416",
+    "ul. right=416"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "vp": 320,
+   "vw": 320,
+   "sw": 362,
+   "offenders": [
+    "nav.side right=362",
+    "ul. right=350",
+    "ul. right=350",
+    "li. right=345",
+    "a. right=345",
+    "ul. right=350",
+    "ul. right=350"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "vp": 320,
+   "vw": 320,
+   "sw": 821,
+   "offenders": [
+    "nav.side right=821",
+    "ul. right=809",
+    "ul. right=809",
+    "li. right=345",
+    "a. right=345",
+    "li. right=423",
+    "a. right=423"
+   ],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "vp": 720,
+   "vw": 720,
+   "sw": 785,
+   "offenders": [
+    "nav.side right=785",
+    "ul. right=773",
+    "ul. right=773",
+    "ul. right=773",
+    "ul. right=773",
+    "ul. right=773",
+    "main. right=785"
+   ],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "vp": 720,
+   "vw": 720,
+   "sw": 832,
+   "offenders": [
+    "nav.side right=832",
+    "ul. right=820",
+    "ul. right=820",
+    "ul. right=820",
+    "ul. right=820",
+    "ul. right=820",
+    "main. right=832"
+   ],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "vp": 320,
+   "vw": 320,
+   "sw": 320,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 256
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "vp": 720,
+   "vw": 720,
+   "sw": 720,
+   "offenders": [],
+   "chromePx": 0,
+   "vh": 450
+  }
+ ],
+ "spacing": [
+  {
+   "surface": "public",
+   "p": "/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "vp": 390,
+   "added": [],
+   "overflow": [
+    "nav.side right=399",
+    "main. right=399"
+   ]
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "vp": 1440,
+   "added": [],
+   "overflow": []
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "vp": 390,
+   "added": [],
+   "overflow": []
+  }
+ ],
+ "targets": [
+  {
+   "surface": "public",
+   "p": "/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "vp": 1440,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "vp": 1440,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "vp": 1440,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "vp": 1440,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "vp": 1440,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "vp": 390,
+   "small": [
+    "a.stretched 127x23 \"Pharmaceuticals\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\"",
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "vp": 390,
+   "small": [
+    "button.vf__btn 46x23 \"Verify\""
+   ]
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "vp": 390,
+   "small": []
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "vp": 1440,
+   "small": []
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "vp": 390,
+   "small": []
+  }
+ ],
+ "structure": [
+  {
+   "surface": "public",
+   "p": "/",
+   "title": "Omnichannel campaign, event and media operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Every campaign, every event, run well.",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/",
+   "title": "What we do: campaign, event and media operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "What we do",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 20
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/campaign-operations/",
+   "title": "HCP campaign build, QA and release operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Campaign Operations",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Campaign & Event Operations, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-strategy-orchestration/",
+   "title": "Pharma omnichannel strategy and orchestration | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Omnichannel Strategy & Orchestration",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Omnichannel Strategy & Activation, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/omnichannel-activation/",
+   "title": "Omnichannel activation for HCP campaigns | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Omnichannel Activation",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Omnichannel Strategy & Activation, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/media-planning-operations/",
+   "title": "Pharma media planning, buying and operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Media Planning & Operations",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Marketing & Media Operations, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 14
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/marketing-operations/",
+   "title": "Pharma marketing operations and CRM integration | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Marketing Operations",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Marketing & Media Operations, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/lifecycle-optimization/",
+   "title": "Mature and pre-LOE brand growth for pharma | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Lifecycle Optimization",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Growth & Visibility, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/what-we-do/ai-search-optimization/",
+   "title": "Pharma AI search visibility and monitoring | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "AI Search Optimization",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Also in Growth & Visibility, and next to it",
+     "Mobile"
+    ]
+   },
+   "headings": 12
+  },
+  {
+   "surface": "public",
+   "p": "/eventops/",
+   "title": "EventOps: event operations for life sciences | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "HCP event operations, from registration to follow-up",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Services connected to every event",
+     "Mobile"
+    ]
+   },
+   "headings": 17
+  },
+  {
+   "surface": "public",
+   "p": "/ai/",
+   "title": "AI in pharma campaign operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "AI inside campaign operations, powered by Indegene Cortex",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/",
+   "title": "Who we serve: life sciences industries | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Pharma, biotech, medtech and animal health teams",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 17
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/pharmaceuticals/",
+   "title": "Omnichannel campaign operations for pharma | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Omnichannel campaign operations for pharmaceutical brands",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 20
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/emerging-biotech/",
+   "title": "Launch campaign operations for emerging biotech | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Launch campaign operations for emerging biotech",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 20
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/medtech-diagnostics/",
+   "title": "Omnichannel marketing for medtech & diagnostics | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Omnichannel marketing operations for medtech and diagnostics",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 17
+  },
+  {
+   "surface": "public",
+   "p": "/who-we-serve/animal-health/",
+   "title": "Omnichannel marketing for animal health | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Omnichannel campaign operations for animal health",
+   "skips": [],
+   "lm": {
+    "header": 4,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/how-we-work/",
+   "title": "How we work: campaign operating model | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "One operating model, from brief to measured result",
+   "skips": [],
+   "lm": {
+    "header": 3,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 26
+  },
+  {
+   "surface": "public",
+   "p": "/about/",
+   "title": "About Omnichannel Campaign Operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "A practice of Indegene",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 12
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/",
+   "title": "Omnichannel pharma marketing case studies | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "19 programs, each with a reported result",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 29
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/cardiovascular-digital-first-transition/",
+   "title": "Cardiovascular brand moves to digital-first | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Cardiovascular brand moves to digital-first and grows TRx 9%",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/urology-whitespace-primary-care/",
+   "title": "Urology brand expands into primary care | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "1.9x incremental ROI and 3,767 new writers for a urology bra",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "title": "Type 2 diabetes brand activates whitespace | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "$23M incremental revenue in 10 months for a type 2 diabetes ",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "title": "Multiple sclerosis launch in whitespace segments | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "12% Rx lift against control for a multiple sclerosis launch",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pain-relief-portfolio-market-share/",
+   "title": "Pain-relief portfolio on a gain-share model | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "$45M incremental sales over 2 years for a mature pain-relief",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/pediatric-rare-disease-awareness/",
+   "title": "Pediatric rare-disease therapy builds awareness | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "$7M incremental revenue in 12 months for a pediatric rare-di",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "title": "Acquired oncology brand grows prescribers | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "$14.2M incremental sales and 936 new prescribers for an acqu",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "title": "Mature neurology brand reverses Rx decline | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "32% Rx growth for a mature neurology brand",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/ppi-mature-brand-revitalization/",
+   "title": "Mature PPI brand in a declining market | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "1,715 new prescribers for a mature brand in a declining PPI ",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/eu-channel-mix-optimization/",
+   "title": "EU channel-mix optimization across three brands | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "About 20% lower marketing spend and 10% higher brand sales f",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/oncology-co-commercialized-launch/",
+   "title": "Co-commercialized oncology launch unifies data | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "75,000 customer profiles unified for a co-commercialized onc",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/campaign-operations-hub-european-markets/",
+   "title": "Campaign operations hub across European markets | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "One campaign operations hub for 25+ markets",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/mid-year-vendor-transition/",
+   "title": "Mid-year switch from the prior vendor | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Mid-year vendor switch, 65% better lead intake quality",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/launch-ready-marketing-operations/",
+   "title": "Launch-ready marketing operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Launch-ready marketing operations for a mid-size biopharma",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/segment-led-hcp-journeys/",
+   "title": "Segment-led HCP journeys in four waves | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Segment-led HCP journeys, four waves in 12 months",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/npi-level-media-eye-care-launch/",
+   "title": "NPI-level media for an eye care launch | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "NPI-level media for a multi-brand eye care launch",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/hcp-consents-paid-social/",
+   "title": "HCP consents from a paid social program | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Paid social brings 2.1K HCP consents in 2 months",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 16
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/integrated-hcp-event-framework/",
+   "title": "Integrated omnichannel event framework | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "44% HCP email engagement from an integrated omnichannel even",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/case-studies/white-space-npp-mature-respiratory/",
+   "title": "Respiratory brand defends share before LOE | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Up to 7:1 ROI against a holdout control for a respiratory br",
+   "skips": [],
+   "lm": {
+    "header": 2,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 15
+  },
+  {
+   "surface": "public",
+   "p": "/rfp/",
+   "title": "RFP guide for omnichannel campaign operations | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "What evaluators need, in one place",
+   "skips": [],
+   "lm": {
+    "header": 5,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "On this page",
+     "Mobile"
+    ]
+   },
+   "headings": 37
+  },
+  {
+   "surface": "public",
+   "p": "/trust/",
+   "title": "Trust Center: security, privacy and AI | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Security, privacy, compliance and responsible AI",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "On this page",
+     "Mobile"
+    ]
+   },
+   "headings": 12
+  },
+  {
+   "surface": "public",
+   "p": "/contact/",
+   "title": "Contact our campaign operations team | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Talk to our team",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 7
+  },
+  {
+   "surface": "public",
+   "p": "/partner-access/",
+   "title": "Partner portal | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Partner portal",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 7
+  },
+  {
+   "surface": "public",
+   "p": "/cookies/",
+   "title": "Cookie Policy | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Cookie Policy",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 6
+  },
+  {
+   "surface": "public",
+   "p": "/nope-404/",
+   "title": "Page not found | Indegene",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "We could not find that page",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": [
+     "Main",
+     "Breadcrumb",
+     "Mobile"
+    ]
+   },
+   "headings": 7
+  },
+  {
+   "surface": "anon",
+   "p": "/admin/login",
+   "title": "Sign in · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Sign in",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": []
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin",
+   "title": "Dashboard · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Dashboard",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 8
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases",
+   "title": "Case studies · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Case studies",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/cases/pain-relief-portfolio-market-share",
+   "title": "Edit Pain-relief portfolio on a gain-share model · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Pain-relief portfolio on a gain-share model",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 9
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/featured",
+   "title": "Featured cases · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Featured cases",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 11
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content",
+   "title": "Content · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Content",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 11
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/content/services/campaign-operations",
+   "title": "Edit Campaign Operations · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Campaign Operations",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 9
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads",
+   "title": "Leads · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Leads",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/leads/b4bfcc25ad7f42c1",
+   "title": "Lead IND-261013-FD7555 · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "IND-261013-FD7555",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 8
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners",
+   "title": "Partners · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Partners",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partners/2",
+   "title": "Partner Audit Partner · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Audit Partner",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 4
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources",
+   "title": "Partner resources · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Partner resources",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-resources/1",
+   "title": "Resource Audit demo link · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Audit demo link",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 5
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/partner-access-log",
+   "title": "Partner access log · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Partner access log",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin",
+     "Pages"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/publish",
+   "title": "Publish · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Publish",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 5
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/settings",
+   "title": "Settings · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Settings",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 5
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/audit",
+   "title": "Audit log · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Audit log",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin",
+     "Pages"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "admin",
+   "p": "/admin/account",
+   "title": "Account · Site admin",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Account",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 0,
+    "navs": [
+     "Admin"
+    ]
+   },
+   "headings": 1
+  },
+  {
+   "surface": "partner",
+   "p": "/partner/",
+   "title": "Your resources · Indegene partner portal",
+   "lang": "en-US",
+   "h1": 1,
+   "firstH1": "Your resources",
+   "skips": [],
+   "lm": {
+    "header": 1,
+    "main": 1,
+    "footer": 1,
+    "navs": []
+   },
+   "headings": 2
+  }
+ ]
+}

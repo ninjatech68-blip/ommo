@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "digital-rep-equivalence-explained",
+    "title": "Putting field and digital engagement in the same unit",
+    "dek": "Why a rep-equivalent value for every digital touch changes the field-versus-digital conversation, with two programs as examples.",
+    "date": "2026-10-06",
+    "readMinutes": 5,
+    "topic": "Measurement",
+    "status": "Draft for expert review",
+    "body": [
+      {
+        "h": "The question every commercial leader asks"
+      },
+      {
+        "p": "When a brand considers moving effort from the field to digital, the first question is whether digital can do what reps do. Engagement dashboards cannot answer it. Opens, clicks and impressions are not measured in the same unit as a rep call, so the comparison never happens and the field stays the default."
+      },
+      {
+        "h": "What the model does"
+      },
+      {
+        "p": "Digital Rep Equivalence (DRE) is a model that estimates how much each interaction, digital or human, contributes to HCP engagement and prescribing outcomes, so impact can be expressed in rep-equivalent terms. It tracks interactions across the customer journey."
+      },
+      {
+        "p": "That turns a channel debate into a planning question: for a given segment, how much of the activation path can digital channels carry, and where does a rep visit still add the most?"
+      },
+      {
+        "h": "Two programs"
+      },
+      {
+        "p": "For a mature cardiovascular brand approaching loss of exclusivity, the DRE model showed a much smaller field force, supported by digital channels, delivering the impact of the original one. HCP coverage rose 30% and prescriptions were on track to grow from 4.3 to 4.7 million."
+      },
+      {
+        "p": "For a urology brand expanding into primary care, the program targeted about 21,000 whitespace HCPs. It generated 1.2 TRx per Digital Rep Equivalent and 3,767 new writers."
+      },
+      {
+        "h": "What it takes"
+      },
+      {
+        "list": [
+          "HCP-level data on digital affinity and prescribing potential.",
+          "A journey design that sequences digital and field touches.",
+          "Agreement with finance on how rep-equivalent value will be read before the program starts."
+        ]
+      }
+    ],
+    "seoTitle": "Digital Rep Equivalence explained",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation"
+    ],
+    "seoDescription": "Why a rep-equivalent value for every digital touch changes the field-versus-digital conversation, with two programs as examples."
+  },
+  {
+    "slug": "whitespace-is-where-growth-hides",
+    "title": "Whitespace is where growth hides",
+    "dek": "Four programs where engaging HCPs outside the original target list produced measurable growth, and what they have in common.",
+    "date": "2026-10-06",
+    "readMinutes": 4,
+    "topic": "Growth",
+    "status": "Draft for expert review",
+    "body": [
+      {
+        "h": "Target lists are sized for the field"
+      },
+      {
+        "p": "Target lists are usually sized to what the sales force can visit. HCPs below the cut-off are not low-value; they are uncovered. In a type 2 diabetes program, the starting point was an unsegmented universe of 150,000 potential HCPs who were not being engaged at all."
+      },
+      {
+        "h": "What the programs show"
+      },
+      {
+        "list": [
+          "Type 2 diabetes: $23M incremental revenue in 10 months from whitespace HCPs.",
+          "PPI brand: 9,000+ whitespace targets identified and 1,715 new prescribers activated for a mature brand.",
+          "Mature neurology brand: 25% share growth in the whitespace segment, against a 14% decline in segments not engaged.",
+          "Urology: about 21,000 whitespace HCPs identified, with 3,767 new writers activated."
+        ]
+      },
+      {
+        "h": "The common pattern"
+      },
+      {
+        "p": "Each program segmented HCPs on two axes, digital affinity and prescribing potential, before choosing channels. Each used several channels in sequence rather than one, and each measured outcomes in prescriptions rather than engagement."
+      }
+    ],
+    "seoTitle": "Whitespace HCP targeting: where growth hides",
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation"
+    ],
+    "seoDescription": "Four programs where engaging HCPs outside the original target list produced measurable growth, and what they have in common."
+  },
+  {
+    "slug": "governed-genai-in-content-operations",
+    "title": "Governed GenAI in campaign operations",
+    "dek": "Regulated teams cannot release what they cannot trace. Three design rules for GenAI that reaches production.",
+    "date": "2026-10-06",
+    "readMinutes": 4,
+    "topic": "GenAI",
+    "status": "Draft for expert review",
+    "body": [
+      {
+        "h": "Why pilots stall"
+      },
+      {
+        "p": "Most GenAI pilots in commercial content produce drafts quickly and then stop at review. Outputs are not tied to approved sources, prompts differ by person, and nobody can show where a human approved the release."
+      },
+      {
+        "h": "Rule 1: ground generation in approved sources"
+      },
+      {
+        "p": "Outputs should be anchored to approved source material, structured knowledge assets and reusable components. Traceability is what lets a reviewer approve faster rather than re-check everything."
+      },
+      {
+        "h": "Rule 2: standardize the prompts"
+      },
+      {
+        "p": "A library of pre-validated prompts for high-frequency tasks such as segmentation, content variants, QA and reporting makes outputs consistent across teams and markets."
+      },
+      {
+        "h": "Rule 3: design the human checkpoints"
+      },
+      {
+        "p": "Workflows should route tasks with role-based checkpoints before activation, so brand, medical and market teams keep authority over release decisions."
+      }
+    ],
+    "seoTitle": "Governed GenAI in pharma campaign operations",
+    "services": [
+      "campaign-operations",
+      "marketing-operations"
+    ],
+    "seoDescription": "Regulated teams cannot release what they cannot trace. Three design rules for GenAI in pharma campaign operations that reaches production."
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "downloads": [
+    {
+      "id": "case-study-compendium",
+      "title": "Case-study compendium",
+      "description": "Every published case study, with context, approach and measured outcomes, in one document.",
+      "gate": "email",
+      "file": "case-study-compendium.pdf",
+      "generated": true,
+      "owner": "Marketing"
+    }
+  ],
+  "videos": [
+    {
+      "id": "overview-30",
+      "title": "What we do, in 30 seconds",
+      "duration": "0:30",
+      "status": "Script v0.1 drafted",
+      "script": [
+        "Target lists are often sized for the field force.",
+        "Thousands of HCPs who could prescribe are never reached.",
+        "We find them, engage them across digital channels and events, in step with the field, and measure the result in prescriptions.",
+        "One program: $87M in incremental revenue over 24 months for a multiple sclerosis launch.",
+        "Omnichannel Campaign Operations, a practice of Indegene. Talk to our team."
+      ]
+    },
+    {
+      "id": "dre-explainer",
+      "title": "Digital Rep Equivalence in 90 seconds",
+      "duration": "1:30",
+      "status": "Storyboard v0.1 drafted",
+      "script": [
+        "A rep call and a digital touch are usually measured in different units.",
+        "Digital Rep Equivalence gives every interaction a value in rep-call terms.",
+        "Scene: a target map. Field-covered HCPs in blue, whitespace HCPs in gray.",
+        "Scene: digital journeys light up the gray area.",
+        "Result card: a much smaller field force plus digital delivering the impact of the original one, with $100M saved.",
+        "Close: plan field and digital in one unit. See how DRE works."
+      ]
+    }
+  ],
+  "engagementModels": [
+    {
+      "name": "Pilot with control group",
+      "text": "A time-boxed program on selected brands or segments, measured against a holdout, with an agreed decision point for scale-up.",
+      "evidence": "The multiple sclerosis launch began as a 6-month pilot measured against a control group and was extended to two years."
+    },
+    {
+      "name": "Program delivery",
+      "text": "A defined omnichannel program for a brand or launch, run with your brand and field teams. Your medical, legal and regulatory reviewers approve the content.",
+      "evidence": "Used across launch and whitespace programs."
+    },
+    {
+      "name": "Managed brand operations",
+      "text": "Our team plans and runs the omnichannel marketing program for selected brands, alongside the field support you keep.",
+      "evidence": "The acquired oncology brand (metastatic breast cancer reactivation)."
+    },
+    {
+      "name": "Embedded specialists",
+      "text": "Life sciences specialists placed inside your teams for campaign, media or marketing operations capacity.",
+      "evidence": "No published case study yet."
+    },
+    {
+      "name": "Gain-share",
+      "text": "Fees linked to incremental results over an agreed period.",
+      "evidence": "The pain-relief portfolio ran on a two-year gain-share model."
+    }
+  ],
+  "evaluatorChecklist": [
+    {
+      "need": "Company overview and parent company",
+      "where": "/about/"
+    },
+    {
+      "need": "Services and capabilities",
+      "where": "/what-we-do/"
+    },
+    {
+      "need": "EventOps",
+      "where": "/eventops/"
+    },
+    {
+      "need": "AI and GenAI governance",
+      "where": "/ai/"
+    },
+    {
+      "need": "Case studies with measured outcomes",
+      "where": "/case-studies/"
+    },
+    {
+      "need": "Industry and therapy-area experience",
+      "where": "/who-we-serve/"
+    },
+    {
+      "need": "Operating model and delivery governance",
+      "where": "/how-we-work/"
+    },
+    {
+      "need": "Engagement and commercial models",
+      "where": "/rfp/#models"
+    },
+    {
+      "need": "Security, privacy and certifications",
+      "where": "/trust/"
+    },
+    {
+      "need": "Platforms we work in",
+      "where": "/what-we-do/marketing-operations/"
+    },
+    {
+      "need": "Delivery team and roles",
+      "where": "/how-we-work/#team"
+    }
+  ]
+}

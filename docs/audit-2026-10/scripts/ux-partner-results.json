@@ -1,0 +1,12 @@
+{
+  "assign": {
+    "ms": 308,
+    "notice": null
+  },
+  "home": "Skip to content\nOmnichannel Campaign Operations\nPartner portal\nYour resources\n\nSigned in as Audit Partner, Audit Org\n\nSign out\n\nNo resources have been shared with you yet. Your Indegene contact can add them.\n\nPrivate resources for Indegene clients and partners. Do not forward links or files without permission.",
+  "log": [
+    "2026-10-13 10:19 UTC Audit Partner audit.partner login 127.0.0.1",
+    "2026-10-13 10:17 UTC Audit Partner audit.partner login 127.0.0.1",
+    "2026-10-13 10:17 UTC Audit Partner audit.partner login_failed:bad_password 127.0.0.1"
+  ]
+}

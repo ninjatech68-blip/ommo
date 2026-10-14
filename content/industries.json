@@ -1,0 +1,253 @@
+[
+  {
+    "slug": "pharmaceuticals",
+    "name": "Pharmaceuticals",
+    "h1": "Omnichannel campaign operations for pharmaceutical brands",
+    "teamLabel": "pharma",
+    "menuDesc": "Launches and in-market brands",
+    "industryKey": "pharma",
+    "seo": {
+      "title": "Omnichannel campaign operations for pharma",
+      "description": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan."
+    },
+    "intro": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.",
+    "pressures": [
+      {
+        "title": "Field reprioritization",
+        "text": "Reps move to pipeline launches and mature brands lose support."
+      },
+      {
+        "title": "Whitespace left unreached",
+        "text": "Target lists are sized for the field, not for prescribing potential."
+      },
+      {
+        "title": "MLR and localization drag",
+        "text": "Content reaches markets late after review and adaptation. We adapt approved content for each market and route it through your review, with Indegene's Content team."
+      },
+      {
+        "title": "Omnichannel spend under scrutiny",
+        "text": "Budgets are hard to defend without incremental measures."
+      }
+    ],
+    "start": [
+      {
+        "service": "omnichannel-strategy-orchestration",
+        "whyHere": "Find whitespace HCPs beyond the field target list, plan the journeys that reach them, and measure the result against a control group."
+      },
+      {
+        "service": "lifecycle-optimization",
+        "whyHere": "Keep mature brands supported when reps move to pipeline launches."
+      },
+      {
+        "service": "omnichannel-activation",
+        "whyHere": "Take the plan live across email, rep-triggered email, web and events, coordinated with your field team."
+      }
+    ],
+    "roles": [
+      {
+        "name": "Sales and commercial leaders",
+        "text": "Align brands, markets, field execution and commercial visibility."
+      },
+      {
+        "name": "Marketing and brand teams",
+        "text": "HCP engagement, campaign operations and launch activation."
+      }
+    ],
+    "services": [
+      "omnichannel-strategy-orchestration",
+      "omnichannel-activation",
+      "lifecycle-optimization",
+      "campaign-operations",
+      "event-operations",
+      "media-planning-operations",
+      "marketing-operations"
+    ],
+    "imageId": "IMG-11"
+  },
+  {
+    "slug": "emerging-biotech",
+    "name": "Emerging biotech",
+    "h1": "Launch campaign operations for emerging biotech",
+    "teamLabel": "biotech",
+    "menuDesc": "First and second launches",
+    "industryKey": "biotech",
+    "seo": {
+      "title": "Launch campaign operations for emerging biotech",
+      "description": "For biotechs launching a first or second product without full commercial infrastructure, where every HCP and every dollar of launch budget counts."
+    },
+    "intro": "For biotechs launching their first or second product without a full commercial infrastructure, where every HCP and every dollar of launch budget counts.",
+    "pressures": [
+      {
+        "title": "No full-footprint field force",
+        "text": "Launch reach depends on digital channels and events from day one."
+      },
+      {
+        "title": "Commercial operations built from scratch",
+        "text": "Content, review, data and channel operations must stand up quickly."
+      },
+      {
+        "title": "Investor-visible launch metrics",
+        "text": "Early uptake and cost of sales are scrutinized."
+      }
+    ],
+    "start": [
+      {
+        "service": "omnichannel-activation",
+        "whyHere": "Reach HCPs across digital channels from launch day, without a full-footprint field force."
+      },
+      {
+        "service": "marketing-operations",
+        "whyHere": "Set up CRM, marketing automation and consent-aware data capture for a first launch."
+      },
+      {
+        "service": "omnichannel-strategy-orchestration",
+        "whyHere": "Focus a limited launch budget on the HCPs with the most prescribing potential."
+      },
+      {
+        "service": "campaign-operations",
+        "whyHere": "Stand up build, QA and release without hiring a team first."
+      }
+    ],
+    "caseFilter": {
+      "stage": [
+        "Launch"
+      ]
+    },
+    "proofNote": "These launch programs ran for pharma clients. Their launch conditions are comparable to biotech launches. Clients are not named for confidentiality.",
+    "placeholders": [],
+    "roles": [
+      {
+        "name": "Leadership and business heads",
+        "text": "Launch accountability, readiness and commercial visibility."
+      },
+      {
+        "name": "Commercial and brand teams",
+        "text": "Launch workflows, partner coordination and execution control."
+      }
+    ],
+    "services": [
+      "omnichannel-activation",
+      "marketing-operations",
+      "omnichannel-strategy-orchestration",
+      "campaign-operations",
+      "event-operations"
+    ],
+    "imageId": "IMG-13"
+  },
+  {
+    "slug": "medtech-diagnostics",
+    "name": "Medical devices & diagnostics",
+    "h1": "Omnichannel marketing operations for medtech and diagnostics",
+    "teamLabel": "medtech and diagnostics",
+    "menuDesc": "Education-led adoption",
+    "industryKey": "medtech-diagnostics",
+    "seo": {
+      "title": "Omnichannel marketing for medtech & diagnostics",
+      "description": "For medtech and diagnostics companies in longer, education-led sales cycles where awareness, reimbursement questions and qualified leads drive growth."
+    },
+    "intro": "For medtech and diagnostics companies selling into longer, education-led cycles where awareness, reimbursement questions and qualified leads drive growth.",
+    "pressures": [
+      {
+        "title": "Low awareness",
+        "text": "HCPs do not know the test or device, or when to use it."
+      },
+      {
+        "title": "Perceived reimbursement barriers",
+        "text": "Objections stall adoption before a sales conversation."
+      },
+      {
+        "title": "Sales teams need qualified leads",
+        "text": "Reps spend time on providers who will not convert."
+      }
+    ],
+    "start": [
+      {
+        "service": "omnichannel-activation",
+        "whyHere": "Run education-led programs across email, web and events, and hand engaged providers to your sales team."
+      },
+      {
+        "service": "event-operations",
+        "whyHere": "Run webinars and virtual events that educate providers before a sales conversation."
+      },
+      {
+        "service": "campaign-operations",
+        "whyHere": "Build and release campaigns that explain the test or device and when to use it."
+      }
+    ],
+    "placeholders": [],
+    "roles": [
+      {
+        "name": "Commercial leaders",
+        "text": "Provider, account and field priorities across longer cycles."
+      },
+      {
+        "name": "Marketing and education teams",
+        "text": "Education-led engagement, launch activation and message control."
+      },
+      {
+        "name": "Analytics and insights teams",
+        "text": "Evidence, engagement and performance signals turned into adoption decisions."
+      }
+    ],
+    "services": [
+      "omnichannel-activation",
+      "event-operations",
+      "campaign-operations"
+    ],
+    "imageId": "IMG-14"
+  },
+  {
+    "slug": "animal-health",
+    "name": "Animal health",
+    "h1": "Omnichannel campaign operations for animal health",
+    "teamLabel": "animal health",
+    "menuDesc": "Vets, clinics and owners",
+    "industryKey": "animal-health",
+    "seo": {
+      "title": "Omnichannel marketing for animal health",
+      "description": "For animal health companies engaging veterinarians, clinic teams and animal owners across territories. See where we start, and talk to a practice lead."
+    },
+    "intro": "For animal health companies engaging veterinarians and clinic teams across audiences and territories.",
+    "pressures": [
+      {
+        "title": "Several audiences",
+        "text": "Veterinarians, clinic staff and animal owners need coordinated messages."
+      },
+      {
+        "title": "Territory coverage",
+        "text": "Field teams cannot reach every clinic."
+      }
+    ],
+    "start": [
+      {
+        "service": "campaign-operations",
+        "whyHere": "Reach the clinics that field teams cannot cover, with campaigns for veterinarians, clinic staff and animal owners adapted from approved content."
+      },
+      {
+        "service": "event-operations",
+        "whyHere": "Run webinars and virtual events for veterinarians and clinic teams."
+      }
+    ],
+    "noProof": true,
+    "placeholders": [],
+    "roles": [
+      {
+        "name": "Commercial and portfolio leaders",
+        "text": "Products, territories and growth priorities in one model."
+      },
+      {
+        "name": "Marketing and veterinary teams",
+        "text": "Journey design and coordinated activation across audiences."
+      },
+      {
+        "name": "Analytics and operations leaders",
+        "text": "Cross-audience performance and faster reallocation of effort."
+      }
+    ],
+    "services": [
+      "campaign-operations",
+      "event-operations"
+    ],
+    "imageId": "IMG-12"
+  }
+]
