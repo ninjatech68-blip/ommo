@@ -20,6 +20,7 @@ export function leadForm(type, site, { idPrefix, hidden = {}, compact = false } 
     <div class="form__summary" tabindex="-1" role="group" aria-labelledby="${p}-summary-t" hidden><p class="form__summary-title" id="${p}-summary-t">Please fix the following:</p><ul></ul></div>
     <input type="hidden" name="formType" value="${type}">
     <input type="hidden" name="sourcePage" value="">
+    <input type="hidden" name="pow" value="">
     ${Object.entries(hidden).map(([k, v]) => html`<input type="hidden" name="${k}" value="${v}">`)}
     <div class="hp" aria-hidden="true"><label for="${p}-website">Leave this field empty</label><input type="text" id="${p}-website" name="website" tabindex="-1" autocomplete="off"></div>
     <div class="form__known" hidden><p>Submitting as <strong data-known-label></strong>. <button type="button" class="link-btn" data-known-reset>Not you?</button></p></div>

@@ -537,3 +537,30 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
 
   return { db, path, tx, users, sessions, audit, content, publishes, settings, leads, outbox, partners, partnerSessions, partnerResources, partnerAccess, accessLog, media, importContent, close: () => db.close() };
 }
+
+// ---------------------------------------------------------------- backup helpers (server/backup.mjs)
+// Consistent copy of a live database: VACUUM INTO works on a read-only connection while the server
+// keeps writing (WAL), and the copy is compacted, defragmented and has no -wal/-shm companions.
+// The source is opened read-only, so no migration or chmod ever runs against it.
+export function vacuumInto(srcPath, destPath) {
+  if (existsSync(destPath)) throw new Error(`vacuumInto: ${destPath} already exists`);
+  const db = new DatabaseSync(srcPath, { readOnly: true });
+  try {
+    db.exec('PRAGMA busy_timeout = 5000');
+    db.prepare('VACUUM INTO ?').run(destPath);
+  } finally { db.close(); }
+  privateFile(destPath);
+}
+
+// { table: rowCount } for every user table, plus the schema version and integrity_check result.
+export function databaseSummary(path) {
+  const db = new DatabaseSync(path, { readOnly: true });
+  try {
+    const tables = db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").all().map((r) => r.name);
+    const counts = Object.fromEntries(tables.map((t) => [t, Number(db.prepare(`SELECT COUNT(*) AS n FROM "${t.replace(/"/g, '""')}"`).get().n)]));
+    let schemaVersion = null;
+    try { schemaVersion = Number(db.prepare('SELECT MAX(version) AS v FROM migrations').get().v) || null; } catch { /* no migrations table */ }
+    const integrity = db.prepare('PRAGMA integrity_check').get();
+    return { counts, schemaVersion, integrity: Object.values(integrity || {})[0] || 'unknown' };
+  } finally { db.close(); }
+}

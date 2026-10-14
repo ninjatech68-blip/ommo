@@ -16,13 +16,16 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { totp, base32Decode } from '../server/mfa.mjs';
 import { run as cli } from '../server/admin-cli.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.E2E_PORT) || 4192;
 const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const SITE = '.out-admin-e2e';
+const OUT_NAME = (process.env.E2E_OUT || 'admin-e2e').replace(/[^a-z0-9-]/gi, '');   // E2E_OUT=name: a separate build folder (parallel runs)
+const SITE = `.out-${OUT_NAME}`;
 const DATA = mkdtempSync(join(tmpdir(), 'oco-admin-e2e-'));
 const SLUG = 'pain-relief-portfolio-market-share';
 const MARK = `E2E label ${Date.now().toString(36)}`;
@@ -40,7 +43,7 @@ const check = (ok, name, detail = '') => { if (ok) { passes++; console.log(`  ok
 
 // 1. A fresh isolated site build (the "live" site for this test).
 console.log('Building the isolated test site...');
-const b = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, env: { ...process.env, OCO_OUT: 'admin-e2e', OCO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: DATA }, encoding: 'utf8' });
+const b = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, env: { ...process.env, OCO_OUT: OUT_NAME, OCO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: DATA }, encoding: 'utf8' });
 if (b.status !== 0) { console.error(b.stdout, b.stderr); process.exit(1); }
 
 // 2. Bootstrap the admin account; capture the one-time password from the CLI output.
@@ -98,6 +101,20 @@ try {
   check(new URL(page.url()).pathname === '/admin', 'password changed, dashboard shown');
   const sc2 = (await context.cookies()).find((c) => c.name === 'oco_admin');
   check(sc2 && sc2.value !== sc.value, 'session id rotated after the password change');
+
+  // Two-step verification (Sprint 2): set up with the key shown once, confirm with a code, recovery codes shown once.
+  await page.goto(`${BASE}/admin/account`);
+  await page.click('a[href="/admin/account/mfa"]');
+  await page.click('form[action="/admin/account/mfa"] button[type=submit]');
+  const mfaKey = (await page.textContent('p.mono.secret')).replace(/\s+/g, '');
+  check(/^[A-Z2-7]{32}$/.test(mfaKey) && /otpauth:\/\/totp\//.test(await page.textContent('main')), 'two-step setup shows the key and otpauth link');
+  await page.fill('#f_code', '000000'); await page.click('form[action="/admin/account/mfa"] button[type=submit]');
+  check(/not correct/.test(await page.textContent('main')), 'a wrong setup code is refused');
+  await page.fill('#f_code', totp(base32Decode(mfaKey))); await page.click('form[action="/admin/account/mfa"] button[type=submit]');
+  const recovery = await page.$$eval('ul.secret-list li', (li) => li.map((x) => x.textContent.trim()));
+  check(/Two-step verification is on/.test(await page.textContent('main')) && recovery.length === 10, 'two-step verification turned on, 10 recovery codes shown once');
+  await page.goto(`${BASE}/admin/account/mfa`);
+  check(!(await page.content()).includes(mfaKey.slice(0, 12)) && /10 recovery codes left/.test(await page.textContent('main')), 'the key is not shown again');
 
   // Case list, filter, edit.
   await page.goto(`${BASE}/admin/cases?q=pain-relief`);
@@ -178,11 +195,16 @@ try {
 
   // ---------------------------------------------------------------- wave 2: leads
   const consentV = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8')).consentText.version;
-  r = await fetch(`${BASE}/api/leads`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ formType: 'expert', fullName: 'E2E Buyer', email: 'e2e.buyer@examplepharma.com', company: 'E2E Pharma', role: 'director', topic: 'campaign-operations', message: 'Need help with releases', privacy: true, privacyVersion: consentV, fillMs: 9000 }) });
+  // The public form's bot check: fetch a challenge and solve it (the browser does this in forms.js).
+  const ch = await (await fetch(`${BASE}/api/pow`)).json();
+  const lz = (b) => { let n = 0; for (const x of b) { if (x === 0) { n += 8; continue; } return n + Math.clz32(x) - 24; } return n; };
+  let nonce = 0; while (lz(createHash('sha256').update(`${ch.challenge}:${nonce}`).digest()) < ch.difficulty) nonce++;
+  r = await fetch(`${BASE}/api/leads`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ formType: 'expert', fullName: 'E2E Buyer', email: 'e2e.buyer@examplepharma.com', company: 'E2E Pharma', role: 'director', topic: 'campaign-operations', message: 'Need help with releases', privacy: true, privacyVersion: consentV, fillMs: 9000, pow: `${ch.challenge}:${nonce}` }) });
   const leadRef = (await r.json()).reference;
   check(r.status === 200 && /^IND-\d{6}-[0-9A-F]{6}$/.test(leadRef || ''), 'public lead accepted with a reference', leadRef);
   await page.goto(`${BASE}/admin/leads`);
   check(await page.locator(`a:has-text("${leadRef}")`).count() === 1, 'lead appears in /admin/leads');
+  check(await page.locator('tr', { hasText: leadRef }).locator('.pill--warn').count() === 0, 'a lead with a valid proof of work is not flagged for review');
   await page.selectOption('#lf-group', 'operations'); await page.click('form.filters button[type=submit]');
   check(await page.locator(`a:has-text("${leadRef}")`).count() === 1 && /group=operations/.test(page.url()), 'offer group filter keeps the lead');
   await page.click(`a:has-text("${leadRef}")`);
@@ -197,6 +219,26 @@ try {
   check(csv.status() === 200 && /text\/csv/.test(csv.headers()['content-type']) && csvText.includes(leadRef) && csvText.includes('contacted') && csvText.includes('Called back by E2E'), 'CSV export (filtered) contains the lead');
   await page.goto(`${BASE}/admin/settings`);
   check(/Not sent: (email not configured|no alert address)/.test(await page.textContent('main')), 'alert recorded in the outbox as not sent (no SMTP)');
+
+  // Least privilege (Sprint 2): an Editor works lead by lead but cannot export them all.
+  let edOtp = '';
+  await cli(['create-admin', '--email', 'e2e-editor@oco.local', '--name', 'E2E Editor', '--role', 'editor'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) edOtp = m[1]; }, error: console.error } });
+  {
+    const ectx = await browser.newContext(); const epage = await ectx.newPage();
+    await epage.goto(`${BASE}/admin/login`);
+    await epage.fill('#email', 'e2e-editor@oco.local'); await epage.fill('#password', edOtp); await epage.click('button[type=submit]');
+    await epage.fill('#f_current', edOtp); await epage.fill('#f_password', 'Password123!'); await epage.fill('#f_confirm', 'Password123!');
+    await epage.click('form.form button[type=submit]');
+    check(/common or breached/.test(await epage.textContent('main')), 'a common password is refused at the forced change');
+    await epage.fill('#f_current', edOtp); await epage.fill('#f_password', 'amber kettle orbit 61'); await epage.fill('#f_confirm', 'amber kettle orbit 61');
+    await epage.click('form.form button[type=submit]');
+    await epage.goto(`${BASE}/admin/leads`);
+    check(new URL(epage.url()).pathname === '/admin/leads' && await epage.locator('a[href^="/admin/leads.csv"]').count() === 0, 'editors see the lead inbox without the export button');
+    check((await epage.request.get(`${BASE}/admin/leads.csv`)).status() === 403, 'editors cannot export leads (403)');
+    await epage.goto(`${BASE}/admin/audit`);
+    check(/Admins only/.test(await epage.textContent('main')), 'audit details are hidden from editors');
+    await ectx.close();
+  }
 
   // ---------------------------------------------------------------- wave 2: partner portal
   const makePartner = async (name, username) => {
@@ -227,10 +269,19 @@ try {
   await ppage.goto(`${BASE}/partner-access/`);
   await ppage.fill('#pa-username', 'e2e-alpha'); await ppage.fill('#pa-password', 'not the password');
   await ppage.click('form[data-partner-signin] button[type=submit]');
+  await ppage.waitForURL('**/partner/login');   // the form posts after its proof of work (forms.js)
   check(/Sign-in failed/.test(await ppage.textContent('main')), 'wrong partner password shows the generic error');
   await ppage.fill('#p-username', 'e2e-alpha'); await ppage.fill('#p-password', pwA);
   await ppage.click('form button[type=submit]');
-  check(new URL(ppage.url()).pathname === '/partner/', 'partner signs in from the public page');
+  check(new URL(ppage.url()).pathname === '/partner/password', 'first partner sign-in asks for a new password');
+  await ppage.goto(`${BASE}/partner/`);
+  check(new URL(ppage.url()).pathname === '/partner/password', 'resources wait until the partner chooses a password');
+  await ppage.fill('#p-current', pwA); await ppage.fill('#p-password', 'e2e-alpha2026'); await ppage.fill('#p-confirm', 'e2e-alpha2026');
+  await ppage.click('form button[type=submit]');
+  check(/common or breached/.test(await ppage.textContent('main')), 'a password built from the username is refused');
+  await ppage.fill('#p-current', pwA); await ppage.fill('#p-password', 'velvet canyon radio 47'); await ppage.fill('#p-confirm', 'velvet canyon radio 47');
+  await ppage.click('form button[type=submit]');
+  check(new URL(ppage.url()).pathname === '/partner/', 'partner signs in from the public page and sets a password');
   const pc = (await pctx.cookies()).find((c) => c.name === 'oco_partner');
   check(pc && pc.httpOnly && pc.sameSite === 'Lax' && pc.path === '/partner', 'partner cookie is HttpOnly, SameSite=Lax, Path=/partner');
   const plist = await ppage.textContent('main');
@@ -264,6 +315,8 @@ try {
   const bpage = await bctx.newPage();
   await bpage.goto(`${BASE}/partner/login`);
   await bpage.fill('#p-username', 'e2e-bravo'); await bpage.fill('#p-password', pwB);
+  await bpage.click('form button[type=submit]');
+  await bpage.fill('#p-current', pwB); await bpage.fill('#p-password', 'copper meadow signal 83'); await bpage.fill('#p-confirm', 'copper meadow signal 83');
   await bpage.click('form button[type=submit]');
   const blist = await bpage.textContent('main');
   check(new URL(bpage.url()).pathname === '/partner/' && blist.includes('Alpha deck v2') && !blist.includes('Bravo deck'), 'partner sees the edited assignments');
@@ -326,7 +379,7 @@ try {
   // Audit log records the journey.
   await page.goto(`${BASE}/admin/audit`);
   const audit = await page.textContent('main');
-  for (const a of ['login.success', 'password.changed', 'case.update', 'publish', 'publish.rollback', 'lead.status', 'leads.export', 'partner.create', 'partner_resource.create', 'partner.update', 'partner_resource.update', 'content.update', 'case.image', 'featured.update']) check(audit.includes(a), `audit log has ${a}`);
+  for (const a of ['login.success', 'password.changed', 'case.update', 'publish', 'publish.rollback', 'lead.status', 'leads.export', 'partner.create', 'partner_resource.create', 'partner.update', 'partner_resource.update', 'content.update', 'case.image', 'featured.update', 'mfa.enabled', 'leads.export_denied']) check(audit.includes(a), `audit log has ${a}`);
 
   // Sign out invalidates the session.
   const before = (await context.cookies()).find((c) => c.name === 'oco_admin');
@@ -334,6 +387,17 @@ try {
   check(new URL(page.url()).pathname === '/admin/login', 'sign-out returns to sign-in');
   r = await fetch(`${BASE}/admin`, { redirect: 'manual', headers: { cookie: `oco_admin=${before.value}` } });
   check(r.status === 303, 'old session cookie no longer works after sign-out');
+
+  // Sign-in again: the password is not enough any more (two-step verification).
+  await page.fill('#email', 'e2e-admin@oco.local'); await page.fill('#password', NEW_PASSWORD);
+  await page.click('button[type=submit]');
+  check(await page.locator('#code').count() === 1 && !(await context.cookies()).some((c) => c.name === 'oco_admin'), 'after the password, a code is asked for (no session yet)');
+  await page.fill('#code', '000000'); await page.click('button[type=submit]');
+  check(/not correct/.test(await page.textContent('main')), 'a wrong code is refused');
+  await page.fill('#code', recovery[0]); await page.click('button[type=submit]');
+  check(new URL(page.url()).pathname === '/admin', 'a recovery code signs in');
+  await page.goto(`${BASE}/admin/account/mfa`);
+  check(/9 recovery codes left/.test(await page.textContent('main')), 'the used recovery code is gone');
 
   check(cspErrors.length === 0, 'no CSP violations on admin pages', cspErrors.slice(0, 3).join(' | '));
 } catch (e) {

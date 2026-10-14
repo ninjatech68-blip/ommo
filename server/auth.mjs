@@ -2,6 +2,7 @@
 // hash of the session id is stored; the cookie carries id + HMAC), CSRF tokens,
 // rate limiting and account lockout. No third-party code.
 import { scrypt, randomBytes, timingSafeEqual, createHmac, createHash } from 'node:crypto';
+import { commonPasswordReason } from './password-policy.mjs';
 
 // ---------------------------------------------------------------- passwords
 const SCRYPT = { N: 1 << 15, r: 8, p: 1, keylen: 64 };
@@ -31,7 +32,7 @@ let dummyHash = null;
 export const dummyVerify = async (password) => { dummyHash ||= await hashPassword(randomBytes(12).toString('hex')); await verifyPassword(password, dummyHash); return false; };
 
 export const PASSWORD_MIN = 12;
-export function passwordProblems(password, email) {
+export function passwordProblems(password, email, extraWords = []) {
   const pw = String(password || '');
   const out = [];
   if (pw.length < PASSWORD_MIN) out.push(`Use at least ${PASSWORD_MIN} characters.`);
@@ -39,6 +40,7 @@ export function passwordProblems(password, email) {
   const e = String(email || '').trim().toLowerCase();
   if (e && (pw.toLowerCase() === e || pw.toLowerCase() === e.split('@')[0])) out.push('The password must not be your email address.');
   if (pw && new Set(pw).size < 4) out.push('Use a less repetitive password.');
+  if (!out.length) { const common = commonPasswordReason(pw, [e.split('@')[0], ...extraWords]); if (common) out.push(common); }
   return out;
 }
 
@@ -138,7 +140,9 @@ export function createLimiter({ max, windowMs, now = () => Date.now() }) {
 
 // Verify credentials with per-IP rate limiting and per-account lockout.
 // Every failure returns the same generic result.
-export async function attemptLogin({ repo, email, password, ip, ipLimiter, accountLimiter, now = () => Date.now() }) {
+// secondFactor(user) -> true when the account has two-step verification: a correct password
+// then returns { ok, user, secondFactor: true } and the sign-in is recorded only after the code.
+export async function attemptLogin({ repo, email, password, ip, ipLimiter, accountLimiter, secondFactor, now = () => Date.now() }) {
   const fail = { ok: false, error: GENERIC_LOGIN_ERROR };
   const addr = String(email || '').trim().toLowerCase().slice(0, 254);
   if (ipLimiter && !ipLimiter.hit(rateKey(ip))) { repo.audit.add({ action: 'login.rate_limited', entityType: 'ip', entityId: ip }); return { ...fail, reason: 'rate_limited' }; }
@@ -152,6 +156,10 @@ export async function attemptLogin({ repo, email, password, ip, ipLimiter, accou
     repo.users.recordFailure(user.id, lock);
     repo.audit.add({ userId: user.id, action: lock ? 'account.locked' : 'login.failed', entityType: 'user', entityId: user.id, diff: { ip } });
     return { ...fail, reason: lock ? 'locked_now' : 'bad_password' };
+  }
+  if (secondFactor?.(user)) {
+    repo.audit.add({ userId: user.id, action: 'login.password_ok', entityType: 'user', entityId: user.id, diff: { ip } });
+    return { ok: true, user, secondFactor: true };
   }
   repo.users.recordLogin(user.id);
   repo.audit.add({ userId: user.id, action: 'login.success', entityType: 'user', entityId: user.id, diff: { ip } });

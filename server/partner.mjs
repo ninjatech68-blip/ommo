@@ -11,7 +11,8 @@ import { join, normalize, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { html, raw } from '../src/lib/html.mjs';
-import { createSessions, csrfValid, createLimiter, verifyPassword, dummyVerify, safeEqual, rateKey, LOCK_AFTER, LOCK_MS } from './auth.mjs';
+import { createSessions, csrfValid, createLimiter, verifyPassword, dummyVerify, safeEqual, rateKey, hashPassword, passwordProblems, LOCK_AFTER, LOCK_MS } from './auth.mjs';
+import { cookieJar } from './transport.mjs';
 import { ADMIN_HEADERS, parseCookies, readForm, one } from './admin-http.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -84,10 +85,29 @@ export function loginView({ error, username = '', token }) {
 </div>` });
 }
 
+export function passwordView({ csrf, forced, errors = {} }) {
+  const f = (id, label, ac, help) => html`<div class="field"><label for="p-${id}">${label}</label>${help ? html`<p class="muted" id="p-${id}-help">${help}</p>` : ''}${errors[id] ? html`<p class="field__error" id="p-${id}-err">${errors[id]}</p>` : ''}<input id="p-${id}" name="${id}" type="password" autocomplete="${ac}" required maxlength="200"${raw([errors[id] ? ' aria-invalid="true"' : '', errors[id] || help ? ` aria-describedby="${[errors[id] ? `p-${id}-err` : '', help ? `p-${id}-help` : ''].filter(Boolean).join(' ')}"` : ''].join(''))}></div>`;
+  const list = Object.values(errors);
+  return shell({ title: forced ? 'Choose your password' : 'Change password', body: html`
+<div class="auth">
+  <h1>${forced ? 'Choose your password' : 'Change password'}</h1>
+  <p class="muted">${forced ? 'You signed in with a one-time password. Choose your own password to continue.' : 'Other sessions for your account will be signed out.'}</p>
+  ${list.length ? html`<div class="error-summary" role="alert" id="pw-errors"><h2>Check the form</h2><ul>${list.map((e) => html`<li>${e}</li>`)}</ul></div>` : ''}
+  <form method="post" action="/partner/password" class="form" novalidate>
+    <input type="hidden" name="_csrf" value="${csrf}">
+    ${f('current', forced ? 'One-time password' : 'Current password', 'current-password')}
+    ${f('password', 'New password', 'new-password', 'At least 12 characters. A passphrase of several unrelated words works well.')}
+    ${f('confirm', 'Confirm new password', 'new-password')}
+    <button class="btn" type="submit">Save password</button>
+  </form>
+  ${forced ? '' : html`<p><a href="/partner/">Back to your resources</a></p>`}
+</div>` });
+}
+
 export function listView({ partner, csrf, resources }) {
   return shell({ title: 'Your resources', body: html`
 <div class="head"><div><h1>Your resources</h1><p class="muted">Signed in as ${partner.name}${partner.organisation ? html`, ${partner.organisation}` : ''}${partner.expires_at ? html` · access until ${fmtDate(partner.expires_at)}` : ''}</p></div>
-<form method="post" action="/partner/logout"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet" type="submit">Sign out</button></form></div>
+<div class="head__actions"><a class="btn btn--quiet" href="/partner/password">Change password</a><form method="post" action="/partner/logout"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet" type="submit">Sign out</button></form></div></div>
 ${resources.length ? html`<ul class="resources">${resources.map((r) => html`<li class="resource">
   <p class="resource__type"><span class="pill">${TYPE_LABELS[r.type] || r.type}</span>${r.kind === 'file' ? html` <span class="muted">${(r.original_name || '').split('.').pop().toUpperCase()} · ${fmtSize(r.size)}</span>` : html` <span class="muted">External link</span>`}</p>
   <h2 class="resource__title">${r.title}</h2>
@@ -99,20 +119,24 @@ ${resources.length ? html`<ul class="resources">${resources.map((r) => html`<li 
 const notFoundView = () => shell({ title: 'Not available', body: html`<h1>This resource is not available</h1><p>It may have been removed, or it has not been shared with your account.</p><p><a href="/partner/">Back to your resources</a></p>` });
 
 // ---------------------------------------------------------------- handler
-export function createPartnerPortal({ repo, uploadsDir, secureCookies = false, log = console, sessionSecret, now = () => Date.now(), loginIpMax = 20, loginAccountMax = 10 }) {
+// secureCookies: undefined = decided per request (server/transport.mjs: Secure + __Secure- prefix except plain
+// http to localhost); true/false force it. pow: the proof-of-work verifier (server/bot-check.mjs). A sign-in
+// without a valid proof (no JavaScript, or the private /partner/login page) is held to a stricter per-IP limit.
+export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProxyHops = 0, pow = null, log = console, sessionSecret, now = () => Date.now(), loginIpMax = 20, loginAccountMax = 10, unverifiedIpMax = 8 }) {
   let secret = sessionSecret || process.env.PARTNER_SESSION_SECRET;
   if (!secret) { secret = repo.settings.get('partner_session_secret'); if (!secret) { secret = randomBytes(48).toString('base64url'); repo.settings.set('partner_session_secret', secret); } }
   const sessions = createSessions({ repo, secret, idleMs: PARTNER_IDLE_MS, absoluteMs: PARTNER_ABSOLUTE_MS, now, store: repo.partnerSessions, users: repo.partners });
   const ipLimiter = createLimiter({ max: loginIpMax, windowMs: 15 * 60 * 1000 });
   const accountLimiter = createLimiter({ max: loginAccountMax, windowMs: 15 * 60 * 1000 });
+  const unverifiedLimiter = createLimiter({ max: unverifiedIpMax, windowMs: 15 * 60 * 1000 });
+  const changeLimiter = createLimiter({ max: 5, windowMs: 15 * 60 * 1000 });
   const filesDir = join(uploadsDir, 'partner');
-  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); }, 5 * 60 * 1000);
+  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); unverifiedLimiter.prune(); changeLimiter.prune(); }, 5 * 60 * 1000);
   timer.unref();
 
   const send = (res, status, body, headers = {}) => { res.writeHead(status, { ...ADMIN_HEADERS, ...headers }); res.end(body); };
   const page = (res, status, body, headers = {}) => send(res, status, body, { 'Content-Type': 'text/html; charset=utf-8', ...headers });
   const redirect = (res, location, headers = {}) => send(res, 303, '', { Location: location, ...headers });
-  const cookie = (name, value, { path = '/partner', maxAge } = {}) => `${name}=${value}; Path=${path}; HttpOnly; SameSite=Lax${secureCookies ? '; Secure' : ''}${maxAge != null ? `; Max-Age=${maxAge}` : ''}`;
   const log_ = (partnerId, resourceId, action, ip, req) => repo.accessLog.add({ partnerId, resourceId, action, ip, ua: req.headers['user-agent'] });
 
   // Browsers send Sec-Fetch-Site (and Origin) on form posts. A cross-site post is refused;
@@ -133,10 +157,10 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies = false, l
   };
 
   // Valid session for an active, unexpired partner, else null (blocked sessions are ended).
-  const current = (cookies) => {
-    const auth = sessions.lookup(cookies[PARTNER_COOKIE]);
+  const current = (value) => {
+    const auth = sessions.lookup(value);
     if (!auth) return null;
-    if (partnerBlocked(auth.user, now())) { sessions.destroy(cookies[PARTNER_COOKIE]); return null; }
+    if (partnerBlocked(auth.user, now())) { sessions.destroy(value); return null; }
     return auth;
   };
 
@@ -152,28 +176,38 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies = false, l
     if (method !== 'GET' && method !== 'HEAD' && method !== 'POST') return send(res, 405, '', { Allow: 'GET, HEAD, POST' });
     if (method === 'POST' && crossSite(req)) return send(res, 403, 'Cross-site request refused', { 'Content-Type': 'text/plain; charset=utf-8' });
     const cookies = parseCookies(req.headers.cookie);
+    const jar = cookieJar(req, { force: secureCookies, trustProxyHops, sameSite: 'Lax', defaultPath: '/partner' });
+    const cookie = (name, value, o) => jar.set(name, value, o);
+    const sessionCookie = jar.read(cookies, PARTNER_COOKIE);
 
     if (path === '/partner/login') {
       const fresh = (error, username = '', status = 200) => {
         const token = randomBytes(24).toString('base64url');
         return page(res, status, loginView({ error, username, token }), { 'Set-Cookie': cookie('oco_plogin', token, { path: '/partner/login' }) });
       };
-      if (method !== 'POST') { if (current(cookies)) return redirect(res, '/partner/'); return fresh(''); }
+      if (method !== 'POST') { if (current(sessionCookie)) return redirect(res, '/partner/'); return fresh(''); }
       const body = await readForm(req, 16 * 1024);
       const username = one(body.username).slice(0, 100);
-      const tokenOk = body._login !== undefined ? safeEqual(cookies.oco_plogin, one(body._login)) : sameOrigin(req);
+      const tokenOk = body._login !== undefined ? safeEqual(jar.read(cookies, 'oco_plogin'), one(body._login)) : sameOrigin(req);
       if (!tokenOk) return fresh('Your sign-in form expired. Please try again.', username, 400);
+      // Bot check: the public sign-in form sends a proof of work (src/assets/js/forms.js). Without a
+      // valid one (no JavaScript, or this private page) sign-in still works, under a stricter IP limit.
+      if (pow) {
+        const proof = one(body.pow);
+        const verified = !!proof && pow.check('partner', proof).ok;
+        if (!verified && !unverifiedLimiter.hit(rateKey(ip))) { log_(null, null, 'login_failed:rate_limited_unverified', ip, req); return fresh(PARTNER_LOGIN_ERROR, username, 429); }
+      }
       const r = await attemptPartnerLogin({ repo, username, password: one(body.password).slice(0, 400), ip, ipLimiter, accountLimiter, now });
       if (!r.ok) { log_(r.partnerId, null, `login_failed:${r.reason}`, ip, req); return fresh(r.error, username, r.reason === 'rate_limited' ? 429 : 401); }
-      if (cookies[PARTNER_COOKIE]) sessions.destroy(cookies[PARTNER_COOKIE]);
+      if (sessionCookie) sessions.destroy(sessionCookie);
       const s = sessions.create(r.partner.id, { ip, ua: req.headers['user-agent'] });
       log_(r.partner.id, null, 'login', ip, req);
-      return redirect(res, '/partner/', { 'Set-Cookie': [cookie(PARTNER_COOKIE, s.cookie), cookie('oco_plogin', '', { path: '/partner/login', maxAge: 0 })] });
+      return redirect(res, r.partner.must_change_password ? '/partner/password' : '/partner/', { 'Set-Cookie': [cookie(PARTNER_COOKIE, s.cookie), cookie('oco_plogin', '', { path: '/partner/login', maxAge: 0 })] });
     }
 
-    const auth = current(cookies);
+    const auth = current(sessionCookie);
     if (!auth) {
-      const clear = cookies[PARTNER_COOKIE] ? { 'Set-Cookie': cookie(PARTNER_COOKIE, '', { maxAge: 0 }) } : {};
+      const clear = sessionCookie ? { 'Set-Cookie': cookie(PARTNER_COOKIE, '', { maxAge: 0 }) } : {};
       if (method === 'POST') return send(res, 403, 'Session expired. Sign in again.', { 'Content-Type': 'text/plain; charset=utf-8', ...clear });
       return redirect(res, '/partner/login', clear);
     }
@@ -183,10 +217,35 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies = false, l
       if (method !== 'POST') return redirect(res, '/partner/');
       const body = await readForm(req, 16 * 1024);
       if (!csrfValid(session, one(body._csrf))) return page(res, 403, shell({ title: 'Form expired', body: html`<h1>Form expired</h1><p><a href="/partner/">Back to your resources</a></p>` }));
-      sessions.destroy(cookies[PARTNER_COOKIE]);
+      sessions.destroy(sessionCookie);
       log_(partner.id, null, 'logout', ip, req);
       return redirect(res, '/partner-access/', { 'Set-Cookie': cookie(PARTNER_COOKIE, '', { maxAge: 0 }) });
     }
+
+    // Password change: forced at the first sign-in with the one-time password (and after a reset),
+    // available any time from the resource list.
+    const forced = !!partner.must_change_password;
+    if (path === '/partner/password') {
+      if (method !== 'POST') return page(res, 200, passwordView({ csrf: session.csrf, forced }));
+      const body = await readForm(req, 16 * 1024);
+      if (!csrfValid(session, one(body._csrf))) return page(res, 403, passwordView({ csrf: session.csrf, forced, errors: { current: 'This form expired. Reload the page and try again.' } }));
+      if (!changeLimiter.hit(String(partner.id))) return page(res, 429, passwordView({ csrf: session.csrf, forced, errors: { current: 'Too many attempts. Wait 15 minutes and try again.' } }));
+      const current_ = one(body.current); const password = one(body.password); const confirm = one(body.confirm);
+      const errors = {};
+      if (!current_ || !(await verifyPassword(current_.slice(0, 400), partner.password_hash))) errors.current = forced ? 'The one-time password is not correct.' : 'Your current password is not correct.';
+      const problems = passwordProblems(password, '', [partner.username, partner.name, partner.organisation]);
+      if (problems.length) errors.password = problems.join(' ');
+      else if (password === current_) errors.password = 'Choose a password different from the current one.';
+      if (!errors.password && password !== confirm) errors.confirm = 'The two new passwords do not match.';
+      if (Object.keys(errors).length) return page(res, 422, passwordView({ csrf: session.csrf, forced, errors }));
+      repo.partners.setPassword(partner.id, await hashPassword(password), false);
+      // A credential change ends every session for the account and starts a new one here.
+      repo.partnerSessions.deleteForUser(partner.id);
+      const s = sessions.create(partner.id, { ip, ua: req.headers['user-agent'] });
+      log_(partner.id, null, forced ? 'password_set' : 'password_changed', ip, req);
+      return redirect(res, '/partner/', { 'Set-Cookie': cookie(PARTNER_COOKIE, s.cookie) });
+    }
+    if (forced) return method === 'POST' ? send(res, 403, 'Choose a new password first.', { 'Content-Type': 'text/plain; charset=utf-8' }) : redirect(res, '/partner/password');
     if (method === 'POST') return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
 
     if (path === '/partner' || path === '/partner/') {

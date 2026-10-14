@@ -1,0 +1,50 @@
+# OCO practice site: one container behind a TLS reverse proxy (deploy/nginx.conf).
+#
+#   cp .env.example .env        # fill in the secrets (never commit .env)
+#   docker compose up -d --build
+#   docker compose exec oco node server/admin-cli.mjs create-admin --email you@example.com --name "You"
+#   docker compose exec oco node server/admin-cli.mjs backup        # -> /data/backups/oco-backup-<time>/
+#
+# SCALING: exactly one replica. Rate limits, the publish lock, MFA/lockout state and SQLite assume a
+# single process (docs/backend/RUNBOOK.md, "Scaling constraint"). Do not add replicas or `--scale`.
+name: oco
+
+services:
+  oco:
+    build:
+      context: .
+      args:
+        BUILD_FLAGS: "--production"
+    image: oco-site:local
+    init: true                         # reaps the build processes that admin publish spawns
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4173"
+      DATA_DIR: /data
+      SITE_DIR: ../data/site
+      TRUST_PROXY: "1"
+    ports:
+      # Loopback only: the reverse proxy on this host terminates TLS and forwards to it.
+      - "127.0.0.1:4173:4173"
+    volumes:
+      - oco-data:/data
+    read_only: true                    # only /data (volume) and /tmp are writable
+    tmpfs:
+      - /tmp:size=256m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 15s             # the server drains for up to 10 s on SIGTERM
+    deploy:
+      replicas: 1
+    logging:
+      driver: json-file                # JSON lines on stdout; rotate so the disk never fills
+      options:
+        max-size: "20m"
+        max-file: "10"
+
+volumes:
+  oco-data:

@@ -9,6 +9,7 @@ import { validateSubmission } from '../src/lib/form-schema.mjs';
 import { openDb } from '../server/db.mjs';
 import { hashPassword, rateKey } from '../server/auth.mjs';
 import { csvCell } from '../server/lead-store.mjs';
+import { mockVerifier } from '../server/leads.mjs';
 
 const call = (port, path, { method = 'GET', headers = {}, body } = {}) => new Promise((resolve, reject) => {
   const req = request({ host: '127.0.0.1', port, path, method, headers }, (res) => { let data = ''; res.on('data', (c) => { data += c; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data })); });
@@ -26,7 +27,7 @@ async function site(extra = {}) {
   const data = mkdtempSync(join(tmpdir(), 'oco-sec-data-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const warnings = [];
-  const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', log: { log() {}, error() {}, warn: (m) => warnings.push(m) }, ...extra });
+  const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {}, warn: (m) => warnings.push(m) }, ...extra });
   const repo = handler.backend().repo;
   repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   repo.users.create({ email: 'editor@oco.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });

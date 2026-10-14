@@ -17,19 +17,36 @@
 //        ADMIN_SESSION_SECRET, PARTNER_SESSION_SECRET, PUBLISH_BUILD_ARGS, ADMIN_BASE_URL,
 //        SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM: see docs/backend/ADMIN.md.
 //        The wave-1 dev inbox (/__local/leads, LOCAL_INBOX=1) is retired: leads are at /admin/leads.
+//   Security (Sprint 2, docs/audit-2026-10/sprint2-security-log.md):
+//        Bot check: self-hosted proof of work by default (GET /api/pow, server/bot-check.mjs).
+//          POW_SECRET (HMAC key; random per process if unset), POW_DIFFICULTY (16 bits),
+//          BOT_CHECK_PROVIDER=turnstile|recaptcha + BOT_CHECK_SECRET (optional extra adapter),
+//          BOT_CHECK=mock (development only; production refuses to start with it).
+//        Cookies are Secure with the __Secure- prefix except on plain http to localhost; HSTS and
+//          CSP upgrade-insecure-requests on HTTPS (TLS socket, or X-Forwarded-Proto behind TRUST_PROXY).
+//          INSECURE_DEV_COOKIES=1 drops Secure on another plain-http dev host (ignored in production).
+//        HEADERS_TIMEOUT_MS (15000), REQUEST_TIMEOUT_MS (30000), UPLOAD_TIMEOUT_MS (600000),
+//          KEEPALIVE_TIMEOUT_MS (5000), MAX_CONNECTIONS (1024).
+//        MFA_ENCRYPTION_KEY (TOTP secrets at rest), ADMIN_MFA_REQUIRED (1 = Admins must use two-step
+//          verification; default on in production, 0 turns it off).
+//        /.well-known/security.txt is generated here; CSP reports go to /api/csp-report.
 import { createServer } from 'node:http';
 import { readFile, stat, appendFile, mkdir } from 'node:fs/promises';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, createReadStream } from 'node:fs';
 import { join, normalize, extname, dirname, sep, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
-import { SECURITY_HEADERS } from './security-headers.mjs';
+import { SECURITY_HEADERS, CSP_REPORT_PATH } from './security-headers.mjs';
+import { decorateResponse } from './transport.mjs';
+import { verifierFromEnv, assertProductionVerifier } from './bot-check.mjs';
 import { getAdapter } from './crm-adapter.mjs';
 import { createBackend } from './backend.mjs';
 import { createPartnerPortal } from './partner.mjs';
 import { handleLead, mockVerifier, verifyDownload } from './leads.mjs';
 import { createAdmin } from './admin.mjs';
 import { rateKey } from './auth.mjs';
+import { assertRuntime } from './runtime-check.mjs';
+import { createObservability } from './log.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -122,6 +139,45 @@ export function redirectLocation(target, search = '') {
   const frag = hash === -1 ? '' : target.slice(hash);
   return base + (base.includes('?') ? `&${search.slice(1)}` : search) + frag;
 }
+// CSP violation report (legacy application/csp-report or Reporting API application/reports+json)
+// reduced to fields that carry no personal data: directive, the blocked resource's origin or
+// keyword, the document and script paths without query strings, line and column.
+export function sanitizeCspReports(raw) {
+  let body; try { body = JSON.parse(raw); } catch { return []; }
+  const items = Array.isArray(body) ? body.filter((r) => r && r.type === 'csp-violation').map((r) => r.body || {}) : body && typeof body === 'object' && body['csp-report'] ? [body['csp-report']] : [];
+  const keyword = (v) => /^(inline|eval|data|blob|self|wasm-eval|trusted-types-policy|trusted-types-sink)$/i.test(String(v));
+  const origin = (v) => { if (!v) return ''; if (keyword(v)) return String(v).toLowerCase(); try { const u = new URL(String(v)); return u.protocol === 'data:' || u.protocol === 'blob:' ? u.protocol.slice(0, -1) : u.origin; } catch { return 'other'; } };
+  const path = (v) => { if (!v) return ''; try { return new URL(String(v), 'http://x').pathname.slice(0, 200); } catch { return ''; } };
+  const word = (v) => String(v || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+  return items.slice(0, 10).map((r) => ({
+    directive: word(r.effectiveDirective || r['effective-directive'] || String(r['violated-directive'] || '').split(' ')[0]),
+    blocked: origin(r.blockedURL || r['blocked-uri']),
+    page: path(r.documentURL || r['document-uri']),
+    source: path(r.sourceFile || r['source-file']),
+    line: Number.isFinite(Number(r.lineNumber ?? r['line-number'])) ? Number(r.lineNumber ?? r['line-number']) : null,
+    column: Number.isFinite(Number(r.columnNumber ?? r['column-number'])) ? Number(r.columnNumber ?? r['column-number']) : null,
+    disposition: word(r.disposition) || 'enforce',
+  }));
+}
+
+// RFC 9116 security.txt. Contact goes to the site's own contact form (no mailbox to publish);
+// Expires is one year after the server started.
+export function securityTxt(baseUrl, startedAt = Date.now()) {
+  const base = String(baseUrl).replace(/\/$/, '');
+  const expires = new Date(startedAt + 365 * 24 * 60 * 60 * 1000);
+  expires.setUTCHours(0, 0, 0, 0);
+  return [
+    `Contact: ${base}/contact/?topic=other&src=security-txt`,
+    `Expires: ${expires.toISOString()}`,
+    'Preferred-Languages: en',
+    `Canonical: ${base}/.well-known/security.txt`,
+    '',
+    '# Report a security issue through the contact form (choose "Something else").',
+    '# Please do not include personal or health data in the report.',
+    '',
+  ].join('\n');
+}
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Same-origin path for "go back" links; never an external URL.
@@ -134,9 +190,10 @@ async function readBody(req, limit) {
   if (Number(req.headers['content-length'] || 0) > limit) { req.resume(); return Promise.reject(tooLarge()); }
   return new Promise((resolveBody, reject) => {
     let size = 0; let over = false; const chunks = [];
-    // Past the limit, keep draining (discarding) so a clean 413 can be sent.
-    req.on('data', (c) => { size += c.length; if (size > limit) over = true; else if (!over) chunks.push(c); });
-    req.on('end', () => (over ? reject(tooLarge()) : resolveBody(Buffer.concat(chunks).toString('utf8'))));
+    // Past the limit, answer 413 at once and discard the rest; the handler closes the
+    // connection shortly after the response if the client keeps sending (see BODY_GRACE_MS).
+    req.on('data', (c) => { size += c.length; if (over) return; if (size > limit) { over = true; chunks.length = 0; reject(tooLarge()); } else chunks.push(c); });
+    req.on('end', () => { if (!over) resolveBody(Buffer.concat(chunks).toString('utf8')); });
     req.on('error', reject);
   });
 }
@@ -171,8 +228,24 @@ export function createHandler(opts = {}) {
   const allowedOrigins = new Set([new URL(site.baseUrl).origin, ...(opts.allowedOrigins || [])].map((o) => o.toLowerCase().replace(/\/$/, '')));
   // Admin backend (/admin, /admin-assets) and partner portal (/partner/): created on first use. opts.admin = false disables both.
   let admin = null; let partner = null;
-  const getAdmin = () => (admin ||= createAdmin({ dataDir: DATA, dist: DIST, privateDir: PRIVATE, log, backend: getBackend(), ...(opts.admin || {}) }));
-  const getPartner = () => (partner ||= createPartnerPortal({ repo: getBackend().repo, uploadsDir: getBackend().uploadsDir, secureCookies: process.env.NODE_ENV === 'production', log, ...(opts.partner || {}) }));
+  const PRODUCTION = opts.production ?? process.env.NODE_ENV === 'production';
+  // Bot check for public forms: the self-hosted proof of work by default (server/bot-check.mjs).
+  // The always-pass mock is for tests only and is refused in production.
+  const verifier = opts.verifier || verifierFromEnv(process.env, { mock: mockVerifier });
+  if (PRODUCTION) assertProductionVerifier(verifier);
+  const pow = verifier.pow || null;
+  // Leads without a proof (no JavaScript) are kept but flagged, under a stricter per-IP limit
+  // and a site-wide hourly cap, so a flood without the proof of work stays small.
+  const UNVERIFIED_MAX = opts.leadsUnverifiedMax ?? Math.max(2, Math.ceil(LEADS_MAX / 4));
+  const UNVERIFIED_GLOBAL_MAX = opts.leadsUnverifiedGlobalMax ?? 120;
+  const startedAt = Date.now();
+  const POW_ISSUE_MAX = opts.powIssueMax ?? 60;              // challenges per IP per 10 minutes
+  const REQUEST_MS = opts.requestTimeoutMs ?? 30 * 1000;     // whole request body, ordinary routes
+  const UPLOAD_MS = opts.uploadTimeoutMs ?? 10 * 60 * 1000;  // admin upload routes
+  const BODY_GRACE_MS = opts.bodyGraceMs ?? 2000;            // after an early response, then the socket is closed
+  // Cookies: Secure (+ __Secure- prefix) unless the request is plain http to localhost (server/transport.mjs).
+  const getAdmin = () => (admin ||= createAdmin({ dataDir: DATA, dist: DIST, privateDir: PRIVATE, log, backend: getBackend(), trustProxyHops: HOPS, production: PRODUCTION, ...(opts.admin || {}) }));
+  const getPartner = () => (partner ||= createPartnerPortal({ repo: getBackend().repo, uploadsDir: getBackend().uploadsDir, trustProxyHops: HOPS, pow, log, ...(opts.partner || {}) }));
   const isAdminPath = (p) => p === '/admin' || p.startsWith('/admin/') || p.startsWith('/admin-assets/');
   const isPartnerPath = (p) => p === '/partner' || p.startsWith('/partner/');
 
@@ -210,26 +283,41 @@ export function createHandler(opts = {}) {
   const send = (res, status, body, headers = {}) => { res.writeHead(status, { ...SECURITY_HEADERS, ...headers }); res.end(body); };
   const json = (res, status, obj) => send(res, status, JSON.stringify(obj), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
 
+  // Weak validator from size and modification time; good for 304s on every static file.
+  const etagOf = (st) => `W/"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
+  const etagMatches = (header, etag) => !!header && String(header).split(',').some((t) => { const v = t.trim(); return v === '*' || v.replace(/^W\//, '') === etag.replace(/^W\//, ''); });
+
   async function serveFile(res, file, status = 200, req = null) {
-    const body = await readFile(file).catch(() => null);
-    if (!body) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
+    const st = await stat(file).catch(() => null);
+    if (!st || !st.isFile()) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
     const ext = extname(file);
     const immutable = file.includes(`${sep}assets${sep}`) && /\.[0-9a-f]{10}\./.test(file);
-    // Video needs byte ranges (Safari will not play without them).
+    const cacheControl = immutable ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=3600';
+    const etag = etagOf(st);
+    const vary = req && TEXT_EXT.test(ext) ? { Vary: 'Accept-Encoding' } : {};
+    if (req && status === 200 && etagMatches(req.headers['if-none-match'], etag)) return send(res, 304, undefined, { ETag: etag, 'Cache-Control': cacheControl, ...vary });
+    // Video needs byte ranges (Safari will not play without them). Streamed from disk, never read whole.
     if (req && (ext === '.mp4' || ext === '.webm')) {
-      const headers = { ...SECURITY_HEADERS, 'Content-Type': TYPES[ext], 'Accept-Ranges': 'bytes', 'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=3600' };
+      const size = st.size;
+      const headers = { ...SECURITY_HEADERS, 'Content-Type': TYPES[ext], 'Accept-Ranges': 'bytes', 'Cache-Control': cacheControl, ETag: etag };
       const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      let start = 0; let end = size - 1; let code = 200;
       if (m && (m[1] || m[2])) {
-        let start = m[1] ? Number(m[1]) : body.length - Number(m[2]);
-        const end = m[1] && m[2] ? Math.min(Number(m[2]), body.length - 1) : body.length - 1;
+        start = m[1] ? Number(m[1]) : size - Number(m[2]);
+        end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
         if (start < 0) start = 0;
-        if (start >= body.length || start > end) { res.writeHead(416, { 'Content-Range': `bytes */${body.length}` }); return res.end(); }
-        res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${body.length}`, 'Content-Length': end - start + 1 });
-        return res.end(req.method === 'HEAD' ? undefined : body.subarray(start, end + 1));
+        if (start >= size || start > end) return send(res, 416, 'Range not satisfiable', { 'Content-Type': 'text/plain; charset=utf-8', 'Content-Range': `bytes */${size}` });
+        code = 206;
       }
-      res.writeHead(200, { ...headers, 'Content-Length': body.length });
-      return res.end(req.method === 'HEAD' ? undefined : body);
+      res.writeHead(code, { ...headers, 'Content-Length': size ? end - start + 1 : 0, ...(code === 206 ? { 'Content-Range': `bytes ${start}-${end}/${size}` } : {}) });
+      if (req.method === 'HEAD' || !size) return res.end();
+      const stream = createReadStream(file, { start, end });
+      stream.on('error', () => res.destroy());
+      res.on('close', () => stream.destroy());
+      return stream.pipe(res);
     }
+    const body = await readFile(file).catch(() => null);
+    if (!body) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
     // Serve a pre-compressed copy when the browser accepts it (built by src/build.mjs).
     let out = body, enc = null;
     if (req && TEXT_EXT.test(ext)) {
@@ -244,9 +332,10 @@ export function createHandler(opts = {}) {
     }
     send(res, status, req && req.method === 'HEAD' ? undefined : out, {
       ...(enc ? { 'Content-Encoding': enc } : {}),
-      ...(req && TEXT_EXT.test(ext) ? { Vary: 'Accept-Encoding' } : {}),
+      ...vary,
       'Content-Type': TYPES[ext] || 'application/octet-stream',
-      'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': cacheControl,
+      ...(status === 200 ? { ETag: etag } : {}),
     });
   }
   const notFound = (res) => serveFile(res, join(DIST, '404.html'), 404);
@@ -255,8 +344,19 @@ export function createHandler(opts = {}) {
   // abuser exhausts the sign-in and lead limits for everyone (security review SR-04). Warn once.
   let proxyWarned = false;
   const handler = async (req, res) => {
+    // Body deadline per request (Node's server.requestTimeout is the long backstop set for uploads):
+    // ordinary requests must finish sending within REQUEST_MS, upload routes within UPLOAD_MS.
+    const uploadRoute = req.method === 'POST' && /^\/admin\/(partner-resources\/(new|\d{1,10})|cases\/[a-z0-9-]+\/image)$/.test(String(req.url).split('?')[0]);
+    const bodyTimer = req.complete ? null : setTimeout(() => { if (!req.complete) req.socket?.destroy(); }, uploadRoute ? UPLOAD_MS : REQUEST_MS);
+    bodyTimer?.unref?.();
+    req.once('end', () => clearTimeout(bodyTimer));
+    // A response sent before the body was read (413, 403, 415...): close the connection soon instead of
+    // draining whatever the client keeps sending (audit 03 #16).
+    res.once('finish', () => { clearTimeout(bodyTimer); if (!req.complete) setTimeout(() => { if (!req.complete) req.socket?.destroy(); }, BODY_GRACE_MS).unref?.(); });
     try {
       if (!HOPS && !proxyWarned && req.headers['x-forwarded-for']) { proxyWarned = true; log.warn?.('[server] X-Forwarded-For received but TRUST_PROXY is not set: rate limits see the proxy address, not the client. Set TRUST_PROXY to the number of proxies in front of this server.'); }
+      // HSTS and upgrade-insecure-requests on HTTPS; the CSP report endpoint everywhere (server/transport.mjs).
+      decorateResponse(req, res, { trustProxyHops: HOPS });
       // Fixed base: the Host header is attacker-controlled and must not affect parsing.
       const url = new URL(req.url, 'http://localhost');
       const ip = clientIp(req.headers, req.socket.remoteAddress, HOPS);
@@ -265,6 +365,33 @@ export function createHandler(opts = {}) {
       if (url.pathname === '/healthz') {
         if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { ok: false });
         return json(res, 200, { ok: true });
+      }
+
+      // ---------------------------------------------------------------- security.txt (RFC 9116), the only /.well-known/ file
+      if (url.pathname === '/.well-known/security.txt') {
+        if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed', { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
+        return send(res, 200, req.method === 'HEAD' ? undefined : securityTxt(site.baseUrl, startedAt), { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' });
+      }
+
+      // ---------------------------------------------------------------- bot check: a fresh proof-of-work challenge
+      if (url.pathname === '/api/pow') {
+        if (req.method !== 'GET') return json(res, 405, { ok: false });
+        if (!pow) return json(res, 404, { ok: false });
+        if (limited(ip, 'pow', POW_ISSUE_MAX, 10 * 60 * 1000)) return json(res, 429, { ok: false, error: 'rate_limited' });
+        const purpose = url.searchParams.get('for') === 'partner' ? 'partner' : 'lead';
+        const c = pow.issue(purpose);
+        return json(res, 200, { ok: true, challenge: c.challenge, difficulty: c.difficulty, expiresAt: c.expiresAt });
+      }
+
+      // ---------------------------------------------------------------- CSP violation reports (no personal data kept)
+      if (url.pathname === CSP_REPORT_PATH) {
+        if (req.method !== 'POST') return json(res, 405, { ok: false });
+        if (limited(ip, 'csp', 20, 60 * 1000) || limited('*', 'csp-all', 600, 60 * 60 * 1000)) return send(res, 204, '');
+        const type = String(req.headers['content-type'] || '');
+        if (!/application\/(csp-report|reports\+json|json)/.test(type)) return send(res, 415, 'Unsupported media type', { 'Content-Type': 'text/plain; charset=utf-8' });
+        const raw = await readBody(req, 8 * 1024);
+        for (const r of sanitizeCspReports(raw)) log.warn?.(`[csp] ${JSON.stringify(r)}`);
+        return send(res, 204, '');
       }
 
       // ---------------------------------------------------------------- admin (never cached, see server/admin.mjs)
@@ -289,9 +416,9 @@ export function createHandler(opts = {}) {
           if (limited('*', 'lead-alerts', ALERTS_MAX, 60 * 60 * 1000)) { log.warn?.(`[leads] alert ceiling (${ALERTS_MAX}/h) reached: ${r.reference} stored without an alert`); return; }
           return baseAdapter.notify(r);
         } };
-        const result = await handleLead(input, { adapter, verifier: mockVerifier, downloads: liveDoc('resources').downloads, secret: SECRET, consentVersion: live.consentText.version, userAgent: req.headers['user-agent'], referer: req.headers.referer });
+        const result = await handleLead(input, { adapter, verifier, ip, limitUnverified: () => limited(ip, 'leads-unverified', UNVERIFIED_MAX, 10 * 60 * 1000) || limited('*', 'leads-unverified-all', UNVERIFIED_GLOBAL_MAX, 60 * 60 * 1000), downloads: liveDoc('resources').downloads, secret: SECRET, consentVersion: live.consentText.version, userAgent: req.headers['user-agent'], referer: req.headers.referer });
         if (result.spam === 'honeypot') log.log('[leads] discarded (honeypot)');
-        else if (result.record) log.log(`[leads] ${result.record.reference} ${result.record.formType} -> ${result.record.route}${result.record.nurture ? ' +nurture' : ''} (grade ${result.record.grade})${result.record.spam.suspect ? ' [flagged for review]' : ''}`);
+        else if (result.record) log.log(`[leads] ${result.record.reference} ${result.record.formType} -> ${result.record.route}${result.record.nurture ? ' +nurture' : ''} (grade ${result.record.grade})${result.record.spam.suspect ? ' [flagged for review]' : ''}${result.record.spam.verified === false ? ' [no proof of work]' : ''}`);
         const wantsHtml = !(req.headers.accept || '').includes('application/json') && !(req.headers['content-type'] || '').includes('application/json');
         if (wantsHtml) {
           if (result.status === 200) return send(res, 303, '', { Location: '/thanks/' });
@@ -330,6 +457,10 @@ export function createHandler(opts = {}) {
       // Reject separators and encodings that could confuse path handling or produce off-site redirects.
       if (p.includes('\\') || p.includes('\0') || p.includes('//') || !p.startsWith('/')) return notFound(res);
       const segs = p.split('/').map((s) => s.toLowerCase());
+      // The 404 page is served with a 404 status, also when requested directly.
+      if (segs[1] === '404.html') return notFound(res);
+      // Review-build tools never answer in production, even if a review build was deployed by mistake.
+      if (PRODUCTION && (segs[1] === '__review' || segs[1] === 'design-system')) return notFound(res);
       if (segs.some((seg) => seg.startsWith('.') || seg.startsWith('_redirects') || seg === '_headers' || seg === '_private')) return notFound(res);
       // One URL per page: /path/index.html -> /path/ (the canonical form).
       if (/\/index\.html$/i.test(p)) return send(res, 301, '', { Location: url.pathname.slice(0, -'index.html'.length).toLowerCase() + url.search });
@@ -351,7 +482,7 @@ export function createHandler(opts = {}) {
       return serveFile(res, file, 200, req);
     } catch (err) {
       if (err.status === 413) return json(res, 413, { ok: false, error: 'payload_too_large' });
-      if (err instanceof URIError || err.code === 'ERR_INVALID_URL') return send(res, 400, 'Bad request');
+      if (err instanceof URIError || err.code === 'ERR_INVALID_URL') return send(res, 400, 'Bad request', { 'Content-Type': 'text/plain; charset=utf-8' });
       log.error(err);
       if (!res.headersSent) return json(res, 500, { ok: false, error: 'server_error' });
       res.end();
@@ -361,6 +492,7 @@ export function createHandler(opts = {}) {
   handler.admin = () => getAdmin();
   handler.partner = () => getPartner();
   handler.backend = () => getBackend();
+  handler.verifierPow = () => pow;
   return handler;
 }
 
@@ -368,6 +500,7 @@ export function createHandler(opts = {}) {
 const samePath = (a, b) => (process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b);
 const isMain = !!process.argv[1] && samePath(resolve(process.argv[1]), fileURLToPath(import.meta.url));
 if (isMain) {
+  assertRuntime();
   const production = process.env.NODE_ENV === 'production';
   if (production && !process.env.DOWNLOAD_SECRET) {
     console.error('DOWNLOAD_SECRET must be set in production (download links must survive restarts and work across instances).');
@@ -376,15 +509,24 @@ if (isMain) {
   // Production configuration checks (security review SR-03, SR-11).
   if (production) {
     for (const k of ['ADMIN_SESSION_SECRET', 'PARTNER_SESSION_SECRET']) if (!process.env[k] || process.env[k].length < 32) console.warn(`[security] ${k} is not set (32+ characters): a generated key stored in the database is used. Set it from the secret store.`);
-    console.warn('[security] The lead bot check is the mock verifier (always passes). Wire Turnstile or reCAPTCHA Enterprise into server/leads.mjs before launch.');
   }
+  // A bot check must be active: the self-hosted proof of work is the default; BOT_CHECK=mock is refused here.
+  let verifier;
+  try { verifier = verifierFromEnv(process.env, { mock: mockVerifier }); if (production) assertProductionVerifier(verifier); } catch (e) { console.error(`[security] ${e.message}`); process.exit(1); }
+  if (!production && verifier.name === 'mock') console.warn('[security] BOT_CHECK=mock: every lead passes the bot check (development only).');
+  if (production && !process.env.POW_SECRET) console.warn('[security] POW_SECRET is not set: a random key is used, so open forms need a new challenge after a restart (handled automatically).');
   const PORT = Number(process.env.PORT || 4173);
   const HOST = process.env.HOST || '127.0.0.1';
   const DATA = process.env.DATA_DIR || join(ROOT, 'local-data');
   const hops = process.env.TRUST_PROXY ? Math.max(0, parseInt(process.env.TRUST_PROXY, 10) || 0) : 0;
-  const handler = createHandler({
-    dist: process.env.SITE_DIR ? join(ROOT, process.env.SITE_DIR) : join(ROOT, 'dist'),
-    privateDir: process.env.SITE_DIR ? join(ROOT, process.env.SITE_DIR + '.private') : join(ROOT, 'private'),
+  // Observability (server/log.mjs, SRE squad): JSON logs, access log, counters, /healthz, /readyz, /metrics
+  // (/metrics: loopback without X-Forwarded-For, or Authorization: Bearer $METRICS_TOKEN).
+  let handler;
+  const obs = createObservability({ dataDir: DATA, getDb: () => handler.backend().repo.db });
+  handler = createHandler({
+    log: obs.logger,
+    dist: process.env.SITE_DIR ? resolve(ROOT, process.env.SITE_DIR) : join(ROOT, 'dist'),   // absolute SITE_DIR accepted (container)
+    privateDir: process.env.SITE_DIR ? resolve(ROOT, process.env.SITE_DIR + '.private') : join(ROOT, 'private'),
     dataDir: DATA,
     leadsMax: Number(process.env.LEADS_RATE_MAX || 8),
     leadAlertsMax: Number(process.env.LEAD_ALERTS_MAX || 60),
@@ -393,11 +535,21 @@ if (isMain) {
     secret: process.env.DOWNLOAD_SECRET,
     adapterName: process.env.CRM_ADAPTER === 'jsonl' ? 'jsonl' : 'db',
     retention: true,
+    verifier,
+    requestTimeoutMs: Number(process.env.REQUEST_TIMEOUT_MS || 30000),
+    uploadTimeoutMs: Number(process.env.UPLOAD_TIMEOUT_MS || 10 * 60 * 1000),
     allowedOrigins: [`http://${HOST}:${PORT}`, `http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`, ...(process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)],
   });
   // Open the database now: imports content on first run, migrates leads.jsonl, runs lead retention (then daily).
   const backend = handler.backend();
-  const server = createServer(handler);
+  const server = createServer(obs.wrap(handler));
+  // Slow-client limits (audit 03 #16). Headers within 15 s; a request body within 30 s, enforced per
+  // request by the handler (upload routes: 10 min); requestTimeout is the backstop for uploads.
+  server.headersTimeout = Number(process.env.HEADERS_TIMEOUT_MS || 15000);
+  server.requestTimeout = Number(process.env.UPLOAD_TIMEOUT_MS || 10 * 60 * 1000) + 5000;
+  server.keepAliveTimeout = Number(process.env.KEEPALIVE_TIMEOUT_MS || 5000);
+  server.maxConnections = Number(process.env.MAX_CONNECTIONS || 1024);
+  server.maxRequestsPerSocket = 1000;
 
   // Crash on programming errors: log, then exit so the supervisor restarts a clean process.
   process.on('unhandledRejection', (e) => { console.error('[fatal] unhandledRejection', e); process.exit(1); });

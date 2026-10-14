@@ -5,10 +5,14 @@ import { validateSubmission, FREE_EMAIL_DOMAINS, resolveTopic } from '../src/lib
 
 const MIN_FILL_MS = 2500;   // humans rarely complete a form faster than this
 
-// Spam verifier interface. Swap for reCAPTCHA Enterprise / Turnstile in
-// production: verify(token, ip) -> { ok, score }. Reject below SCORE_THRESHOLD.
+// Spam verifier interface: verify({ pow, token }, ip) -> { ok, verified, score }.
+// The default is the self-hosted proof of work (server/bot-check.mjs, createLeadVerifier),
+// optionally combined with Turnstile/reCAPTCHA. `verified: false` means no proof was sent
+// (no JavaScript): the lead is kept but flagged for review. Reject below SCORE_THRESHOLD.
 export const SCORE_THRESHOLD = 0.5;
-export const mockVerifier = { name: 'mock', async verify() { return { ok: true, score: 0.9 }; } };
+// Always passes. Tests and local development only (BOT_CHECK=mock); production refuses it
+// (server/bot-check.mjs assertProductionVerifier, checked at start-up and in createHandler).
+export const mockVerifier = { name: 'mock', async verify() { return { ok: true, verified: true, score: 0.9 }; } };
 
 const ROLE_POINTS = { 'vp-plus': 30, director: 25, procurement: 20, manager: 15, other: 5 };
 const TIMELINE_POINTS = { lt1: 25, '1-3': 20, '3-6': 10, gt6: 5 };
@@ -101,11 +105,15 @@ export async function handleLead(input, ctx) {
   //    immune to clock skew). Fast or missing timings are stored but flagged for
   //    review instead of being dropped, so a real lead is never silently lost.
   const fillMs = Number.isFinite(Number(input.fillMs)) && input.fillMs !== '' ? Number(input.fillMs) : null;
-  const suspect = fillMs === null || fillMs < MIN_FILL_MS;
 
-  // 3. Bot-score verifier (mock locally).
-  const v = await verifier.verify(input.captchaToken);
-  if (!v.ok || v.score < SCORE_THRESHOLD) return { status: 422, body: { ok: false, errors: { form: 'We could not verify this submission. Please try again.' } } };
+  // 3. Bot check: proof of work (and the optional external token). A wrong, expired or
+  //    replayed proof is refused so the browser can fetch a new challenge and retry; no
+  //    proof at all (no JavaScript) is accepted but flagged, under a stricter rate limit.
+  const v = await verifier.verify({ pow: input.pow, token: input.captchaToken }, ctx.ip);
+  const verified = v.verified !== false;
+  if (!v.ok || (verified && v.score < SCORE_THRESHOLD)) return { status: 422, body: { ok: false, retry: 'pow', errors: { form: 'We could not verify this submission. Please try again.' } } };
+  if (!verified && ctx.limitUnverified?.()) return { status: 429, body: { ok: false, error: 'rate_limited' } };
+  const suspect = fillMs === null || fillMs < MIN_FILL_MS || !verified;
 
   // 4. Validation against the shared schema, including the consent wording version.
   const result = validateSubmission(formType, input);
@@ -142,7 +150,7 @@ export async function handleLead(input, ctx) {
       marketing: { given: !!data.marketing, version: String(input.marketingVersion || '').slice(0, 40) || null, at: data.marketing ? now : null },
     },
     source: { page: sourcePath(input.sourcePage), referer: referer ? sourcePath(referer) : null, utm: utmFrom(input.sourcePage || ''), userAgent: String(userAgent || '').slice(0, 200) },
-    spam: { fillMs, suspect, verifier: verifier.name, score: v.score },
+    spam: { fillMs, suspect, verifier: verifier.name, score: v.score, verified, ...(v.method ? { method: v.method } : {}) },
   };
 
   // 6. Persist and notify through the adapter.

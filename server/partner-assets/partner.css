@@ -25,6 +25,9 @@ main:focus { outline: none; }
 .foot { max-width: 960px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 32px; color: var(--muted); font-size: .9375rem; }
 .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .head form { margin: 0; }
+.head__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.field__error { color: var(--error); font-weight: 600; margin: 4px 0; }
+.error-summary ul { margin: 0; padding-left: 1.2em; }
 .auth { max-width: 440px; margin: 4vh auto 0; padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
 .field { margin-bottom: 20px; }
 .field label { display: block; font-weight: 600; margin-bottom: 4px; }

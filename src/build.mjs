@@ -2,11 +2,17 @@
 //   node src/build.mjs                      review build (placeholders + verify flags visible, noindex)
 //   node src/build.mjs --production         production build; fails if placeholders or verify flags remain
 //   node src/build.mjs --production --allow-placeholders   production rendering for preview only
-import { mkdirSync, rmSync, writeFileSync, readFileSync, copyFileSync, readdirSync, statSync, renameSync, existsSync } from 'node:fs';
+// Generated reports (CONTENT-STATUS.md, nginx-site.conf) go to reports/ (git-ignored), or OCO_REPORTS_DIR.
+// A build into the live site folder (dist/, or SITE_DIR when it names this output) takes
+// DATA_DIR/publish.lock first, the same lock the admin publish uses, and exits with code 5 while it is held.
+import { assertRuntime } from '../server/runtime-check.mjs';
+import { acquireLock, describeLock } from '../server/publish.mjs';
+import { mkdirSync, rmSync, writeFileSync, readFileSync, copyFileSync, readdirSync, statSync, renameSync, existsSync, utimesSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { brotliCompressSync, gzipSync, constants as zc } from 'node:zlib';
+import { brotliCompress, gzip, constants as zc } from 'node:zlib';
+import { promisify } from 'node:util';
 import { loadContent } from './lib/content.mjs';
 import { resolveContentSource } from './lib/content-source.mjs';
 import { imageSize } from './lib/image-size.mjs';
@@ -20,6 +26,9 @@ import * as S from './templates/pages-services.mjs';
 import * as O from './templates/pages-org.mjs';
 import * as P from './templates/pages-proof.mjs';
 import * as E from './templates/pages-evaluate.mjs';
+import { nginxSiteConf } from './lib/nginx-conf.mjs';
+
+assertRuntime();
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // OCO_OUT=name builds into .out-name/ (isolated output for parallel work); default is dist/.
@@ -35,6 +44,16 @@ const FINAL = OUT_DIR || join(ROOT, OUT);
 const DIST = `${FINAL}.tmp`;           // built here, swapped in only on success
 const PRIVATE = OUT_DIR ? `${OUT_DIR}.private` : join(ROOT, ISOLATED ? `${OUT}.private` : 'private');   // gated files: never inside the web root
 const args = new Set(process.argv.slice(2));
+const DATA_DIR = resolve(process.env.DATA_DIR || join(ROOT, 'local-data'));
+// Generated reports: never into docs/ (hand-written only). Written by builds into dist/, or anywhere OCO_REPORTS_DIR says.
+const REPORTS = process.env.OCO_REPORTS_DIR ? resolve(process.env.OCO_REPORTS_DIR) : (!ISOLATED ? join(ROOT, 'reports') : null);
+// One writer to the live site at a time (engineering audit P1-3).
+const LIVE = !ISOLATED || (!!process.env.SITE_DIR && resolve(ROOT, process.env.SITE_DIR) === resolve(FINAL));
+if (LIVE && !args.has('--no-lock')) {
+  const l = acquireLock(DATA_DIR, { what: 'build (src/build.mjs)' });
+  if (!l.ok) { console.error(`The live site is being built or published (${describeLock(l.holder)}). Try again when it has finished; ${OUT}/ is unchanged.`); process.exit(5); }
+  process.on('exit', l.release);
+}
 const source = resolveContentSource({ root: ROOT, env: { ...process.env, ...(args.has('--content=files') ? { CONTENT_SOURCE: 'files' } : {}) } });
 if (source.cleanup) process.on('exit', source.cleanup);
 const CONTENT_DIR = source.dir;
@@ -269,7 +288,7 @@ const md = [
   '| Type | Owner | Item | Pages |', '|---|---|---|---|',
   ...items.sort((a, b) => a.kind.localeCompare(b.kind) || (a.owner || '').localeCompare(b.owner || '')).map((i) => `| ${i.kind} | ${i.owner || '-'} | ${decode(i.text).replace(/\|/g, '/')} | ${[...new Set(i.pages)].slice(0, 4).join(', ')}${new Set(i.pages).size > 4 ? ` +${new Set(i.pages).size - 4}` : ''} |`),
 ].join('\n');
-if (!ISOLATED) writeFileSync(join(ROOT, 'docs', 'CONTENT-STATUS.md'), md + '\n');
+if (REPORTS) { mkdirSync(REPORTS, { recursive: true }); writeFileSync(join(REPORTS, 'CONTENT-STATUS.md'), md + '\n'); }
 
 if (isReview()) {
   const reviewPage = {
@@ -289,7 +308,7 @@ const verifyCount = production ? new Set([...getVerifyFlags(), ...unrenderedNote
 const placeholderCount = items.filter((i) => i.kind === 'placeholder').length;
 if (production && !allowPlaceholders && placeholderCount + verifyCount > 0) {
   rmSync(DIST, { recursive: true, force: true });
-  console.error(`\nProduction build blocked: ${placeholderCount} placeholders and ${verifyCount} verification flags unresolved (run a review build to list them in docs/CONTENT-STATUS.md). ${OUT}/ was left unchanged.`);
+  console.error(`\nProduction build blocked: ${placeholderCount} placeholders and ${verifyCount} verification flags unresolved (run a review build to list them in reports/CONTENT-STATUS.md). ${OUT}/ was left unchanged.`);
   process.exit(2);
 }
 
@@ -360,31 +379,11 @@ if (!backend) console.warn('  Note: BACKEND_URL not set, so _redirects has no /a
 writeFileSync(join(DIST, '_redirects'), Object.entries(redirects).map(([a, b]) => `${a} ${b} 301`).join('\n') + (backend ? `\n/api/* ${backend.replace(/\/$/, '')}/api/:splat 200` : '') + '\n');
 
 // security headers for static hosts (mirrors server/security-headers.mjs)
-const { SECURITY_HEADERS: SH, HTTPS_ONLY_HEADERS } = await import('../server/security-headers.mjs');
+const { SECURITY_HEADERS: SH, HTTPS_ONLY_HEADERS, REPORTING_ENDPOINTS } = await import('../server/security-headers.mjs');
 const SECURITY_HEADERS = { ...SH, ...HTTPS_ONLY_HEADERS };
 writeFileSync(join(DIST, '_headers'), `/*\n${Object.entries(SECURITY_HEADERS).map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n/assets/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/*\n  Cache-Control: public, max-age=31536000, immutable\n${motion.map((m) => `${m}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}`);
-if (!ISOLATED) writeFileSync(join(ROOT, 'docs', 'nginx-snippet.conf'), [
-  '# Generated by src/build.mjs. Security headers and legacy redirects for nginx.',
-  ...Object.entries(SECURITY_HEADERS).map(([k, v]) => `add_header ${k} "${v}" always;`),
-  'server_tokens off;',
-  'gzip on; gzip_types text/css application/javascript text/javascript image/svg+xml application/json application/xml text/plain;',
-  'error_page 404 /404.html;',
-  '# Pre-compressed .br/.gz copies sit next to every text file (built by src/build.mjs).',
-  'gzip_static on;',
-  '# brotli_static on;   # needs the ngx_brotli module',
-  'location ^~ /private/ { deny all; }',
-  'location ~ ^/_redirects { deny all; }',
-  '# Forms, analytics and gated downloads need the Node service (server/server.mjs). Point these at it before go-live:',
-  '# location /api/ { proxy_pass http://127.0.0.1:4173; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; }   # run the service with TRUST_PROXY=1',
-  '# location = /healthz { proxy_pass http://127.0.0.1:4173; }',
-  `location ~* "\\.html$" { ${Object.entries(SECURITY_HEADERS).map(([k, v]) => `add_header ${k} "${v}" always; `).join('')}add_header Cache-Control "no-cache" always; try_files $uri =404; }`,
-  '# Only fingerprinted files are immutable. Headers are repeated because add_header inside a location replaces the inherited ones.',
-  `location ~* "\\.[0-9a-f]{10}\\.(css|js|woff2|webm|mp4|webp)$" { ${Object.entries(SECURITY_HEADERS).map(([k, v]) => `add_header ${k} "${v}" always; `).join('')}add_header Cache-Control "public, max-age=31536000, immutable" always; try_files $uri =404; }`,
-  // nginx serves "/" through an internal redirect to /index.html, so only redirect when the client asked for /index.html.
-  ...Object.entries(redirects).map(([a, b]) => (a === '/index.html'
-    ? 'location = /index.html { if ($request_uri = /index.html) { return 301 /; } }'
-    : `location = ${a.replace(/%20/g, '\\ ')} { return 301 "${b}"; }`)),   // quoted, so a #fragment stays part of the target
-].join('\n') + '\n');
+// Full nginx site config (TLS, HTTP/2, static + proxied routes, body limits, redirects). Reference copy: deploy/nginx.conf.
+if (REPORTS) writeFileSync(join(REPORTS, 'nginx-site.conf'), nginxSiteConf({ headers: SECURITY_HEADERS, reportingEndpoints: REPORTING_ENDPOINTS, redirects, serverName: new URL(c.site.baseUrl).host }));
 
 // Swap the finished build into place only now that every check has passed.
 // Rename the old build aside, move the new one in, then delete the old one. On
@@ -401,17 +400,66 @@ const retry = (fn, tries = 12) => {
 };
 // Pre-compress text files (Brotli and gzip) so any host can serve them without on-the-fly work.
 // The Node server picks the smallest encoding the browser accepts; nginx can use brotli_static/gzip_static.
+// Brotli quality 11 for fingerprinted and static assets, 9 for HTML and other per-build files (about the
+// same ratio, many times faster). Results are cached by content hash (OCO_CACHE_DIR, else
+// DATA_DIR/cache/compress when DATA_DIR is set, else .cache/compress), so an unchanged file is never
+// compressed twice. Compression runs in parallel on the libuv thread pool. The same walk hashes every
+// output file into a build id (private build-info.json, reported by /readyz).
+const buildHash = createHash('sha256');
 {
   const TEXT = /\.(html|css|js|svg|xml|txt|json|webmanifest)$/;
-  let raw = 0, br = 0, n = 0;
-  const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); const st = statSync(p); if (st.isDirectory()) walk(p); else if (TEXT.test(f) && st.size >= 1024) {
-    const buf = readFileSync(p);
-    const b1 = brotliCompressSync(buf, { params: { [zc.BROTLI_PARAM_QUALITY]: 11, [zc.BROTLI_PARAM_SIZE_HINT]: buf.length } });
-    writeFileSync(p + '.br', b1); writeFileSync(p + '.gz', gzipSync(buf, { level: 9 }));
-    raw += buf.length; br += b1.length; n++;
-  } } };
+  const ASSETS = join(DIST, 'assets');
+  const CACHE = process.env.OCO_CACHE_DIR ? resolve(process.env.OCO_CACHE_DIR) : process.env.DATA_DIR ? join(DATA_DIR, 'cache', 'compress') : join(ROOT, '.cache', 'compress');
+  const br = promisify(brotliCompress), gz = promisify(gzip);
+  let raw = 0, brBytes = 0, n = 0, hits = 0;
+  const cached = async (key, make) => {
+    const p = join(CACHE, key.slice(0, 2), key);
+    try {
+      const out = readFileSync(p);
+      try { const t = new Date(); utimesSync(p, t, t); } catch { /* read-only cache */ }
+      hits++;
+      return out;
+    } catch { /* miss */ }
+    const out = await make();
+    try { mkdirSync(dirname(p), { recursive: true }); const tmp = `${p}.${process.pid}.tmp`; writeFileSync(tmp, out); renameSync(tmp, p); } catch { /* the cache is best effort */ }
+    return out;
+  };
+  const all = [];
+  const walk = (d) => { for (const f of readdirSync(d).sort()) { const p = join(d, f); const st = statSync(p); if (st.isDirectory()) walk(p); else all.push({ p, f, size: st.size }); } };
   walk(DIST);
-  console.log(`  Pre-compressed ${n} text files: ${(raw / 1024).toFixed(0)} KB -> ${(br / 1024).toFixed(0)} KB (Brotli)`);
+  const jobs = [];
+  for (const { p, f, size } of all) {
+    const buf = readFileSync(p);
+    const sha = createHash('sha256').update(buf).digest('hex');
+    buildHash.update(`${p.slice(DIST.length + 1).replace(/\\/g, '/')}\0${sha}\n`);
+    if (!TEXT.test(f) || size < 1024) continue;
+    const quality = !f.endsWith('.html') && p.startsWith(ASSETS) ? 11 : 9;
+    jobs.push(async () => {
+      const [b1, g1] = await Promise.all([
+        cached(`${sha}.q${quality}.br`, () => br(buf, { params: { [zc.BROTLI_PARAM_QUALITY]: quality, [zc.BROTLI_PARAM_SIZE_HINT]: buf.length } })),
+        cached(`${sha}.9.gz`, () => gz(buf, { level: 9 })),
+      ]);
+      writeFileSync(p + '.br', b1); writeFileSync(p + '.gz', g1);
+      raw += buf.length; brBytes += b1.length; n++;
+    });
+  }
+  const tc = Date.now();
+  let next = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => { while (next < jobs.length) await jobs[next++](); }));
+  console.log(`  Pre-compressed ${n} text files: ${(raw / 1024).toFixed(0)} KB -> ${(brBytes / 1024).toFixed(0)} KB (Brotli) in ${Date.now() - tc} ms; ${hits} of ${n * 2} from the cache`);
+  // Drop cache entries unused for 30 days (checked at most once a day).
+  try {
+    const mark = join(CACHE, '.pruned');
+    if (!existsSync(mark) || Date.now() - statSync(mark).mtimeMs > 864e5) {
+      const cutoff = Date.now() - 30 * 864e5;
+      for (const d of readdirSync(CACHE)) {
+        const dp = join(CACHE, d);
+        if (!statSync(dp).isDirectory()) continue;
+        for (const e of readdirSync(dp)) if (statSync(join(dp, e)).mtimeMs < cutoff) rmSync(join(dp, e), { force: true });
+      }
+      writeFileSync(mark, String(Date.now()));
+    }
+  } catch { /* best effort */ }
 }
 const OLD = `${FINAL}.old-${process.pid}`;
 const hadFinal = existsSync(FINAL);
@@ -423,7 +471,10 @@ try { retry(() => renameSync(DIST, FINAL)); } catch (e) {
 }
 if (hadFinal) { try { retry(() => rmSync(OLD, { recursive: true, force: true })); } catch { console.warn(`  Could not remove the previous build at ${OLD}; delete it manually.`); } }
 const size = (p) => statSync(join(FINAL, p)).size;
-console.log(`Built ${rendered.size} pages in ${Date.now() - t0} ms (${production ? 'production' : 'review'} mode)`);
+// Build identity for /readyz and the runbook (in the private folder, never served).
+const buildInfo = { buildId: buildHash.digest('hex').slice(0, 16), mode: production ? (allowPlaceholders ? 'production-preview' : 'production') : 'review', builtAt: new Date().toISOString(), node: process.versions.node, pages: rendered.size };
+try { mkdirSync(PRIVATE, { recursive: true }); writeFileSync(join(PRIVATE, 'build-info.json'), JSON.stringify(buildInfo, null, 2) + '\n'); } catch (e) { console.warn(`  Could not write build-info.json: ${e.message}`); }
+console.log(`Built ${rendered.size} pages in ${Date.now() - t0} ms (${production ? 'production' : 'review'} mode), build ${buildInfo.buildId}`);
 console.log(`  CSS ${(size(assets.css) / 1024).toFixed(1)} KB · JS ${(size(assets.js) / 1024).toFixed(1)} KB · font ${(size(assets.font) / 1024).toFixed(1)} KB`);
-console.log(`  ${placeholderCount} placeholders, ${verifyCount} verification flags -> docs/CONTENT-STATUS.md`);
+console.log(`  ${placeholderCount} placeholders, ${verifyCount} verification flags${REPORTS ? ` -> ${REPORTS === join(ROOT, 'reports') ? 'reports' : REPORTS}/CONTENT-STATUS.md` : ''}`);
 console.log(`  Forms: ${Object.keys(FORMS).join(', ')}`);

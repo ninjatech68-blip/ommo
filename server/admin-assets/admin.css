@@ -146,6 +146,9 @@ body.bare .auth { margin-top: 4vh; }
 .pill--lead-spam, .pill--out-failed, .pill--p-expired { background: var(--error-bg); color: var(--error); }
 .pill--out-not_configured, .pill--out-no_recipient, .pill--p-inactive { background: var(--cloud); color: var(--muted); }
 .secret { font-size: 1.25rem; padding: 8px 12px; margin: 8px 0; background: var(--white); border: 1px dashed var(--line-strong); border-radius: var(--r); user-select: all; overflow-wrap: anywhere; }
+.secret--wrap { font-size: .875rem; }
+.secret-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0 12px; }
+.secret-list .secret { font-size: 1rem; }
 .plain { list-style: none; padding: 0; margin: 8px 0 0; }
 .plain li { margin: 4px 0; }
 .plain--big li { margin: 8px 0; font-size: 1.0625rem; }

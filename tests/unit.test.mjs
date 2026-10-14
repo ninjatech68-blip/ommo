@@ -10,6 +10,7 @@ import { createServer, request } from 'node:http';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createHandler, clientIp, crossSiteBlocked, sanitizeEvents, parseBody, findRedirect, redirectLocation } from '../server/server.mjs';
+import { mockVerifier } from '../server/leads.mjs';
 import { pageTitle, metaDescription, menus, offerings, contactHref } from '../src/templates/layout.mjs';
 import { readFileSync } from 'node:fs';
 import { loadContent } from '../src/lib/content.mjs';
@@ -352,7 +353,7 @@ test('server routing: health, redirects, traversal, methods, origin, inbox, rate
   writeFileSync(join(dir, '_redirects.json'), JSON.stringify({ '/old.html': '/new/', '/privacy/': 'https://www.indegene.com/policies/privacy-policy', '/what-we-do/measurement-analytics/': '/what-we-do/omnichannel-strategy-orchestration/#measurement', '/what-we-do/content-mlr-operations/': '/what-we-do/campaign-operations/#content-review' }));
   const leads = [];
   const handler = createHandler({
-    dist: dir, privateDir: join(dir, 'private'), dataDir: data, leadsMax: 2, secret: 'x',
+    dist: dir, privateDir: join(dir, 'private'), dataDir: data, leadsMax: 2, secret: 'x', verifier: mockVerifier,
     adapter: { name: 'test', async createLead(r) { leads.push(r); return { id: r.id }; }, async notify() {} },
     resources: { downloads: [] }, site: { baseUrl: 'https://site.example', consentText: { version: 'v1' } },
     allowedOrigins: [], log: { log() {}, error() {} },

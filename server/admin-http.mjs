@@ -1,8 +1,8 @@
 // HTTP helpers shared by the admin (server/admin.mjs) and the partner portal
 // (server/partner.mjs): strict headers, cookie parsing and form bodies.
-import { SECURITY_HEADERS } from './security-headers.mjs';
+import { SECURITY_HEADERS, CSP_REPORTING } from './security-headers.mjs';
 
-export const ADMIN_CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"].join('; ');
+export const ADMIN_CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'", ...CSP_REPORTING].join('; ');
 export const ADMIN_HEADERS = {
   ...SECURITY_HEADERS,
   'Content-Security-Policy': ADMIN_CSP,

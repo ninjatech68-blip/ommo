@@ -22,6 +22,66 @@ onReady(function () {
   };
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  // ---- bot check: proof of work (server/bot-check.mjs). The server issues a signed, short-lived
+  // challenge; we find a nonce so SHA-256("<challenge>:<nonce>") starts with `difficulty` zero bits
+  // (about 65,000 tries, 0.1-0.3 s), in short slices so the page stays responsive. Without
+  // JavaScript the forms still submit; the server then flags the request for review.
+  var POW = (function () {
+    var K = new Int32Array([0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+    var W = new Int32Array(64);
+    // Leading zero bits of SHA-256 of an ASCII string of at most 55 characters (one block).
+    function lz(s) {
+      var n = s.length, i, x, y, t1, t2;
+      for (i = 0; i < 16; i++) W[i] = 0;
+      for (i = 0; i < n; i++) W[i >> 2] |= s.charCodeAt(i) << (24 - (i & 3) * 8);
+      W[n >> 2] |= 0x80 << (24 - (n & 3) * 8);
+      W[15] = n * 8;
+      for (i = 16; i < 64; i++) {
+        x = W[i - 15]; y = W[i - 2];
+        W[i] = (((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3)) + W[i - 16] + (((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10)) + W[i - 7] | 0;
+      }
+      var a = 0x6a09e667 | 0, b = 0xbb67ae85 | 0, c = 0x3c6ef372 | 0, d = 0xa54ff53a | 0, e = 0x510e527f | 0, f = 0x9b05688c | 0, g = 0x1f83d9ab | 0, h = 0x5be0cd19 | 0;
+      for (i = 0; i < 64; i++) {
+        t1 = h + (((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7))) + ((e & f) ^ (~e & g)) + K[i] + W[i] | 0;
+        t2 = (((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10))) + ((a & b) ^ (a & c) ^ (b & c)) | 0;
+        h = g; g = f; f = e; e = d + t1 | 0; d = c; c = b; b = a; a = t1 + t2 | 0;
+      }
+      var h0 = a + 0x6a09e667 | 0;
+      return h0 !== 0 ? Math.clz32(h0) : 32 + Math.clz32(b + (0xbb67ae85 | 0) | 0);
+    }
+    function solve(challenge, difficulty) {
+      return new Promise(function (resolve) {
+        var prefix = challenge + ':', n = 0;
+        if (prefix.length > 47 || !(difficulty > 0 && difficulty < 29)) return resolve(null);
+        (function slice() {
+          var stop = performance.now() + 12;
+          while (performance.now() < stop) {
+            for (var k = 0; k < 1000; k++, n++) { if (lz(prefix + n) >= difficulty) return resolve(prefix + n); }
+            if (n > 99999999) return resolve(null);
+          }
+          setTimeout(slice, 0);
+        })();
+      });
+    }
+    // Resolves to "<challenge>:<nonce>", or '' when the challenge cannot be fetched (the form is
+    // then sent without it and flagged for review, never blocked).
+    function get(purpose) {
+      return fetch('/api/pow?for=' + purpose, { headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && j.challenge ? solve(j.challenge, j.difficulty) : null; })
+        .then(function (t) { return t || ''; }, function () { return ''; });
+    }
+    // One proof per submission attempt, started early (first focus) so it is ready by submit.
+    function holder(purpose) {
+      var p = null, at = 0;
+      return {
+        warm: function () { if (!p || Date.now() - at > 20 * 60 * 1000) { at = Date.now(); p = get(purpose); } },
+        take: function () { this.warm(); var q = p; p = null; return q; }
+      };
+    }
+    return { holder: holder };
+  })();
+
   function labelFor(el) {
     var l = el.id && document.querySelector('label[for="' + el.id + '"]');
     return l ? l.textContent.replace('(optional)', '').trim() : el.name;
@@ -54,6 +114,7 @@ onReady(function () {
   $$('[data-lead-form]').forEach(function (form) {
     var type = form.getAttribute('data-lead-form');
     var started = false, submitted = false;
+    var pow = POW.holder('lead');
     var summary = $('.form__summary', form);
     var status = $('.form__status', form);
     var submit = $('button[type="submit"]', form);
@@ -114,7 +175,7 @@ onReady(function () {
       t.addEventListener('input', function () { if (out) out.textContent = t.value.length; });
     });
 
-    form.addEventListener('focusin', function () { if (!started) { started = true; OCO.track('form_start', { form: type }); } });
+    form.addEventListener('focusin', function () { pow.warm(); if (!started) { started = true; OCO.track('form_start', { form: type }); } });
     form.addEventListener('focusout', function (e) {
       var f = e.target.closest('.field');
       if (f && e.target.value !== '' && !f.matches('fieldset')) validateField(f);
@@ -157,8 +218,15 @@ onReady(function () {
       var label = $('span', submit); var orig = label.textContent; label.textContent = submit.getAttribute('data-loading-label');
       status.textContent = 'Sending your request…';
 
-      fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      // Each attempt carries a fresh proof of work; a stale or used one (422 retry: 'pow') is replaced once.
+      function post(retried) {
+        return pow.take().then(function (token) {
+          data.pow = token;
+          return fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        }).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+          .then(function (res) { return res.status === 422 && res.body.retry === 'pow' && !retried ? post(true) : res; });
+      }
+      post(false)
         .then(function (res) {
           if (res.status === 200 && res.body.ok) {
             submitted = true;
@@ -196,7 +264,7 @@ onReady(function () {
           status.appendChild(errorBox('We could not send your request', 'Check your connection and try again. Your answers are still in the form.'));
           OCO.track('form_error', { form: type, network: true });
         })
-        .then(function () { submit.disabled = false; submit.classList.remove('is-loading'); label.textContent = orig; });
+        .then(function () { submit.disabled = false; submit.classList.remove('is-loading'); label.textContent = orig; if (!submitted) pow.warm(); });
     });
   });
 
@@ -207,6 +275,26 @@ onReady(function () {
     var w = document.createElement('div'); w.appendChild(t); w.appendChild(p); d.appendChild(w);
     return d;
   }
+
+  // ---- partner sign-in (a plain form posting to /partner/login): add a proof of work before it is sent.
+  // If it is not ready within 4 s the form is sent without it (a stricter rate limit applies then).
+  $$('form[data-partner-signin]').forEach(function (f) {
+    var pp = POW.holder('partner');
+    var sending = false;
+    var field = f.querySelector('input[name="pow"]');
+    if (!field) { field = document.createElement('input'); field.type = 'hidden'; field.name = 'pow'; f.appendChild(field); }
+    f.addEventListener('focusin', function () { pp.warm(); });
+    f.addEventListener('submit', function (e) {
+      if (sending) return;
+      e.preventDefault();
+      sending = true;
+      var btn = $('button[type="submit"]', f); if (btn) btn.disabled = true;
+      var done = false;
+      var go = function (token) { if (done) return; done = true; field.value = token || ''; f.submit(); };
+      setTimeout(function () { go(''); }, 4000);
+      pp.take().then(go, function () { go(''); });
+    });
+  });
 
   // ---- download gate
   var dlg = document.getElementById('download-dialog');

@@ -1,8 +1,8 @@
 // End-to-end QA: crawl, accessibility, layout and functional journeys in real
 // Chrome and Edge. Spawns its own isolated server (port 4174, data in
 // local-data/qa) so it never touches the dev server's data.
-//   node tests/qa.mjs            -> tests dist/, writes docs/QA-REPORT.md and qa-artifacts/
-// Test another build (for example an isolated squad build) without touching dist/ or docs/:
+//   node tests/qa.mjs            -> tests dist/, writes reports/QA-REPORT.md (git-ignored) and qa-artifacts/
+// Test another build (for example an isolated squad build) without touching dist/ or reports/:
 //   QA_SITE_DIR=.out-plat QA_PORT=4186 node tests/qa.mjs
 //   -> serves .out-plat/, keeps lead/event data in qa-artifacts/data and writes qa-artifacts/QA-REPORT.md.
 //   Only qa-artifacts/ is cleared in this mode.
@@ -10,6 +10,7 @@ import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 import { openDb } from '../server/db.mjs';
 import { run as adminCli } from '../server/admin-cli.mjs';
@@ -22,7 +23,7 @@ const RL_PORT = PORT + 1;
 const BASE = `http://127.0.0.1:${PORT}`;
 const ART = join(ROOT, 'qa-artifacts');
 const DATA = ISOLATED ? join(ART, 'data') : join(ROOT, 'local-data', 'qa');
-const REPORT = ISOLATED ? join(ART, 'QA-REPORT.md') : join(ROOT, 'docs', 'QA-REPORT.md');
+const REPORT = ISOLATED ? join(ART, 'QA-REPORT.md') : join(ROOT, 'reports', 'QA-REPORT.md');   // generated: never into docs/
 const content = (name) => JSON.parse(readFileSync(join(ROOT, 'content', `${name}.json`), 'utf8'));
 // Repositioning (8 Oct 2026): retired service slugs and where their URLs now go.
 const REDIRECTS = content('redirects').map;
@@ -86,7 +87,7 @@ async function adminRequest(page) {
   await page.request.post(BASE + '/admin/login', { form: { _login: token, email: 'qa-admin@oco.local', password: otp } });
   const acct = await page.request.get(BASE + '/admin/account');
   const csrf = /name="_csrf" value="([^"]+)"/.exec(await acct.text())[1];
-  const pw = 'qa admin password 2026';
+  const pw = 'tulip harbour reviewer 2026';   // not built from the email (password deny-list)
   await page.request.post(BASE + '/admin/account', { form: { _csrf: csrf, current: otp, password: pw, confirm: pw } });
   return page.request;
 }
@@ -106,6 +107,13 @@ async function newPage(browser, vp, { consent = 'granted' } = {}) {
 }
 // Simulate a human who had the form open for 10 s (the server flags faster submissions for review).
 const backdate = (page, sel = 'body') => page.$$eval(`${sel} form[data-lead-form]`, (forms) => forms.forEach((fm) => fm.setAttribute('data-opened', String(performance.now() - 10000))));
+// The forms' bot check for direct API posts: fetch a challenge and solve it (the browser does this in forms.js).
+const powToken = async (page, purpose = 'lead') => {
+  const ch = await (await page.request.get(`${BASE}/api/pow?for=${purpose}`)).json();
+  const lz = (b) => { let n = 0; for (const x of b) { if (x === 0) { n += 8; continue; } return n + Math.clz32(x) - 24; } return n; };
+  let nonce = 0; while (lz(createHash('sha256').update(`${ch.challenge}:${nonce}`).digest()) < ch.difficulty) nonce++;
+  return `${ch.challenge}:${nonce}`;
+};
 
 const server = await startServer(PORT);
 const sitemap = readFileSync(join(ROOT, SITE_DIR, 'sitemap.xml'), 'utf8');
@@ -553,13 +561,14 @@ for (const vp of ['desktop', 'mobile']) {
   check('Contact form success state with reference', /^IND-/.test(ref), ref);
   const lead = leads().find((l) => l.reference === ref);
   check('Lead stored with route, grade and consent version', lead && lead.route === 'practice:omnichannel-strategy-orchestration' && lead.practiceGroup === 'strategy-activation' && lead.consent.privacy.given && /^\d{4}-\d{2}-v\d+$/.test(lead.consent.privacy.version) && lead.grade === 'A', lead ? `${lead.route} ${lead.practiceGroup} grade ${lead.grade}` : 'missing');
+  check('Browser form solved the proof-of-work bot check (lead verified, not flagged)', lead && lead.spam.verified === true && lead.spam.suspect === false, lead ? JSON.stringify(lead.spam) : 'missing');
   // Progressive profiling on the next visit, and the /rfp/ CTA presets the topic and records the source.
   await page.goto(BASE + '/contact/?topic=other&src=rfp');
   check('Progressive profiling hides known fields', await page.isVisible('form[data-lead-form="expert"] .form__known') && !(await page.isVisible('#expert-email')));
   check('/rfp/ CTA presets the topic ("Something else") and records the source', await page.isChecked('form[data-lead-form="expert"] input[name="topic"][value="other"]') && (await page.inputValue('form[data-lead-form="expert"] input[name="src"]')) === 'rfp');
   {
     // API: an old topic value is still accepted (CRM and old forms) and lands in the new queue.
-    const r = await page.request.post(BASE + '/api/leads', { data: { formType: 'expert', fullName: 'Alias Buyer', email: 'alias@examplepharma.com', company: 'Example', role: 'manager', topic: 'field-virtual-engagement', privacy: 'on', privacyVersion: CONSENT_V, fillMs: 9000 }, headers: { Accept: 'application/json' } });
+    const r = await page.request.post(BASE + '/api/leads', { data: { formType: 'expert', fullName: 'Alias Buyer', email: 'alias@examplepharma.com', company: 'Example', role: 'manager', topic: 'field-virtual-engagement', privacy: 'on', privacyVersion: CONSENT_V, fillMs: 9000, pow: await powToken(page) }, headers: { Accept: 'application/json' } });
     const l = leads().at(-1);
     check('Retired topic value accepted by the API and routed to its new offering', r.status() === 200 && l.route === 'practice:omnichannel-activation' && l.data.legacy?.topic === 'field-virtual-engagement', l ? `${l.route} ${JSON.stringify(l.data.legacy)}` : '');
   }
@@ -697,6 +706,7 @@ for (const vp of ['desktop', 'mobile']) {
     check('Partner access page keeps the Request access link', (await page.$$eval('a', (as) => as.map((a) => a.getAttribute('href')))).includes('/contact/?topic=partner-access'));
     await page.fill('#pa-username', 'nobody'); await page.fill('#pa-password', 'wrong password');
     await page.click('form[data-partner-signin] button[type="submit"]');
+    await page.waitForURL('**/partner/login');   // the form posts after its proof of work (forms.js)
     check('Failed partner sign-in shows one generic error on the private sign-in page', new URL(page.url()).pathname === '/partner/login' && /Sign-in failed/.test(await page.textContent('main')));
     const anon = await page.request.get(BASE + '/partner/', { maxRedirects: 0 });
     check('Partner resources need a partner session', anon.status() === 303 && anon.headers().location === '/partner/login' && anon.headers()['cache-control'] === 'no-store');
@@ -867,6 +877,7 @@ const md = [
   `Pages crawled: ${results.pages.length}. Median load: ${results.pages.map((p) => p.ms).sort((a, b) => a - b)[Math.floor(results.pages.length / 2)]} ms. Slowest: ${slow.map((s) => `${s.path} ${s.ms} ms`).join(', ')}.`, '',
   '## Screenshots', '', 'Desktop and mobile full-page screenshots of key templates are in `qa-artifacts/`.',
 ].join('\n');
+mkdirSync(dirname(REPORT), { recursive: true });
 writeFileSync(REPORT, md + '\n');
 console.log(`\n${passed}/${results.checks.length} checks passed. Report: ${REPORT.slice(ROOT.length + 1)}`);
 process.exit(passed === results.checks.length ? 0 : 1);

@@ -1,0 +1,32 @@
+# Only code, seed content and package metadata go into the image (see Dockerfile COPY lines).
+# Never data, secrets, builds, reports, docs or tests.
+.git
+.gitignore
+.gitattributes
+.dockerignore
+Dockerfile
+docker-compose*.yml
+.env
+.env.*
+node_modules
+local-data
+data
+private
+dist
+dist.*
+.out-*
+.cache
+reports
+qa-artifacts
+archive
+docs
+tests
+tools
+deploy
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.jsonl
+*.bak
+README.md

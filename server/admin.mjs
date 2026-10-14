@@ -11,7 +11,7 @@ import { ADMIN_CSP, ADMIN_HEADERS, parseCookies, readForm, one, many } from './a
 export { ADMIN_CSP, ADMIN_HEADERS, parseCookies };
 import { openDb } from './db.mjs';
 import {
-  SESSION_COOKIE, createSessions, csrfValid, attemptLogin, createLimiter, hashPassword, verifyPassword, passwordProblems, safeEqual,
+  SESSION_COOKIE, createSessions, csrfValid, attemptLogin, createLimiter, hashPassword, verifyPassword, passwordProblems, safeEqual, GENERIC_LOGIN_ERROR, LOCK_AFTER, LOCK_MS,
 } from './auth.mjs';
 import { parseCaseForm, validateCase, diffObjects, findCaseRefs, figureRefProblems, statusOf, STATUSES, isVisible, fieldLabel } from './case-schema.mjs';
 import { createPublisher, checkDocs, docsOf } from './publish.mjs';
@@ -21,6 +21,9 @@ import { leadRoutes } from './admin-leads.mjs';
 import { partnerAdminRoutes, PARTNER_MAX_BYTES } from './admin-partners.mjs';
 import { contentRoutes } from './admin-content.mjs';
 import { mediaRoutes, MEDIA_MAX_BYTES, IMAGE_ERRORS, featuredExtras, parseFeaturedExtras } from './admin-media.mjs';
+import { cookieJar } from './transport.mjs';
+import { createMfa } from './mfa.mjs';
+import { mfaRoute, mfaLoginPage } from './admin-mfa.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = join(ROOT, 'server', 'admin-assets');
@@ -38,12 +41,20 @@ const FLASH = {
 export function createAdmin(opts = {}) {
   const DATA = opts.dataDir || join(ROOT, 'local-data');
   const production = opts.production ?? process.env.NODE_ENV === 'production';
-  const secureCookies = opts.secureCookies ?? production;
+  // Cookies are Secure (with the __Secure- prefix) on every request except plain http to localhost
+  // (server/transport.mjs). opts.secureCookies true/false forces it (tests).
+  const secureCookies = opts.secureCookies;
+  const HOPS = opts.trustProxyHops || 0;
+  const mfaRequired = opts.mfaRequired ?? (process.env.ADMIN_MFA_REQUIRED === '1' || (production && process.env.ADMIN_MFA_REQUIRED !== '0'));
+  const mfaPending = new Map();   // sign-in token -> { userId, exp, tries } between the password and the code step
+  const mfaLimiter = createLimiter({ max: opts.mfaMax ?? 10, windowMs: 15 * 60 * 1000 });
   const log = opts.log || console;
   // The server passes its shared backend (one database connection, mailer, lead store).
   const ownRepo = !opts.repo && !opts.backend;
   const repo = opts.repo || opts.backend?.repo || openDb({ dataDir: DATA, contentDir: opts.contentDir || join(ROOT, 'content') });
   const backend = opts.backend || { repo, mailer: { configured: false, describe: () => 'not configured' }, leadStore: { notify: async () => {}, flush: async () => {} }, uploadsDir: join(DATA, 'uploads') };
+  // Two-step verification (TOTP). Admins must enrol when ADMIN_MFA_REQUIRED=1, or in production unless ADMIN_MFA_REQUIRED=0.
+  const mfa = createMfa({ repo, masterKey: opts.mfaKey ?? process.env.MFA_ENCRYPTION_KEY, now: opts.now });
   let secret = opts.sessionSecret || process.env.ADMIN_SESSION_SECRET;
   if (!secret) { secret = repo.settings.get('session_secret'); if (!secret) { secret = randomBytes(48).toString('base64url'); repo.settings.set('session_secret', secret); } }
   const sessions = createSessions({ repo, secret, idleMs: opts.idleMs, absoluteMs: opts.absoluteMs, now: opts.now });
@@ -53,15 +64,13 @@ export function createAdmin(opts = {}) {
   const changeLimiter = createLimiter({ max: opts.passwordChangeMax ?? 5, windowMs: 15 * 60 * 1000 });
   const buildArgs = opts.buildArgs ?? (process.env.PUBLISH_BUILD_ARGS != null ? process.env.PUBLISH_BUILD_ARGS.split(/\s+/).filter(Boolean) : production ? ['--production'] : []);
   const publisher = createPublisher({ repo, dataDir: DATA, liveDir: opts.dist, livePrivateDir: opts.privateDir, buildArgs, buildScript: opts.buildScript, log });
-  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); changeLimiter.prune(); }, 5 * 60 * 1000);
+  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); changeLimiter.prune(); mfaLimiter.prune(); const t = Date.now(); for (const [k, v] of mfaPending) if (v.exp <= t) mfaPending.delete(k); }, 5 * 60 * 1000);
   timer.unref();
 
   // ---------------------------------------------------------------- responses
   const send = (res, status, body, headers = {}) => { res.writeHead(status, { ...ADMIN_HEADERS, ...headers }); res.end(body); };
   const htmlRes = (res, status, body, headers = {}) => send(res, status, body, { 'Content-Type': 'text/html; charset=utf-8', ...headers });
   const redirect = (res, location, headers = {}) => send(res, 303, '', { Location: location, ...headers });
-  const cookie = (name, value, { path = '/admin', maxAge } = {}) => `${name}=${value}; Path=${path}; HttpOnly; SameSite=Strict${secureCookies ? '; Secure' : ''}${maxAge != null ? `; Max-Age=${maxAge}` : ''}`;
-  const clearCookie = (name, path = '/admin') => cookie(name, '', { path, maxAge: 0 });
   const notFound = (res, auth) => htmlRes(res, 404, V.errorPage({ title: 'Not found', text: 'There is no admin page at this address.', user: auth?.user, csrf: auth?.session.csrf }));
   const routeCtx = { repo, backend, send, htmlRes, redirect, notFound, log, publisher };
   const sectionRoutes = [leadRoutes(routeCtx), partnerAdminRoutes(routeCtx), contentRoutes(routeCtx), mediaRoutes(routeCtx)];
@@ -186,11 +195,15 @@ export function createAdmin(opts = {}) {
     if (method !== 'GET' && method !== 'HEAD' && method !== 'POST') return send(res, 405, '', { Allow: 'GET, HEAD, POST' });
     if (method === 'POST' && crossSite(req)) return send(res, 403, 'Cross-site request refused', { 'Content-Type': 'text/plain; charset=utf-8' });
     const cookies = parseCookies(req.headers.cookie);
+    const jar = cookieJar(req, { force: secureCookies, trustProxyHops: HOPS, sameSite: 'Strict', defaultPath: '/admin' });
+    const cookie = (name, value, o) => jar.set(name, value, o);
+    const clearCookie = (name, path) => jar.clear(name, path);
+    const sessionCookie = jar.read(cookies, SESSION_COOKIE);
 
     // ---------- sign-in (no session needed)
     if (path === '/admin/login') {
       if (method === 'GET') {
-        const existing = sessions.lookup(cookies[SESSION_COOKIE]);
+        const existing = sessions.lookup(sessionCookie);
         if (existing) return redirect(res, '/admin');
         const token = randomBytes(24).toString('base64url');
         return htmlRes(res, 200, V.loginPage({ token }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
@@ -198,19 +211,54 @@ export function createAdmin(opts = {}) {
       const body = await readForm(req, 16 * 1024);
       const token = randomBytes(24).toString('base64url');
       const again = (error, status = 401) => htmlRes(res, status, V.loginPage({ error, email: one(body.email).slice(0, 254), token }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
-      if (!safeEqual(cookies.oco_login, one(body._login))) return again('Your sign-in form expired. Please try again.', 400);
-      const r = await attemptLogin({ repo, email: one(body.email), password: one(body.password).slice(0, 400), ip, ipLimiter, accountLimiter });
+      if (!safeEqual(jar.read(cookies, 'oco_login'), one(body._login))) return again('Your sign-in form expired. Please try again.', 400);
+      const startSession = (u) => {
+        // Rotate: drop any session presented with this request, then issue a new one.
+        if (sessionCookie) sessions.destroy(sessionCookie);
+        const s = sessions.create(u.id, { ip, ua: req.headers['user-agent'] });
+        return redirect(res, u.must_change_password ? '/admin/account' : '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('oco_login', '/admin/login'), clearCookie('oco_mfa', '/admin/login')] });
+      };
+
+      // Second step: the code from the authenticator app (or a recovery code).
+      if (one(body.step) === 'mfa') {
+        const pendingId = jar.read(cookies, 'oco_mfa');
+        const p = pendingId && mfaPending.get(pendingId);
+        const restart = (msg) => { if (pendingId) mfaPending.delete(pendingId); return htmlRes(res, 401, V.loginPage({ error: msg, token }), { 'Set-Cookie': [cookie('oco_login', token, { path: '/admin/login' }), clearCookie('oco_mfa', '/admin/login')] }); };
+        if (!p || p.exp <= Date.now()) return restart('Your sign-in expired. Enter your email address and password again.');
+        const u = repo.users.byId(p.userId);
+        if (!u || (u.locked_until && u.locked_until > Date.now())) return restart(GENERIC_LOGIN_ERROR);
+        const codeAgain = (msg, status = 401) => htmlRes(res, status, mfaLoginPage({ token, error: msg }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
+        if (!mfaLimiter.hit(`login:${u.id}`)) { repo.audit.add({ userId: u.id, action: 'mfa.rate_limited', entityType: 'user', entityId: u.id }); return codeAgain('Too many attempts. Wait 15 minutes and try again.', 429); }
+        const v = mfa.verify(u.id, one(body.code));
+        if (!v.ok) {
+          p.tries++;
+          // Wrong codes count towards the same lockout as wrong passwords.
+          const lock = u.failed_attempts + 1 >= LOCK_AFTER ? Date.now() + LOCK_MS : null;
+          repo.users.recordFailure(u.id, lock);
+          repo.audit.add({ userId: u.id, action: lock ? 'account.locked' : 'mfa.failed', entityType: 'user', entityId: u.id, diff: { ip } });
+          if (lock || p.tries >= 5) return restart(GENERIC_LOGIN_ERROR);
+          return codeAgain('That code is not correct. Type the newest code from your app.');
+        }
+        mfaPending.delete(pendingId);
+        repo.users.recordLogin(u.id);
+        repo.audit.add({ userId: u.id, action: 'login.success', entityType: 'user', entityId: u.id, diff: { ip, mfa: v.method, ...(v.method === 'recovery' ? { recoveryLeft: v.left } : {}) } });
+        return startSession(repo.users.byId(u.id));
+      }
+
+      const r = await attemptLogin({ repo, email: one(body.email), password: one(body.password).slice(0, 400), ip, ipLimiter, accountLimiter, secondFactor: (u) => mfa.enabled(u.id) });
       if (!r.ok) return again(r.error, r.reason === 'rate_limited' ? 429 : 401);
-      // Rotate: drop any session presented with this request, then issue a new one.
-      if (cookies[SESSION_COOKIE]) sessions.destroy(cookies[SESSION_COOKIE]);
-      const s = sessions.create(r.user.id, { ip, ua: req.headers['user-agent'] });
-      return redirect(res, r.user.must_change_password ? '/admin/account' : '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('oco_login', '/admin/login')] });
+      if (r.secondFactor) {
+        const pendingId = randomBytes(24).toString('base64url');
+        mfaPending.set(pendingId, { userId: r.user.id, exp: Date.now() + 5 * 60 * 1000, tries: 0 });
+        return htmlRes(res, 200, mfaLoginPage({ token }), { 'Set-Cookie': [cookie('oco_login', token, { path: '/admin/login' }), cookie('oco_mfa', pendingId, { path: '/admin/login' })] });
+      }
+      return startSession(r.user);
     }
 
     // ---------- everything else needs a session
-    const auth = sessions.lookup(cookies[SESSION_COOKIE]);
+    const auth = sessions.lookup(sessionCookie);
     if (!auth) {
-      const clear = cookies[SESSION_COOKIE] ? { 'Set-Cookie': clearCookie(SESSION_COOKIE) } : {};
+      const clear = sessionCookie ? { 'Set-Cookie': clearCookie(SESSION_COOKIE) } : {};
       if (method === 'GET' && (path === '/admin' || path === '/admin/')) return redirect(res, '/admin/login', clear);
       if (method === 'GET' && !path.startsWith('/admin/preview')) return redirect(res, '/admin/login', clear);
       return send(res, method === 'POST' ? 403 : 404, method === 'POST' ? 'Session expired. Sign in again.' : 'Not found', { 'Content-Type': 'text/plain; charset=utf-8', ...clear });
@@ -236,7 +284,7 @@ export function createAdmin(opts = {}) {
 
     if (path === '/admin/logout') {
       if (method !== 'POST') return notFound(res, auth);
-      sessions.destroy(cookies[SESSION_COOKIE]);
+      sessions.destroy(sessionCookie);
       repo.audit.add({ userId: user.id, action: 'logout', entityType: 'user', entityId: user.id });
       return redirect(res, '/admin/login', { 'Set-Cookie': clearCookie(SESSION_COOKIE) });
     }
@@ -244,7 +292,7 @@ export function createAdmin(opts = {}) {
     // ---------- account (and the forced first-login password change)
     const forced = !!user.must_change_password;
     if (path === '/admin/account') {
-      if (method === 'GET') return htmlRes(res, 200, V.accountPage({ user, csrf, forced, saved: url.searchParams.has('saved') }));
+      if (method === 'GET') return htmlRes(res, 200, V.accountPage({ user, csrf, forced, saved: url.searchParams.has('saved'), mfa: mfa.status(user.id) }));
       const errors = {};
       const current = one(body.current); const password = one(body.password); const confirm = one(body.confirm);
       if (!changeLimiter.hit(String(user.id))) {
@@ -252,20 +300,24 @@ export function createAdmin(opts = {}) {
         return htmlRes(res, 429, V.accountPage({ user, csrf, forced, errors: { current: 'Too many attempts. Wait 15 minutes and try again.' } }));
       }
       if (!current || !(await verifyPassword(current.slice(0, 400), user.password_hash))) errors.current = forced ? 'The one-time password is not correct.' : 'Your current password is not correct.';
-      const problems = passwordProblems(password, user.email);
+      const problems = passwordProblems(password, user.email, [user.name]);
       if (problems.length) errors.password = problems.join(' ');
       else if (password === current) errors.password = 'Choose a password different from the current one.';
       if (!errors.password && password !== confirm) errors.confirm = 'The two new passwords do not match.';
       if (Object.keys(errors).length) return htmlRes(res, 422, V.accountPage({ user, csrf, forced, errors }));
       repo.users.setPassword(user.id, await hashPassword(password), false);
       // New session id after a credential change; every other session for the account ends.
-      sessions.destroy(cookies[SESSION_COOKIE]);
+      sessions.destroy(sessionCookie);
       repo.sessions.deleteForUser(user.id);
       const s = sessions.create(user.id, { ip, ua: req.headers['user-agent'] });
       repo.audit.add({ userId: user.id, action: 'password.changed', entityType: 'user', entityId: user.id, diff: { forced } });
       return redirect(res, forced ? '/admin?flash=welcome' : '/admin/account?saved=1', { 'Set-Cookie': cookie(SESSION_COOKIE, s.cookie) });
     }
     if (forced) return redirect(res, '/admin/account');
+    // Two-step verification settings; an Admin who must enrol sees only this page until it is on.
+    const mustEnroll = mfaRequired && user.role === 'admin' && !mfa.enabled(user.id);
+    if (await mfaRoute(req, res, { path, method, body, user, csrf, mfa, repo, htmlRes, redirect, forced: mustEnroll, limiter: mfaLimiter })) return;
+    if (mustEnroll) return redirect(res, '/admin/account/mfa');
     if (user.role !== 'admin' && user.role !== 'editor') return notFound(res, auth);
     const flash = FLASH[url.searchParams.get('flash')] || '';
 
@@ -430,7 +482,7 @@ export function createAdmin(opts = {}) {
     if (path === '/admin/audit') {
       const pageNo = Math.max(1, Math.min(10000, parseInt(url.searchParams.get('page') || '1', 10) || 1));
       const rows = repo.audit.list({ limit: 51, offset: (pageNo - 1) * 50 });
-      return htmlRes(res, 200, V.auditPage({ user, csrf, rows: rows.slice(0, 50), pageNo, hasMore: rows.length > 50 }));
+      return htmlRes(res, 200, V.auditPage({ user, csrf, rows: rows.slice(0, 50), pageNo, hasMore: rows.length > 50, redact: user.role !== 'admin' }));
     }
 
     return notFound(res, auth);

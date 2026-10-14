@@ -5,7 +5,8 @@
 // five can be restored with one click. Preview builds go to a separate folder
 // that only signed-in admins can see.
 import { spawn } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync, readFileSync, existsSync, cpSync, renameSync, readdirSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync, readFileSync, existsSync, cpSync, renameSync, readdirSync, openSync, writeSync, closeSync, unlinkSync } from 'node:fs';
+import { hostname } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { publicCases, isVisible, validateCase, findCaseRefs, figureRefProblems } from './case-schema.mjs';
@@ -23,6 +24,51 @@ async function retry(fn, tries = 12) {
     }
   }
 }
+
+// ---------------------------------------------------------------- live-site lock (engineering audit P1-3)
+// One writer to the live site at a time, across processes: an admin publish or rollback and a
+// hand-run `node src/build.mjs` into the live dist/ all take DATA_DIR/publish.lock first.
+// The file holds { pid, host, what, at }. A lock is stale (and taken over) when its process is
+// gone on this host, or when it is older than staleMs (a build times out after 5 minutes).
+export const LOCK_FILE = 'publish.lock';
+export const LOCK_STALE_MS = 15 * 60 * 1000;
+export function processAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
+}
+export function readLock(dataDir) {
+  try { return JSON.parse(readFileSync(join(dataDir, LOCK_FILE), 'utf8')); } catch { return null; }
+}
+export function lockIsStale(holder, { now = Date.now(), staleMs = LOCK_STALE_MS, host = hostname() } = {}) {
+  if (!holder || typeof holder !== 'object') return true;
+  if (!(now - Number(holder.at) < staleMs)) return true;
+  return holder.host === host && !processAlive(Number(holder.pid));
+}
+// Returns { ok: true, release } or { ok: false, holder }.
+export function acquireLock(dataDir, { what = 'publish', pid = process.pid, now = Date.now, staleMs = LOCK_STALE_MS } = {}) {
+  mkdirSync(dataDir, { recursive: true });
+  const file = join(dataDir, LOCK_FILE);
+  const mine = { pid, host: hostname(), what, at: now() };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const fd = openSync(file, 'wx', 0o600);
+      try { writeSync(fd, JSON.stringify(mine)); } finally { closeSync(fd); }
+      let released = false;
+      return { ok: true, holder: mine, release: () => {
+        if (released) return; released = true;
+        const cur = readLock(dataDir);
+        if (cur && cur.pid === mine.pid && cur.at === mine.at) { try { unlinkSync(file); } catch { /* already gone */ } }
+      } };
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      const holder = readLock(dataDir);
+      if (attempt === 0 && lockIsStale(holder, { now: now(), staleMs })) { try { unlinkSync(file); } catch { /* raced: retry once */ } continue; }
+      return { ok: false, holder };
+    }
+  }
+  return { ok: false, holder: readLock(dataDir) };
+}
+export const describeLock = (h) => (h ? `${h.what || 'build'} by pid ${h.pid}${h.host ? ` on ${h.host}` : ''} since ${new Date(Number(h.at)).toISOString()}` : 'unknown holder');
 
 // Draft (or published) docs as { key: value }.
 export const docsOf = (repo, which = 'draft') => Object.fromEntries(repo.content.all().map((d) => [d.key, d[which]]));
@@ -95,10 +141,14 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
   const previewDir = join(dataDir, 'preview');
   const mediaDir = join(dataDir, 'uploads', 'media');
   let busy = null;   // one build at a time
-  const lock = async (what, fn) => {
+  // In-process: one build at a time. Publish and rollback change the live site, so they also
+  // take the cross-process file lock (a hand-run build into dist/ honours the same file).
+  const lock = async (what, fn, { live = false } = {}) => {
     if (busy) return { ok: false, error: `A ${busy} is already running. Try again in a few seconds.` };
+    const fileLock = live ? acquireLock(dataDir, { what }) : null;
+    if (fileLock && !fileLock.ok) return { ok: false, error: `Another build of the live site is running (${describeLock(fileLock.holder)}). Try again when it has finished.` };
     busy = what;
-    try { return await fn(); } finally { busy = null; }
+    try { return await fn(); } finally { busy = null; fileLock?.release(); }
   };
 
   const releasePath = (name) => join(releasesDir, name);
@@ -160,7 +210,7 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
       repo.audit.add({ userId, action: 'publish', entityType: 'publish', entityId: id, diff: { changed, ms: Date.now() - t0, note: note || undefined } });
       prune();
       return { ok: true, id, changed, ms: Date.now() - t0 };
-    });
+    }, { live: true });
   }
 
   // Restore a kept release: its site goes live and the published docs become its content.
@@ -193,7 +243,7 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
       repo.audit.add({ userId, action: 'publish.rollback', entityType: 'publish', entityId: newId, diff: { restored: target.id, keptDrafts: [...pendingKeys] } });
       prune();
       return { ok: true, id: newId, restored: target.id, keptDrafts: [...pendingKeys] };
-    });
+    }, { live: true });
   }
 
   // Build the current drafts into the preview folder (review mode: verify flags visible).

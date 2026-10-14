@@ -123,24 +123,41 @@ The old `leads.jsonl` (wave-1 file store) is imported once at start-up. After th
 | `CONTENT_DIR`, `CONTENT_SOURCE`, `MEDIA_DIR`, `OCO_OUT_DIR` | see above | Build inputs/outputs |
 | `CRM_ADAPTER` | `db` | `db` (alias `mock`) or `jsonl` (legacy) |
 | `SMTP_*`, `ADMIN_BASE_URL` | unset | Lead alerts, see above |
+| `LOG_LEVEL`, `LOG_FORMAT`, `METRICS_TOKEN`, `READYZ_MIN_FREE_MB` | `info`, `json`, unset, `256` | Logging and health (`server/log.mjs`) |
+| `OCO_CACHE_DIR` | `DATA_DIR/cache/compress` | Build compression cache |
+
+`.env.example` lists every variable, including MFA, bot-check and timeout settings.
 
 `DATA_DIR` is created owner-only (0700) and `oco.db` is 0600 on Linux/macOS; on Windows keep it in a folder only the service account can read. Security review and production checklist: `docs/backend/SECURITY-REVIEW.md`.
 
-## Back up
+## Back up and restore
 
-Back up **`DATA_DIR/oco.db`** (content, leads, partners, audit) and **`DATA_DIR/uploads/`** (partner files and case images), plus `DATA_DIR/releases/` for rollback. For a consistent database copy while the server runs:
+Use the CLI. Schedule, RPO 24 h / RTO 1 h, off-host copies and retention are in `RUNBOOK.md` §5.
 
 ```sh
-node -e "const {DatabaseSync}=require('node:sqlite');new DatabaseSync('local-data/oco.db').exec(\"VACUUM INTO 'backup-oco.db'\")"
+node server/admin-cli.mjs backup [--out <dir>] [--keep-days 30]   # VACUUM INTO + uploads.tar + releases.tar + checksums
+node server/admin-cli.mjs verify <backupDir>
+node server/admin-cli.mjs restore <backupDir> [--target <dataDir>] [--force]
+node scripts/restore-drill.mjs                                    # proves backup + restore on throwaway data
 ```
 
-Copy `uploads/` after the database copy (files are only added or deleted, never changed in place). Restore by stopping the server and putting both back. The wave-1 `leads.jsonl` is moved to `local-data/backups/` after its import and is never re-imported (do not copy it back expecting a restore of deleted leads).
+A backup is a timestamped folder (default `DATA_DIR/backups/oco-backup-<UTC time>/`) and is safe to take while the server runs. Restore refuses to replace an existing database without `--force`; with it, the current data is moved to `pre-restore-<time>/`, not deleted. Backups older than the lead retention period are deleted. The wave-1 `leads.jsonl` archives in `DATA_DIR/backups/` are not part of a backup and are never re-imported.
+
+## Operations commands
+
+```sh
+node server/admin-cli.mjs purge-sessions [--admins | --partners]   # sign everyone out
+node server/admin-cli.mjs disable-partner --username <name>        # block a partner, end their sessions
+```
+
+Logs are JSON lines on stdout (an access log without query strings or personal data); `/readyz` checks the database, the live site and free disk; `/metrics` serves Prometheus counters to loopback callers. See `RUNBOOK.md` §4.
 
 ## Tests
 
 ```sh
-node --test tests/unit.test.mjs tests/unit-wave2.test.mjs   # npm run test:unit
-node tests/admin-e2e.mjs        # Chrome; port 4192, temp DATA_DIR, .out-admin-e2e
+npm run test:unit               # node --test tests/*.test.mjs (unit, security, SRE)
+node tests/admin-e2e.mjs        # Chrome; E2E_PORT (default 4192), temp DATA_DIR, .out-admin-e2e
+npm run ci                      # everything, isolated (scripts/ci.mjs)
 ```
 
 ## Code map

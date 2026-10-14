@@ -68,7 +68,7 @@ export function loginPage({ error, email = '', token }) {
 </div>` });
 }
 
-export function accountPage({ user, csrf, errors = {}, forced, saved }) {
+export function accountPage({ user, csrf, errors = {}, forced, saved, mfa }) {
   const f = (id, label, ac, help) => html`<div class="field${errors[id] ? ' field--error' : ''}">
     <label for="f_${id}">${label}</label>${help ? html`<p class="help" id="f_${id}-help">${help}</p>` : ''}
     ${errors[id] ? html`<p class="field__error" id="f_${id}-err">${errors[id]}</p>` : ''}
@@ -84,7 +84,8 @@ ${errorSummary(errors)}
   ${f('password', 'New password', 'new-password', 'At least 12 characters, not your email address. A passphrase of several words works well.')}
   ${f('confirm', 'Confirm new password', 'new-password')}
   <button class="btn" type="submit">Change password</button>
-</form>` });
+</form>
+${!forced && mfa ? html`<h2>Two-step verification</h2><p>${mfa.enabled ? `On · ${mfa.recoveryLeft} recovery codes left.` : 'Off.'} <a href="/admin/account/mfa">${mfa.enabled ? 'Manage' : 'Set up two-step verification'}</a></p>` : ''}` });
 }
 
 // ---------------------------------------------------------------- dashboard
@@ -297,13 +298,15 @@ ${issues.length ? html`<div class="notice notice--error" role="alert"><p><strong
 }
 
 // ---------------------------------------------------------------- audit
-export function auditPage({ user, csrf, rows, pageNo, hasMore }) {
+// Editors see who did what and when, but not the change details (old and new values, IP addresses):
+// least privilege (audit 03 #8). Admins see everything.
+export function auditPage({ user, csrf, rows, pageNo, hasMore, redact = false }) {
   return page({ title: 'Audit log', user, csrf, active: 'audit', body: html`
 <h1>Audit log</h1>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Audit log (scrollable)"><table class="table">
 <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Item</th><th scope="col">Changes</th></tr></thead>
-<tbody>${rows.map((r) => html`<tr><td>${fmtTime(r.created_at)}</td><td>${r.user_email || '-'}</td><td class="mono">${r.action}</td><td>${r.entity_type || ''}${r.entity_id ? html` <span class="mono">${r.entity_id}</span>` : ''}</td>
-<td>${r.diff_json ? html`<details><summary>${diffSummary(r.diff_json)}</summary><pre class="log">${JSON.stringify(JSON.parse(r.diff_json), null, 2)}</pre></details>` : ''}</td></tr>`)}</tbody>
+<tbody>${rows.map((r) => html`<tr><td>${fmtTime(r.created_at)}</td><td>${r.user_email || '-'}</td><td class="mono">${r.action}</td><td>${r.entity_type || ''}${r.entity_id ? html` <span class="mono">${redact && r.entity_type === 'ip' ? '(hidden)' : r.entity_id}</span>` : ''}</td>
+<td>${r.diff_json && redact ? html`<span class="muted">${diffSummary(r.diff_json)} (details: Admins only)</span>` : r.diff_json ? html`<details><summary>${diffSummary(r.diff_json)}</summary><pre class="log">${JSON.stringify(JSON.parse(r.diff_json), null, 2)}</pre></details>` : ''}</td></tr>`)}</tbody>
 </table></div>
 <nav class="pager" aria-label="Pages">${pageNo > 1 ? html`<a href="/admin/audit?page=${pageNo - 1}">Newer</a>` : ''} <span>Page ${pageNo}</span> ${hasMore ? html`<a href="/admin/audit?page=${pageNo + 1}">Older</a>` : ''}</nav>` });
 }

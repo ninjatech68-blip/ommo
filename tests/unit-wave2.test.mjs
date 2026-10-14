@@ -17,6 +17,7 @@ import { csvCell, leadsCsv, createLeadStore, importLeadsJsonl, runRetention, ale
 import { parseMultipart, cleanFilename } from '../server/multipart.mjs';
 import { detectType } from '../server/file-types.mjs';
 import { createPartnerPortal, attemptPartnerLogin } from '../server/partner.mjs';
+import { mockVerifier } from '../server/leads.mjs';
 import { CONTENT_DOCS, applyContentForm, sameStructure, listPaths, pageFields, siteConsentProblems } from '../server/content-schema.mjs';
 import { resolveContentSource } from '../src/lib/content-source.mjs';
 import { imageSize } from '../src/lib/image-size.mjs';
@@ -374,7 +375,7 @@ test('admin HTTP: roles, upload guards (route, CSRF, type) and leads through the
   const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
   const data = mkdtempSync(join(tmpdir(), 'oco-w2-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
-  const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', log: { log() {}, error() {} } });
+  const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {} } });
   const repo = handler.backend().repo;
   const consent = repo.content.get('site').published.consentText.version;
   repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
@@ -408,6 +409,10 @@ test('admin HTTP: roles, upload guards (route, CSRF, type) and leads through the
     r = await call(port, '/admin/leads', { headers: { cookie: ed.c } });
     assert.equal(r.status, 200); assert.ok(r.body.includes(ref));
     r = await call(port, '/admin/leads.csv', { headers: { cookie: ed.c } });
+    assert.equal(r.status, 403, 'CSV export is Admin only (audit 03 #8)');
+    assert.ok(!(await call(port, '/admin/leads', { headers: { cookie: ed.c } })).body.includes('/admin/leads.csv'), 'editors do not see the export button');
+    const adm = await signIn('admin@oco.local');
+    r = await call(port, '/admin/leads.csv', { headers: { cookie: adm.c } });
     assert.equal(r.status, 200); assert.match(r.headers['content-type'], /^text\/csv/); assert.ok(r.body.includes(`'=1+2`), 'formula prefixed');
     const id = repo.leads.byReference(ref).id;
     assert.equal((await call(port, `/admin/leads/${id}/delete`, { method: 'POST', headers: { cookie: ed.c, 'content-type': 'application/x-www-form-urlencoded' }, body: `_csrf=${ed.csrf}` })).status, 404, 'editors cannot delete leads');
@@ -528,7 +533,7 @@ test('admin HTTP: edit partner (deactivate, expiry, assign resources) and edit r
   const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
   const data = mkdtempSync(join(tmpdir(), 'oco-pe-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
-  const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', log: { log() {}, error() {} } });
+  const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {} } });
   const repo = handler.backend().repo;
   repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);

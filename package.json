@@ -5,7 +5,7 @@
   "description": "Local future-state implementation of the Indegene Omnichannel website. Isolated from the source repository.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=24.11 <25"
   },
   "scripts": {
     "build": "node src/build.mjs",
@@ -14,9 +14,16 @@
     "start": "node server/server.mjs",
     "dev": "node src/build.mjs && node server/server.mjs",
     "test": "node tests/qa.mjs",
-    "test:unit": "node --test tests/unit.test.mjs tests/unit-wave2.test.mjs",
+    "test:unit": "node --test tests/*.test.mjs",
     "test:admin": "node tests/admin-e2e.mjs",
-    "admin": "node server/admin-cli.mjs"
+    "test:offer": "node tests/offer-scroll-e2e.mjs",
+    "ci": "node scripts/ci.mjs",
+    "ci:full": "node scripts/ci.mjs --qa",
+    "admin": "node server/admin-cli.mjs",
+    "backup": "node server/admin-cli.mjs backup",
+    "restore-drill": "node scripts/restore-drill.mjs",
+    "hooks:install": "git config core.hooksPath scripts/hooks",
+    "sbom": "node scripts/sbom.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.0",

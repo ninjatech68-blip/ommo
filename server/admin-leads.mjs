@@ -43,7 +43,7 @@ function leadsPage({ user, csrf, rows, total, filters, qs, pageNo, pages, counts
   const f = filters;
   const sel = (name, label, options) => html`<div class="field field--inline"><label for="lf-${name}">${label}</label><select id="lf-${name}" name="${name}"><option value="">All</option>${Object.entries(options).map(([v, l]) => html`<option value="${v}"${f[name] === v ? raw(' selected') : ''}>${l}</option>`)}</select></div>`;
   return page({ title: 'Leads', user, csrf, active: 'leads', body: html`
-<div class="head"><h1>Leads</h1><a class="btn btn--quiet" href="/admin/leads.csv${qs ? `?${qs}` : ''}">Export CSV${qs ? ' (filtered)' : ''}</a></div>
+<div class="head"><h1>Leads</h1>${user.role === 'admin' ? html`<a class="btn btn--quiet" href="/admin/leads.csv${qs ? `?${qs}` : ''}">Export CSV${qs ? ' (filtered)' : ''}</a>` : ''}</div>
 ${notice('success', flash)}
 <p class="muted">${Object.entries(STATUS_LABELS).map(([k, l]) => `${l}: ${counts[k] || 0}`).join(' · ')}</p>
 <form method="get" action="/admin/leads" class="filters" role="search" aria-label="Filter leads">
@@ -160,6 +160,12 @@ export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, l
     }
     if (path === '/admin/leads.csv') {
       if (method !== 'GET') return notFound(res, auth);
+      // Bulk export of personal data is Admin only (least privilege, audit 03 #8); Editors work lead by lead.
+      if (!isAdmin) {
+        repo.audit.add({ userId: user.id, action: 'leads.export_denied', entityType: 'leads', entityId: 'csv' });
+        send(res, 403, 'Exporting leads is limited to Admins.', { 'Content-Type': 'text/plain; charset=utf-8' });
+        return true;
+      }
       const { query, qs } = leadFilters(url.searchParams);
       const rows = repo.leads.list(query, { limit: 50000, offset: 0 });
       repo.audit.add({ userId: user.id, action: 'leads.export', entityType: 'leads', entityId: qs || 'all', diff: { rows: rows.length } });

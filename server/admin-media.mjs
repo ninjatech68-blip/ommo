@@ -4,9 +4,10 @@
 //    build copies referenced images into dist/assets/uploads/ with hashed names.
 //  - GET /admin/media/<id>: the stored image, for thumbnails (signed-in only).
 //  - Featured cases screen extras: "also" tiles per offering and site.featuredCases (home, menu).
-import { renameSync, copyFileSync, rmSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
+import { stripMetadata } from './image-meta.mjs';
 import { html, raw } from '../src/lib/html.mjs';
 import { one } from './admin-http.mjs';
 import { detectImage, MEDIA_TYPES, allowedList } from './file-types.mjs';
@@ -58,11 +59,15 @@ export function mediaRoutes({ repo, backend, send, redirect, notFound }) {
         const t = detectImage(file.path, file.filename);
         if (!t) return back(null, 'type');
         if (t.width < 320 || t.height < 180) return back(null, 'small');
+        // Drop EXIF/IPTC/XMP and text chunks (location, device, author) before storing (SR-16).
+        const clean = stripMetadata(readFileSync(file.path), t.ext);
+        if (!clean) return back(null, 'type');
         privateDir(dir);
         const id = randomBytes(12).toString('hex');
         const fileName = `${id}.${t.ext}`;
-        try { renameSync(file.path, join(dir, fileName)); } catch { copyFileSync(file.path, join(dir, fileName)); rmSync(file.path, { force: true }); }
-        repo.media.add({ id, fileName, originalName: file.filename, mime: t.mime, size: file.size, sha256: file.sha256, width: t.width, height: t.height, createdBy: user.id });
+        writeFileSync(join(dir, fileName), clean, { mode: 0o600 });
+        rmSync(file.path, { force: true });
+        repo.media.add({ id, fileName, originalName: file.filename, mime: t.mime, size: clean.length, sha256: createHash('sha256').update(clean).digest('hex'), width: t.width, height: t.height, createdBy: user.id });
         next = { ...k, image: { media: id, alt } };
       } else if (k.image) next = { ...k, image: { ...k.image, alt } };
       else return back(null, 'nofile');

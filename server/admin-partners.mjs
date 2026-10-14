@@ -50,7 +50,7 @@ function partnerForm({ user, csrf, p, isNew, errors = {}, resources = [], assign
 <p><a href="/admin/partners">← All partners</a></p>
 <div class="head"><h1>${isNew ? 'New partner' : p.name}</h1>${isNew ? '' : html`<span class="pill pill--p-${stateKey}">${stateLabel}</span>`}</div>
 ${notice('success', flash)}
-${password ? html`<div class="notice notice--warn" role="status" tabindex="-1" data-focus><p><strong>Password for ${p.username} (shown once)</strong></p><p class="secret mono">${password}</p><p>Copy it now and send it to the partner through a separate channel from the username. It cannot be shown again; reset it to issue a new one.</p></div>` : ''}
+${password ? html`<div class="notice notice--warn" role="status" tabindex="-1" data-focus><p><strong>Password for ${p.username} (shown once)</strong></p><p class="secret mono">${password}</p><p>Copy it now and send it to the partner through a separate channel from the username. It is a one-time password: the partner chooses their own at first sign-in. It cannot be shown again; reset it to issue a new one.</p></div>` : ''}
 ${errorSummary(errors)}
 <form method="post" action="${action}" class="form form--narrow" novalidate>
   <input type="hidden" name="_csrf" value="${csrf}">
@@ -195,7 +195,7 @@ export function partnerAdminRoutes({ repo, backend, htmlRes, redirect, notFound 
       else if (p.expires_at != null && p.expires_at < Date.now()) errors.expires = 'The access date is in the past.';
       if (Object.keys(errors).length) { htmlRes(res, 422, partnerForm({ user, csrf, p, isNew: true, errors, resources, assigned })); return true; }
       const password = generatePassword();
-      const id = repo.partners.create({ name: p.name, organisation: p.organisation, username: p.username, passwordHash: await hashPassword(password), expiresAt: p.expires_at, createdBy: user.id });
+      const id = repo.partners.create({ name: p.name, organisation: p.organisation, username: p.username, passwordHash: await hashPassword(password), expiresAt: p.expires_at, createdBy: user.id, mustChangePassword: true });   // the partner chooses their own at first sign-in
       repo.partnerAccess.setForPartner(id, assigned);
       repo.audit.add({ userId: user.id, action: 'partner.create', entityType: 'partner', entityId: p.username, diff: { name: p.name, organisation: p.organisation, expires: fmtDate(p.expires_at) || null, resources: assigned } });
       // The password is rendered once in this response (no-store) and never stored in plain text.
@@ -230,7 +230,7 @@ export function partnerAdminRoutes({ repo, backend, htmlRes, redirect, notFound 
       if (method !== 'POST') return notFound(res, auth);
       if (pm[2] === 'password') {
         const password = generatePassword();
-        repo.partners.setPassword(p.id, await hashPassword(password), false);
+        repo.partners.setPassword(p.id, await hashPassword(password), true);   // one-time: changed at the next sign-in
         repo.partnerSessions.deleteForUser(p.id);
         repo.audit.add({ userId: user.id, action: 'partner.password_reset', entityType: 'partner', entityId: p.username });
         htmlRes(res, 200, partnerForm({ user, csrf, p: repo.partners.byId(p.id), resources, assigned: assignedNow, password, flash: 'New password issued. Existing sessions were signed out.' }));
