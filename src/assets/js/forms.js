@@ -239,6 +239,8 @@ onReady(function () {
             form.classList.add('is-sent');
             var ok = $('.form__success', form); ok.hidden = false;
             if (res.body.reference) { var ref = $('.form__ref', ok); ref.hidden = false; $('[data-ref]', ref).textContent = res.body.reference; }
+            // The message looked like a side effect or health data: say this form is not a safety-reporting channel.
+            var review = $('[data-review-notice]', ok); if (review) review.hidden = res.body.review !== 'sensitive';
             ok.focus();
             if (res.body.download) form.dispatchEvent(new CustomEvent('oco:download', { bubbles: true, detail: res.body.download }));
           } else if (res.status === 422 && res.body.errors) {

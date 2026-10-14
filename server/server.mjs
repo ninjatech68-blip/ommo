@@ -43,6 +43,7 @@ import { getAdapter } from './crm-adapter.mjs';
 import { createBackend } from './backend.mjs';
 import { createPartnerPortal } from './partner.mjs';
 import { handleLead, mockVerifier, verifyDownload } from './leads.mjs';
+import { handleUnsubscribe, privacySecret } from './privacy.mjs';
 import { createAdmin } from './admin.mjs';
 import { rateKey } from './auth.mjs';
 import { assertRuntime } from './runtime-check.mjs';
@@ -438,6 +439,11 @@ export function createHandler(opts = {}) {
           if (size < EVENTS_MAX_BYTES) { await mkdir(DATA, { recursive: true }); await appendFile(file, events.map((e) => JSON.stringify(e)).join('\n') + '\n'); }
         }
         return send(res, 204, '');
+      }
+      // Marketing unsubscribe (signed token, no address in the URL): server/privacy.mjs.
+      if (url.pathname === '/api/unsubscribe') {
+        const repo = getBackend().repo;
+        return handleUnsubscribe(req, res, { url, repo, secret: privacySecret(repo), send, readBody, limited: () => limited(ip, 'unsubscribe', 30, 10 * 60 * 1000) });
       }
       const dl = url.pathname.match(/^\/api\/download\/([a-z0-9-]+)$/);
       if (dl) {

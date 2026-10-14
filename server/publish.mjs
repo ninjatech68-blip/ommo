@@ -9,7 +9,7 @@ import { mkdirSync, rmSync, writeFileSync, readFileSync, existsSync, cpSync, ren
 import { hostname } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { publicCases, isVisible, validateCase, findCaseRefs, figureRefProblems } from './case-schema.mjs';
+import { publicCases, isVisible, validateCase, findCaseRefs, figureRefProblems, placeName, placeNames } from './case-schema.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const KEEP_RELEASES = 5;
@@ -95,9 +95,11 @@ export function checkDocs(docs) {
   }
   for (const k of cases.filter((x) => !isVisible(x))) {
     const refs = findCaseRefs(docs, k.slug);
-    if (refs.length) issues.push({ message: `Case "${k.cardTitle || k.slug}" is hidden but still referenced in ${refs.slice(0, 3).join(', ')}${refs.length > 3 ? ` and ${refs.length - 3} more` : ''}. Choose another case there, or publish it again.`, href: '/admin/featured' });
+    const places = placeNames(docs, refs);
+    if (refs.length) issues.push({ message: `Case "${k.cardTitle || k.slug}" is hidden but still shown on: ${places.slice(0, 3).join('; ')}${places.length > 3 ? ` and ${places.length - 3} more` : ''}. Choose another case there, or publish it again.`, href: '/admin/featured' });
   }
-  for (const p of figureRefProblems(docs)) issues.push({ message: `${p.where} shows figure "${p.value}" from case "${p.slug}", but that case has no headline figure with this value.`, href: '/admin/featured' });
+  const title = (slug) => { const k = cases.find((x) => x.slug === slug); return k?.cardTitle || slug; };
+  for (const p of figureRefProblems(docs)) issues.push({ message: `${p.place || placeName(docs, p.where)} shows the figure "${p.value}" from the case "${title(p.slug)}", but that case no longer has this figure. Choose its figures again on the Featured cases page.`, href: '/admin/featured' });
   return issues;
 }
 
@@ -141,6 +143,26 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
   const previewDir = join(dataDir, 'preview');
   const mediaDir = join(dataDir, 'uploads', 'media');
   let busy = null;   // one build at a time
+  // Progress of the running (or last) build, for the Publish page's progress region (audit 06 P1-8).
+  const STEPS = {
+    publish: [['check', 'Check the drafts'], ['export', 'Export the drafts'], ['build', 'Build the site'], ['swap', 'Put the new build live']],
+    'preview build': [['export', 'Export the drafts'], ['build', 'Build the preview']],
+    rollback: [['swap', 'Restore the release']],
+  };
+  let progress = null;
+  const step = (id) => {
+    if (!progress) return;
+    const t = Date.now();
+    for (const x of progress.steps) if (x.state === 'active') { x.state = 'done'; x.ms = t - x.startedAt; }
+    const x = progress.steps.find((y) => y.id === id);
+    if (x) { x.state = 'active'; x.startedAt = t; }
+  };
+  const finish = (ok) => {
+    if (!progress) return;
+    const t = Date.now();
+    for (const x of progress.steps) if (x.state === 'active') { x.state = ok ? 'done' : 'failed'; x.ms = t - x.startedAt; }
+    progress.finishedAt = t; progress.ok = !!ok;
+  };
   // In-process: one build at a time. Publish and rollback change the live site, so they also
   // take the cross-process file lock (a hand-run build into dist/ honours the same file).
   const lock = async (what, fn, { live = false } = {}) => {
@@ -148,7 +170,9 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
     const fileLock = live ? acquireLock(dataDir, { what }) : null;
     if (fileLock && !fileLock.ok) return { ok: false, error: `Another build of the live site is running (${describeLock(fileLock.holder)}). Try again when it has finished.` };
     busy = what;
-    try { return await fn(); } finally { busy = null; fileLock?.release(); }
+    progress = { what, startedAt: Date.now(), finishedAt: null, ok: null, steps: (STEPS[what] || []).map(([id, label]) => ({ id, label, state: 'pending', startedAt: null, ms: null })) };
+    let ok = false;
+    try { const r = await fn(); ok = !!r?.ok; return r; } finally { finish(ok); busy = null; fileLock?.release(); }
   };
 
   const releasePath = (name) => join(releasesDir, name);
@@ -176,6 +200,7 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
 
   async function publish({ userId, note = '' }) {
     return lock('publish', async () => {
+      step('check');
       const docs = docsOf(repo, 'draft');
       const issues = checkDocs(docs);
       if (issues.length) return { ok: false, error: 'Fix these problems before publishing.', issues };
@@ -185,8 +210,10 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
       const dir = releasePath(name);
       const contentDir = join(workDir, `publish-${id}`);
       rmSync(dir, { recursive: true, force: true });
+      step('export');
       exportDocs(docs, contentDir);
       const t0 = Date.now();
+      step('build');
       const result = await runBuild({ contentDir, outDir: join(dir, 'site'), mediaDir, args: buildArgs, buildScript });
       rmSync(contentDir, { recursive: true, force: true });
       if (!result.ok) {
@@ -197,6 +224,7 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
         return { ok: false, id, error: 'The build failed, so nothing went live.', output: result.output };
       }
       saveReleaseDocs(dir, docs);
+      step('swap');
       try { await swapIn(join(dir, 'site'), liveDir); if (livePrivateDir) await swapIn(join(dir, 'site.private'), livePrivateDir); } catch (e) {
         repo.publishes.update(id, { status: 'failed', error: `Could not swap the new build into place: ${e.code || e.message}` });
         return { ok: false, id, error: 'The build passed but could not be moved into place. The live site is unchanged.' };
@@ -222,6 +250,7 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
       const dir = releasePath(target.snapshot_dir);
       if (!existsSync(join(dir, 'site')) || !existsSync(join(dir, 'docs.json'))) return { ok: false, error: 'That release folder is missing.' };
       const docs = JSON.parse(readFileSync(join(dir, 'docs.json'), 'utf8'));
+      step('swap');
       try { await swapIn(join(dir, 'site'), liveDir); if (livePrivateDir) await swapIn(join(dir, 'site.private'), livePrivateDir); } catch (e) {
         return { ok: false, error: `Could not restore the release (${e.code || e.message}). The live site is unchanged.` };
       }
@@ -251,8 +280,10 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
     return lock('preview build', async () => {
       const docs = docsOf(repo, 'draft');
       const contentDir = join(workDir, 'preview-content');
+      step('export');
       exportDocs(docs, contentDir);
       const t0 = Date.now();
+      step('build');
       const result = await runBuild({ contentDir, outDir: join(previewDir, 'site'), mediaDir, args: [], buildScript });
       rmSync(contentDir, { recursive: true, force: true });
       const meta = { at: Date.now(), userId, ok: result.ok, ms: Date.now() - t0, error: result.ok ? null : result.output.slice(-20000) };
@@ -263,5 +294,7 @@ export function createPublisher({ repo, dataDir, liveDir, livePrivateDir, buildA
   }
   const previewMeta = () => { try { return JSON.parse(repo.settings.get('preview') || 'null'); } catch { return null; } };
 
-  return { publish, rollback, preview, previewMeta, previewSite: join(previewDir, 'site'), releasesDir, isBusy: () => busy, prune };
+  // A copy of the progress, with the elapsed time; null before the first build of this process.
+  const progressNow = () => (progress ? { ...progress, steps: progress.steps.map((x) => ({ ...x })), running: !progress.finishedAt, elapsedMs: (progress.finishedAt || Date.now()) - progress.startedAt } : null);
+  return { publish, rollback, preview, previewMeta, previewSite: join(previewDir, 'site'), releasesDir, isBusy: () => busy, prune, progress: progressNow };
 }

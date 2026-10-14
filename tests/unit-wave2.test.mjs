@@ -207,7 +207,7 @@ test('leads: stored in SQLite; alert has no PII; outbox when email is off; jsonl
   assert.deepEqual(rr.references, ['IND-250101-OLD001']);
   assert.ok(repo.leads.byReference('IND-250101-HOLD01'), 'legal hold kept');
   assert.ok(repo.leads.byReference('IND-261012-AAAAAA'), 'recent lead kept');
-  assert.equal(repo.audit.list({ action: 'leads.retention' }).length, 1);
+  assert.equal(repo.audit.list({ action: 'retention.run' }).length, 1, 'one audited run (every run is logged with its counts)');
   assert.equal(runRetention(repo, { now: t }).deleted, 0, 'second run deletes nothing');
   assert.ok(alertMessage({ id: 'x', reference: 'R', formType: 'rfp', offerGroup: 'operations,ai', grade: 'A' }, 'https://a').text.includes('Campaign & Event Operations, AI and Indegene Cortex'));
   repo.close();
@@ -512,7 +512,7 @@ test('leads.jsonl: a deleted lead stays deleted after the archive is touched, re
     b.close();
     b = boot(t0 + 3 * DAY_MS);
     assert.deepEqual(readdirSync(join(data, 'backups')).filter((f) => f.endsWith('.jsonl.bak')), [], 'all archives purged by retention');
-    assert.ok(b.repo.audit.list({ action: 'leads.retention' }).some((a) => JSON.stringify(a).includes('leads-imported-')), 'purge audited');
+    assert.ok(b.repo.audit.list({ action: 'retention.run' }).some((a) => JSON.stringify(a).includes('leads-imported-')), 'purge audited');
     b.close();
     // Legacy marker (wave-2 size:mtime stamp): the file was imported before, so it is archived, not imported again.
     const legacy = mkdtempSync(join(tmpdir(), 'oco-legacy-'));

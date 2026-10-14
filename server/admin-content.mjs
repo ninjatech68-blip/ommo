@@ -20,7 +20,7 @@ function control(f, value, errors, role) {
   if (f.type === 'image') input = html`<select id="f_${f.id}" name="v:${f.path}"${a}>${IMAGE_OPTIONS.map(([id, label]) => html`<option value="${id}"${id === value ? raw(' selected') : ''}>${id}: ${label}</option>`)}</select>`;
   else if (f.multiline) input = html`<textarea id="f_${f.id}" name="v:${f.path}" rows="${max && max > 400 ? 5 : 3}"${a}${counter}>${value}</textarea>`;
   else input = html`<input id="f_${f.id}" name="v:${f.path}" type="text" value="${value}"${a}${counter}${f.type === 'figure' ? raw(' class="input--figure"') : ''}>`;
-  return html`<div class="field${err ? ' field--error' : ''}">${head}${input}${max ? html`<p class="counter" aria-live="polite" data-counter-for="f_${f.id}"></p>` : ''}</div>`;
+  return html`<div class="field${err ? ' field--error' : ''}">${head}${input}${max ? html`<p class="counter" data-counter-for="f_${f.id}"></p>` : ''}</div>`;
 }
 
 function listControl(f, items, errors) {
@@ -32,7 +32,7 @@ function listControl(f, items, errors) {
     <p class="fig__n">${row.idx === '' ? html`New item <span class="muted">(optional)</span>` : `Item ${i + 1}`}</p>
     ${f.item.map((it) => { const id = `${bid}-${it.k}`; const err = errors[id]; return html`<div class="field fig__wide${err ? ' field--error' : ''}"><label for="f_${id}">${it.label}</label>${err ? html`<p class="field__error" id="f_${id}-err">${err}</p>` : ''}
       ${it.multiline ? html`<textarea id="f_${id}" name="${base}.${it.k}" rows="3" maxlength="${it.max + 200}" data-max="${it.max}"${err ? raw(` aria-invalid="true" aria-describedby="f_${id}-err"`) : ''}>${row[it.k] || ''}</textarea>` : html`<input id="f_${id}" name="${base}.${it.k}" type="text" value="${row[it.k] || ''}" maxlength="${it.max + 200}" data-max="${it.max}"${err ? raw(` aria-invalid="true" aria-describedby="f_${id}-err"`) : ''}>`}
-      <p class="counter" aria-live="polite" data-counter-for="f_${id}"></p></div>`; })}
+      <p class="counter" data-counter-for="f_${id}"></p></div>`; })}
     ${row.idx === '' ? '' : html`<label class="check fig__wide"><input type="checkbox" name="${base}.remove" value="1"> Remove this item</label>`}
   </div>`; })}</div></fieldset>`;
 }

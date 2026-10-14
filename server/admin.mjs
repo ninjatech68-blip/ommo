@@ -11,9 +11,9 @@ import { ADMIN_CSP, ADMIN_HEADERS, parseCookies, readForm, one, many } from './a
 export { ADMIN_CSP, ADMIN_HEADERS, parseCookies };
 import { openDb } from './db.mjs';
 import {
-  SESSION_COOKIE, createSessions, csrfValid, attemptLogin, createLimiter, hashPassword, verifyPassword, passwordProblems, safeEqual, GENERIC_LOGIN_ERROR, LOCK_AFTER, LOCK_MS,
+  SESSION_COOKIE, createSessions, csrfValid, attemptLogin, createLimiter, hashPassword, verifyPassword, passwordProblems, safeEqual, sha256, GENERIC_LOGIN_ERROR, LOCK_AFTER, LOCK_MS, IDLE_MS,
 } from './auth.mjs';
-import { parseCaseForm, validateCase, diffObjects, findCaseRefs, figureRefProblems, statusOf, STATUSES, isVisible, fieldLabel } from './case-schema.mjs';
+import { parseCaseForm, validateCase, diffObjects, findCaseRefs, figureRefProblems, statusOf, STATUSES, isVisible, fieldLabel, figureUsage, placeNames, placeName } from './case-schema.mjs';
 import { createPublisher, checkDocs, docsOf } from './publish.mjs';
 import * as V from './admin-views.mjs';
 import { parseMultipart, discardFiles } from './multipart.mjs';
@@ -57,14 +57,32 @@ export function createAdmin(opts = {}) {
   const mfa = createMfa({ repo, masterKey: opts.mfaKey ?? process.env.MFA_ENCRYPTION_KEY, now: opts.now });
   let secret = opts.sessionSecret || process.env.ADMIN_SESSION_SECRET;
   if (!secret) { secret = repo.settings.get('session_secret'); if (!secret) { secret = randomBytes(48).toString('base64url'); repo.settings.set('session_secret', secret); } }
-  const sessions = createSessions({ repo, secret, idleMs: opts.idleMs, absoluteMs: opts.absoluteMs, now: opts.now });
+  // ADMIN_IDLE_MS shortens the idle sign-out (tests of the timeout warning); it cannot exceed 30 minutes.
+  const envIdle = Number(process.env.ADMIN_IDLE_MS);
+  const idleMs = opts.idleMs ?? (envIdle >= 10 * 1000 && envIdle <= IDLE_MS ? envIdle : undefined);
+  const sessions = createSessions({ repo, secret, idleMs, absoluteMs: opts.absoluteMs, now: opts.now });
+  // The warning dialog opens this long before the idle sign-out (5 minutes, or a third of a short timeout).
+  const warnMs = Math.min(5 * 60 * 1000, Math.round(sessions.idleMs / 3));
+
+  // Form recovery after the session ends (audit 06 P1-3, 02 #4): a POST that arrives after the idle
+  // sign-out keeps its fields (never passwords or tokens) in memory for 30 minutes under a random
+  // token in an HttpOnly cookie. After signing in again, the same page opens with ?restore=1 and
+  // admin.js puts the values back from GET /admin/restore (same user, once).
+  const STASH_MS = 30 * 60 * 1000;
+  const stash = new Map();
+  const lastResult = new Map();   // userId -> result of their last publish / preview / rollback (shown once)   // token -> { path, fields: [[name, value]], userId, exp }
+  const RESUME_COOKIE = 'oco_resume';
+  const NO_STASH_PATH = /^\/admin\/(login|logout|account|session|restore|publish)(\/|$)/;
+  const SECRET_FIELD = /^(_csrf|_login|password|current|confirm|code|step)$/;
+  const pruneStash = () => { const t = Date.now(); for (const [k, v] of stash) if (v.exp <= t) stash.delete(k); while (stash.size > 500) stash.delete(stash.keys().next().value); };
+  const stashFor = (token) => { const e = token && stash.get(token); return e && e.exp > Date.now() ? e : null; };
   const ipLimiter = createLimiter({ max: opts.loginIpMax ?? 20, windowMs: 15 * 60 * 1000 });
   const accountLimiter = createLimiter({ max: opts.loginAccountMax ?? 10, windowMs: 15 * 60 * 1000 });
   // Current-password checks on the Account page (security review SR-06): 5 per user per 15 minutes.
   const changeLimiter = createLimiter({ max: opts.passwordChangeMax ?? 5, windowMs: 15 * 60 * 1000 });
   const buildArgs = opts.buildArgs ?? (process.env.PUBLISH_BUILD_ARGS != null ? process.env.PUBLISH_BUILD_ARGS.split(/\s+/).filter(Boolean) : production ? ['--production'] : []);
   const publisher = createPublisher({ repo, dataDir: DATA, liveDir: opts.dist, livePrivateDir: opts.privateDir, buildArgs, buildScript: opts.buildScript, log });
-  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); changeLimiter.prune(); mfaLimiter.prune(); const t = Date.now(); for (const [k, v] of mfaPending) if (v.exp <= t) mfaPending.delete(k); }, 5 * 60 * 1000);
+  const timer = setInterval(() => { sessions.purge(); ipLimiter.prune(); accountLimiter.prune(); changeLimiter.prune(); mfaLimiter.prune(); const t = Date.now(); for (const [k, v] of mfaPending) if (v.exp <= t) mfaPending.delete(k); pruneStash(); }, 5 * 60 * 1000);
   timer.unref();
 
   // ---------------------------------------------------------------- responses
@@ -136,7 +154,7 @@ export function createAdmin(opts = {}) {
   function caseWarnings(k, docs) {
     const out = validateCase(k, { cases: [], services: servicesDraft() }).warnings;
     for (const p of figureRefProblems({ ...docs, 'case-studies': [...(docs['case-studies'] || []).filter((x) => x.slug !== k.slug), k] })) {
-      if (p.slug === k.slug) out.push(`${p.where} shows figure "${p.value}", which this case no longer has. Choose its figures again on the Featured cases page before publishing.`);
+      if (p.slug === k.slug) out.push(`${p.place || placeName(docs, p.where)} shows the figure "${p.value}", which this case no longer has. Choose its figures again on the Featured cases page before publishing.`);
     }
     return out;
   }
@@ -157,14 +175,14 @@ export function createAdmin(opts = {}) {
           }
         }
         for (const slug of Object.keys(before)) if (!after[slug]) items.push(`Removed: ${before[slug].cardTitle || slug}`);
-        out.push({ key: p.key, text: `${items.length} case stud${items.length === 1 ? 'y' : 'ies'} changed`, items });
+        out.push({ key: p.key, label: V.docLabel(p.key), text: `${items.length} case stud${items.length === 1 ? 'y' : 'ies'} changed`, items });
       } else if (Array.isArray(d.draft) && d.draft.every((x) => x && typeof x.slug === 'string')) {
         const before = Object.fromEntries((d.published || []).map((x) => [x.slug, x]));
-        const items = d.draft.filter((x) => JSON.stringify(before[x.slug]) !== JSON.stringify(x)).map((x) => `Changed: ${x.name || x.slug} (${Object.keys(diffObjects(before[x.slug] || {}, x)).join(', ')})`);
-        out.push({ key: p.key, text: `${items.length} page${items.length === 1 ? '' : 's'} changed`, items });
+        const items = d.draft.filter((x) => JSON.stringify(before[x.slug]) !== JSON.stringify(x)).map((x) => `Changed: ${x.name || x.slug} (${Object.keys(diffObjects(before[x.slug] || {}, x)).map(V.humanKey).join(', ')})`);
+        out.push({ key: p.key, label: V.docLabel(p.key), text: `${items.length} page${items.length === 1 ? '' : 's'} changed`, items });
       } else {
         const top = Array.isArray(d.draft) ? null : Object.keys(diffObjects(d.published, d.draft));
-        out.push({ key: p.key, text: top ? `changed fields: ${top.join(', ')}` : 'changed', items: [] });
+        out.push({ key: p.key, label: V.docLabel(p.key), text: top ? `changed: ${top.map(V.humanKey).join(', ')}` : 'changed', items: [] });
       }
     }
     return out;
@@ -174,7 +192,7 @@ export function createAdmin(opts = {}) {
   function featuredItems(docs) {
     const items = (docs.services || []).map((s) => ({ id: `svc-${s.slug}`, name: s.name, featured: s.proof?.featured || '', figures: s.proof?.figures || [], line: s.proof?.line || '', verify: s.proof?.verify || '', pending: !!s.proof?.pending }));
     const ev = docs.eventops?.featured;
-    if (ev && typeof ev === 'object') items.push({ id: 'eventops', name: 'EventOps', featured: ev.featured || '', figures: ev.figures || [], line: ev.line || '', verify: ev.verify || '' });
+    if (ev && typeof ev === 'object') items.push({ id: 'eventops', name: 'EventOps page (/eventops/)', featured: ev.featured || '', figures: ev.figures || [], line: ev.line || '', verify: ev.verify || '' });
     return items;
   }
 
@@ -206,7 +224,7 @@ export function createAdmin(opts = {}) {
         const existing = sessions.lookup(sessionCookie);
         if (existing) return redirect(res, '/admin');
         const token = randomBytes(24).toString('base64url');
-        return htmlRes(res, 200, V.loginPage({ token }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
+        return htmlRes(res, 200, V.loginPage({ token, resume: !!stashFor(jar.read(cookies, RESUME_COOKIE)) }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
       }
       const body = await readForm(req, 16 * 1024);
       const token = randomBytes(24).toString('base64url');
@@ -216,7 +234,10 @@ export function createAdmin(opts = {}) {
         // Rotate: drop any session presented with this request, then issue a new one.
         if (sessionCookie) sessions.destroy(sessionCookie);
         const s = sessions.create(u.id, { ip, ua: req.headers['user-agent'] });
-        return redirect(res, u.must_change_password ? '/admin/account' : '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('oco_login', '/admin/login'), clearCookie('oco_mfa', '/admin/login')] });
+        // Work kept from a save after the session ended: back to that page, which restores it.
+        const kept = stashFor(jar.read(cookies, RESUME_COOKIE));
+        const back = !u.must_change_password && kept && (kept.userId == null || kept.userId === u.id) ? `${kept.path}?restore=1` : null;
+        return redirect(res, u.must_change_password ? '/admin/account' : back || '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('oco_login', '/admin/login'), clearCookie('oco_mfa', '/admin/login')] });
       };
 
       // Second step: the code from the authenticator app (or a recovery code).
@@ -255,13 +276,45 @@ export function createAdmin(opts = {}) {
       return startSession(r.user);
     }
 
+    // ---------- session status for the timeout warning (admin.js). Read-only: it does not extend
+    // the session, so the warning reflects activity in every tab.
+    const storedSession = () => { const id = String(sessionCookie || '').split('.')[0]; return id ? repo.sessions.get(sha256(id)) : null; };
+    if (path === '/admin/session/status' && method === 'GET') {
+      const row = storedSession();
+      const t = Date.now();
+      const remainingMs = row ? Math.max(0, Math.min(row.last_seen_at + sessions.idleMs, row.expires_at) - t) : 0;
+      return send(res, 200, JSON.stringify({ signedIn: remainingMs > 0, remainingMs, idleMs: sessions.idleMs, warnMs }), { 'Content-Type': 'application/json; charset=utf-8' });
+    }
+
     // ---------- everything else needs a session
+    const expiredOwner = method === 'POST' ? storedSession()?.user_id ?? null : null;   // read before lookup deletes it
     const auth = sessions.lookup(sessionCookie);
     if (!auth) {
-      const clear = sessionCookie ? { 'Set-Cookie': clearCookie(SESSION_COOKIE) } : {};
-      if (method === 'GET' && (path === '/admin' || path === '/admin/')) return redirect(res, '/admin/login', clear);
-      if (method === 'GET' && !path.startsWith('/admin/preview')) return redirect(res, '/admin/login', clear);
-      return send(res, method === 'POST' ? 403 : 404, method === 'POST' ? 'Session expired. Sign in again.' : 'Not found', { 'Content-Type': 'text/plain; charset=utf-8', ...clear });
+      const clear = sessionCookie ? [clearCookie(SESSION_COOKIE)] : [];
+      if (method === 'GET' && (path === '/admin' || path === '/admin/')) return redirect(res, '/admin/login', clear.length ? { 'Set-Cookie': clear } : {});
+      if (method === 'GET' && !path.startsWith('/admin/preview')) return redirect(res, '/admin/login', clear.length ? { 'Set-Cookie': clear } : {});
+      if (method !== 'POST') return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8', ...(clear.length ? { 'Set-Cookie': clear } : {}) });
+      // A POST after the session ended: never a plain-text 403. Script calls get JSON; forms get a
+      // page that explains, and their fields are kept to be restored after signing in again.
+      if (path === '/admin/session/keepalive' || /application\/json/.test(req.headers.accept || '')) {
+        req.resume();
+        return send(res, 401, JSON.stringify({ signedIn: false }), { 'Content-Type': 'application/json; charset=utf-8', ...(clear.length ? { 'Set-Cookie': clear } : {}) });
+      }
+      if (/^multipart\/form-data/i.test(req.headers['content-type'] || '')) { req.resume(); return htmlRes(res, 401, V.sessionEndedPage({ files: true }), clear.length ? { 'Set-Cookie': clear } : {}); }
+      let fields = [];
+      try {
+        const form = await readForm(req);
+        fields = Object.entries(form).filter(([k]) => !SECRET_FIELD.test(k)).flatMap(([k, v]) => [].concat(v).map((x) => [k, String(x)]));
+      } catch { /* too large: nothing kept */ }
+      let kept = false;
+      if (fields.length && !NO_STASH_PATH.test(path) && /^\/admin\/[a-z0-9/-]*$/.test(path)) {
+        pruneStash();
+        const token = randomBytes(24).toString('base64url');
+        stash.set(token, { path, fields, userId: expiredOwner, exp: Date.now() + STASH_MS });
+        clear.push(cookie(RESUME_COOKIE, token, { maxAge: STASH_MS / 1000 }));
+        kept = true;
+      }
+      return htmlRes(res, 401, V.sessionEndedPage({ kept }), clear.length ? { 'Set-Cookie': clear } : {});
     }
     const { user, session } = auth;
     const csrf = session.csrf;
@@ -287,6 +340,23 @@ export function createAdmin(opts = {}) {
       sessions.destroy(sessionCookie);
       repo.audit.add({ userId: user.id, action: 'logout', entityType: 'user', entityId: user.id });
       return redirect(res, '/admin/login', { 'Set-Cookie': clearCookie(SESSION_COOKIE) });
+    }
+
+    // "Stay signed in" from the timeout warning: the lookup above already counts as activity;
+    // touch explicitly so a keep-alive within 15 s of the last request still extends the session.
+    if (path === '/admin/session/keepalive') {
+      if (method !== 'POST') return notFound(res, auth);
+      repo.sessions.touch?.(sha256(String(sessionCookie).split('.')[0]), Date.now());
+      if (/application\/json/.test(req.headers.accept || '')) return send(res, 200, JSON.stringify({ signedIn: true, remainingMs: sessions.idleMs, idleMs: sessions.idleMs, warnMs }), { 'Content-Type': 'application/json; charset=utf-8' });
+      return redirect(res, '/admin');
+    }
+    // Restore the fields kept from a save after the session ended (one time, same user, same page).
+    if (path === '/admin/restore' && method === 'GET') {
+      const token = jar.read(cookies, RESUME_COOKIE);
+      const kept = stashFor(token);
+      const ok = kept && (kept.userId == null || kept.userId === user.id) && kept.path === one(url.searchParams.get('p'));
+      if (ok) { stash.delete(token); repo.audit.add({ userId: user.id, action: 'form.restored', entityType: 'route', entityId: kept.path }); }
+      return send(res, 200, JSON.stringify(ok ? { path: kept.path, fields: kept.fields } : { fields: [] }), { 'Content-Type': 'application/json; charset=utf-8', ...(ok || (token && !kept) ? { 'Set-Cookie': clearCookie(RESUME_COOKIE) } : {}) });
     }
 
     // ---------- account (and the forced first-login password change)
@@ -374,7 +444,9 @@ export function createAdmin(opts = {}) {
       const live = casesPublished().some((k) => k.slug === slug && isVisible(k));
       const wasPublished = casesPublished().some((k) => k.slug === slug);
       const changed = JSON.stringify(casesPublished().find((k) => k.slug === slug)) !== JSON.stringify(existing);
-      const view = (extra) => V.caseEditPage({ user, csrf, k: existing, ctx: ctxFor(slug), refs: findCaseRefs(docs, slug), live, changed, warnings: caseWarnings(existing, docs), imgErr: IMAGE_ERRORS[url.searchParams.get('imgerr')] || '', ...extra });
+      const places = placeNames(docs, findCaseRefs(docs, slug));
+      const usage = { ...figureUsage(docs, slug), original: existing.headline || [] };
+      const view = (extra) => V.caseEditPage({ user, csrf, k: existing, ctx: ctxFor(slug), places, usage, live, changed, warnings: caseWarnings(existing, docs), imgErr: IMAGE_ERRORS[url.searchParams.get('imgerr')] || '', ...extra });
 
       if (cm[2]) {   // status change
         if (method !== 'POST') return notFound(res, auth);
@@ -382,7 +454,7 @@ export function createAdmin(opts = {}) {
         if (!STATUSES[status]) return redirect(res, `/admin/cases/${slug}`);
         if (status !== 'published') {
           const refs = findCaseRefs(docs, slug);
-          if (refs.length) return htmlRes(res, 409, view({ errors: { slug: `This case is used in ${refs.join(', ')}. Choose another case there first (Featured cases page), then ${status === 'archived' ? 'archive' : 'unpublish'} it.` } }));
+          if (refs.length) return htmlRes(res, 409, view({ errors: { slug: `This case is shown on: ${placeNames(docs, refs).join('; ')}. Choose another case there first (Featured cases page), then ${status === 'archived' ? 'archive' : 'unpublish'} it.` } }));
         }
         const next = { ...existing, adminStatus: status };
         if (status === 'published') delete next.adminStatus;
@@ -393,10 +465,17 @@ export function createAdmin(opts = {}) {
 
       if (method === 'GET') return htmlRes(res, 200, view({ flash }));
       const k = parseCaseForm(body, existing);
+      // Without JavaScript, "Remove figure" asks for confirmation on a re-rendered form (nothing saved yet);
+      // "Keep figure" goes back to the form with the input as typed.
+      const removeAsk = one(body.fig_remove); const keep = one(body.fig_keep);
+      if ((removeAsk !== '' || keep !== '') && !one(body.fig_remove_confirmed)) {
+        const i = Number(removeAsk);
+        return htmlRes(res, 200, view({ k, usage: { ...usage, confirmRemove: removeAsk !== '' && Number.isInteger(i) && i < (k.headline || []).length ? i : undefined }, warnings: [] }));
+      }
       const { errors } = validateCase(k, { cases: all, services: servicesDraft(), originalSlug: slug });
       if (k.slug !== slug && wasPublished) errors.slug = 'The slug cannot change after a case has been published (its URL is live). Create a new case instead.';
       if (k.slug !== slug && findCaseRefs(docs, slug).length) errors.slug = errors.slug || 'The slug cannot change while other content refers to this case.';
-      if (Object.keys(errors).length) return htmlRes(res, 422, V.caseEditPage({ user, csrf, k, errors, ctx: ctxFor(slug), refs: findCaseRefs(docs, slug), live, changed }));
+      if (Object.keys(errors).length) return htmlRes(res, 422, V.caseEditPage({ user, csrf, k, errors, ctx: ctxFor(slug), places, usage, live, changed }));
       const diff = diffObjects(existing, k);
       if (!Object.keys(diff).length) return redirect(res, `/admin/cases/${encodeURIComponent(k.slug)}?flash=saved`);
       const list = all.slice(); list[idx] = k;
@@ -452,22 +531,34 @@ export function createAdmin(opts = {}) {
     }
 
     // ---------- publish, preview build, rollback, discard
+    // Progress of the running build, polled by admin.js for the Publish page's progress region.
+    if (path === '/admin/publish/status' && method === 'GET') {
+      return send(res, 200, JSON.stringify({ busy: publisher.isBusy(), progress: publisher.progress?.() || null }), { 'Content-Type': 'application/json; charset=utf-8' });
+    }
+    // The plain-language result of this user's last build is shown once after the redirect.
+    const renderPublish = (status, extra = {}) => {
+      const done = lastResult.get(user.id);
+      const kind = { published: 'published', preview: 'preview', rolledback: 'rolledback' }[url.searchParams.get('flash')];
+      const result = done && kind === done.kind ? done : null;
+      if (result) lastResult.delete(user.id);
+      return htmlRes(res, status, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), busy: publisher.isBusy(), flash, result, ...extra }));
+    };
+    const buildFailed = (r, what) => ({ title: r.error || `The ${what} failed.`, text: r.output ? `Nothing changed on the live site. The build stopped with an error${/validation/i.test(r.output) ? ' in the content checks' : ''}; the details below are for a developer. Fix the drafts, or ask for help with the build output.` : '', issues: r.issues, output: r.output ? r.output.slice(-8000) : '' });
     if (path === '/admin/publish') {
-      const render = (status, extra = {}) => htmlRes(res, status, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), busy: publisher.isBusy(), flash, ...extra }));
-      if (method === 'GET') return render(200);
+      if (method === 'GET') return renderPublish(200);
       const r = await publisher.publish({ userId: user.id, note: one(body.note).trim() });
-      if (r.ok) return redirect(res, '/admin/publish?flash=published');
-      return render(r.output ? 500 : 409, { flash: '', error: { title: r.error, issues: r.issues, output: r.output ? r.output.slice(-8000) : '' } });
+      if (r.ok) { lastResult.set(user.id, { kind: 'published', id: r.id, ms: r.ms, changed: (r.changed || []).map(V.docLabel) }); return redirect(res, '/admin/publish?flash=published'); }
+      return renderPublish(r.output ? 500 : 409, { flash: '', error: buildFailed(r, 'publish') });
     }
     if (path === '/admin/publish/preview' && method === 'POST') {
       const r = await publisher.preview({ userId: user.id });
-      if (r.ok) return redirect(res, '/admin/publish?flash=preview');
-      return htmlRes(res, 500, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), error: { title: r.error || 'The preview build failed.', output: (r.output || '').slice(-8000) } }));
+      if (r.ok) { lastResult.set(user.id, { kind: 'preview', ms: r.ms }); return redirect(res, '/admin/publish?flash=preview'); }
+      return renderPublish(500, { flash: '', error: buildFailed({ ...r, error: r.error || 'The preview build failed. The live site is unchanged.' }, 'preview build') });
     }
     if (path === '/admin/publish/rollback' && method === 'POST') {
       const r = await publisher.rollback({ userId: user.id, id: one(body.id) });
-      if (r.ok) return redirect(res, '/admin/publish?flash=rolledback');
-      return htmlRes(res, 409, V.publishPage({ user, csrf, summary: publishSummary(), issues: checkDocs(docsOf(repo, 'draft')), history: repo.publishes.list(20), preview: publisher.previewMeta(), error: { title: r.error } }));
+      if (r.ok) { lastResult.set(user.id, { kind: 'rolledback', id: r.id, restored: r.restored }); return redirect(res, '/admin/publish?flash=rolledback'); }
+      return renderPublish(409, { flash: '', error: { title: r.error } });
     }
     if (path === '/admin/publish/discard' && method === 'POST') {
       const key = one(body.key);

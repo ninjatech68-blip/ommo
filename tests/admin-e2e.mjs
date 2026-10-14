@@ -163,7 +163,7 @@ try {
 
   // Preview build.
   await page.goto(`${BASE}/admin/publish`);
-  check(/case-studies/.test(await page.textContent('.changes')), 'publish page lists the draft change');
+  check(/Case studies/.test(await page.textContent('.changes')) && !/case-studies/.test(await page.textContent('.changes')), 'publish page lists the draft change (plain names)');
   await page.click('form[action="/admin/publish/preview"] button');
   await page.waitForURL(/flash=preview/, { timeout: 120000 });
   await page.goto(`${BASE}/admin/preview/case-studies/${SLUG}/`);
@@ -182,7 +182,7 @@ try {
   check(/No draft changes/.test(await page.textContent('main')), 'no draft changes after publishing');
 
   // Rollback to the baseline (the site before the first admin publish).
-  const baselineBtn = page.locator('tr', { hasText: 'baseline' }).locator('button');
+  const baselineBtn = page.locator('tr', { hasText: 'Site before the first publish' }).locator('button');
   check(await baselineBtn.count() === 1, 'baseline release offered for rollback');
   await baselineBtn.click(); await baselineBtn.click();   // second click confirms
   await page.waitForURL(/flash=rolledback/, { timeout: 60000 });
@@ -209,7 +209,7 @@ try {
   check(await page.locator(`a:has-text("${leadRef}")`).count() === 1 && /group=operations/.test(page.url()), 'offer group filter keeps the lead');
   await page.click(`a:has-text("${leadRef}")`);
   const leadText = await page.textContent('main');
-  check(leadText.includes('E2E Pharma') && leadText.includes('Need help with releases') && /Accepted · version/.test(leadText), 'lead detail shows the fields and the consent record');
+  check(leadText.includes('E2E Pharma') && leadText.includes('Need help with releases') && /(Accepted|Acknowledged) · version/.test(leadText), 'lead detail shows the fields and the consent record');
   await page.click('button[name="status"][value="contacted"]');
   check(/Status changed/.test(await page.textContent('main')) && /Contacted/.test(await page.textContent('.head')), 'lead status changed to contacted');
   await page.fill('#f_notes', 'Called back by E2E'); await page.click('form[action$="/notes"] button[type=submit]');
@@ -219,6 +219,45 @@ try {
   check(csv.status() === 200 && /text\/csv/.test(csv.headers()['content-type']) && csvText.includes(leadRef) && csvText.includes('contacted') && csvText.includes('Called back by E2E'), 'CSV export (filtered) contains the lead');
   await page.goto(`${BASE}/admin/settings`);
   check(/Not sent: (email not configured|no alert address)/.test(await page.textContent('main')), 'alert recorded in the outbox as not sent (no SMTP)');
+  check(/Partner access log: delete after/.test(await page.textContent('main')) && /Analytics events: delete after/.test(await page.textContent('main')), 'settings show a retention period per store');
+
+  // ---------------------------------------------------------------- Sprint 3 privacy: notice, sensitive lead, data request
+  {
+    const contact = await publicText('/contact/');
+    check(/class="form__notice"/.test(contact.text) && /Kept for \d+ days, then deleted/.test(contact.text) && /href="\/cookies\/"/.test(contact.text), 'public form shows the layered notice (retention, cookies link)');
+    const ch2 = await (await fetch(`${BASE}/api/pow`)).json();
+    let n2 = 0; while (lz(createHash('sha256').update(`${ch2.challenge}:${n2}`).digest()) < ch2.difficulty) n2++;
+    const pvMsg = 'Patient Jane Roe had a severe rash after the second dose';
+    r = await fetch(`${BASE}/api/leads`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ formType: 'expert', fullName: 'E2E Subject', email: 'e2e.subject@examplepharma.com', company: 'Subject Pharma', role: 'manager', topic: 'campaign-operations', message: pvMsg, privacy: true, privacyVersion: consentV, marketing: true, marketingVersion: consentV, fillMs: 9000, pow: `${ch2.challenge}:${n2}` }) });
+    const pv = await r.json();
+    check(r.status === 200 && pv.review === 'sensitive' && /side effect/.test(pv.notice || ''), 'a possible adverse event is accepted with the pharmacovigilance notice');
+    await page.goto(`${BASE}/admin/leads?queue=pv`);
+    check(await page.locator(`a:has-text("${pv.reference}")`).count() === 1 && !(await page.textContent('main')).includes('Jane Roe'), 'review queue lists the lead with the message hidden');
+    await page.click(`a:has-text("${pv.reference}")`);
+    check(/Possible adverse event or health data/.test(await page.textContent('main')) && !(await page.textContent('main')).includes('Jane Roe'), 'detail shows a warning banner and hides the message');
+    await page.click('button:has-text("Show the message")');
+    check((await page.textContent('main')).includes(pvMsg), 'reveal shows the message');
+    const pvCsv = await (await page.request.get(`${BASE}/admin/leads.csv`)).text();
+    check(pvCsv.includes(pv.reference) && !pvCsv.includes('Jane Roe'), 'CSV masks the sensitive message');
+    // Data request: log, find, export JSON, erase with confirmation.
+    await page.goto(`${BASE}/admin/leads`);
+    await page.click('a:has-text("Data requests")');
+    await page.fill('#f_email', 'e2e.subject@examplepharma.com'); await page.selectOption('#f_type', 'erasure'); await page.fill('#f_notes', 'Received through the contact form');
+    await page.click('button:has-text("Log request and find data")');
+    const reqText = await page.textContent('main');
+    check(/Request logged/.test(reqText) && /Due in 30 days/.test(reqText) && /Consent ledger\s*2/.test(reqText), 'request logged with a 30-day due date; lead and consent ledger found');
+    const exp = await page.request.get(`${page.url().split('?')[0]}/export.json`);
+    const expJson = JSON.parse(await exp.text());
+    check(exp.status() === 200 && /attachment/.test(exp.headers()['content-disposition']) && expJson.leads[0]?.reference === pv.reference && expJson.consentLedger.length === 2, 'export JSON downloads everything about the person');
+    await page.click('button:has-text("Erase all")');
+    check(/Yes, erase permanently/.test(await page.textContent('main')), 'erase asks for confirmation');
+    await page.click('button:has-text("Yes, erase permanently")');
+    check(/Everything about this address was erased/.test(await page.textContent('main')) && /Cleared when the request was closed/.test(await page.textContent('main')), 'erased; request closed and address cleared');
+    r = await fetch(`${BASE}/admin/leads?q=${encodeURIComponent(pv.reference)}`, { headers: { cookie: (await context.cookies()).filter((c) => c.name === 'oco_admin').map((c) => `${c.name}=${c.value}`).join('; ') } });
+    check(/0 leads match these filters/.test(await r.text()), 'erased lead is gone from the inbox');
+    await page.goto(`${BASE}/admin/leads/requests`);
+    check(/Completed/.test(await page.textContent('main')) && /E2E Admin/.test(await page.textContent('main')), 'register shows the completed request and who handled it');
+  }
 
   // Least privilege (Sprint 2): an Editor works lead by lead but cannot export them all.
   let edOtp = '';
@@ -361,7 +400,7 @@ try {
   await page.click('.sticky-save button');
   check(/Draft saved/.test(await page.textContent('main')), 'FAQ text saved as a draft');
   await page.goto(`${BASE}/admin/publish`);
-  check(/services/.test(await page.textContent('.changes')), 'publish page lists the services change');
+  check(/Offering pages/.test(await page.textContent('.changes')), 'publish page lists the offering pages change');
   await page.click('form[action="/admin/publish/preview"] button');
   await page.waitForURL(/flash=preview/, { timeout: 120000 });
   await page.goto(`${BASE}/admin/preview/what-we-do/campaign-operations/`);
@@ -379,7 +418,7 @@ try {
   // Audit log records the journey.
   await page.goto(`${BASE}/admin/audit`);
   const audit = await page.textContent('main');
-  for (const a of ['login.success', 'password.changed', 'case.update', 'publish', 'publish.rollback', 'lead.status', 'leads.export', 'partner.create', 'partner_resource.create', 'partner.update', 'partner_resource.update', 'content.update', 'case.image', 'featured.update', 'mfa.enabled', 'leads.export_denied']) check(audit.includes(a), `audit log has ${a}`);
+  for (const a of ['login.success', 'password.changed', 'case.update', 'publish', 'publish.rollback', 'lead.status', 'leads.export', 'partner.create', 'partner_resource.create', 'partner.update', 'partner_resource.update', 'content.update', 'case.image', 'featured.update', 'mfa.enabled', 'leads.export_denied', 'lead.reveal', 'dsar.create', 'dsar.export', 'dsar.erase']) check(audit.includes(a), `audit log has ${a}`);
 
   // Sign out invalidates the session.
   const before = (await context.cookies()).find((c) => c.name === 'oco_admin');

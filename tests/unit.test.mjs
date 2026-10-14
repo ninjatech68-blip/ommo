@@ -538,7 +538,9 @@ test('admin: hidden cases are left out of the build and blocked while referenced
   assert.ok(publicCases(cases).every((k) => !('adminStatus' in k)));
   const docs = { 'case-studies': cases, services: content.services };
   assert.ok(findCaseRefs(docs, featured).length);
-  assert.ok(checkDocs(docs).some((i) => i.message.includes('hidden but still referenced')));
+  const hidden = checkDocs(docs).find((i) => i.message.includes('hidden but still shown on'));
+  assert.ok(hidden, 'hidden case still referenced is reported');
+  assert.doesNotMatch(hidden.message, /\w\[\d+\]|\.proof|featuredCases/, 'no JSON paths in the message (Sprint 3)');
   const dir = mkdtempSync(join(tmpdir(), 'oco-export-'));
   try { exportDocs(docs, dir); assert.ok(!readFileSync(join(dir, 'case-studies.json'), 'utf8').includes(`"slug": "${featured}"`)); } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -604,7 +606,8 @@ test('admin routes: sign-in rotates the session, CSRF required on POST, anonymou
     assert.equal(r.headers['cache-control'], 'no-store'); assert.match(r.headers['x-robots-tag'], /noindex/);
     assert.match(r.headers['content-security-policy'], /frame-ancestors 'none'/);
     r = await call(port, '/admin/publish', { method: 'POST', headers: urlenc, body: 'note=x' });
-    assert.equal(r.status, 403, 'anonymous POST refused');
+    // Sprint 3: refused with an HTML page that explains (never plain text); publish input is not kept.
+    assert.equal(r.status, 401, 'anonymous POST refused'); assert.match(r.headers['content-type'], /text\/html/); assert.match(r.body, /session has ended/); assert.doesNotMatch(r.body, /changes are kept/);
     r = await call(port, '/admin/login', { method: 'POST', headers: urlenc, body: form({ email: 'admin@oco.local', password: 'the right password' }) });
     assert.equal(r.status, 400, 'sign-in without the form token refused');
     const first = await signIn();

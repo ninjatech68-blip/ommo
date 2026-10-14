@@ -1,7 +1,7 @@
 // Continuous-integration run (engineering audit P0-2): the gate before a change is committed or deployed.
 //
 //   npm run ci                 syntax -> unit + security -> production build (isolated) -> restore drill
-//                              -> admin e2e -> offer-scroll e2e -> SBOM -> npm audit
+//                              -> admin e2e -> admin a11y -> offer-scroll e2e -> SBOM -> npm audit
 //   npm run ci:full            the same plus the full public QA suite (tests/qa.mjs, Chrome + Edge)
 //   node scripts/ci.mjs [--qa] [--no-e2e] [--keep]
 //
@@ -73,6 +73,7 @@ try {
     return fn();
   });
   await browser('admin + partner e2e', async () => node(['tests/admin-e2e.mjs'], { E2E_PORT: String(await freePort()), CHROME }));
+  await browser('admin + partner accessibility (axe, reflow, keyboard, session)', async () => node(['tests/admin-a11y.mjs'], { A11Y_PORT: String(await freePort()), CHROME }));
   await browser('offer-scroll e2e', async () => (built ? node(['tests/offer-scroll-e2e.mjs', SITE], { E2E_PORT: String(await freePort()), CHROME }) : { code: 1, note: 'no build' }));
   // qa.mjs checks review-only pages (/design-system/, /__review/), so it runs on a review build.
   if (argv.has('--qa')) {

@@ -2,6 +2,7 @@
 // consent record -> CRM adapter -> notification.
 import { randomBytes, createHmac, timingSafeEqual } from 'node:crypto';
 import { validateSubmission, FREE_EMAIL_DOMAINS, resolveTopic } from '../src/lib/form-schema.mjs';
+import { screenSubmission, SENSITIVE_NOTICE } from './privacy.mjs';
 
 const MIN_FILL_MS = 2500;   // humans rarely complete a form faster than this
 
@@ -132,15 +133,21 @@ export async function handleLead(input, ctx) {
     download = { id: asset.id, url: `/api/download/${asset.id}?exp=${exp}&sig=${sig}` };
   }
 
-  // 5. Qualification and routing.
+  // 5. Adverse-event / health-data screening of the free text (privacy audit P1-2). A match is stored
+  //    flagged `sensitive` in the "Review: possible adverse event" queue (route review:pv:...), masked
+  //    in lists and CSV, and the visitor is told this form is not a safety-reporting channel.
+  const screening = screenSubmission(formType, data);
+
+  // 6. Qualification and routing.
   const { score, grade } = qualify(formType, data);
+  const baseRoute = route(formType, data);
   const now = new Date().toISOString();
   const record = {
     id: randomBytes(8).toString('hex'),
     reference: reference(),
     receivedAt: now,
     formType,
-    route: suspect ? `review:${route(formType, data)}` : route(formType, data),
+    route: screening ? `review:pv:${baseRoute}` : suspect ? `review:${baseRoute}` : baseRoute,
     ...(formType === 'expert' ? { practiceGroup: practiceGroup(data.topic) } : {}),
     nurture: nurture(formType, data),
     score, grade,
@@ -151,10 +158,12 @@ export async function handleLead(input, ctx) {
     },
     source: { page: sourcePath(input.sourcePage), referer: referer ? sourcePath(referer) : null, utm: utmFrom(input.sourcePage || ''), userAgent: String(userAgent || '').slice(0, 200) },
     spam: { fillMs, suspect, verifier: verifier.name, score: v.score, verified, ...(v.method ? { method: v.method } : {}) },
+    ...(screening ? { sensitive: true, screening } : {}),
   };
 
-  // 6. Persist and notify through the adapter.
+  // 7. Persist and notify through the adapter. A possible adverse event alerts the inbox (no PII, marked
+  //    "Review"); a spam suspect waits silently in its review queue.
   await adapter.createLead(record);
-  if (!suspect) await adapter.notify(record);   // flagged leads wait in a review queue
-  return { status: 200, body: { ok: true, reference: record.reference, route: record.route.replace(/^review:/, ''), download }, record };
+  if (!suspect || screening) await adapter.notify(record);
+  return { status: 200, body: { ok: true, reference: record.reference, route: baseRoute, download, ...(screening ? { review: 'sensitive', notice: SENSITIVE_NOTICE } : {}) }, record };
 }

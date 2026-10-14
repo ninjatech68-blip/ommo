@@ -74,7 +74,7 @@ export function loginView({ error, username = '', token }) {
 <div class="auth">
   <h1>Partner portal sign-in</h1>
   <p class="muted">Private program resources for clients and partners with an Indegene account.</p>
-  ${error ? html`<div class="error-summary" role="alert" id="signin-error"><h2>Sign-in failed</h2><p>${error}</p></div>` : ''}
+  ${error ? html`<div class="error-summary" role="alert" id="signin-error" tabindex="-1" autofocus><h2>Sign-in failed</h2><p>${error}</p></div>` : ''}
   <form method="post" action="/partner/login" class="form" novalidate>
     <input type="hidden" name="_login" value="${token}">
     <div class="field"><label for="p-username">Username</label><input id="p-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="100" value="${username}"${error ? raw(' aria-describedby="signin-error"') : ''}></div>
@@ -92,7 +92,7 @@ export function passwordView({ csrf, forced, errors = {} }) {
 <div class="auth">
   <h1>${forced ? 'Choose your password' : 'Change password'}</h1>
   <p class="muted">${forced ? 'You signed in with a one-time password. Choose your own password to continue.' : 'Other sessions for your account will be signed out.'}</p>
-  ${list.length ? html`<div class="error-summary" role="alert" id="pw-errors"><h2>Check the form</h2><ul>${list.map((e) => html`<li>${e}</li>`)}</ul></div>` : ''}
+  ${list.length ? html`<div class="error-summary" role="alert" id="pw-errors" tabindex="-1" autofocus><h2>Check the form</h2><ul>${list.map((e) => html`<li>${e}</li>`)}</ul></div>` : ''}
   <form method="post" action="/partner/password" class="form" novalidate>
     <input type="hidden" name="_csrf" value="${csrf}">
     ${f('current', forced ? 'One-time password' : 'Current password', 'current-password')}

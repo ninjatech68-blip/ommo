@@ -190,6 +190,55 @@ const MIGRATIONS = [
       );
     `,
   },
+  {
+    // Sprint 3 data protection (docs/audit-2026-10/sprint3-privacy-log.md, server/privacy.mjs).
+    version: 3,
+    name: 'privacy: sensitive leads, consent ledger, data requests, erasure tombstones',
+    sql: `
+      ALTER TABLE leads ADD COLUMN sensitive INTEGER NOT NULL DEFAULT 0;
+      ALTER TABLE leads ADD COLUMN screen_json TEXT;
+      CREATE INDEX leads_sensitive ON leads(sensitive);
+      CREATE INDEX leads_email ON leads(email);
+      -- Consent proof kept apart from leads: survives lead retention and erasure of the lead row.
+      -- The address is never stored, only an HMAC of it under a server secret.
+      CREATE TABLE consent_ledger (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        email_hash TEXT NOT NULL,
+        consent_type TEXT NOT NULL CHECK (consent_type IN ('privacy', 'marketing')),
+        text_version TEXT,
+        action TEXT NOT NULL CHECK (action IN ('given', 'withdrawn')),
+        source TEXT NOT NULL,
+        lead_ref TEXT,
+        created_at INTEGER NOT NULL
+      );
+      CREATE INDEX consent_ledger_hash ON consent_ledger(email_hash, consent_type, created_at);
+      -- Data subject requests register (access, erasure, ...). The address is kept only while the
+      -- request is open; on completion it is cleared and only the hash stays.
+      CREATE TABLE dsar_requests (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        reference TEXT NOT NULL UNIQUE,
+        type TEXT NOT NULL CHECK (type IN ('access', 'erasure', 'rectification', 'objection', 'other')),
+        email TEXT,
+        email_hash TEXT NOT NULL,
+        received_at INTEGER NOT NULL,
+        due_at INTEGER NOT NULL,
+        status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'completed', 'rejected')),
+        notes TEXT NOT NULL DEFAULT '',
+        result_json TEXT,
+        created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        created_at INTEGER NOT NULL,
+        completed_at INTEGER,
+        completed_by INTEGER REFERENCES users(id) ON DELETE SET NULL
+      );
+      CREATE INDEX dsar_requests_status ON dsar_requests(status, due_at);
+      -- Erased people: hash only, so an archived or restored import file cannot bring them back.
+      CREATE TABLE erasure_tombstones (
+        email_hash TEXT PRIMARY KEY,
+        request_ref TEXT,
+        created_at INTEGER NOT NULL
+      );
+    `,
+  },
 ];
 
 const row = (r) => (r ? { ...r } : null);
@@ -215,7 +264,8 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
   }
   const db = new DatabaseSync(path);
   if (path !== ':memory:') { db.exec('PRAGMA journal_mode = WAL'); for (const f of [path, `${path}-wal`, `${path}-shm`]) privateFile(f); }
-  db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA synchronous = NORMAL');
+  // secure_delete: deleted rows (erasure, retention) are overwritten with zeros, not left in free pages (privacy audit P2-3).
+  db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA synchronous = NORMAL; PRAGMA secure_delete = ON');
 
   // Re-entrant transactions: the outermost call opens BEGIN IMMEDIATE; a nested call (a repo helper
   // such as partnerAccess.setForPartner used inside a route's tx) becomes a SAVEPOINT, so an inner
@@ -283,6 +333,8 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
     delete: (idHash) => q('DELETE FROM sessions WHERE id_hash = ?').run(idHash),
     deleteForUser: (userId, exceptHash = '') => q('DELETE FROM sessions WHERE user_id = ? AND id_hash <> ?').run(userId, exceptHash),
     purge: (t, idleMs) => q('DELETE FROM sessions WHERE expires_at <= ? OR last_seen_at <= ?').run(t, t - idleMs),
+    // Retention job: sessions past their absolute expiry (the idle purge above runs in the admin process).
+    purgeExpired: (t) => q('DELETE FROM sessions WHERE expires_at <= ?').run(t).changes,
     count: () => q('SELECT COUNT(*) AS n FROM sessions').get().n,
   };
 
@@ -297,6 +349,26 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
       return q(`SELECT a.*, u.email AS user_email, u.name AS user_name FROM audit_log a LEFT JOIN users u ON u.id = a.user_id ${where} ORDER BY a.id DESC LIMIT ? OFFSET ?`).all(...args).map(row);
     },
     count: () => q('SELECT COUNT(*) AS n FROM audit_log').get().n,
+    // Retention: rows older than `cutoff` keep their action, user and time, but lose the client
+    // address and browser (diff ip/ua, or an entity id that is an IP), and a deleted partner's
+    // name and organisation. Returns the number of rows changed.
+    anonymizeOlderThan(cutoff) {
+      const a = q(`UPDATE audit_log SET diff_json = json_remove(diff_json, '$.ip', '$.ua', '$.userAgent', '$.name', '$.organisation')
+        WHERE created_at < ? AND diff_json IS NOT NULL AND json_valid(diff_json)
+          AND (json_type(diff_json, '$.ip') IS NOT NULL OR json_type(diff_json, '$.ua') IS NOT NULL OR json_type(diff_json, '$.userAgent') IS NOT NULL
+            OR (entity_type = 'partner' AND (json_type(diff_json, '$.name') IS NOT NULL OR json_type(diff_json, '$.organisation') IS NOT NULL)))`).run(cutoff).changes;
+      const b = q("UPDATE audit_log SET entity_id = NULL WHERE created_at < ? AND entity_type = 'ip' AND entity_id IS NOT NULL").run(cutoff).changes;
+      return a + b;
+    },
+    // Erasure: remove identifying keys from the audit entries about one entity (the actions stay).
+    // `replaceId` also replaces the entity id (a partner's user name can be an email address).
+    scrubEntity(entityType, entityId, { keys = ['name', 'organisation', 'username', 'email', 'ip', 'ua'], replaceId = null } = {}) {
+      const paths = keys.map((k) => `$.${k.replace(/[^a-zA-Z_]/g, '')}`);
+      const n = q(`UPDATE audit_log SET diff_json = json_remove(diff_json, ${paths.map(() => '?').join(', ')}) WHERE entity_type = ? AND entity_id = ? AND diff_json IS NOT NULL AND json_valid(diff_json)`)
+        .run(...paths, entityType, String(entityId)).changes;
+      const m = replaceId ? q('UPDATE audit_log SET entity_id = ? WHERE entity_type = ? AND entity_id = ?').run(String(replaceId), entityType, String(entityId)).changes : 0;
+      return Math.max(n, m);
+    },
   };
 
   const parse = (r) => (r ? { ...r, draft: JSON.parse(r.draft_json), published: JSON.parse(r.published_json) } : null);
@@ -352,6 +424,7 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
     if (f.form) { where.push('form_type = ?'); args.push(f.form); }
     if (f.group) { where.push("(',' || IFNULL(offer_group, '') || ',') LIKE ?"); args.push(`%,${f.group},%`); }
     if (f.status) { where.push('status = ?'); args.push(f.status); }
+    if (f.sensitive) { where.push('sensitive = 1'); }
     if (f.from != null) { where.push('created_at >= ?'); args.push(f.from); }
     if (f.to != null) { where.push('created_at < ?'); args.push(f.to); }
     if (f.q) {
@@ -367,6 +440,7 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
     nurture: !!r.nurture, score: r.score, grade: r.grade,
     data: JSON.parse(r.data_json), consent: JSON.parse(r.consent_json), source: JSON.parse(r.source_json), spam: JSON.parse(r.spam_json),
     status: r.status, notes: r.notes, legalHold: !!r.legal_hold, importedFrom: r.imported_from, createdAt: r.created_at, updatedAt: r.updated_at,
+    sensitive: !!r.sensitive, ...(r.screen_json ? { screening: JSON.parse(r.screen_json) } : {}),
   } : null);
   const leads = {
     STATUSES: LEAD_STATUSES,
@@ -375,11 +449,12 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
       const created = Date.parse(rec.receivedAt) || now();
       const d = rec.data || {};
       const r = q(`INSERT OR IGNORE INTO leads (id, reference, form_type, route, offer_group, grade, score, nurture, suspect, email, company, full_name,
-        data_json, consent_json, source_json, spam_json, status, notes, imported_from, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        data_json, consent_json, source_json, spam_json, status, notes, imported_from, created_at, updated_at, sensitive, screen_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
         .run(String(rec.id), String(rec.reference), String(rec.formType), String(rec.route), rec.offerGroup || null, rec.grade ?? null, Number.isFinite(rec.score) ? rec.score : null,
           rec.nurture ? 1 : 0, rec.spam?.suspect ? 1 : 0, d.email ? String(d.email).slice(0, 254) : null, d.company ? String(d.company).slice(0, 200) : null, d.fullName ? String(d.fullName).slice(0, 200) : null,
           JSON.stringify(d), JSON.stringify(rec.consent || {}), JSON.stringify(rec.source || {}), JSON.stringify(rec.spam || {}),
-          LEAD_STATUSES.includes(rec.status) ? rec.status : 'new', String(rec.notes || ''), importedFrom, created, now());
+          LEAD_STATUSES.includes(rec.status) ? rec.status : 'new', String(rec.notes || ''), importedFrom, created, now(),
+          rec.sensitive ? 1 : 0, rec.screening ? JSON.stringify(rec.screening) : null);
       return r.changes > 0;
     },
     get: (id) => leadRecord(q('SELECT * FROM leads WHERE id = ?').get(String(id))),
@@ -399,6 +474,9 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
       }
     },
     delete: (id) => q('DELETE FROM leads WHERE id = ?').run(String(id)).changes > 0,
+    // Every lead for one address (data subject requests). Exact match, case-insensitive.
+    byEmail: (email) => q('SELECT * FROM leads WHERE lower(email) = ? ORDER BY created_at').all(String(email || '').trim().toLowerCase()).map(leadRecord),
+    countSensitive: () => q('SELECT COUNT(*) AS n FROM leads WHERE sensitive = 1').get().n,
     // Retention: delete leads created before `cutoff` (legal hold excepted). Returns the deleted references.
     deleteOlderThan(cutoff) {
       return tx(() => {
@@ -416,6 +494,14 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
     list: (limit = 50) => q('SELECT * FROM outbox ORDER BY id DESC LIMIT ?').all(limit).map(row),
     count: () => q('SELECT COUNT(*) AS n FROM outbox').get().n,
     purgeOlderThan: (cutoff) => q('DELETE FROM outbox WHERE created_at < ?').run(cutoff).changes,
+    // Rows about given lead references, or addressed to one address (data subject requests).
+    forSubject(refs, email) {
+      const list = [...new Set(refs.map(String))];
+      const byRef = list.length ? q(`SELECT * FROM outbox WHERE ref IN (${list.map(() => '?').join(', ')}) ORDER BY id`).all(...list) : [];
+      const byTo = email ? q('SELECT * FROM outbox WHERE lower(to_addr) = ? ORDER BY id').all(String(email).trim().toLowerCase()) : [];
+      const seen = new Set(); return [...byRef, ...byTo].filter((r) => (seen.has(r.id) ? false : seen.add(r.id))).map(row);
+    },
+    deleteIds: (ids) => (ids.length ? q(`DELETE FROM outbox WHERE id IN (${ids.map(() => '?').join(', ')})`).run(...ids.map(Number)).changes : 0),
   };
 
   // ---------------------------------------------------------------- partner portal
@@ -456,6 +542,7 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
     delete: (idHash) => q('DELETE FROM partner_sessions WHERE id_hash = ?').run(idHash),
     deleteForUser: (partnerId, exceptHash = '') => q('DELETE FROM partner_sessions WHERE partner_id = ? AND id_hash <> ?').run(Number(partnerId), exceptHash),
     purge: (t, idleMs) => q('DELETE FROM partner_sessions WHERE expires_at <= ? OR last_seen_at <= ?').run(t, t - idleMs),
+    purgeExpired: (t) => q('DELETE FROM partner_sessions WHERE expires_at <= ?').run(t).changes,
     count: () => q('SELECT COUNT(*) AS n FROM partner_sessions').get().n,
   };
   const RES_COLS = ['title', 'type', 'description', 'kind', 'url', 'file_path', 'original_name', 'mime', 'size', 'sha256', 'visible', 'sort_order'];
@@ -513,6 +600,42 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
       return q(`SELECT l.*, p.name AS partner_name, p.username AS partner_username, r.title AS resource_title FROM partner_access_log l
         LEFT JOIN partners p ON p.id = l.partner_id LEFT JOIN partner_resources r ON r.id = l.resource_id ${where} ORDER BY l.id DESC LIMIT ? OFFSET ?`).all(...args).map(row);
     },
+    purgeOlderThan: (cutoff) => q('DELETE FROM partner_access_log WHERE at < ?').run(cutoff).changes,
+    deleteForPartner: (partnerId) => q('DELETE FROM partner_access_log WHERE partner_id = ?').run(Number(partnerId)).changes,
+  };
+
+  // ---------------------------------------------------------------- privacy (server/privacy.mjs)
+  // Consent ledger: one row per consent given or withdrawn, keyed by an email HMAC (never the address).
+  const consent = {
+    add({ emailHash, type, version = null, action, source, leadRef = null, at = null }) {
+      q('INSERT INTO consent_ledger (email_hash, consent_type, text_version, action, source, lead_ref, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .run(emailHash, type, version ? String(version).slice(0, 40) : null, action, String(source).slice(0, 60), leadRef, at ?? now());
+    },
+    forHash: (emailHash) => q('SELECT * FROM consent_ledger WHERE email_hash = ? ORDER BY created_at, id').all(emailHash).map(row),
+    // Latest entry of a type for a hash (suppression check).
+    latest: (emailHash, type) => row(q('SELECT * FROM consent_ledger WHERE email_hash = ? AND consent_type = ? ORDER BY created_at DESC, id DESC LIMIT 1').get(emailHash, type)),
+    deleteForHash: (emailHash) => q('DELETE FROM consent_ledger WHERE email_hash = ?').run(emailHash).changes,
+    count: () => q('SELECT COUNT(*) AS n FROM consent_ledger').get().n,
+  };
+  const DSAR_COLS = 'd.*, c.name AS created_by_name, c.email AS created_by_email, x.name AS completed_by_name, x.email AS completed_by_email';
+  const dsarRow = (r) => (r ? { ...r, result: r.result_json ? JSON.parse(r.result_json) : null } : null);
+  const dsar = {
+    TYPES: ['access', 'erasure', 'rectification', 'objection', 'other'],
+    create({ reference, type, email, emailHash, receivedAt, dueAt, notes = '', createdBy = null }) {
+      return Number(q('INSERT INTO dsar_requests (reference, type, email, email_hash, received_at, due_at, notes, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(reference, type, String(email).trim().toLowerCase(), emailHash, receivedAt, dueAt, String(notes).slice(0, 2000), createdBy, now()).lastInsertRowid);
+    },
+    get: (id) => dsarRow(q(`SELECT ${DSAR_COLS} FROM dsar_requests d LEFT JOIN users c ON c.id = d.created_by LEFT JOIN users x ON x.id = d.completed_by WHERE d.id = ?`).get(Number(id))),
+    list: (limit = 200) => q(`SELECT ${DSAR_COLS} FROM dsar_requests d LEFT JOIN users c ON c.id = d.created_by LEFT JOIN users x ON x.id = d.completed_by ORDER BY (d.status = 'open') DESC, d.due_at, d.id DESC LIMIT ?`).all(limit).map(dsarRow),
+    setResult: (id, result) => q('UPDATE dsar_requests SET result_json = ? WHERE id = ?').run(JSON.stringify(result), Number(id)),
+    // Closing a request clears the address; the hash and the dates stay in the register.
+    complete: (id, userId, status = 'completed') => q('UPDATE dsar_requests SET status = ?, completed_at = ?, completed_by = ?, email = NULL WHERE id = ?').run(status, now(), userId, Number(id)),
+    countOpen: () => q("SELECT COUNT(*) AS n FROM dsar_requests WHERE status = 'open'").get().n,
+  };
+  const tombstones = {
+    add: (emailHash, requestRef) => q('INSERT INTO erasure_tombstones (email_hash, request_ref, created_at) VALUES (?, ?, ?) ON CONFLICT(email_hash) DO UPDATE SET request_ref = excluded.request_ref, created_at = excluded.created_at').run(emailHash, requestRef, now()),
+    has: (emailHash) => !!q('SELECT 1 AS x FROM erasure_tombstones WHERE email_hash = ?').get(emailHash),
+    count: () => q('SELECT COUNT(*) AS n FROM erasure_tombstones').get().n,
   };
 
   const media = {
@@ -535,7 +658,7 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
   }
   if (contentDir) importContent(contentDir);
 
-  return { db, path, tx, users, sessions, audit, content, publishes, settings, leads, outbox, partners, partnerSessions, partnerResources, partnerAccess, accessLog, media, importContent, close: () => db.close() };
+  return { db, path, tx, users, sessions, audit, content, publishes, settings, leads, outbox, partners, partnerSessions, partnerResources, partnerAccess, accessLog, media, consent, dsar, tombstones, importContent, close: () => db.close() };
 }
 
 // ---------------------------------------------------------------- backup helpers (server/backup.mjs)

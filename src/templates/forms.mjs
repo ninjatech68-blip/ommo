@@ -3,6 +3,7 @@
 // progressive profiling, async submission and analytics.
 import { html, raw } from '../lib/html.mjs';
 import { FORMS, FREE_TEXT_NOTICE } from '../lib/form-schema.mjs';
+import { leadRetentionDays, SENSITIVE_NOTICE } from '../lib/privacy-notice.mjs';
 import { icon, uid } from './components.mjs';
 
 export function leadForm(type, site, { idPrefix, hidden = {}, compact = false } = {}) {
@@ -27,11 +28,23 @@ export function leadForm(type, site, { idPrefix, hidden = {}, compact = false } 
     <div class="form__grid">${fields}${remembers ? html`<div class="field field--check field--wide form__remember" data-remember hidden><input type="checkbox" id="${p}-remember" data-remember-input><label for="${p}-remember">Remember my name, email and company on this device for 90 days <span class="optional">(optional)</span></label></div>` : ''}</div>
     <div class="form__actions">
       <button type="submit" class="btn btn--primary" data-loading-label="Sending…"><span>${form.submit}</span>${icon('arrow')}</button>
-      <p class="form__fine">We use these details to respond to your request and route it to the right team.${hasMarketing ? ' If you tick the marketing box, we will also send occasional insights.' : ''} See the ${consentLinks ? 'Privacy Policy' : html`<a href="${privacyUrl}">Privacy Policy</a>`}.</p>
     </div>
+    ${collectionNotice(site, { hasMarketing, privacyLink: consentLinks ? null : privacyUrl, id: `${p}-notice` })}
     <div class="form__status" id="${statusId}" role="status" aria-live="polite"></div>
-    <div class="form__success" hidden tabindex="-1" role="group" aria-labelledby="${p}-success-t"><span class="form__success-icon">${icon('check')}</span><h3 class="form__success-title" id="${p}-success-t">Thank you. We have your request.</h3><p>${form.success}</p><p class="form__ref" hidden>Reference <span data-ref></span></p></div>
+    <div class="form__success" hidden tabindex="-1" role="group" aria-labelledby="${p}-success-t"><span class="form__success-icon">${icon('check')}</span><h3 class="form__success-title" id="${p}-success-t">Thank you. We have your request.</h3><p>${form.success}</p><p class="form__ref" hidden>Reference <span data-ref></span></p><p class="form__review" hidden data-review-notice>${SENSITIVE_NOTICE}</p></div>
   </form>`;
+}
+
+// Layered notice at collection (privacy audit P1-4): who receives the data, why, lead grading, how long it
+// is kept (the lead retention set in Admin › Settings), where to read more, and the grievance route.
+// The privacy consent label already links the Privacy Policy, so the policy is named here without a second link.
+function collectionNotice(site, { hasMarketing, privacyLink, id }) {
+  const days = leadRetentionDays();
+  const who = site.name || 'Omnichannel Campaign Operations, a practice of Indegene';
+  return html`<div class="form__notice" id="${id}" role="note" aria-label="How we use your details">
+      <p>${who} receives these details to answer your request and route it to the right team. We grade enquiries (A to C) from your role, request and email domain, only to decide the order of follow-up. Kept for ${days} days, then deleted.${hasMarketing ? ' If you tick the marketing box, we also send occasional insights until you unsubscribe.' : ''}</p>
+      <p>More in the ${privacyLink ? html`<a href="${privacyLink}">Privacy Policy</a>` : 'Privacy Policy'} and the <a href="/cookies/">Cookie Policy</a>. To access, correct or erase your data, withdraw consent or raise a grievance, use the <a href="/contact/?topic=other">contact form</a>. You can also complain to the Data Protection Board of India or your local data protection authority.</p>
+    </div>`;
 }
 
 function field(p, key, f, site) {

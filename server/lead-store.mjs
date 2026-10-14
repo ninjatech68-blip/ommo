@@ -8,8 +8,9 @@ import { privateDir, privateFile } from './db.mjs';
 import { practiceGroup, PRACTICE_GROUPS } from './leads.mjs';
 import { resolveTopic } from '../src/lib/form-schema.mjs';
 import { validEmail } from './mailer.mjs';
+import { RETENTION, retentionValue, runStoreRetention, privacySecret, emailHash, recordLeadConsent, screenSubmission, maskedData, screeningSummary } from './privacy.mjs';
 
-export const DEFAULT_RETENTION_DAYS = 365;
+export const DEFAULT_RETENTION_DAYS = RETENTION.find((r) => r.id === 'leads').def;
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const OFFER_GROUPS = {
   operations: 'Campaign & Event Operations', 'strategy-activation': 'Omnichannel Strategy & Activation', 'marketing-media': 'Marketing & Media Operations',
@@ -28,10 +29,7 @@ export function offerGroupOf(rec) {
   return null;
 }
 
-export const retentionDays = (repo) => {
-  const n = parseInt(repo.settings.get('lead_retention_days') || '', 10);
-  return Number.isFinite(n) && n >= 1 ? n : DEFAULT_RETENTION_DAYS;
-};
+export const retentionDays = (repo) => retentionValue(repo, RETENTION.find((r) => r.id === 'leads'));
 export const alertAddress = (repo) => repo.settings.get('lead_alert_to') || '';
 
 // Alert text: reference, form, offer group, grade and a link. Never the visitor's
@@ -40,9 +38,10 @@ export function alertMessage(rec, adminBase) {
   const group = (rec.offerGroup || '').split(',').filter(Boolean).map((g) => OFFER_GROUPS[g] || g).join(', ') || 'None';
   const link = `${String(adminBase || '').replace(/\/$/, '')}/admin/leads/${encodeURIComponent(rec.id)}`;
   return {
-    subject: `New ${rec.formType} lead ${rec.reference}`,
+    subject: rec.sensitive ? `Review: possible adverse event in ${rec.formType} lead ${rec.reference}` : `New ${rec.formType} lead ${rec.reference}`,
     text: [
       'A new lead arrived on the Omnichannel Campaign Operations site.',
+      ...(rec.sensitive ? ['', 'REVIEW FIRST: the message may describe an adverse event or contain health data.', 'It is hidden in lists and exports; open the lead to review it before any follow-up.'] : []),
       '',
       `Reference:   ${rec.reference}`,
       `Form:        ${rec.formType}`,
@@ -75,7 +74,9 @@ export function createLeadStore({ repo, mailer = null, adminBase = '', log = con
     name: 'database (SQLite)',
     async createLead(record) {
       record.offerGroup = offerGroupOf(record);
-      repo.leads.insert(record);
+      // The lead and its consent ledger entries are written together; the ledger outlives the lead.
+      const secret = privacySecret(repo);
+      repo.tx(() => { if (repo.leads.insert(record)) recordLeadConsent(repo, secret, record); });
       return { id: record.id };
     },
     // Sending runs in the background so the visitor never waits for SMTP.
@@ -128,20 +129,24 @@ export function importLeadsJsonl(repo, dataDir, { now = Date.now() } = {}) {
   const sha256 = createHash('sha256').update(text).digest('hex');
   const marker = importMarker(repo);
   const legacy = repo.settings.get('leads_jsonl_imported'); // wave-2 marker (size:mtime): the file was imported before
-  let imported = 0; let skipped = 0; let bad = 0; let newest = 0; const refs = [];
+  let imported = 0; let skipped = 0; let bad = 0; let erased = 0; let newest = 0; const refs = [];
   const already = !!legacy || marker.some((m) => m.sha256 === sha256);
   if (!already) {
+    const secret = privacySecret(repo);
     repo.tx(() => {
       for (const line of text.split('\n')) {
         if (!line.trim()) continue;
         let rec; try { rec = JSON.parse(line); } catch { bad++; continue; }
         if (!rec || !rec.reference || !rec.id || !rec.formType || !rec.route) { bad++; continue; }
+        // A person erased on request never comes back from a file (erasure tombstone, privacy.mjs).
+        if (rec.data?.email && repo.tombstones.has(emailHash(secret, rec.data.email))) { erased++; continue; }
         rec.offerGroup = offerGroupOf(rec);
+        if (rec.sensitive === undefined) { const sc = screenSubmission(rec.formType, rec.data); if (sc) { rec.sensitive = true; rec.screening = sc; } }
         refs.push(rec.reference);
         const t = Date.parse(rec.receivedAt); if (t > newest) newest = t;
-        if (repo.leads.insert(rec, { importedFrom: 'leads.jsonl' })) imported++; else skipped++;
+        if (repo.leads.insert(rec, { importedFrom: 'leads.jsonl' })) { imported++; recordLeadConsent(repo, secret, rec); } else skipped++;
       }
-      repo.audit.add({ action: 'leads.import', entityType: 'leads', entityId: 'leads.jsonl', diff: { imported, skipped, unreadable: bad, sha256 } });
+      repo.audit.add({ action: 'leads.import', entityType: 'leads', entityId: 'leads.jsonl', diff: { imported, skipped, unreadable: bad, erasedNotImported: erased, sha256 } });
     });
     // Verify before the file leaves DATA_DIR: every valid record must now be in the table.
     const missing = refs.filter((r) => !repo.leads.byReference(r));
@@ -149,7 +154,7 @@ export function importLeadsJsonl(repo, dataDir, { now = Date.now() } = {}) {
   }
   const archive = archiveFile(dataDir, file, 'leads-imported', now);
   const archivedNotes = existsSync(notes) ? archiveFile(dataDir, notes, 'notifications-archived', now) : null;
-  const entry = { sha256, at: new Date(now).toISOString(), archive, notifications: archivedNotes, imported, skipped, unreadable: bad, newest: newest ? new Date(newest).toISOString() : null, reimport: already };
+  const entry = { sha256, at: new Date(now).toISOString(), archive, notifications: archivedNotes, imported, skipped, unreadable: bad, erased, newest: newest ? new Date(newest).toISOString() : null, reimport: already };
   repo.tx(() => {
     repo.settings.set('leads_jsonl_imports', JSON.stringify([...marker, entry].slice(-50)));
     if (legacy) repo.settings.set('leads_jsonl_imported', ''); // superseded by the hash marker
@@ -179,17 +184,22 @@ export function purgeLeadArchives(repo, dataDir, cutoff) {
   return deleted;
 }
 
-// Retention: delete leads older than the Admin-set number of days (legal hold excepted),
-// old outbox rows, and archived leads.jsonl / notifications.jsonl imports past the period.
+// The one daily retention job (server start-up, then every 24 h; "Run retention now" in Settings).
+// Leads older than the lead period (legal hold excepted) and archived lead import files, then every
+// other store (privacy.mjs runStoreRetention: partner access log, audit addresses, events, outbox,
+// expired sessions). Each run is audit logged with its counts ('retention.run'). Published content,
+// publish history, releases and media are never touched.
 export function runRetention(repo, { now = Date.now(), userId = null, dataDir = null } = {}) {
   const days = retentionDays(repo);
   const cutoff = now - days * DAY_MS;
   const refs = repo.leads.deleteOlderThan(cutoff);
-  const outbox = repo.outbox.purgeOlderThan(cutoff);
   const archives = purgeLeadArchives(repo, dataDir, cutoff);
+  const stores = runStoreRetention(repo, { now, dataDir });
+  const counts = { leadsDeleted: refs.length, archivesDeleted: archives.length, outboxDeleted: stores.outboxDeleted, accessLogDeleted: stores.accessLogDeleted, auditAnonymized: stores.auditAnonymized, eventsDeleted: stores.eventsDeleted, sessionsDeleted: stores.sessionsDeleted };
   repo.settings.set('retention_last_run', String(now));
-  if (refs.length || outbox || archives.length) repo.audit.add({ userId, action: 'leads.retention', entityType: 'leads', entityId: `${days} days`, diff: { deleted: refs.length, references: refs.slice(0, 100), outboxDeleted: outbox, archivesDeleted: archives, cutoff: new Date(cutoff).toISOString() } });
-  return { days, deleted: refs.length, references: refs, outboxDeleted: outbox, archivesDeleted: archives };
+  repo.settings.set('retention_last_result', JSON.stringify(counts));
+  repo.audit.add({ userId, action: 'retention.run', entityType: 'retention', entityId: userId ? 'manual' : 'scheduled', diff: { ...counts, periodsDays: stores.periods, references: refs.slice(0, 100), archives, ...(stores.eventsError ? { eventsError: stores.eventsError } : {}), leadCutoff: new Date(cutoff).toISOString() } });
+  return { days, deleted: refs.length, references: refs, ...counts, archivesDeleted: archives, periods: stores.periods };
 }
 
 // ---------------------------------------------------------------- CSV
@@ -208,7 +218,8 @@ export const LEAD_CSV_COLUMNS = [
   ['Offer group', (l) => (l.offerGroup || '').split(',').filter(Boolean).map((g) => OFFER_GROUPS[g] || g).join('; ')], ['Route', (l) => l.route],
   ['Grade', (l) => l.grade], ['Score', (l) => l.score], ['Name', (l) => l.data.fullName], ['Email', (l) => l.data.email], ['Company', (l) => l.data.company],
   ['Role', (l) => l.data.role], ['Topic', (l) => l.data.topic], ['Scope', (l) => l.data.scope], ['Asset', (l) => l.data.asset], ['Timeline', (l) => l.data.timeline],
-  ['RFP stage', (l) => l.data.rfpStage], ['Message', (l) => l.data.message],
+  ['RFP stage', (l) => l.data.rfpStage], ['Message', (l) => maskedData(l).message],
+  ['Possible adverse event or health data', (l) => (l.sensitive ? `yes: ${screeningSummary(l.screening) || 'flagged'}` : 'no')],
   ['Privacy consent', (l) => (l.consent?.privacy?.given ? `yes (${l.consent.privacy.version || '?'})` : 'no')], ['Marketing opt-in', (l) => (l.consent?.marketing?.given ? 'yes' : 'no')],
   ['Source page', (l) => l.source?.page], ['UTM', (l) => Object.entries(l.source?.utm || {}).map(([k, v]) => `${k}=${v}`).join('; ')],
   ['Flagged for review', (l) => (l.spam?.suspect ? 'yes' : 'no')], ['Notes', (l) => l.notes],

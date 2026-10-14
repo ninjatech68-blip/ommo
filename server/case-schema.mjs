@@ -45,7 +45,7 @@ export const CASE_GROUPS = [
     { key: 'ip', label: 'Proprietary IP', type: 'lines', array: true, help: 'One per line.' },
   ] },
   { id: 'figures', title: 'Figures', fields: [
-    { key: 'headline', label: 'Headline figures', type: 'figures', required: true, help: 'Each figure needs a value and a label. A verify note stays visible in review builds until it is deleted.' },
+    { key: 'headline', label: 'Headline figures', type: 'figures', required: true, help: 'Each figure needs a value and a label. To take a figure off the case, use its "Remove figure" button. A verify note stays visible in review builds until it is deleted.' },
     { key: 'period', label: 'Timeframe', type: 'text', required: true, max: 160, help: 'For example "12 months". Use "Not stated" when the source gives none.' },
     { key: 'method', label: 'Measurement method', type: 'text', required: true, max: 240 },
     { key: 'usdIncremental', label: 'Incremental revenue (USD millions)', type: 'number', nullable: true, help: 'Optional. Counts toward the total on /case-studies/.' },
@@ -58,7 +58,7 @@ export const CASE_GROUPS = [
     { key: 'sourceRef', label: 'Internal source reference', type: 'textarea', max: 600, help: 'Optional. Not shown on the site.' },
     { key: 'flags', label: 'Verify flags', type: 'flags', help: 'Field (for example "results.2", "context", "publicity") and the note. Flags show in review builds and block a production build until deleted.' },
   ] },
-  { id: 'image', title: 'Image slot', fields: [
+  { id: 'visual', title: 'Visual brief', fields: [
     { key: 'visual', label: 'Visual brief', type: 'visual', help: 'Optional. Shown as a placeholder under "What we delivered" until artwork exists.' },
   ] },
 ];
@@ -66,6 +66,9 @@ export const CASE_FIELDS = CASE_GROUPS.flatMap((g) => g.fields);
 const FIELD = Object.fromEntries(CASE_FIELDS.map((f) => [f.key, f]));
 export const FIGURE_ROWS_EXTRA = 2;
 export const FLAG_ROWS_EXTRA = 2;
+// Parsed figures remember which stored figure they came from (not serialised: JSON ignores symbols),
+// so a form re-rendered after an error still maps each row to the right stored figure.
+export const FIG_SRC = Symbol('figure source index');
 
 const str = (v) => (Array.isArray(v) ? v[v.length - 1] : v ?? '').toString();
 const clean = (s) => str(s).replace(/\r\n?/g, '\n').trim();
@@ -92,14 +95,22 @@ export function parseCaseForm(body, existing = {}) {
       case 'lines': set(f.key, lines(body[name]), f); break;
       case 'number': { const raw = clean(body[name]); set(f.key, raw === '' ? '' : Number(raw), f); if (raw !== '' && !Number.isFinite(Number(raw))) out[f.key] = raw; break; }
       case 'figures': {
+        // A figure is removed only by its explicit "Remove figure" button (fig_remove_confirmed=<row>).
+        // Clearing the boxes of an existing figure keeps an empty row, which validation refuses
+        // ("Figure 2 needs a value"), so nothing is dropped or renumbered silently (audit 06 P1-1).
+        const removed = clean(body.fig_remove_confirmed);
         const rows = [];
         for (let i = 0; i < 50; i++) {
           if (!(`fig_value_${i}` in body) && !(`fig_label_${i}` in body)) continue;
+          if (removed !== '' && String(i) === removed) continue;
           const value = clean(body[`fig_value_${i}`]); const label = clean(body[`fig_label_${i}`]); const note = clean(body[`fig_verify_${i}`]);
-          if (!value && !label && !note) continue;
-          const prev = (existing.headline || [])[Number(clean(body[`fig_index_${i}`]))] || {};
-          const fig = { ...prev, value, label };
+          const rawIdx = clean(body[`fig_index_${i}`]);
+          const src = rawIdx !== '' && Number.isInteger(Number(rawIdx)) ? Number(rawIdx) : null;
+          const prev = src != null ? (existing.headline || [])[src] : undefined;
+          if (!value && !label && !note && !prev) continue;   // an unused "new figure" row
+          const fig = { ...(prev || {}), value, label };
           if (note) fig.verify = note; else delete fig.verify;
+          Object.defineProperty(fig, FIG_SRC, { value: prev ? src : null, enumerable: false });
           rows.push(fig);
         }
         set(f.key, rows, f); break;
@@ -150,7 +161,8 @@ export function validateCase(k, { cases = [], services = [], originalSlug = null
   if (Array.isArray(k.headline)) {
     if (k.headline.length > 6) err('headline', 'Use 6 headline figures or fewer.');
     k.headline.forEach((m, i) => {
-      if (!m.value) err('headline', `Figure ${i + 1} needs a value.`);
+      if (!m.value && !m.label) err('headline', `Figure ${i + 1} needs a value and a label. To take it off the case, use its "Remove figure" button.`);
+      else if (!m.value) err('headline', `Figure ${i + 1} needs a value.`);
       else if (!m.label) err('headline', `Figure ${i + 1} (${m.value}) needs a label.`);
       else if (m.value.length > 24) err('headline', `Figure ${i + 1} value must be 24 characters or fewer.`);
       else if (m.label.length > 160) err('headline', `Figure ${i + 1} label must be 160 characters or fewer.`);
@@ -211,9 +223,9 @@ export function figureRefProblems(docs) {
     if (Array.isArray(node)) return node.forEach((x, i) => walk(x, `${where}[${i}]`));
     if (!node || typeof node !== 'object') return;
     if (typeof node.featured === 'string' && cases[node.featured] && Array.isArray(node.figures)) {
-      for (const v of node.figures) if (!has(node.featured, v)) out.push({ where, slug: node.featured, value: v });
+      for (const v of node.figures) if (!has(node.featured, v)) out.push({ where, place: placeName(docs, where), slug: node.featured, value: v });
     }
-    if (typeof node.slug === 'string' && cases[node.slug] && typeof node.value === 'string' && !has(node.slug, node.value)) out.push({ where, slug: node.slug, value: node.value });
+    if (typeof node.slug === 'string' && cases[node.slug] && typeof node.value === 'string' && !has(node.slug, node.value)) out.push({ where, place: placeName(docs, where), slug: node.slug, value: node.value });
     for (const [k, v] of Object.entries(node)) walk(v, `${where}.${k}`);
   };
   for (const [key, value] of Object.entries(docs)) if (key !== 'case-studies') walk(value, key);
@@ -223,4 +235,62 @@ export function figureRefProblems(docs) {
 // The case list the build sees: published cases only, without admin-only keys.
 export function publicCases(cases) {
   return (cases || []).filter(isVisible).map((k) => { const { adminStatus, ...rest } = k; return rest; });
+}
+
+// ---------------------------------------------------------------- plain-language places
+// Editors never see JSON paths (audit 06 P1-2): "services[2].proof.also[0]" becomes
+// "Omnichannel Strategy & Orchestration page: "Also see" tile 1".
+const DOC_PLACES = { site: 'Site facts', services: 'Offering pages', eventops: 'EventOps page', ai: 'AI page', offer: 'Offer cards', industries: 'Industry pages', company: 'About and team', credentials: 'Credentials', trust: 'Trust Center', resources: 'Resources', lifecycle: 'Lifecycle stages', capabilities: 'Capabilities', insights: 'Insights', 'case-studies': 'Case studies' };
+const pathParts = (where) => [...String(where).matchAll(/([^.[\]]+)|\[(\d+)\]/g)].map((m) => (m[2] !== undefined ? Number(m[2]) : m[1]));
+const nameOf = (o) => (o && typeof o === 'object' ? o.name || o.title || o.label || o.cardTitle || '' : '');
+export function placeName(docs, where) {
+  const parts = pathParts(where);
+  const [key, ...rest] = parts;
+  const doc = docs?.[key];
+  const at = (n) => { let x = doc; for (const p of rest.slice(0, n)) x = x?.[p]; return x; };
+  const label = DOC_PLACES[key] || String(key || 'Content').replace(/[-_]/g, ' ').replace(/^./, (c) => c.toUpperCase());
+  if (key === 'services' && typeof rest[0] === 'number') {
+    const page = `${nameOf(at(1)) || 'Offering'} page`;
+    if (rest[1] === 'proof' && rest[2] === 'also') return `${page}: "Also see" tile${typeof rest[3] === 'number' ? ` ${rest[3] + 1}` : 's'}`;
+    if (rest[1] === 'proof') return `${page}: featured proof`;
+    return page;
+  }
+  if (key === 'eventops') return rest[0] === 'featured' ? 'EventOps page: featured proof' : rest[0] === 'proof' ? 'EventOps page: proof list' : 'EventOps page';
+  if (key === 'site' && rest[0] === 'featuredCases') return rest[1] === 'home' ? 'Home page: featured programs' : rest[1] === 'menu' ? 'Site menu: featured programs' : 'Featured programs list';
+  if (key === 'offer' && rest[0] === 'groups') { const g = nameOf(at(2)); return `Offer card${g ? ` in "${g}"` : ''} (menu and What we do)`; }
+  if (key === 'ai' && rest[0] === 'layers') { const item = nameOf(at(4)) || nameOf(at(2)); return `AI page${item ? `: ${item}` : ''}`; }
+  if (key === 'company' && rest[0] === 'buyerRoles') { const r = nameOf(at(2)); return `Who we serve page${r ? `: ${r}` : ''}`; }
+  if (key === 'lifecycle' && rest[0] === 'stages') { const st = nameOf(at(2)); return `Lifecycle stages${st ? `: ${st}` : ''}`; }
+  // Fallback: the document plus the nearest named item, never the path itself.
+  let named = '';
+  for (let n = rest.length; n > 0 && !named; n--) named = nameOf(at(n));
+  return named ? `${label}: ${named}` : label;
+}
+export const placeNames = (docs, wheres) => [...new Set((wheres || []).map((w) => placeName(docs, w)))];
+
+// Where each headline figure of a case is shown outside the case page, in plain words:
+// { byValue: { "65%": ["Campaign Operations page: featured proof", ...] }, caseOnly: [places that show the case] }.
+// Offering proof blocks and "also see" tiles pick figures by value; home and menu cards show the
+// case's first figure without a verify note; offer cards repeat the figure in their title text.
+export function figureUsage(docs, slug) {
+  const k = (docs?.['case-studies'] || []).find((x) => x.slug === slug);
+  const byValue = {};
+  const add = (value, place) => { if (!value) return; (byValue[value] ||= []); if (!byValue[value].includes(place)) byValue[value].push(place); };
+  const head = k?.headline || [];
+  const first = (head.find((m) => !m.verify) || head[0])?.value;
+  for (const [i, sv] of (docs?.services || []).entries()) {
+    const p = sv?.proof;
+    if (!p) continue;
+    if (p.featured === slug) for (const v of (p.figures?.length ? p.figures : [head[0]?.value])) add(v, placeName(docs, `services[${i}].proof`));
+    (p.also || []).forEach((a, j) => { if (a?.slug === slug) add(a.value, placeName(docs, `services[${i}].proof.also[${j}]`)); });
+  }
+  const ev = docs?.eventops?.featured;
+  if (ev && ev.featured === slug) for (const v of (ev.figures?.length ? ev.figures : [head[0]?.value])) add(v, placeName(docs, 'eventops.featured'));
+  for (const [list, arr] of Object.entries(docs?.site?.featuredCases || {})) if (Array.isArray(arr) && arr.includes(slug)) add(first, placeName(docs, `site.featuredCases.${list}`));
+  (docs?.offer?.groups || []).forEach((g, gi) => (g?.items || []).forEach((it, ii) => {
+    if (it?.slug !== slug) return;
+    for (const m of head) if (m.value && String(it.title || '').includes(m.value)) add(m.value, `${placeName(docs, `offer.groups[${gi}].items[${ii}]`)}, in its title text`);
+  }));
+  const caseOnly = placeNames(docs, findCaseRefs(docs, slug));
+  return { byValue, caseOnly };
 }

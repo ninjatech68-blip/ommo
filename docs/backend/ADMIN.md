@@ -95,9 +95,27 @@ Admin > Settings sets **one alert address**. Each new lead that is not flagged f
 
 ### Retention
 
-Leads are deleted after 365 days (set in Settings): leads older than the Admin-set number of days are deleted when the server starts and then daily; leads on legal hold are kept. Outbox entries follow the same period.
+One retention job runs when the server starts and then daily (and from "Run retention now" in Settings). Periods are set per store in Admin › Settings › Retention (whole days, 1–3650):
 
-The old `leads.jsonl` (wave-1 file store) is imported once at start-up. After the import is verified, it and `notifications.jsonl` are moved to `DATA_DIR/backups/leads-imported-<time>.jsonl.bak` / `notifications-archived-<time>.jsonl.bak`, and the file's SHA-256 is recorded, so a deleted lead never comes back from a copied, restored or touched file. Retention deletes these archives once they are older than the retention period (or hold only leads older than it). Each run that deletes something is audit logged (count and references); "Run retention now" is on the Settings page.
+| Store | Default | What happens |
+|---|---|---|
+| Leads (+ archived import files) | 365 days | Deleted; leads on legal hold are kept. The notice under public forms states this period (taken at build time, so it updates at the next publish). |
+| Partner access log | 365 days | Rows deleted. |
+| Addresses in the audit log | 365 days | IP, browser and a deleted partner's name/organisation removed; the action rows stay. |
+| Analytics events (`events.jsonl`) | 396 days (13 months) | Lines deleted. |
+| Alert outbox | 90 days | Rows deleted. |
+| Server logs and CSP reports | 30 days | Not stored by the app (stdout); set the host's log rotation to match. |
+| Admin and partner sessions | at expiry | Deleted. |
+
+Every run is audit logged as `retention.run` with its counts; the last result is shown in Settings. Content, publish history, releases and media are never touched. The consent ledger and the data requests register are not subject to lead retention (see `docs/backend/ROPA.md`).
+
+The old `leads.jsonl` (wave-1 file store) is imported once at start-up. After the import is verified, it and `notifications.jsonl` are moved to `DATA_DIR/backups/leads-imported-<time>.jsonl.bak` / `notifications-archived-<time>.jsonl.bak`, and the file's SHA-256 is recorded, so a deleted lead never comes back from a copied, restored or touched file. Records for an erased address are refused at import (hashed tombstone). Retention deletes these archives once they are older than the lead period (or hold only leads older than it).
+
+### Privacy tools (Sprint 3)
+
+- **Possible adverse events.** Free text is screened at submission (`server/privacy.mjs` `screenText`). A match is stored flagged, listed under Leads › "Review: possible adverse event" (`?queue=pv`, route `review:pv:…`), masked in lists and CSV, and shown on the lead page behind "Show the message" (audit `lead.reveal`). The alert email subject starts with "Review:". The visitor sees the site's free-text notice.
+- **Data requests** (Admin only): Leads › Data requests (`/admin/leads/requests`). Log the request (email, type, date received; due in 30 days), see what is held, Export JSON, Erase all (confirmation step; hard delete, hashed tombstone, audit `dsar.erase` with the request reference), close the request (the address is then cleared from the register).
+- **Consent ledger and unsubscribe**: every lead writes its consents to `consent_ledger` (keyed email hash). `/api/unsubscribe?token=` withdraws marketing consent (signed token from `unsubscribeUrl()`). Before any marketing send, call `canSendMarketing(repo, secret, email)`. Set `PRIVACY_HMAC_SECRET` (32+ characters) from the secret store; otherwise a random key is generated once and kept in the database.
 
 ## Partner portal
 

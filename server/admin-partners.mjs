@@ -28,6 +28,8 @@ export function partnerState(p, t = Date.now()) {
 }
 
 const field = (id, label, control, { help, error, optional } = {}) => html`<div class="field${error ? ' field--error' : ''}"><label for="f_${id}">${label}${optional ? html` <span class="muted">(optional)</span>` : ''}</label>${help ? html`<p class="help" id="f_${id}-help">${help}</p>` : ''}${error ? html`<p class="field__error" id="f_${id}-err">${error}</p>` : ''}${control}</div>`;
+const FILTER_FROM = 10;
+const filterBox = (id, label, count) => (count > FILTER_FROM ? html`<div class="field filter-box" data-filter-box hidden><label for="${id}">${label}</label><input id="${id}" type="search" data-filter="${id}-list" aria-describedby="${id}-count" autocomplete="off"><p class="help" id="${id}-count" data-filter-count></p></div>` : '');
 const aria = (id, error, help) => raw(error ? ` aria-invalid="true" aria-describedby="f_${id}-err${help ? ` f_${id}-help` : ''}"` : help ? ` aria-describedby="f_${id}-help"` : '');
 
 // ---------------------------------------------------------------- views
@@ -62,7 +64,7 @@ ${errorSummary(errors)}
   ${isNew ? '' : html`<div class="field"><label class="check"><input type="checkbox" name="active" value="1"${p.active ? raw(' checked') : ''}> Active (can sign in)</label></div>`}
   </section>
   <section class="group" aria-labelledby="pf-res"><h2 id="pf-res">Resources this partner can see</h2>
-  ${resources.length ? html`<fieldset class="field field--group"><legend class="visually-hidden">Assigned resources</legend><div class="checks">${resources.map((r) => html`<label class="check"><input type="checkbox" name="resources" value="${r.id}"${assigned.includes(r.id) ? raw(' checked') : ''}> ${r.title} <span class="muted">(${TYPE_LABELS[r.type]}${r.visible ? '' : ', hidden'})</span></label>`)}</div></fieldset>` : html`<p>No resources yet. <a href="/admin/partner-resources/new">Add one</a>.</p>`}
+  ${resources.length ? html`<fieldset class="field field--group"><legend class="visually-hidden">Assigned resources</legend>${filterBox('pf-filter', 'Filter resources', resources.length)}<div class="checks" id="pf-filter-list">${resources.map((r) => html`<label class="check"><input type="checkbox" name="resources" value="${r.id}"${assigned.includes(r.id) ? raw(' checked') : ''}> ${r.title} <span class="muted">(${TYPE_LABELS[r.type]}${r.visible ? '' : ', hidden'})</span></label>`)}</div></fieldset>` : html`<p>No resources yet. <a href="/admin/partner-resources/new">Add one</a>.</p>`}
   </section>
   <button class="btn" type="submit">${isNew ? 'Create partner and show password' : 'Save partner'}</button>
 </form>
@@ -70,6 +72,7 @@ ${isNew ? '' : html`<section class="group" aria-labelledby="pf-actions"><h2 id="
 <p>Created ${fmtTime(p.created_at)} · last sign-in ${fmtTime(p.last_login_at)}${p.locked_until && p.locked_until > Date.now() ? html` · <strong>locked until ${fmtTime(p.locked_until)}</strong> (a password reset unlocks)` : ''}.</p>
 <div class="inline-actions">
   <form method="post" action="/admin/partners/${p.id}/password"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit" data-confirm="Issue a new password for ${p.username}? The old one stops working.">Reset password</button></form>
+  <a class="btn btn--quiet btn--small" href="/admin/partner-resources/new?partner=${p.id}">Add a resource for ${p.name}</a>
   <a class="btn btn--quiet btn--small" href="/admin/partner-access-log?partner=${p.id}">Access log</a>
   <form method="post" action="/admin/partners/${p.id}/delete"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small btn--danger" type="submit" data-confirm="Delete partner ${p.username}? Their access log entries are kept without the name.">Delete partner</button></form>
 </div></section>`}` });
@@ -99,7 +102,7 @@ ${errorSummary(errors)}
   <section class="group" aria-labelledby="rf-details"><h2 id="rf-details">Details</h2>
   ${field('title', 'Title', html`<input id="f_title" name="title" value="${r.title || ''}" maxlength="140" required${aria('title', errors.title)}>`, { error: errors.title })}
   <div class="field${errors.type ? ' field--error' : ''}"><label for="f_type">Type</label>${errors.type ? html`<p class="field__error" id="f_type-err">${errors.type}</p>` : ''}<select id="f_type" name="type">${Object.entries(TYPE_LABELS).map(([v, l]) => html`<option value="${v}"${r.type === v ? raw(' selected') : ''}>${l}</option>`)}</select></div>
-  ${field('description', 'Description', html`<textarea id="f_description" name="description" rows="3" maxlength="700" data-max="600"${aria('description', errors.description)}>${r.description || ''}</textarea><p class="counter" aria-live="polite" data-counter-for="f_description"></p>`, { error: errors.description, optional: true })}
+  ${field('description', 'Description', html`<textarea id="f_description" name="description" rows="3" maxlength="700" data-max="600"${aria('description', errors.description)}>${r.description || ''}</textarea><p class="counter" data-counter-for="f_description"></p>`, { error: errors.description, optional: true })}
   ${field('sort', 'Order', html`<input id="f_sort" name="sort" type="text" inputmode="numeric" value="${r.sort_order ?? 0}"${aria('sort', errors.sort, true)}>`, { error: errors.sort, help: 'Lower numbers are listed first.' })}
   <div class="field"><label class="check"><input type="checkbox" name="visible" value="1"${r.visible == null || r.visible ? raw(' checked') : ''}> Visible to assigned partners</label></div>
   </section>
@@ -111,7 +114,7 @@ ${errorSummary(errors)}
   ${isNew || kind === 'link' ? field('url', 'Link', html`<input id="f_url" name="url" type="url" value="${r.url || ''}" maxlength="2000" spellcheck="false"${aria('url', errors.url, true)}>`, { error: errors.url, help: 'Full address starting https:// (for example a demo or a shared folder). Opening it is logged.', optional: isNew }) : ''}
   </section>
   <section class="group" aria-labelledby="rf-partners"><h2 id="rf-partners">Partners who can see it</h2>
-  ${partners.length ? html`<fieldset class="field field--group"><legend class="visually-hidden">Assigned partners</legend><div class="checks">${partners.map((p) => html`<label class="check"><input type="checkbox" name="partners" value="${p.id}"${assigned.includes(p.id) ? raw(' checked') : ''}> ${p.name}${p.organisation ? `, ${p.organisation}` : ''} <span class="muted">(${p.username})</span></label>`)}</div></fieldset>` : html`<p>No partners yet. <a href="/admin/partners/new">Create one</a>.</p>`}
+  ${partners.length ? html`<fieldset class="field field--group"><legend class="visually-hidden">Assigned partners</legend>${filterBox('rf-filter', 'Filter partners by name, organisation or username', partners.length)}<div class="checks" id="rf-filter-list">${partners.map((p) => html`<label class="check"><input type="checkbox" name="partners" value="${p.id}"${assigned.includes(p.id) ? raw(' checked') : ''}> ${p.name}${p.organisation ? `, ${p.organisation}` : ''} <span class="muted">(${p.username})</span></label>`)}</div></fieldset>` : html`<p>No partners yet. <a href="/admin/partners/new">Create one</a>.</p>`}
   </section>
   <button class="btn" type="submit">${isNew ? 'Add resource' : 'Save resource'}</button>
 </form>
@@ -246,7 +249,11 @@ export function partnerAdminRoutes({ repo, backend, htmlRes, redirect, notFound 
     if (path === '/admin/partner-resources') { htmlRes(res, 200, resourcesPage({ user, csrf, rows: repo.partnerResources.list(), flash })); return true; }
     if (path === '/admin/partner-resources/new') {
       const partners = repo.partners.list();
-      if (method !== 'POST') { htmlRes(res, 200, resourceForm({ user, csrf, r: {}, isNew: true, partners })); return true; }
+      if (method !== 'POST') {
+        // Arriving from a partner's page ticks that partner (audit 06 P2-10).
+        const from = Number(url.searchParams.get('partner'));
+        htmlRes(res, 200, resourceForm({ user, csrf, r: {}, isNew: true, partners, assigned: partners.some((p) => p.id === from) ? [from] : [] })); return true;
+      }
       const { out, errors } = parseResource(body, null, true);
       const assigned = ids(body.partners).filter((id) => partners.some((p) => p.id === id));
       const file = files.find((f) => f.field === 'file');

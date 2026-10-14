@@ -48,6 +48,8 @@ const ROUTE_OWNERS = {
   download: 'download fulfilment log (placeholder owner: Marketing operations)',
   nurture: 'marketing automation nurture, opted-in records only (placeholder owner: Marketing)',
   newsletter: 'newsletter list (placeholder owner: Marketing)',
+  // Free text that looks like an adverse event or health data (server/privacy.mjs screening): reviewed first.
+  pv: 'review queue: possible adverse event or health data (placeholder owner: pharmacovigilance / medical review)',
 };
 
 // Practice leads by offer group (server/leads.mjs PRACTICE_GROUPS). Placeholders until sales operations names the queues.

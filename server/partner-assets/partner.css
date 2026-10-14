@@ -48,3 +48,5 @@ input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; bord
 .resource p { margin: 6px 0; }
 .pill { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--cloud); color: var(--slate); font-size: .8125rem; font-weight: 600; }
 .empty { padding: 24px; background: var(--white); border: 1px dashed var(--line-strong); border-radius: 12px; }
+.error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 480px) { .auth { padding: 20px 16px; } .head__actions { width: 100%; } }

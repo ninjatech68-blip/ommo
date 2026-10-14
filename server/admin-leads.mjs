@@ -1,21 +1,29 @@
 // Admin: lead inbox (/admin/leads), CSV export, lead detail (status, notes,
-// legal hold, delete) and Settings (/admin/settings: alert address, retention,
-// outbox, test email). Editors can view, update and export leads; deleting,
-// legal hold and settings are Admin only.
+// legal hold, delete) and Settings (/admin/settings: alert address, retention
+// per store, outbox, test email). Editors can view and update leads; exporting,
+// deleting, legal hold, data requests and settings are Admin only.
+// Sprint 3 privacy: leads whose free text looks like an adverse event or health data are flagged
+// `sensitive` (server/privacy.mjs), listed in the "Review: possible adverse event" queue, masked in
+// lists and CSV, and shown on the detail page only behind an audit-logged "Show message" action.
+// Data requests (find, export, erase, register) live under /admin/leads/requests (admin-privacy.mjs).
 import { html, raw } from '../src/lib/html.mjs';
 import { FORMS } from '../src/lib/form-schema.mjs';
-import { page, notice, errorSummary, fmtTime } from './admin-views.mjs';
+import { page, notice, errorSummary, fmtTime, leadHeading, leadStatusNow } from './admin-views.mjs';
 import { one } from './admin-http.mjs';
-import { OFFER_GROUPS, leadsCsv, retentionDays, alertAddress, runRetention, DEFAULT_RETENTION_DAYS } from './lead-store.mjs';
+import { OFFER_GROUPS, leadsCsv, alertAddress, runRetention } from './lead-store.mjs';
+import { RETENTION, FIXED_RETENTION, RETENTION_MIN, RETENTION_MAX, retentionValues, screeningSummary, MASKED_TEXT } from './privacy.mjs';
+import { privacyRoutes } from './admin-privacy.mjs';
 import { validEmail } from './mailer.mjs';
 
 const STATUS_LABELS = { new: 'New', contacted: 'Contacted', closed: 'Closed', spam: 'Spam' };
 const FORM_LABELS = { expert: 'Talk to an expert', rfp: 'RFP enquiry (retired form)', download: 'Download', security: 'Security review', subscribe: 'Subscribe' };
+const QUEUES = { pv: 'Review: possible adverse event' };
 const groupNames = (g) => String(g || '').split(',').filter(Boolean).map((x) => OFFER_GROUPS[x] || x).join(', ');
 const dateMs = (s, endOfDay) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); if (!m) return null; const t = Date.UTC(+m[1], +m[2] - 1, +m[3]); return Number.isFinite(t) ? t + (endOfDay ? 86400000 : 0) : null; };
 
 export function leadFilters(sp) {
   const f = {
+    queue: QUEUES[sp.get('queue')] ? sp.get('queue') : '',
     form: FORMS[sp.get('form')] ? sp.get('form') : '',
     group: OFFER_GROUPS[sp.get('group')] ? sp.get('group') : '',
     status: STATUS_LABELS[sp.get('status')] ? sp.get('status') : '',
@@ -23,7 +31,7 @@ export function leadFilters(sp) {
     to: /^\d{4}-\d{2}-\d{2}$/.test(sp.get('to') || '') ? sp.get('to') : '',
     q: String(sp.get('q') || '').trim().slice(0, 100),
   };
-  const query = { form: f.form, group: f.group, status: f.status, q: f.q, from: dateMs(f.from, false), to: dateMs(f.to, true) };
+  const query = { form: f.form, group: f.group, status: f.status, q: f.q, from: dateMs(f.from, false), to: dateMs(f.to, true), sensitive: f.queue === 'pv' };
   const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
   return { f, query, qs };
 }
@@ -37,16 +45,21 @@ function fieldValue(formType, key, v) {
   return label(String(v ?? ''));
 }
 const fieldLabel = (formType, key) => FORMS[formType]?.fields?.[key]?.label || key;
+const sensitivePill = (l) => (l.sensitive ? html` <span class="pill pill--failed">Possible adverse event</span>` : '');
 
 // ---------------------------------------------------------------- views
-function leadsPage({ user, csrf, rows, total, filters, qs, pageNo, pages, counts, flash }) {
+function leadsPage({ user, csrf, rows, total, filters, qs, pageNo, pages, counts, sensitiveCount, openRequests, flash }) {
   const f = filters;
+  const isAdmin = user.role === 'admin';
   const sel = (name, label, options) => html`<div class="field field--inline"><label for="lf-${name}">${label}</label><select id="lf-${name}" name="${name}"><option value="">All</option>${Object.entries(options).map(([v, l]) => html`<option value="${v}"${f[name] === v ? raw(' selected') : ''}>${l}</option>`)}</select></div>`;
-  return page({ title: 'Leads', user, csrf, active: 'leads', body: html`
-<div class="head"><h1>Leads</h1>${user.role === 'admin' ? html`<a class="btn btn--quiet" href="/admin/leads.csv${qs ? `?${qs}` : ''}">Export CSV${qs ? ' (filtered)' : ''}</a>` : ''}</div>
+  return page({ title: f.queue ? QUEUES[f.queue] : 'Leads', user, csrf, active: 'leads', body: html`
+<div class="head"><h1>${f.queue ? QUEUES[f.queue] : 'Leads'}</h1><div class="inline-actions">${isAdmin ? html`<a class="btn btn--quiet" href="/admin/leads/requests">Data requests${openRequests ? ` (${openRequests} open)` : ''}</a>` : ''}${isAdmin ? html`<a class="btn btn--quiet" href="/admin/leads.csv${qs ? `?${qs}` : ''}">Export CSV${qs ? ' (filtered)' : ''}</a>` : ''}</div></div>
 ${notice('success', flash)}
 <p class="muted">${Object.entries(STATUS_LABELS).map(([k, l]) => `${l}: ${counts[k] || 0}`).join(' · ')}</p>
+<p>${f.queue === 'pv' ? html`<a href="/admin/leads">All leads</a>` : html`<a href="/admin/leads?queue=pv">${QUEUES.pv} (${sensitiveCount})</a>`}</p>
+${f.queue === 'pv' ? html`<p class="help">Messages here may describe a side effect or contain health data. They are hidden in this list and in CSV exports. Open each lead, review it, and follow your pharmacovigilance procedure before any sales follow-up.</p>` : ''}
 <form method="get" action="/admin/leads" class="filters" role="search" aria-label="Filter leads">
+  ${f.queue ? html`<input type="hidden" name="queue" value="${f.queue}">` : ''}
   <div class="field field--inline"><label for="lf-q">Search</label><input id="lf-q" name="q" type="search" value="${f.q}" placeholder="Reference, email, company"></div>
   ${sel('form', 'Form', FORM_LABELS)}
   ${sel('group', 'Offer group', OFFER_GROUPS)}
@@ -59,7 +72,7 @@ ${notice('success', flash)}
 <div class="table-wrap" tabindex="0" role="region" aria-label="Leads (scrollable)"><table class="table">
 <thead><tr><th scope="col">Reference</th><th scope="col">Received</th><th scope="col">Form</th><th scope="col">Offer group</th><th scope="col">Contact</th><th scope="col">Grade</th><th scope="col">Status</th></tr></thead>
 <tbody>${rows.map((l) => html`<tr>
-  <th scope="row"><a class="mono" href="/admin/leads/${encodeURIComponent(l.id)}">${l.reference}</a>${l.spam?.suspect ? html`<br><span class="pill pill--warn">Flagged for review</span>` : ''}</th>
+  <th scope="row"><a class="mono" href="/admin/leads/${encodeURIComponent(l.id)}">${l.reference}</a>${l.spam?.suspect ? html`<br><span class="pill pill--warn">Flagged for review</span>` : ''}${l.sensitive ? html`<br><span class="pill pill--failed">Possible adverse event</span>` : ''}</th>
   <td>${fmtTime(l.createdAt)}</td><td>${FORM_LABELS[l.formType] || l.formType}</td><td>${groupNames(l.offerGroup) || html`<span class="muted">-</span>`}</td>
   <td>${l.data.fullName || ''}${l.data.fullName ? html`<br>` : ''}<span class="muted">${l.data.company || ''}${l.data.company && l.data.email ? ' · ' : ''}${l.data.email || ''}</span></td>
   <td>${l.grade || ''}</td><td><span class="pill pill--lead-${l.status}">${STATUS_LABELS[l.status]}</span></td></tr>`)}</tbody>
@@ -68,26 +81,33 @@ ${!rows.length ? html`<p>No leads${qs ? ' match these filters' : ' yet'}.</p>` :
 ${pages > 1 ? html`<nav class="pager" aria-label="Pages">${pageNo > 1 ? html`<a href="/admin/leads?${qs ? `${qs}&` : ''}page=${pageNo - 1}">Newer</a>` : ''} <span>Page ${pageNo} of ${pages}</span> ${pageNo < pages ? html`<a href="/admin/leads?${qs ? `${qs}&` : ''}page=${pageNo + 1}">Older</a>` : ''}</nav>` : ''}` });
 }
 
-function leadPage({ user, csrf, l, flash, errors = {} }) {
+function leadPage({ user, csrf, l, flash, errors = {}, revealed = false }) {
   const isAdmin = user.role === 'admin';
   const dl = (pairs) => html`<dl class="dl">${pairs.filter(([, v]) => v !== '' && v != null).map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>`;
   const c = l.consent || {};
+  const hidden = l.sensitive && !revealed ? new Set(l.screening?.fields?.length ? l.screening.fields : ['message']) : new Set();
+  const value = (k, v) => {
+    if (hidden.has(k)) return html`<span class="muted">${MASKED_TEXT}</span>`;
+    return k === 'message' || FORMS[l.formType]?.fields?.[k]?.type === 'textarea' ? html`<span class="pre">${fieldValue(l.formType, k, v)}</span>` : fieldValue(l.formType, k, v);
+  };
   return page({ title: `Lead ${l.reference}`, user, csrf, active: 'leads', body: html`
-<p><a href="/admin/leads">← All leads</a></p>
-<div class="head"><h1 class="mono">${l.reference}</h1><span class="pill pill--lead-${l.status}">${STATUS_LABELS[l.status]}</span>${l.spam?.suspect ? html` <span class="pill pill--warn">Flagged for review</span>` : ''}${l.legalHold ? html` <span class="pill">Legal hold</span>` : ''}</div>
+<p><a href="/admin/leads">← All leads</a>${l.sensitive ? html` · <a href="/admin/leads?queue=pv">${QUEUES.pv}</a>` : ''}</p>
+${leadHeading(l, { statusLabel: STATUS_LABELS[l.status], pills: html`${l.spam?.suspect ? html` <span class="pill pill--warn">Flagged for review</span>` : ''}${sensitivePill(l)}${l.legalHold ? html` <span class="pill">Legal hold</span>` : ''}` })}
 ${notice('success', flash)}
 ${errorSummary(errors)}
+${l.sensitive ? html`<div class="notice notice--warn" role="note"><p><strong>Possible adverse event or health data.</strong> The message matched: ${screeningSummary(l.screening) || 'the screening rules'}. It may need to go through your pharmacovigilance procedure (forward to the product's manufacturer within the agreed time) before any sales follow-up. Do not copy the text into email or other systems.</p>
+${revealed ? html`<p>The message is shown below. This viewing was recorded in the audit log.</p>` : html`<form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/reveal" class="inline-actions"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit">Show the message (recorded in the audit log)</button></form>`}</div>` : ''}
 <div class="cards">
   <section class="card"><h2>Lead</h2>${dl([['Received', fmtTime(l.createdAt)], ['Form', FORM_LABELS[l.formType] || l.formType], ['Offer group', groupNames(l.offerGroup)], ['Route', html`<span class="mono">${l.route}</span>`], ['Grade', `${l.grade ?? '-'} (score ${l.score ?? '-'})`], ['Marketing nurture', l.nurture ? 'Yes (opted in)' : 'No'], ['Imported from', l.importedFrom || '']])}</section>
-  <section class="card"><h2>Consent record</h2>${dl([['Privacy notice', c.privacy?.given ? `Accepted · version ${c.privacy.version || '?'}${c.privacy.at ? ` · ${c.privacy.at}` : ''}` : 'Not given'], ['Marketing opt-in', c.marketing?.given ? `Yes · version ${c.marketing.version || '?'}${c.marketing.at ? ` · ${c.marketing.at}` : ''}` : 'No']])}</section>
+  <section class="card"><h2>Notice and consent record</h2>${dl([['Privacy notice', c.privacy?.given ? `Acknowledged · version ${c.privacy.version || '?'}${c.privacy.at ? ` · ${c.privacy.at}` : ''}` : 'Not given'], ['Marketing opt-in', c.marketing?.given ? `Yes · version ${c.marketing.version || '?'}${c.marketing.at ? ` · ${c.marketing.at}` : ''}` : 'No']])}<p class="help">Also kept in the consent ledger, which outlives this lead.</p></section>
 </div>
 <section class="group" aria-labelledby="ld-data"><h2 id="ld-data">Submitted details</h2>
-${dl(Object.entries(l.data || {}).map(([k, v]) => [fieldLabel(l.formType, k), k === 'message' ? html`<span class="pre">${fieldValue(l.formType, k, v)}</span>` : fieldValue(l.formType, k, v)]))}
+${dl(Object.entries(l.data || {}).map(([k, v]) => [fieldLabel(l.formType, k), value(k, v)]))}
 </section>
 <section class="group" aria-labelledby="ld-src"><h2 id="ld-src">Source and spam checks</h2>
-${dl([['Page', l.source?.page], ['Referrer', l.source?.referer], ['Campaign (UTM)', Object.entries(l.source?.utm || {}).map(([k, v]) => `${k}=${v}`).join(', ')], ['Browser', l.source?.userAgent], ['Time on form', l.spam?.fillMs != null ? `${(l.spam.fillMs / 1000).toFixed(1)} s` : 'Not measured'], ['Bot check', `${l.spam?.verifier || '-'} (score ${l.spam?.score ?? '-'})`]])}
+${dl([['Page', l.source?.page], ['Referrer', l.source?.referer], ['Campaign (UTM)', Object.entries(l.source?.utm || {}).map(([k, v]) => `${k}=${v}`).join(', ')], ['Browser', isAdmin ? l.source?.userAgent : ''], ['Time on form', l.spam?.fillMs != null ? `${(l.spam.fillMs / 1000).toFixed(1)} s` : 'Not measured'], ['Bot check', `${l.spam?.verifier || '-'} (score ${l.spam?.score ?? '-'})`]])}
 </section>
-<section class="group" aria-labelledby="ld-status"><h2 id="ld-status">Status</h2>
+<section class="group" aria-labelledby="ld-status"><h2 id="ld-status">Status</h2>${leadStatusNow(l, STATUS_LABELS[l.status])}
 <form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/status" class="inline-actions">
   <input type="hidden" name="_csrf" value="${csrf}">
   ${Object.entries(STATUS_LABELS).filter(([k]) => k !== l.status).map(([k, lab]) => html`<button class="btn btn--quiet btn--small" name="status" value="${k}">Mark as ${lab.toLowerCase()}</button>`)}
@@ -99,14 +119,24 @@ ${dl([['Page', l.source?.page], ['Referrer', l.source?.referer], ['Campaign (UTM
   <button class="btn" type="submit">Save notes</button>
 </form></section>
 ${isAdmin ? html`<section class="group" aria-labelledby="ld-admin"><h2 id="ld-admin">Retention and deletion</h2>
-<p>Leads are deleted automatically after the retention period set in Settings. A legal hold keeps this lead until the hold is removed.</p>
+<p>Leads are deleted automatically after the retention period set in Settings. A legal hold keeps this lead until the hold is removed. To find and erase everything about this person, use <a href="/admin/leads/requests">Data requests</a>.</p>
 <div class="inline-actions">
 <form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/hold"><input type="hidden" name="_csrf" value="${csrf}"><input type="hidden" name="hold" value="${l.legalHold ? '0' : '1'}"><button class="btn btn--quiet btn--small" type="submit">${l.legalHold ? 'Remove legal hold' : 'Place legal hold'}</button></form>
 <form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/delete"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small btn--danger" type="submit" data-confirm="Delete lead ${l.reference}?">Delete this lead</button></form>
 </div></section>` : ''}` });
 }
 
-function settingsPage({ user, csrf, values, errors = {}, flash, outbox, mailer, lastRun, error }) {
+const RESULT_LABELS = { leadsDeleted: 'leads', archivesDeleted: 'archived import files', outboxDeleted: 'outbox rows', accessLogDeleted: 'access log rows', auditAnonymized: 'audit entries stripped of addresses', eventsDeleted: 'analytics events', sessionsDeleted: 'expired sessions' };
+const resultText = (r) => Object.entries(RESULT_LABELS).map(([k, label]) => `${Array.isArray(r?.[k]) ? r[k].length : r?.[k] ?? 0} ${label}`).join(', ');
+
+function settingsPage({ user, csrf, values, errors = {}, flash, outbox, mailer, lastRun, lastResult, error }) {
+  const retField = (it) => {
+    const name = it.id === 'leads' ? 'retention' : `ret_${it.id}`;
+    const fid = it.id === 'leads' ? 'f_retention' : `f_ret_${it.id}`;
+    const err = errors[name];
+    return html`<div class="field${err ? ' field--error' : ''}"><label for="${fid}">${it.label}: delete after (days)</label><p class="help" id="${fid}-help">${it.help} Default ${it.def} days.</p>${err ? html`<p class="field__error" id="${fid}-err">${err}</p>` : ''}
+  <input id="${fid}" name="${name}" type="text" inputmode="numeric" value="${values[name]}"${raw(err ? ` aria-invalid="true" aria-describedby="${fid}-err ${fid}-help"` : ` aria-describedby="${fid}-help"`)}></div>`;
+  };
   return page({ title: 'Settings', user, csrf, active: 'settings', body: html`
 <h1>Settings</h1>
 ${notice('success', flash)}
@@ -115,20 +145,22 @@ ${errorSummary(errors)}
 <form method="post" action="/admin/settings" class="form form--narrow" novalidate>
   <input type="hidden" name="_csrf" value="${csrf}">
   <section class="group" aria-labelledby="s-alerts"><h2 id="s-alerts">Lead alerts</h2>
-  <div class="field${errors.alert ? ' field--error' : ''}"><label for="f_alert">Shared inbox for lead alerts</label><p class="help" id="f_alert-help">One address. Each new lead (not those flagged for review) sends a short alert: reference, form, offer group and a link to this admin. Contact details and messages are never emailed. Leave empty to stop alerts.</p>${errors.alert ? html`<p class="field__error" id="f_alert-err">${errors.alert}</p>` : ''}
+  <div class="field${errors.alert ? ' field--error' : ''}"><label for="f_alert">Shared inbox for lead alerts</label><p class="help" id="f_alert-help">One address. Each new lead (not those flagged for review) sends a short alert: reference, form, offer group and a link to this admin. A lead whose message may describe an adverse event is alerted with "Review" in the subject. Contact details and messages are never emailed. Leave empty to stop alerts.</p>${errors.alert ? html`<p class="field__error" id="f_alert-err">${errors.alert}</p>` : ''}
   <input id="f_alert" name="alert" type="email" value="${values.alert}" spellcheck="false" autocomplete="off"${raw(errors.alert ? ' aria-invalid="true" aria-describedby="f_alert-err f_alert-help"' : ' aria-describedby="f_alert-help"')}></div>
   <p class="help">Email sending: <strong>${mailer.configured ? `configured (${mailer.describe()})` : 'not configured'}</strong>. ${mailer.configured ? '' : 'Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and SMTP_FROM on the server. Until then alerts are kept in the outbox below as "not sent".'}</p>
   </section>
-  <section class="group" aria-labelledby="s-retention"><h2 id="s-retention">Lead retention</h2>
-  <div class="field${errors.retention ? ' field--error' : ''}"><label for="f_retention">Delete leads after (days)</label><p class="help" id="f_retention-help">Leads are deleted after this number of days (default ${DEFAULT_RETENTION_DAYS}). Checked when the server starts and daily. Leads on legal hold are kept. Archived lead files from the old jsonl store follow the same period.</p>${errors.retention ? html`<p class="field__error" id="f_retention-err">${errors.retention}</p>` : ''}
-  <input id="f_retention" name="retention" type="text" inputmode="numeric" value="${values.retention}"${raw(errors.retention ? ' aria-invalid="true" aria-describedby="f_retention-err f_retention-help"' : ' aria-describedby="f_retention-help"')}></div>
-  <p class="help">Last retention run: ${lastRun ? fmtTime(lastRun) : 'never'}.</p>
+  <section class="group" aria-labelledby="s-retention"><h2 id="s-retention">Retention</h2>
+  <p class="help">One job applies these periods when the server starts and then daily, and records the counts in the audit log. Published content is never touched. Whole numbers from ${RETENTION_MIN} to ${RETENTION_MAX}.</p>
+  ${RETENTION.map(retField)}
+  <h3>Fixed periods</h3>
+  <dl class="dl">${FIXED_RETENTION.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
+  <p class="help">Last retention run: ${lastRun ? fmtTime(lastRun) : 'never'}${lastResult ? html`. Removed: ${resultText(lastResult)}` : ''}.</p>
   </section>
   <button class="btn" type="submit">Save settings</button>
 </form>
 <section class="group" aria-labelledby="s-actions"><h2 id="s-actions">Checks</h2><div class="inline-actions">
   <form method="post" action="/admin/settings/test"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit">Send a test alert</button></form>
-  <form method="post" action="/admin/settings/retention"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit" data-confirm="Delete leads older than the retention period now?">Run retention now</button></form>
+  <form method="post" action="/admin/settings/retention"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit" data-confirm="Apply every retention period now (deletes data older than each period)?">Run retention now</button></form>
 </div></section>
 <section class="group" aria-labelledby="s-outbox"><h2 id="s-outbox">Outbox (last 50 alerts)</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Outbox (scrollable)"><table class="table">
@@ -139,14 +171,24 @@ ${errorSummary(errors)}
 }
 
 // ---------------------------------------------------------------- routes
-export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, log }) {
+export function leadRoutes(ctx) {
+  const { repo, backend, htmlRes, send, redirect, notFound } = ctx;
   const FLASH = { status: 'Status changed.', notes: 'Notes saved.', hold: 'Legal hold updated.', deleted: 'Lead deleted.', settings: 'Settings saved.', test: 'Test alert processed. See the outbox below.' };
-  const settingsValues = () => ({ alert: alertAddress(repo), retention: String(retentionDays(repo)) });
-  const renderSettings = (res, status, user, csrf, extra = {}) => htmlRes(res, status, settingsPage({ user, csrf, values: settingsValues(), outbox: repo.outbox.list(50), mailer: backend.mailer, lastRun: Number(repo.settings.get('retention_last_run')) || null, ...extra }));
+  const settingsValues = () => {
+    const v = retentionValues(repo);
+    return { alert: alertAddress(repo), ...Object.fromEntries(RETENTION.map((it) => [it.id === 'leads' ? 'retention' : `ret_${it.id}`, String(v[it.id])])) };
+  };
+  const lastResult = () => { try { return JSON.parse(repo.settings.get('retention_last_result') || 'null'); } catch { return null; } };
+  const settingsCtx = () => ({ outbox: repo.outbox.list(50), mailer: backend.mailer, lastRun: Number(repo.settings.get('retention_last_run')) || null, lastResult: lastResult() });
+  const renderSettings = (res, status, user, csrf, extra = {}) => htmlRes(res, status, settingsPage({ user, csrf, values: settingsValues(), ...settingsCtx(), ...extra }));
+  const privacy = privacyRoutes(ctx);
 
-  return async function route(req, res, { path, method, url, body, user, csrf, auth }) {
+  return async function route(req, res, args) {
+    const { path, method, url, body, user, csrf, auth } = args;
     const isAdmin = user.role === 'admin';
     const flash = FLASH[url.searchParams.get('flash')] || '';
+
+    if (path === '/admin/leads/requests' || path.startsWith('/admin/leads/requests/')) return privacy(req, res, args);
 
     if (path === '/admin/leads') {
       if (method !== 'GET' && method !== 'HEAD') return notFound(res, auth);
@@ -155,7 +197,7 @@ export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, l
       const pages = Math.max(1, Math.ceil(total / 50));
       const pageNo = Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1));
       const rows = repo.leads.list(query, { limit: 50, offset: (pageNo - 1) * 50 });
-      htmlRes(res, 200, leadsPage({ user, csrf, rows, total, filters: f, qs, pageNo, pages, counts: repo.leads.countByStatus(), flash }));
+      htmlRes(res, 200, leadsPage({ user, csrf, rows, total, filters: f, qs, pageNo, pages, counts: repo.leads.countByStatus(), sensitiveCount: repo.leads.countSensitive(), openRequests: isAdmin ? repo.dsar.countOpen() : 0, flash }));
       return true;
     }
     if (path === '/admin/leads.csv') {
@@ -168,11 +210,11 @@ export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, l
       }
       const { query, qs } = leadFilters(url.searchParams);
       const rows = repo.leads.list(query, { limit: 50000, offset: 0 });
-      repo.audit.add({ userId: user.id, action: 'leads.export', entityType: 'leads', entityId: qs || 'all', diff: { rows: rows.length } });
+      repo.audit.add({ userId: user.id, action: 'leads.export', entityType: 'leads', entityId: qs || 'all', diff: { rows: rows.length, maskedSensitive: rows.filter((l) => l.sensitive).length } });
       send(res, 200, leadsCsv(rows), { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="leads-${new Date().toISOString().slice(0, 10)}.csv"`, 'X-Content-Type-Options': 'nosniff' });
       return true;
     }
-    const m = /^\/admin\/leads\/([a-f0-9]{8,32})(?:\/(status|notes|hold|delete))?$/.exec(path);
+    const m = /^\/admin\/leads\/([a-f0-9]{8,32})(?:\/(status|notes|hold|delete|reveal))?$/.exec(path);
     if (m) {
       const l = repo.leads.get(m[1]);
       if (!l) return notFound(res, auth);
@@ -183,6 +225,12 @@ export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, l
         return true;
       }
       if (method !== 'POST') return notFound(res, auth);
+      if (m[2] === 'reveal') {
+        // Viewing a possibly sensitive message is recorded (who, when, which lead; never the text).
+        if (l.sensitive) repo.audit.add({ userId: user.id, action: 'lead.reveal', entityType: 'lead', entityId: l.reference, diff: { fields: l.screening?.fields || ['message'] } });
+        htmlRes(res, 200, leadPage({ user, csrf, l, revealed: true }));
+        return true;
+      }
       if (m[2] === 'status') {
         const status = one(body.status);
         if (!STATUS_LABELS[status]) { redirect(res, back); return true; }
@@ -212,17 +260,29 @@ export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, l
       if (path === '/admin/settings') {
         if (method === 'GET' || method === 'HEAD') { renderSettings(res, 200, user, csrf, { flash }); return true; }
         const alert = one(body.alert).trim().toLowerCase();
-        const retentionRaw = one(body.retention).trim();
         const errors = {};
         if (alert && !validEmail(alert)) errors.alert = 'Enter a valid email address, for example leads@example.com, or leave it empty.';
-        const days = Number(retentionRaw);
-        if (!/^\d{1,4}$/.test(retentionRaw) || days < 1 || days > 3650) errors.retention = 'Enter a whole number of days from 1 to 3650.';
-        if (Object.keys(errors).length) { htmlRes(res, 422, settingsPage({ user, csrf, values: { alert, retention: retentionRaw }, errors, outbox: repo.outbox.list(50), mailer: backend.mailer, lastRun: Number(repo.settings.get('retention_last_run')) || null })); return true; }
+        const raws = {}; const days = {};
+        for (const it of RETENTION) {
+          const name = it.id === 'leads' ? 'retention' : `ret_${it.id}`;
+          raws[name] = one(body[name]).trim();
+          // A field left out of the form keeps its current value.
+          if (body[name] === undefined) { days[it.id] = retentionValues(repo)[it.id]; raws[name] = String(days[it.id]); continue; }
+          const n = Number(raws[name]);
+          if (!/^\d{1,4}$/.test(raws[name]) || n < RETENTION_MIN || n > RETENTION_MAX) errors[name] = `${it.label}: enter a whole number of days from ${RETENTION_MIN} to ${RETENTION_MAX}.`;
+          else days[it.id] = n;
+        }
+        if (Object.keys(errors).length) { htmlRes(res, 422, settingsPage({ user, csrf, values: { alert, ...raws }, errors, ...settingsCtx() })); return true; }
         const before = settingsValues();
+        const beforeDays = retentionValues(repo);
         const diff = {};
         if (before.alert !== alert) diff.lead_alert_to = { from: before.alert || null, to: alert || null };
-        if (before.retention !== String(days)) diff.lead_retention_days = { from: Number(before.retention), to: days };
-        if (Object.keys(diff).length) repo.tx(() => { repo.settings.set('lead_alert_to', alert); repo.settings.set('lead_retention_days', String(days)); repo.audit.add({ userId: user.id, action: 'settings.update', entityType: 'settings', entityId: 'leads', diff }); });
+        for (const it of RETENTION) if (beforeDays[it.id] !== days[it.id]) diff[it.key] = { from: beforeDays[it.id], to: days[it.id] };
+        if (Object.keys(diff).length) repo.tx(() => {
+          repo.settings.set('lead_alert_to', alert);
+          for (const it of RETENTION) repo.settings.set(it.key, String(days[it.id]));
+          repo.audit.add({ userId: user.id, action: 'settings.update', entityType: 'settings', entityId: 'leads', diff });
+        });
         redirect(res, '/admin/settings?flash=settings'); return true;
       }
       if (method !== 'POST') return notFound(res, auth);
@@ -235,7 +295,7 @@ export function leadRoutes({ repo, backend, htmlRes, send, redirect, notFound, l
       }
       if (path === '/admin/settings/retention') {
         const r = runRetention(repo, { userId: user.id, dataDir: backend.dataDir });
-        renderSettings(res, 200, user, csrf, { flash: `Retention ran: ${r.deleted} lead${r.deleted === 1 ? '' : 's'} older than ${r.days} days deleted.` });
+        renderSettings(res, 200, user, csrf, { flash: `Retention ran. Removed: ${resultText(r)}.` });
         return true;
       }
     }
