@@ -1,0 +1,151 @@
+{
+  "erased": {
+    "leadsLeft": 0,
+    "ledgerLeft": 0,
+    "tombstone": true,
+    "dsarRows": [
+      {
+        "reference": "DSR-261015-82A1",
+        "type": "erasure",
+        "status": "completed",
+        "email": null,
+        "notes": "Received via contact form; identity confirmed by reply from the same address."
+      },
+      {
+        "reference": "DSR-261015-FD37",
+        "type": "access",
+        "status": "open",
+        "email": "dsar.subject@audit-pharma.example",
+        "notes": ""
+      }
+    ],
+    "auditHits": [],
+    "outboxLeft": 0,
+    "canSendMarketing": false,
+    "secureDelete": {
+      "secure_delete": 1
+    },
+    "rawBytes": {
+      "db": true,
+      "wal": false
+    },
+    "secondLookupTombstoned": true
+  },
+  "legacyBobBeforeDelete": {
+    "present": true,
+    "sensitive": true,
+    "route": "practice:general"
+  },
+  "legacyBobAfterUiDelete": true,
+  "erase2": {
+    "leads": 2,
+    "auditStillHasAddress": [
+      {
+        "action": "leads.export",
+        "entity_id": "q=aestrong%40audit-pharma.example"
+      },
+      {
+        "action": "leads.export",
+        "entity_id": "q=aestrong%40audit-pharma.example"
+      }
+    ]
+  },
+  "reimportSameFile": {
+    "imported": 0,
+    "skipped": 0,
+    "already": true,
+    "archive": "leads-imported-20261015T061650Z.jsonl.bak"
+  },
+  "afterSameFile": {
+    "alice": 0,
+    "bob": true
+  },
+  "reimportChangedFile": {
+    "imported": 0,
+    "skipped": 1,
+    "bad": 0,
+    "archive": "leads-imported-20261015T061650Z-1.jsonl.bak"
+  },
+  "afterChangedFile": {
+    "alice": 0,
+    "bob": true
+  },
+  "leadsJsonlLeftInDataDir": false,
+  "unsubscribe": {
+    "canSendBefore": true,
+    "getStatus": 200,
+    "getHasButton": true,
+    "canSendAfterGet": true,
+    "headers": {
+      "cache": "no-store",
+      "robots": "noindex",
+      "referrer": "no-referrer"
+    },
+    "tamperedStatus": 400,
+    "postStatus": 200,
+    "canSendAfterPost": false,
+    "oneClickStatus": 200,
+    "ledger": [
+      "privacy:given",
+      "marketing:given",
+      "marketing:withdrawn"
+    ],
+    "addressInUrl": false,
+    "reOptInAfterErasure": false
+  },
+  "retention": {
+    "days": 365,
+    "deleted": 1,
+    "references": [
+      "IND-OLD-0001"
+    ],
+    "leadsDeleted": 1,
+    "archivesDeleted": [],
+    "outboxDeleted": 1,
+    "accessLogDeleted": 1,
+    "auditAnonymized": 3,
+    "eventsDeleted": 1,
+    "sessionsDeleted": 0,
+    "periods": {
+      "leads": 365,
+      "accessLog": 365,
+      "auditIp": 365,
+      "events": 396,
+      "outbox": 90,
+      "logs": 30
+    }
+  },
+  "afterRetention": {
+    "oldLeadGone": true,
+    "heldLeadKept": true,
+    "events": [
+      "2026-10-15",
+      "2026-10-15",
+      "2026-10-15"
+    ],
+    "accessLog": [
+      "203.0.113.10"
+    ],
+    "auditOldIp": [
+      {
+        "action": "login.success",
+        "entity_id": "1",
+        "diff_json": "{}"
+      },
+      {
+        "action": "login.failed",
+        "entity_id": null,
+        "diff_json": null
+      },
+      {
+        "action": "partner.delete",
+        "entity_id": "old.partner@x.example",
+        "diff_json": "{}"
+      }
+    ],
+    "outboxOld": 0,
+    "ledgerForOldLead": 0,
+    "lastAudit": "{\"leadsDeleted\":1,\"archivesDeleted\":0,\"outboxDeleted\":1,\"accessLogDeleted\":1,\"auditAnonymized\":3,\"eventsDeleted\":1,\"sessionsDeleted\":0,\"periodsDays\":{\"leads\":365,\"accessLog\":365,\"auditIp\":365,\"events\":396,\"outbox\":90,\"logs\":30},\"references\":[\"IND-OLD-0001\"],\"archives\":[],\"leadCutoff\":\"2025-10-15T06:16:50.670Z\"}"
+  },
+  "storedSource": "{\"page\":\"/contact/\",\"referer\":null,\"utm\":{\"utm_source\":\"audit\"},\"userAgent\":\"ReauditAgent/1.0 (privacy)\"}"
+}

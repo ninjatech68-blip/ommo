@@ -1,0 +1,18 @@
+{
+  "tablesWithAddress": [],
+  "rawAfterClose": {
+    "db": false,
+    "wal": false
+  },
+  "rawAfterVacuum": {
+    "db": false
+  },
+  "reimportVariant": {
+    "imported": 1,
+    "skipped": 0,
+    "bad": 0,
+    "archive": "leads-imported-20261015T061713Z.jsonl.bak"
+  },
+  "bobBack": true,
+  "aliceBack": false
+}

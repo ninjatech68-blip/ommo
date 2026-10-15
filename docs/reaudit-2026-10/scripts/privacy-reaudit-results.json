@@ -1,0 +1,225 @@
+{
+  "base": "http://127.0.0.1:4566",
+  "at": "2026-10-15T06:03:05.580Z",
+  "gpc": {
+    "bannerVisible": true,
+    "stored": null,
+    "postsBeforeChoice": 0
+  },
+  "consent": {
+    "beaconsBeforeChoice": 0,
+    "bannerTitle": "Analytics cookies",
+    "cookies": 0,
+    "beaconsAfterReject": 0,
+    "beaconsAfterAccept": 2
+  },
+  "notices": {
+    "/contact/": {
+      "forms": 1,
+      "allForms": 1,
+      "noticeCount": 1,
+      "notice": true,
+      "retention": "365",
+      "grading": true,
+      "grievance": true,
+      "controller": true,
+      "tmNote": false
+    },
+    "/case-studies/": {
+      "forms": 1,
+      "allForms": 2,
+      "noticeCount": 1,
+      "notice": true,
+      "retention": "365",
+      "grading": true,
+      "grievance": true,
+      "controller": true,
+      "tmNote": false
+    },
+    "/case-studies/hcp-consents-paid-social/": {
+      "forms": 1,
+      "allForms": 1,
+      "noticeCount": 1,
+      "notice": true,
+      "retention": "365",
+      "grading": true,
+      "grievance": true,
+      "controller": true,
+      "tmNote": true
+    },
+    "/partner-access/": {
+      "forms": 0,
+      "allForms": 1,
+      "noticeCount": 0,
+      "notice": false,
+      "retention": null,
+      "grading": false,
+      "grievance": false,
+      "controller": false,
+      "tmNote": false
+    },
+    "/rfp/": {
+      "forms": 0,
+      "allForms": 0,
+      "noticeCount": 0,
+      "notice": false,
+      "retention": null,
+      "grading": false,
+      "grievance": false,
+      "controller": false,
+      "tmNote": true
+    },
+    "/": {
+      "forms": 0,
+      "allForms": 0,
+      "noticeCount": 0,
+      "notice": false,
+      "retention": null,
+      "grading": false,
+      "grievance": false,
+      "controller": false,
+      "tmNote": true
+    }
+  },
+  "browserAeSubmit": {
+    "successShown": true,
+    "sensitiveNotice": true
+  },
+  "screening": {
+    "aeStrong": {
+      "status": 200,
+      "review": "sensitive",
+      "ref": "IND-261015-780827"
+    },
+    "aeWeakCtx": {
+      "status": 200,
+      "review": "sensitive",
+      "ref": "IND-261015-FFDACC"
+    },
+    "phiOnly": {
+      "status": 200,
+      "review": "sensitive",
+      "ref": "IND-261015-32907C"
+    },
+    "businessSafety": {
+      "status": 200,
+      "review": null,
+      "ref": "IND-261015-A32E40"
+    },
+    "businessRash": {
+      "status": 200,
+      "review": null,
+      "ref": "IND-261015-0C0F15"
+    },
+    "missedPregnantWife": {
+      "status": 200,
+      "review": null,
+      "ref": "IND-261015-F0B54B"
+    },
+    "missedNonEnglish": {
+      "status": 200,
+      "review": null,
+      "ref": "IND-261015-17D7D4"
+    },
+    "clean": {
+      "status": 200,
+      "review": null,
+      "ref": "IND-261015-80342F"
+    }
+  },
+  "subjectLeads": [
+    {
+      "status": 200,
+      "ref": "IND-261015-0BC65E"
+    },
+    {
+      "status": 200,
+      "ref": "IND-261015-0202C6"
+    }
+  ],
+  "unsubLead": 200,
+  "staleVersion": 422,
+  "adminUrlAfterLogin": "http://127.0.0.1:4566/admin?flash=welcome",
+  "pvQueue": {
+    "heading": "Review: possible adverse event",
+    "rows": 7,
+    "listShowsMessageText": false
+  },
+  "detail": {
+    "banner": true,
+    "messageMaskedBeforeReveal": true,
+    "browserShownToAdmin": true,
+    "noticeSection": true,
+    "acknowledged": true,
+    "revealShowsText": true
+  },
+  "csv": {
+    "status": 200,
+    "header": "Reference,Received (UTC),Status,Form,Offer group,Route,Grade,Score,Name,Email,Company,Role,Topic,Scope,Asset,Timeline,RFP stage,Message,Possible adverse event or health data,Privacy consent,Marketing opt-in,Source page,UTM,Flagged for review,Notes",
+    "containsAeText": false,
+    "maskedCount": 7,
+    "containsUA": false,
+    "containsLeakedEmailQuery": false
+  },
+  "settings": {
+    "mentions": [
+      "Partner access log",
+      "Addresses in the audit log",
+      "Analytics events",
+      "Alert outbox",
+      "Server logs",
+      "Consent ledger",
+      "Erasure tombstones",
+      "Backups"
+    ],
+    "pendingLegal": false
+  },
+  "dsar": {
+    "url": "http://127.0.0.1:4566/admin/leads/requests/1",
+    "due": "Due in 30 days",
+    "export": {
+      "status": 200,
+      "disposition": "attachment; filename=\"DSR-261015-82A1.json\"",
+      "leads": 2,
+      "hasUA": true,
+      "hasConsentAt": true,
+      "ledgerRows": 3,
+      "keys": [
+        "request",
+        "generatedAt",
+        "generatedBy",
+        "controller",
+        "subject",
+        "leads",
+        "consentLedger",
+        "alertEmails",
+        "partnerAccount",
+        "partnerAccessLog",
+        "analyticsEvents",
+        "backups"
+      ],
+      "controller": "Omnichannel Campaign Operations, a practice of Indegene",
+      "route": "practice:campaign-operations",
+      "score": 55
+    },
+    "confirmShown": true,
+    "afterErase": {
+      "flash": true,
+      "emailCleared": true,
+      "outcome": "erased: yes leads: 2 leadReferences: IND-261015-0BC65E, IND-261015-0202C6 heldOnLegalHold: - outbox: 2 consent: 3 partner: 0 accessLog: 0 auditScrubbed: 0 "
+    },
+    "searchAfter": "0 leads match",
+    "secondLookup": false
+  },
+  "audit": [
+    "dsar.create",
+    "dsar.export",
+    "dsar.erase",
+    "dsar.complete",
+    "lead.reveal",
+    "leads.export",
+    "leads.import",
+    "leads.archive",
+    "retention.run"
+  ]
+}

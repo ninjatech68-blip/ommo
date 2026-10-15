@@ -1,0 +1,99 @@
+[
+ {
+  "surface": "partner",
+  "p": "/partner/",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "a.btn \"Change password\"",
+   "button.btn \"Sign out\"",
+   "a.btn \"Open link : Audit demo link\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "partner",
+  "p": "/partner/password",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 7,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-current. \"\"",
+   "input#p-password. \"\"",
+   "input#p-confirm. \"\"",
+   "button.btn \"Save password\"",
+   "a. \"Back to your resources\""
+  ]
+ },
+ {
+  "surface": "partner",
+  "p": "/partner/",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "a.btn \"Change password\"",
+   "button.btn \"Sign out\"",
+   "a.btn \"Open link : Audit demo link\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "partner",
+  "p": "/partner/password",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 7,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-current. \"\"",
+   "input#p-password. \"\"",
+   "input#p-confirm. \"\"",
+   "button.btn \"Save password\"",
+   "a. \"Back to your resources\""
+  ]
+ },
+ {
+  "surface": "partner",
+  "p": "/partner/",
+  "vp": "320x256",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "a.btn \"Change password\"",
+   "button.btn \"Sign out\"",
+   "a.btn \"Open link : Audit demo link\"",
+   "a.skip \"Skip to content\""
+  ]
+ }
+]

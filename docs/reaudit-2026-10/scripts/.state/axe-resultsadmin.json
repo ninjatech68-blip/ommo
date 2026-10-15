@@ -1,0 +1,585 @@
+[
+ {
+  "surface": "admin",
+  "path": "/admin",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/cases",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/cases/pain-relief-portfolio-market-share",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/new",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/cases/new",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/featured",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/featured",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/content",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/services/campaign-operations",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/content/services/campaign-operations",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/site",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/content/site",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/leads",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/2a76de132c7a85d3",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/leads/2a76de132c7a85d3",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partners",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/new",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partners/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/1",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partners/1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-resources",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/new",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-resources/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/1",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-resources/1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-access-log",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-access-log",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/publish",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/publish",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/settings",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/settings",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/audit",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/account",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/account",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/account/mfa",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/account/mfa",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/requests",
+  "vp": 1440,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/leads/requests",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/requests/new",
+  "vp": 1440,
+  "status": 404,
+  "url": "http://127.0.0.1:4247/admin/leads/requests/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/cases",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/pain-relief-portfolio-market-share",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/cases/pain-relief-portfolio-market-share",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".sticky-save > button[type=\"submit\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<button class=\"btn\" type=\"submit\">Save draft</button>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/cases/new",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/cases/new",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".sticky-save > button[type=\"submit\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<button class=\"btn\" type=\"submit\">Save draft</button>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/featured",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/featured",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/content",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/services/campaign-operations",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/content/services/campaign-operations",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 2,
+    "nodes": [
+     {
+      "t": ".sticky-save > button[type=\"submit\"]",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<button class=\"btn\" type=\"submit\">Save draft</button>"
+     },
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/content/site",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/content/site",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+     "wcag2aa",
+     "wcag143"
+    ],
+    "n": 1,
+    "nodes": [
+     {
+      "t": ".sticky-save > .muted",
+      "s": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+      "h": "<span class=\"muted\">Saved drafts go live when you publish.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/leads",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/2a76de132c7a85d3",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/leads/2a76de132c7a85d3",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partners",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/new",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partners/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partners/1",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partners/1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-resources",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/new",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-resources/new",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-resources/1",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-resources/1",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/partner-access-log",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/partner-access-log",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/publish",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/publish",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/settings",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/settings",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/audit",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/account",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/account",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/account/mfa",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/account/mfa",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/requests",
+  "vp": 390,
+  "status": 200,
+  "url": "http://127.0.0.1:4247/admin/leads/requests",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "surface": "admin",
+  "path": "/admin/leads/requests/new",
+  "vp": 390,
+  "status": 404,
+  "url": "http://127.0.0.1:4247/admin/leads/requests/new",
+  "violations": [],
+  "incomplete": []
+ }
+]

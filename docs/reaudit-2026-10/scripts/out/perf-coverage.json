@@ -1,0 +1,791 @@
+[
+ {
+  "dev": "desktop",
+  "path": "/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 25.4
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "natural": "1280x720",
+    "shown": "729x640",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 726,
+  "depth": 14,
+  "svgNodes": 98
+ },
+ {
+  "dev": "desktop",
+  "path": "/what-we-do/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 25.8
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 760,
+  "depth": 15,
+  "svgNodes": 99
+ },
+ {
+  "dev": "desktop",
+  "path": "/what-we-do/campaign-operations/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 20.1
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto",
+   "Nunito Sans Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 821,
+  "depth": 14,
+  "svgNodes": 186
+ },
+ {
+  "dev": "desktop",
+  "path": "/eventops/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 19.4
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 791,
+  "depth": 14,
+  "svgNodes": 168
+ },
+ {
+  "dev": "desktop",
+  "path": "/how-we-work/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 20.9
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   },
+   {
+    "url": "/assets/gsap.96c01b81f4.js",
+    "bytes": 72435
+   },
+   {
+    "url": "/assets/ScrollTrigger.308219390e.js",
+    "bytes": 44157
+   },
+   {
+    "url": "/assets/explode.f63968f222.js",
+    "bytes": 8202
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css",
+   "http://127.0.0.1:4761/assets/gsap.96c01b81f4.js",
+   "http://127.0.0.1:4761/assets/ScrollTrigger.308219390e.js",
+   "http://127.0.0.1:4761/assets/explode.f63968f222.js"
+  ],
+  "cv": 0,
+  "dom": 890,
+  "depth": 14,
+  "svgNodes": 261
+ },
+ {
+  "dev": "desktop",
+  "path": "/case-studies/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 16.7
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 836,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "desktop",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 17.9
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 654,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "desktop",
+  "path": "/contact/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 13.5
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 552,
+  "depth": 14,
+  "svgNodes": 60
+ },
+ {
+  "dev": "mobile",
+  "path": "/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 19.9
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+    "natural": "1x1",
+    "shown": "0x0",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 704,
+  "depth": 14,
+  "svgNodes": 94
+ },
+ {
+  "dev": "mobile",
+  "path": "/what-we-do/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 20.9
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 740,
+  "depth": 15,
+  "svgNodes": 95
+ },
+ {
+  "dev": "mobile",
+  "path": "/what-we-do/campaign-operations/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 19.9
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto",
+   "Nunito Sans Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 821,
+  "depth": 14,
+  "svgNodes": 186
+ },
+ {
+  "dev": "mobile",
+  "path": "/eventops/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 19.3
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 791,
+  "depth": 14,
+  "svgNodes": 168
+ },
+ {
+  "dev": "mobile",
+  "path": "/how-we-work/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 18.3
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 886,
+  "depth": 14,
+  "svgNodes": 261
+ },
+ {
+  "dev": "mobile",
+  "path": "/case-studies/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 17.6
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 836,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "mobile",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 18.6
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 654,
+  "depth": 14,
+  "svgNodes": 67
+ },
+ {
+  "dev": "mobile",
+  "path": "/contact/",
+  "css": [
+   {
+    "url": "/assets/site.5119ffd99e.css",
+    "bytes": 130540,
+    "usedPct": 14.3
+   }
+  ],
+  "js": [
+   {
+    "url": "/assets/site.78e7300e5f.js",
+    "bytes": 73555
+   }
+  ],
+  "imgs": [
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "150x27",
+    "loading": "auto",
+    "dims": true
+   },
+   {
+    "src": "/assets/img/logo.6ed93851a3.webp",
+    "natural": "300x53",
+    "shown": "120x21",
+    "loading": "auto",
+    "dims": true
+   }
+  ],
+  "fonts": [
+   "Outfit 100 900 swap",
+   "Nunito Sans 400 800 swap",
+   "Outfit UI 100 900 optional",
+   "Outfit Fallback 100 549 auto",
+   "Outfit Fallback 550 900 auto",
+   "Nunito Sans Fallback 550 900 auto"
+  ],
+  "blocking": [
+   "http://127.0.0.1:4761/assets/site.5119ffd99e.css"
+  ],
+  "cv": 0,
+  "dom": 552,
+  "depth": 14,
+  "svgNodes": 60
+ }
+]

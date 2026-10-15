@@ -1,0 +1,625 @@
+{
+  "tasks": {
+    "signin": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "fill email + one-time password, submit",
+          "ms": 2593,
+          "url": "/admin/account"
+        },
+        {
+          "n": 2,
+          "label": "submit weak new password",
+          "ms": 2038,
+          "url": "/admin/account"
+        },
+        {
+          "n": 3,
+          "label": "submit strong new password",
+          "ms": 1639,
+          "url": "/admin/account/mfa"
+        },
+        {
+          "n": 4,
+          "label": "Set up two-step verification",
+          "ms": 792,
+          "url": "/admin/account/mfa"
+        },
+        {
+          "n": 5,
+          "label": "type wrong code (error path)",
+          "ms": 808,
+          "url": "/admin/account/mfa"
+        },
+        {
+          "n": 6,
+          "label": "type code from the app, confirm",
+          "ms": 1723,
+          "url": "/admin/account/mfa"
+        },
+        {
+          "n": 7,
+          "label": "Continue to the dashboard",
+          "ms": 694,
+          "url": "/admin"
+        }
+      ],
+      "afterLogin": {
+        "status": "Account · Site admin",
+        "h1": "Choose a new password",
+        "notices": [],
+        "fieldErrors": [],
+        "focused": "BODY.bare"
+      },
+      "weakPw": {
+        "status": "Account · Site admin",
+        "h1": "Choose a new password",
+        "notices": [
+          "There is a problem Use at least 12 characters."
+        ],
+        "fieldErrors": [
+          "Use at least 12 characters."
+        ],
+        "focused": "DIV.error-summary"
+      },
+      "afterPassword": {
+        "status": "Two-step verification · Site admin",
+        "h1": "Two-step verification",
+        "notices": [],
+        "fieldErrors": [],
+        "focused": "BODY.bare"
+      },
+      "mfaQr": false,
+      "mfaWrong": {
+        "status": "Two-step verification · Site admin",
+        "h1": "Two-step verification",
+        "notices": [
+          "There is a problem That code is not correct. Check the time on your phone and type the newest code."
+        ],
+        "fieldErrors": [
+          "That code is not correct. Check the time on your phone and type the newest code."
+        ],
+        "focused": "DIV.error-summary"
+      },
+      "recovery": {
+        "status": "Two-step verification · Site admin",
+        "h1": "Two-step verification",
+        "notices": [
+          "Two-step verification is on."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY.bare"
+      },
+      "actions": 7,
+      "totalMs": 15903,
+      "end": {
+        "status": "Dashboard · Site admin",
+        "h1": "Dashboard",
+        "notices": [],
+        "fieldErrors": [],
+        "focused": "BODY"
+      }
+    },
+    "editFigure": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Case studies",
+          "ms": 743,
+          "url": "/admin/cases"
+        },
+        {
+          "n": 2,
+          "label": "search cardiovascular",
+          "ms": 711,
+          "url": "/admin/cases?q=cardiovascular&industry=&offering=&status="
+        },
+        {
+          "n": 3,
+          "label": "open case",
+          "ms": 808,
+          "url": "/admin/cases/cardiovascular-digital-first-transition"
+        },
+        {
+          "n": 4,
+          "label": "blank value and label, save (error path)",
+          "ms": 459,
+          "url": "/admin/cases/cardiovascular-digital-first-transition"
+        },
+        {
+          "n": 5,
+          "label": "edit label (keep value), Save draft",
+          "ms": 554,
+          "url": "/admin/cases/cardiovascular-digital-first-transition?flash=saved"
+        }
+      ],
+      "before": {
+        "value": "35%",
+        "label": "larger prescribing base"
+      },
+      "form": {
+        "fields": 59,
+        "height": 9215,
+        "figTop": 4563,
+        "toc": [
+          "Identity",
+          "Classification",
+          "Story",
+          "Figures",
+          "Sources and verification",
+          "Visual brief",
+          "Image",
+          "Status"
+        ],
+        "tocSticky": "sticky",
+        "refs": [
+          "Shown on: Home page: featured programs; Site menu: featured programs.",
+          "Shown on: Omnichannel Strategy & Orchestration page: \"Also see\" tile 1."
+        ],
+        "alsoShown": "This case is also shown on: AI page: Digital Rep Equivalence; Industry pages: Pharmaceuticals; Lifecycle stages: Measure & optimize; Omnichannel Strategy & Orchestration page: \"Also see\" tile 1; Home page: featured programs; Site menu: featured programs.",
+        "removeButtons": [
+          "Remove figure 1",
+          "Remove figure 2",
+          "Remove figure 3"
+        ],
+        "jsonPaths": false
+      },
+      "refWarning": [
+        "You changed this value from \"35%\". Those places still show \"35%\" until you choose this case's figures again on the Featured cases page."
+      ],
+      "blankResult": {
+        "status": "Edit Cardiovascular brand moves to digital-first · Site admin",
+        "h1": "Cardiovascular brand moves to digital-first",
+        "notices": [
+          "There is a problem Figure 1 needs a value and a label. To take it off the case, use its \"Remove figure\" button."
+        ],
+        "fieldErrors": [
+          "Figure 1 needs a value and a label. To take it off the case, use its \"Remove figure\" button."
+        ],
+        "focused": "DIV.error-summary"
+      },
+      "blankKeptSlot": {
+        "v1": "9%",
+        "hasRow0": true
+      },
+      "after": {
+        "value": "35%",
+        "label": "larger prescribing base (re-audit)"
+      },
+      "actions": 5,
+      "totalMs": 9942,
+      "end": {
+        "status": "Edit Cardiovascular brand moves to digital-first · Site admin",
+        "h1": "Cardiovascular brand moves to digital-first",
+        "notices": [
+          "Draft saved. It goes live when you publish."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      }
+    },
+    "publish": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Publish",
+          "ms": 320,
+          "url": "/admin/publish"
+        }
+      ],
+      "pending": "Publish\nDraft changes\nCase studies: 1 case study changed\nChanged: Cardiovascular brand moves to digital-first (Headline figures)\nDiscard draft of Case studies\nPreview\n\nBuilds the drafts into a private preview (review mode, verify flags visible). Usually under 10 seconds.\n\nBuild preview\nPublish to the live site\n\nBuilds the site from the drafts, usually in under 10 seconds. If the build fails nothing goes live; if it passes, the new build replaces the live site and the previous one is kept for rollback.\n\nNote (optional)\nPublish\nHistory\nPublish history\nRelease\tWhen\tBy\tType\tStatus\tNote\t\nAction\n\nNothing to show yet.\n\nThe last five releases are kept for rollback.",
+      "progressDuringPreview": {
+        "hidden": true,
+        "text": " Publishing ",
+        "focused": false
+      },
+      "previewMs": 17445,
+      "afterPreview": {
+        "status": "Publish · Site admin",
+        "h1": "Publish",
+        "notices": [
+          "Preview built in 15.5 seconds. Open the preview to check the drafts before publishing.",
+          "Publishing"
+        ],
+        "fieldErrors": [],
+        "focused": "DIV.notice"
+      },
+      "blocked": false,
+      "progressSamples": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "publishMs": 51137,
+      "actions": 4,
+      "totalMs": 70025,
+      "end": {
+        "status": "Publish · Site admin",
+        "h1": "Publish",
+        "notices": [
+          "Published. Release #2 is live (it took 30.7 seconds). The live site now shows your drafts.What changed: Case studies.",
+          "Publishing"
+        ],
+        "fieldErrors": [],
+        "focused": "DIV.notice"
+      },
+      "liveHasEdit": true
+    },
+    "rollback": {
+      "steps": [
+        {
+          "n": 2,
+          "label": "click again to confirm",
+          "ms": 14685,
+          "url": "/admin/publish?flash=rolledback"
+        }
+      ],
+      "available": 1,
+      "targetLabel": "Roll back to #2",
+      "armedLabel": "Press again to confirm",
+      "actions": 2,
+      "totalMs": 15437,
+      "end": {
+        "status": "Publish · Site admin",
+        "h1": "Publish",
+        "notices": [
+          "Rolled back. Release #2 is live again. Drafts with unsaved changes were kept.",
+          "Publishing"
+        ],
+        "fieldErrors": [],
+        "focused": "DIV.notice"
+      },
+      "liveHasEditAgain": true,
+      "draftState": "No draft changes. The live site matches the saved content."
+    },
+    "lead": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Leads",
+          "ms": 397,
+          "url": "/admin/leads"
+        },
+        {
+          "n": 2,
+          "label": "open lead",
+          "ms": 527,
+          "url": "/admin/leads/1552873d37f71107"
+        },
+        {
+          "n": 3,
+          "label": "Mark as contacted",
+          "ms": 327,
+          "url": "/admin/leads/1552873d37f71107?flash=status"
+        },
+        {
+          "n": 4,
+          "label": "add note + Save notes",
+          "ms": 436,
+          "url": "/admin/leads/1552873d37f71107?flash=notes"
+        }
+      ],
+      "list": {
+        "rows": 1,
+        "cols": [
+          "Reference",
+          "Received",
+          "Form",
+          "Offer group",
+          "Contact",
+          "Grade",
+          "Status"
+        ],
+        "firstRow": "IND-261015-E7BE00 2026-10-15 06:38 UTC Talk to an expert Campaign & Event Operations Reaudit Tester Example Pharma (test) · reaudit.tester@example.com A New"
+      },
+      "detail": {
+        "h1": "Reaudit Tester, Example Pharma (test)",
+        "h2": [
+          "Lead",
+          "Notice and consent record",
+          "Submitted details",
+          "Source and spam checks",
+          "Status",
+          "Internal notes",
+          "Retention and deletion"
+        ],
+        "statusSection": "Status Current status: New Mark as contacted Mark as closed Mark as spam",
+        "height": 2030,
+        "rawKeys": []
+      },
+      "afterStatus": {
+        "status": "Lead IND-261015-E7BE00 · Site admin",
+        "h1": "Reaudit Tester, Example Pharma (test)",
+        "notices": [
+          "Status changed."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      },
+      "statusNow": "Status Current status: Contacted Mark as new Mark as closed Mark as spam",
+      "afterNotes": {
+        "status": "Lead IND-261015-E7BE00 · Site admin",
+        "h1": "Reaudit Tester, Example Pharma (test)",
+        "notices": [
+          "Notes saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      },
+      "actions": 4,
+      "totalMs": 3448,
+      "end": {
+        "status": "Lead IND-261015-E7BE00 · Site admin",
+        "h1": "Reaudit Tester, Example Pharma (test)",
+        "notices": [
+          "Notes saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      }
+    },
+    "partnerCreate": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Partners",
+          "ms": 495,
+          "url": "/admin/partners"
+        },
+        {
+          "n": 2,
+          "label": "New partner",
+          "ms": 557,
+          "url": "/admin/partners/new"
+        },
+        {
+          "n": 3,
+          "label": "submit empty (error path)",
+          "ms": 438,
+          "url": "/admin/partners/new"
+        },
+        {
+          "n": 4,
+          "label": "fill + create",
+          "ms": 852,
+          "url": "/admin/partners/new"
+        }
+      ],
+      "emptyErrors": {
+        "status": "New partner · Site admin",
+        "h1": "New partner",
+        "notices": [
+          "There is a problem Enter the contact name.Username must be 3 to 50 characters: lower-case letters, numbers, dots, hyphens or underscores, starting with a letter or number."
+        ],
+        "fieldErrors": [
+          "Enter the contact name.",
+          "Username must be 3 to 50 characters: lower-case letters, numbers, dots, hyphens or underscores, starting with a letter or number."
+        ],
+        "focused": "DIV.error-summary"
+      },
+      "passwordShown": true,
+      "actions": 4,
+      "totalMs": 2791,
+      "end": {
+        "status": "Partner Reaudit Partner · Site admin",
+        "h1": "Reaudit Partner",
+        "notices": [
+          "Partner created.",
+          "Password for reaudit.partner (shown once)ZGHVQ2NhUnbu529fyW6PCopy it now and send it to the partner through a separate channel from the username. It is a one-time password: the partner chooses their own at first sign-in. It cannot be shown again; reset it to i"
+        ],
+        "fieldErrors": [],
+        "focused": "DIV.notice"
+      }
+    },
+    "partnerEdit": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "nav: Partners",
+          "ms": 260,
+          "url": "/admin/partners"
+        },
+        {
+          "n": 2,
+          "label": "open partner",
+          "ms": 427,
+          "url": "/admin/partners/1"
+        },
+        {
+          "n": 3,
+          "label": "set expiry, Save",
+          "ms": 495,
+          "url": "/admin/partners/1?flash=saved"
+        }
+      ],
+      "editUrl": "/admin/partners/1",
+      "httpOk": true,
+      "actions": 3,
+      "totalMs": 1220,
+      "end": {
+        "status": "Partner Reaudit Partner · Site admin",
+        "h1": "Reaudit Partner",
+        "notices": [
+          "Partner saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      }
+    },
+    "resourceAssign": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "Add a resource for Reaudit Partner",
+          "ms": 399,
+          "url": "/admin/partner-resources/new?partner=1"
+        },
+        {
+          "n": 2,
+          "label": "fill, attach pdf, add (no tick)",
+          "ms": 673,
+          "url": "/admin/partner-resources/1?flash=rcreated"
+        },
+        {
+          "n": 3,
+          "label": "edit resource title, Save",
+          "ms": 345,
+          "url": "/admin/partner-resources/1?flash=rsaved"
+        },
+        {
+          "n": 4,
+          "label": "nav: partner page",
+          "ms": 170,
+          "url": "/admin/partners/1"
+        },
+        {
+          "n": 5,
+          "label": "tick resource, Save partner",
+          "ms": 457,
+          "url": "/admin/partners/1?flash=saved"
+        }
+      ],
+      "addForLink": 1,
+      "preTicked": [
+        "Reaudit Partner, Reaudit Org (reaudit.partner)"
+      ],
+      "afterResource": {
+        "status": "Resource Re-audit capabilities deck · Site admin",
+        "h1": "Re-audit capabilities deck",
+        "notices": [
+          "Resource added."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      },
+      "resourceEditOk": true,
+      "afterResourceEdit": {
+        "status": "Resource Re-audit capabilities deck v2 · Site admin",
+        "h1": "Re-audit capabilities deck v2",
+        "notices": [
+          "Resource saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      },
+      "assignOk": true,
+      "actions": 5,
+      "totalMs": 3039,
+      "end": {
+        "status": "Partner Reaudit Partner · Site admin",
+        "h1": "Reaudit Partner",
+        "notices": [
+          "Partner saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      }
+    },
+    "partnerDeactivate": {
+      "steps": [
+        {
+          "n": 1,
+          "label": "open partner",
+          "ms": 679,
+          "url": "/admin/partners/1"
+        },
+        {
+          "n": 2,
+          "label": "untick Active, Save",
+          "ms": 1255,
+          "url": "/admin/partners/1?flash=saved"
+        }
+      ],
+      "ok": true,
+      "actions": 2,
+      "totalMs": 2010,
+      "end": {
+        "status": "Partner Reaudit Partner · Site admin",
+        "h1": "Reaudit Partner",
+        "notices": [
+          "Partner saved."
+        ],
+        "fieldErrors": [],
+        "focused": "BODY"
+      }
+    }
+  },
+  "errors": [],
+  "publicLead": {
+    "ms": 11680,
+    "url": "/contact/",
+    "text": "Home\nContact\nTalk to our team\n\nTell us about your brands, channels, media or events. A practice lead will arrange a 30-minute conversation.\n\nWe route your request to the practice lead for your topic.\nWe reply to agree a time that works for you.\nWe talk for 30 minutes about your brands, with examples from published programs.\nOther enquiries\nRFPs and supplier onboarding\nPlanning an RFP?, or use this form and choose “Something else”.\nCareers\nindegene.com/careers\nPrivacy requests\nprivacyofficers@ind"
+  },
+  "mfaKeyShownAsText": true,
+  "dashboard": "Dashboard\nLast publish\n\nNever\n\nThe live site is the original build.\n\nDraft changes\n\n0\n\nEverything is live.\n\nCase studies\n\n19\n\npublished · 0 unpublished · 0 archived\n\nManage case studies\n\nPreview\n\nNone\n\nBuild one from the Publish page.\n\nLeads\n\n1\n\nnew · 1 in total\n\nOpen new leads\n\nPartner portal\n\n0\n\npartner accounts\n\nManage partners\n\nActivity\n\n7 audit entries · 1 admin account · View audit log",
+  "partnerPortal": {
+    "wrongPw": {
+      "url": "/partner/login",
+      "text": "Partner portal sign-in\n\nPrivate program resources for clients and partners with an Indegene account.\n\nSign-in failed\n\nSign-in failed. Check your username and password. After repeated failures sign-in is paused for 15 minutes. If your access has expired, contact your Indegene representative.\n\nUsernam"
+    },
+    "afterSignin": {
+      "url": "/partner/password",
+      "h1": "Choose your password"
+    },
+    "home": {
+      "url": "/partner/",
+      "text": "Skip to content\nOmnichannel Campaign Operations\nPartner portal\nYour resources\n\nSigned in as Reaudit Partner, Reaudit Org · access until 2027-12-31\n\nChange password\nSign out\n\nDeck PDF · 1 KB\n\nRe-audit capabilities deck v2\n\nDownload\n: Re-audit capabilities deck v2\n\nPrivate resources for Indegene clients and partners. Do not forward links or files without permission."
+    },
+    "download": "reaudit.pdf",
+    "ms": 3164,
+    "m390hScroll": false,
+    "afterDeactivate": "Skip to content\nOmnichannel Campaign Operations\nPartner portal\nPartner portal sign-in\n\nPrivate program resources for clients and partners with an Indegene account.\n\nSign-in failed\n\nSign-in failed. Check your username and password. After repeated failures sign-in is paused for 15 minutes. If your acc"
+  },
+  "mobile": {
+    "/admin": {
+      "hScroll": false,
+      "menuBtn": true,
+      "mainTop": 134
+    },
+    "/admin/cases": {
+      "hScroll": false,
+      "menuBtn": true,
+      "mainTop": 134
+    },
+    "/admin/leads": {
+      "hScroll": false,
+      "menuBtn": true,
+      "mainTop": 134
+    },
+    "/admin/publish": {
+      "hScroll": false,
+      "menuBtn": true,
+      "mainTop": 134
+    },
+    "/admin/cases/cardiovascular-digital-first-transition": {
+      "hScroll": false,
+      "menuBtn": true,
+      "mainTop": 134
+    }
+  },
+  "audit": [
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local partner.update partner reaudit.partner active",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local partner.update partner reaudit.partner resources",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local partner_resource.update partner_resource 1 Headline (H1)",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local partner_resource.create partner_resource 1 Headline (H1), type, kind, file +3",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local partner.update partner reaudit.partner expires",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local partner.create partner reaudit.partner name, organisation, expires, resources",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local lead.notes lead IND-261015-E7BE00 notes",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local lead.status lead IND-261015-E7BE00 status",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local publish.rollback publish 4 restored, keptDrafts",
+    "2026-10-15 06:40 UTC reaudit-ux@audit.local publish publish 3 changed, ms",
+    "2026-10-15 06:39 UTC reaudit-ux@audit.local case.update case-studies cardiovascular-digital-first-transition Headline figures",
+    "2026-10-15 06:39 UTC reaudit-ux@audit.local publish publish 2 changed, ms, note",
+    "2026-10-15 06:38 UTC reaudit-ux@audit.local preview.build preview ",
+    "2026-10-15 06:38 UTC reaudit-ux@audit.local case.update case-studies cardiovascular-digital-first-transition Headline figures"
+  ],
+  "expiredPost": {
+    "status": 401,
+    "type": "text/html; charset=utf-8",
+    "body": "<!doctype html> <html lang=\"en-US\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex, nofollow\"> <title>Signed out · Site admin</title> <link rel=\"icon\" href=\"/assets/img/favicon.png\" type=\"image/png\"> <link rel=\""
+  }
+}

@@ -1,0 +1,5304 @@
+{
+ "/404.html": {
+  "title": "Page not found | Indegene",
+  "titleLen": 25,
+  "desc": "The page you were looking for does not exist.",
+  "descLen": 45,
+  "robots": "noindex, nofollow",
+  "canonical": null,
+  "ogTitle": null,
+  "ogImage": null,
+  "ogType": null,
+  "h1": [
+   "We could not find that page"
+  ],
+  "skips": [],
+  "headingCount": 2,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 145,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 0,
+  "inlinksMain": 0,
+  "depth": null,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/about/": {
+  "title": "About Omnichannel Campaign Operations | Indegene",
+  "titleLen": 48,
+  "desc": "Omnichannel Campaign Operations is a practice of Indegene. What the practice does, who runs your program, Indegene’s credentials and where Indegene works.",
+  "descLen": 154,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/about/",
+  "ogTitle": "About Omnichannel Campaign Operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "A practice of Indegene"
+  ],
+  "skips": [],
+  "headingCount": 7,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About",
+      "item": "https://oco.indegene.com/about/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/about/",
+    "mainEntity": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 540,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 1,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/ai/": {
+  "title": "AI in pharma campaign operations | Indegene",
+  "titleLen": 43,
+  "desc": "Indegene Cortex is the context layer that powers how modern life sciences operations run. See how AI supports campaign operations here.",
+  "descLen": 135,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/ai/",
+  "ogTitle": "AI in pharma campaign operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "AI inside campaign operations, powered by Indegene Cortex"
+  ],
+  "skips": [],
+  "headingCount": 12,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI & Cortex",
+      "item": "https://oco.indegene.com/ai/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "AI & Cortex",
+    "description": "Indegene Cortex is the context layer that powers how modern life sciences operations run. See how AI supports campaign operations here.",
+    "url": "https://oco.indegene.com/ai/",
+    "about": [
+     "Indegene Cortex",
+     "Salesforce Agentforce",
+     "Generative AI in life sciences marketing operations"
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 899,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 3,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/case-studies/campaign-operations-hub-european-markets/": {
+  "title": "Campaign operations hub across European markets | Indegene",
+  "titleLen": 58,
+  "desc": "A global pharma company replaced siloed campaign, data and consent services with one operations hub across its European markets.",
+  "descLen": 128,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/campaign-operations-hub-european-markets/",
+  "ogTitle": "Campaign operations hub across European markets",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "One campaign operations hub for 25+ markets"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Campaign operations hub across European markets",
+      "item": "https://oco.indegene.com/case-studies/campaign-operations-hub-european-markets/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Campaign operations hub across European markets",
+    "description": "A global pharma company replaced siloed campaign, data and consent services with one operations hub across its European markets.",
+    "about": [
+     "Multiple therapy areas",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/campaign-operations-hub-european-markets/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 534,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 5,
+  "inlinksMain": 5,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": []
+ },
+ "/case-studies/cardiovascular-digital-first-transition/": {
+  "title": "Cardiovascular brand moves to digital-first | Indegene",
+  "titleLen": 54,
+  "desc": "A post-launch cardiovascular brand facing new competitors moved most field promotion to digital HCP engagement. TRx grew 9% and the prescribing base 35%.",
+  "descLen": 153,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/cardiovascular-digital-first-transition/",
+  "ogTitle": "Cardiovascular brand moves to digital-first",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "Cardiovascular brand moves to digital-first and grows TRx 9%"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cardiovascular brand moves to digital-first",
+      "item": "https://oco.indegene.com/case-studies/cardiovascular-digital-first-transition/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cardiovascular brand moves to digital-first",
+    "description": "A post-launch cardiovascular brand facing new competitors moved most field promotion to digital HCP engagement. TRx grew 9% and the prescribing base 35%.",
+    "about": [
+     "Cardiovascular",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/cardiovascular-digital-first-transition/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 576,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 22,
+  "inlinksMain": 22,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/data-driven-omnichannel-strategies-boost-brand-performance"
+  ]
+ },
+ "/case-studies/eu-channel-mix-optimization/": {
+  "title": "EU channel-mix optimization across three brands | Indegene",
+  "titleLen": 58,
+  "desc": "A global pharma company wanted faster HCP conversion across EU markets without channel visibility. Result: about 20% lower marketing spend.",
+  "descLen": 139,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/eu-channel-mix-optimization/",
+  "ogTitle": "EU channel-mix optimization across three brands",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "About 20% lower marketing spend and 10% higher brand sales from channel-mix opti"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EU channel-mix optimization across three brands",
+      "item": "https://oco.indegene.com/case-studies/eu-channel-mix-optimization/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "EU channel-mix optimization across three brands",
+    "description": "A global pharma company wanted faster HCP conversion across EU markets without channel visibility. Result: about 20% lower marketing spend.",
+    "about": [
+     "Multiple therapy areas",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/eu-channel-mix-optimization/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 441,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 5,
+  "inlinksMain": 5,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/a-global-pharma-increases-brand-sales-with-indegenes-omnichannel-analytics"
+  ]
+ },
+ "/case-studies/hcp-consents-paid-social/": {
+  "title": "HCP consents from a paid social program | Indegene",
+  "titleLen": 50,
+  "desc": "A non-branded neuroscience education platform ran a 2-month LinkedIn program for HCPs in 7 countries in Europe and Canada, collecting consents under GDPR.",
+  "descLen": 154,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/hcp-consents-paid-social/",
+  "ogTitle": "HCP consents from a paid social program",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "Paid social brings 2.1K HCP consents in 2 months"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "HCP consents from a paid social program",
+      "item": "https://oco.indegene.com/case-studies/hcp-consents-paid-social/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "HCP consents from a paid social program",
+    "description": "A non-branded neuroscience education platform ran a 2-month LinkedIn program for HCPs in 7 countries in Europe and Canada, collecting consents under GDPR.",
+    "about": [
+     "Neurology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/hcp-consents-paid-social/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 497,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 3,
+  "inlinksMain": 3,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": []
+ },
+ "/case-studies/": {
+  "title": "Omnichannel pharma marketing case studies | Indegene",
+  "titleLen": 52,
+  "desc": "19 omnichannel programs with measured outcomes, from sales and ROI to speed to market and service levels. Filter by service, therapy area and stage.",
+  "descLen": 148,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/",
+  "ogTitle": "Omnichannel pharma marketing case studies",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "19 programs, each with a reported result"
+  ],
+  "skips": [],
+  "headingCount": 25,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Case studies",
+    "mainEntity": {
+     "@type": "ItemList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "url": "https://oco.indegene.com/case-studies/cardiovascular-digital-first-transition/",
+       "name": "Cardiovascular brand moves to digital-first"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "url": "https://oco.indegene.com/case-studies/urology-whitespace-primary-care/",
+       "name": "Urology brand expands into primary care"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "url": "https://oco.indegene.com/case-studies/type-2-diabetes-nbrx-whitespace/",
+       "name": "Type 2 diabetes brand activates whitespace"
+      },
+      {
+       "@type": "ListItem",
+       "position": 4,
+       "url": "https://oco.indegene.com/case-studies/multiple-sclerosis-launch-whitespace/",
+       "name": "Multiple sclerosis launch in whitespace segments"
+      },
+      {
+       "@type": "ListItem",
+       "position": 5,
+       "url": "https://oco.indegene.com/case-studies/pain-relief-portfolio-market-share/",
+       "name": "Pain-relief portfolio on a gain-share model"
+      },
+      {
+       "@type": "ListItem",
+       "position": 6,
+       "url": "https://oco.indegene.com/case-studies/pediatric-rare-disease-awareness/",
+       "name": "Pediatric rare-disease therapy builds awareness"
+      },
+      {
+       "@type": "ListItem",
+       "position": 7,
+       "url": "https://oco.indegene.com/case-studies/metastatic-breast-cancer-reactivation/",
+       "name": "Acquired oncology brand grows prescribers"
+      },
+      {
+       "@type": "ListItem",
+       "position": 8,
+       "url": "https://oco.indegene.com/case-studies/restless-legs-syndrome-mature-brand/",
+       "name": "Mature neurology brand reverses Rx decline"
+      },
+      {
+       "@type": "ListItem",
+       "position": 9,
+       "url": "https://oco.indegene.com/case-studies/ppi-mature-brand-revitalization/",
+       "name": "Mature PPI brand in a declining market"
+      },
+      {
+       "@type": "ListItem",
+       "position": 10,
+       "url": "https://oco.indegene.com/case-studies/eu-channel-mix-optimization/",
+       "name": "EU channel-mix optimization across three brands"
+      },
+      {
+       "@type": "ListItem",
+       "position": 11,
+       "url": "https://oco.indegene.com/case-studies/oncology-co-commercialized-launch/",
+       "name": "Co-commercialized oncology launch unifies data"
+      },
+      {
+       "@type": "ListItem",
+       "position": 12,
+       "url": "https://oco.indegene.com/case-studies/campaign-operations-hub-european-markets/",
+       "name": "Campaign operations hub across European markets"
+      },
+      {
+       "@type": "ListItem",
+       "position": 13,
+       "url": "https://oco.indegene.com/case-studies/mid-year-vendor-transition/",
+       "name": "Mid-year switch from the prior vendor"
+      },
+      {
+       "@type": "ListItem",
+       "position": 14,
+       "url": "https://oco.indegene.com/case-studies/launch-ready-marketing-operations/",
+       "name": "Launch-ready marketing operations"
+      },
+      {
+       "@type": "ListItem",
+       "position": 15,
+       "url": "https://oco.indegene.com/case-studies/segment-led-hcp-journeys/",
+       "name": "Segment-led HCP journeys in four waves"
+      },
+      {
+       "@type": "ListItem",
+       "position": 16,
+       "url": "https://oco.indegene.com/case-studies/npi-level-media-eye-care-launch/",
+       "name": "NPI-level media for an eye care launch"
+      },
+      {
+       "@type": "ListItem",
+       "position": 17,
+       "url": "https://oco.indegene.com/case-studies/hcp-consents-paid-social/",
+       "name": "HCP consents from a paid social program"
+      },
+      {
+       "@type": "ListItem",
+       "position": 18,
+       "url": "https://oco.indegene.com/case-studies/integrated-hcp-event-framework/",
+       "name": "Integrated omnichannel event framework"
+      },
+      {
+       "@type": "ListItem",
+       "position": 19,
+       "url": "https://oco.indegene.com/case-studies/white-space-npp-mature-respiratory/",
+       "name": "Respiratory brand defends share before LOE"
+      }
+     ]
+    }
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 1131,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 36,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": []
+ },
+ "/case-studies/integrated-hcp-event-framework/": {
+  "title": "Integrated omnichannel event framework | Indegene",
+  "titleLen": 49,
+  "desc": "A global pharma company connected registration, consent, the event day and follow-up for hybrid HCP events: 44% HCP email engagement.",
+  "descLen": 133,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/integrated-hcp-event-framework/",
+  "ogTitle": "Integrated omnichannel event framework",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "44% HCP email engagement from an integrated omnichannel event framework"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Integrated omnichannel event framework",
+      "item": "https://oco.indegene.com/case-studies/integrated-hcp-event-framework/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Integrated omnichannel event framework",
+    "description": "A global pharma company connected registration, consent, the event day and follow-up for hybrid HCP events: 44% HCP email engagement.",
+    "about": [
+     "Not stated",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/integrated-hcp-event-framework/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 666,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 4,
+  "inlinksMain": 4,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/hcp-customer-journey-and-event-optimization"
+  ]
+ },
+ "/case-studies/launch-ready-marketing-operations/": {
+  "title": "Launch-ready marketing operations | Indegene",
+  "titleLen": 44,
+  "desc": "A mid-size biopharma company needed launch-ready marketing operations. We set up platforms, an offshore hub and delivery liaisons, then scaled.",
+  "descLen": 143,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/launch-ready-marketing-operations/",
+  "ogTitle": "Launch-ready marketing operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "Launch-ready marketing operations for a mid-size biopharma"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Launch-ready marketing operations",
+      "item": "https://oco.indegene.com/case-studies/launch-ready-marketing-operations/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Launch-ready marketing operations",
+    "description": "A mid-size biopharma company needed launch-ready marketing operations. We set up platforms, an offshore hub and delivery liaisons, then scaled.",
+    "about": [
+     "Multiple therapy areas",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/launch-ready-marketing-operations/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 511,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 3,
+  "inlinksMain": 3,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": []
+ },
+ "/case-studies/metastatic-breast-cancer-reactivation/": {
+  "title": "Acquired oncology brand grows prescribers | Indegene",
+  "titleLen": 52,
+  "desc": "An acquired oncology brand needed growth across its HCP universe: $14.2M incremental sales and 936 new prescribers in one year.",
+  "descLen": 127,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/metastatic-breast-cancer-reactivation/",
+  "ogTitle": "Acquired oncology brand grows prescribers",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "$14.2M incremental sales and 936 new prescribers for an acquired oncology brand"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Acquired oncology brand grows prescribers",
+      "item": "https://oco.indegene.com/case-studies/metastatic-breast-cancer-reactivation/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Acquired oncology brand grows prescribers",
+    "description": "An acquired oncology brand needed growth across its HCP universe: $14.2M incremental sales and 936 new prescribers in one year.",
+    "about": [
+     "Oncology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/metastatic-breast-cancer-reactivation/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 498,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 2,
+  "inlinksMain": 2,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-reactivates-inactive-hcps-for-a-mature-oncology-drug"
+  ]
+ },
+ "/case-studies/mid-year-vendor-transition/": {
+  "title": "Mid-year switch from the prior vendor | Indegene",
+  "titleLen": 48,
+  "desc": "A top-10 global pharma company switched campaign vendors mid-year without moving its schedule, then improved lead intake quality 65%.",
+  "descLen": 133,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/mid-year-vendor-transition/",
+  "ogTitle": "Mid-year switch from the prior vendor",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "Mid-year vendor switch, 65% better lead intake quality"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Mid-year switch from the prior vendor",
+      "item": "https://oco.indegene.com/case-studies/mid-year-vendor-transition/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mid-year switch from the prior vendor",
+    "description": "A top-10 global pharma company switched campaign vendors mid-year without moving its schedule, then improved lead intake quality 65%.",
+    "about": [
+     "Multiple therapy areas",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/mid-year-vendor-transition/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 561,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 5,
+  "inlinksMain": 5,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-helps-top-10-global-pharma-improve-intake-efficiency-by-65-percent"
+  ]
+ },
+ "/case-studies/multiple-sclerosis-launch-whitespace/": {
+  "title": "Multiple sclerosis launch in whitespace segments | Indegene",
+  "titleLen": 59,
+  "desc": "A relapsing MS therapy reached three underperforming HCP segments. In a 6-month pilot, the test group showed 12% incremental Rx growth versus control.",
+  "descLen": 150,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/multiple-sclerosis-launch-whitespace/",
+  "ogTitle": "Multiple sclerosis launch in whitespace segments",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "12% Rx lift against control for a multiple sclerosis launch"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multiple sclerosis launch in whitespace segments",
+      "item": "https://oco.indegene.com/case-studies/multiple-sclerosis-launch-whitespace/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Multiple sclerosis launch in whitespace segments",
+    "description": "A relapsing MS therapy reached three underperforming HCP segments. In a 6-month pilot, the test group showed 12% incremental Rx growth versus control.",
+    "about": [
+     "Neurology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/multiple-sclerosis-launch-whitespace/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 510,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 8,
+  "inlinksMain": 8,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-drives-specialty-neurology-product-sales-in-whitespace-area"
+  ]
+ },
+ "/case-studies/npi-level-media-eye-care-launch/": {
+  "title": "NPI-level media for an eye care launch | Indegene",
+  "titleLen": 49,
+  "desc": "A pharma company launched several eye care brands to US HCPs. We planned the media, chose a data partner and ran NPI-level programmatic and social.",
+  "descLen": 147,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/npi-level-media-eye-care-launch/",
+  "ogTitle": "NPI-level media for an eye care launch",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "NPI-level media for a multi-brand eye care launch"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "NPI-level media for an eye care launch",
+      "item": "https://oco.indegene.com/case-studies/npi-level-media-eye-care-launch/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "NPI-level media for an eye care launch",
+    "description": "A pharma company launched several eye care brands to US HCPs. We planned the media, chose a data partner and ran NPI-level programmatic and social.",
+    "about": [
+     "Ophthalmology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/npi-level-media-eye-care-launch/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 473,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 2,
+  "inlinksMain": 2,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": []
+ },
+ "/case-studies/oncology-co-commercialized-launch/": {
+  "title": "Co-commercialized oncology launch unifies data | Indegene",
+  "titleLen": 57,
+  "desc": "Partners co-commercializing an oncology launch had no HCP personas, no content strategy and siloed channel partners. Result: 75K customer profiles unified.",
+  "descLen": 155,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/oncology-co-commercialized-launch/",
+  "ogTitle": "Co-commercialized oncology launch unifies data",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "75,000 customer profiles unified for a co-commercialized oncology launch"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Co-commercialized oncology launch unifies data",
+      "item": "https://oco.indegene.com/case-studies/oncology-co-commercialized-launch/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Co-commercialized oncology launch unifies data",
+    "description": "Partners co-commercializing an oncology launch had no HCP personas, no content strategy and siloed channel partners. Result: 75K customer profiles unified.",
+    "about": [
+     "Oncology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/oncology-co-commercialized-launch/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 482,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 4,
+  "inlinksMain": 4,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-unlocks-360-customer-insights-for-the-launch-of-an-oncology-brand"
+  ]
+ },
+ "/case-studies/pain-relief-portfolio-market-share/": {
+  "title": "Pain-relief portfolio on a gain-share model | Indegene",
+  "titleLen": 54,
+  "desc": "A gain-share program first stabilized, then grew, share for three mature anti-inflammatory brands, delivering $45M in incremental sales over 2 years.",
+  "descLen": 149,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/pain-relief-portfolio-market-share/",
+  "ogTitle": "Pain-relief portfolio on a gain-share model",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "$45M incremental sales over 2 years for a mature pain-relief portfolio"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pain-relief portfolio on a gain-share model",
+      "item": "https://oco.indegene.com/case-studies/pain-relief-portfolio-market-share/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Pain-relief portfolio on a gain-share model",
+    "description": "A gain-share program first stabilized, then grew, share for three mature anti-inflammatory brands, delivering $45M in incremental sales over 2 years.",
+    "about": [
+     "Pain and inflammation",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/pain-relief-portfolio-market-share/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 470,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 3,
+  "inlinksMain": 3,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-helps-to-regain-the-market-share-for-mature-pain-relief-portfolio"
+  ]
+ },
+ "/case-studies/pediatric-rare-disease-awareness/": {
+  "title": "Pediatric rare-disease therapy builds awareness | Indegene",
+  "titleLen": 58,
+  "desc": "A therapy for a rare disease in children, where low awareness slowed diagnosis, engaged HCPs and caregivers: $7M incremental revenue in 12 months.",
+  "descLen": 146,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/pediatric-rare-disease-awareness/",
+  "ogTitle": "Pediatric rare-disease therapy builds awareness",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "$7M incremental revenue in 12 months for a pediatric rare-disease therapy"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pediatric rare-disease therapy builds awareness",
+      "item": "https://oco.indegene.com/case-studies/pediatric-rare-disease-awareness/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Pediatric rare-disease therapy builds awareness",
+    "description": "A therapy for a rare disease in children, where low awareness slowed diagnosis, engaged HCPs and caregivers: $7M incremental revenue in 12 months.",
+    "about": [
+     "Rare disease",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/pediatric-rare-disease-awareness/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 453,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 5,
+  "inlinksMain": 5,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-raises-awareness-and-diagnoses-rare-diseases-faster"
+  ]
+ },
+ "/case-studies/ppi-mature-brand-revitalization/": {
+  "title": "Mature PPI brand in a declining market | Indegene",
+  "titleLen": 49,
+  "desc": "A mature proton pump inhibitor brand losing share to competition re-engaged under-engaged prescribers and activated 1,715 new ones.",
+  "descLen": 131,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/ppi-mature-brand-revitalization/",
+  "ogTitle": "Mature PPI brand in a declining market",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "1,715 new prescribers for a mature brand in a declining PPI market"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Mature PPI brand in a declining market",
+      "item": "https://oco.indegene.com/case-studies/ppi-mature-brand-revitalization/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mature PPI brand in a declining market",
+    "description": "A mature proton pump inhibitor brand losing share to competition re-engaged under-engaged prescribers and activated 1,715 new ones.",
+    "about": [
+     "Gastroenterology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/ppi-mature-brand-revitalization/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 447,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 4,
+  "inlinksMain": 4,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-revitalizes-mature-ppi-brand-using-proprietary-and-data-driven-approach"
+  ]
+ },
+ "/case-studies/restless-legs-syndrome-mature-brand/": {
+  "title": "Mature neurology brand reverses Rx decline | Indegene",
+  "titleLen": 53,
+  "desc": "With its sales force moved to new launches, a mature neurology brand reversed its prescription decline: 32% more Rx and 8,300 incremental Rx.",
+  "descLen": 141,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/restless-legs-syndrome-mature-brand/",
+  "ogTitle": "Mature neurology brand reverses Rx decline",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "32% Rx growth for a mature neurology brand"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Mature neurology brand reverses Rx decline",
+      "item": "https://oco.indegene.com/case-studies/restless-legs-syndrome-mature-brand/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Mature neurology brand reverses Rx decline",
+    "description": "With its sales force moved to new launches, a mature neurology brand reversed its prescription decline: 32% more Rx and 8,300 incremental Rx.",
+    "about": [
+     "Neurology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/restless-legs-syndrome-mature-brand/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 435,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 5,
+  "inlinksMain": 5,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-revitalizes-sales-for-a-mature-rls-drug"
+  ]
+ },
+ "/case-studies/segment-led-hcp-journeys/": {
+  "title": "Segment-led HCP journeys in four waves | Indegene",
+  "titleLen": 49,
+  "desc": "A cardiovascular brand ran segment-led HCP email journeys in four waves, with Veeva tasks to the field team and the same release checks each wave.",
+  "descLen": 146,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/segment-led-hcp-journeys/",
+  "ogTitle": "Segment-led HCP journeys in four waves",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "Segment-led HCP journeys, four waves in 12 months"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Segment-led HCP journeys in four waves",
+      "item": "https://oco.indegene.com/case-studies/segment-led-hcp-journeys/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Segment-led HCP journeys in four waves",
+    "description": "A cardiovascular brand ran segment-led HCP email journeys in four waves, with Veeva tasks to the field team and the same release checks each wave.",
+    "about": [
+     "Cardiovascular",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/segment-led-hcp-journeys/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 604,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 5,
+  "inlinksMain": 5,
+  "depth": 2,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": []
+ },
+ "/case-studies/type-2-diabetes-nbrx-whitespace/": {
+  "title": "Type 2 diabetes brand activates whitespace | Indegene",
+  "titleLen": 53,
+  "desc": "A type 2 diabetes brand faced an unengaged whitespace of 150,000 potential HCPs. Omnichannel engagement delivered $23M incremental revenue in 10 months.",
+  "descLen": 152,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/type-2-diabetes-nbrx-whitespace/",
+  "ogTitle": "Type 2 diabetes brand activates whitespace",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "$23M incremental revenue in 10 months for a type 2 diabetes brand"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Type 2 diabetes brand activates whitespace",
+      "item": "https://oco.indegene.com/case-studies/type-2-diabetes-nbrx-whitespace/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Type 2 diabetes brand activates whitespace",
+    "description": "A type 2 diabetes brand faced an unengaged whitespace of 150,000 potential HCPs. Omnichannel engagement delivered $23M incremental revenue in 10 months.",
+    "about": [
+     "Diabetes",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/type-2-diabetes-nbrx-whitespace/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 451,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 22,
+  "inlinksMain": 22,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/indegene-drives-new-to-brand-prescriptions-in-whitespace"
+  ]
+ },
+ "/case-studies/urology-whitespace-primary-care/": {
+  "title": "Urology brand expands into primary care | Indegene",
+  "titleLen": 50,
+  "desc": "A urology brand reached mainly through its sales force expanded into primary care with a four-channel journey, activating 3,767 new writers.",
+  "descLen": 140,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/urology-whitespace-primary-care/",
+  "ogTitle": "Urology brand expands into primary care",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "1.9x incremental ROI and 3,767 new writers for a urology brand moving into prima"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Urology brand expands into primary care",
+      "item": "https://oco.indegene.com/case-studies/urology-whitespace-primary-care/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Urology brand expands into primary care",
+    "description": "A urology brand reached mainly through its sales force expanded into primary care with a four-channel journey, activating 3,767 new writers.",
+    "about": [
+     "Urology",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/urology-whitespace-primary-care/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 496,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 23,
+  "inlinksMain": 23,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/how-indegenes-omnichannel-strategy-transformed-a-urology-brands-market-reach-and-revenue-growth"
+  ]
+ },
+ "/case-studies/white-space-npp-mature-respiratory/": {
+  "title": "Respiratory brand defends share before LOE | Indegene",
+  "titleLen": 53,
+  "desc": "A mature respiratory brand approaching LOE kept HCPs engaged with whitespace NPP: up to 7:1 ROI and 3,335 NBRx against a holdout control.",
+  "descLen": 137,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/case-studies/white-space-npp-mature-respiratory/",
+  "ogTitle": "Respiratory brand defends share before LOE",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "article",
+  "h1": [
+   "Up to 7:1 ROI against a holdout control for a respiratory brand approaching LOE"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Case studies",
+      "item": "https://oco.indegene.com/case-studies/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Respiratory brand defends share before LOE",
+      "item": "https://oco.indegene.com/case-studies/white-space-npp-mature-respiratory/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Respiratory brand defends share before LOE",
+    "description": "A mature respiratory brand approaching LOE kept HCPs engaged with whitespace NPP: up to 7:1 ROI and 3,335 NBRx against a holdout control.",
+    "about": [
+     "Respiratory",
+     "Omnichannel HCP engagement"
+    ],
+    "author": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "image": "https://oco.indegene.com/assets/img/og-default.png",
+    "mainEntityOfPage": "https://oco.indegene.com/case-studies/white-space-npp-mature-respiratory/",
+    "datePublished": "2026-10-12T08:12:35.610Z",
+    "dateModified": "2026-10-14T13:08:35.845Z"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 594,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 4,
+  "inlinksMain": 4,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "https://www.indegene.com/insights/case-studies/boosting-engagement-with-omnichannel-npp"
+  ]
+ },
+ "/contact/": {
+  "title": "Contact our campaign operations team | Indegene",
+  "titleLen": 47,
+  "desc": "Talk to an Indegene practice lead about campaigns, events, media, marketing operations or AI, plan an RFP, or find careers and privacy contacts.",
+  "descLen": 144,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/contact/",
+  "ogTitle": "Contact our campaign operations team",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Talk to our team"
+  ],
+  "skips": [],
+  "headingCount": 3,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact",
+      "item": "https://oco.indegene.com/contact/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Talk to our team"
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 421,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 42,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 4,
+  "extIndegeneMain": [
+   "mailto:privacyofficers@indegene.com",
+   "https://www.indegene.com/policies/privacy-policy"
+  ]
+ },
+ "/cookies/": {
+  "title": "Cookie Policy | Indegene",
+  "titleLen": 24,
+  "desc": "How this website uses cookies and similar browser storage, and how to change your choice.",
+  "descLen": 89,
+  "robots": "noindex, nofollow",
+  "canonical": null,
+  "ogTitle": null,
+  "ogImage": null,
+  "ogType": null,
+  "h1": [
+   "Cookie Policy"
+  ],
+  "skips": [],
+  "headingCount": 1,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cookie Policy",
+      "item": "https://oco.indegene.com/cookies/"
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 320,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 1,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 3,
+  "extIndegeneMain": [
+   "mailto:privacyofficers@indegene.com"
+  ]
+ },
+ "/eventops/": {
+  "title": "EventOps: event operations for life sciences | Indegene",
+  "titleLen": 55,
+  "desc": "EventOps runs HCP webinars, virtual and hybrid events, congress support and speaker programs, connected to your campaigns and your field team.",
+  "descLen": 142,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/eventops/",
+  "ogTitle": "EventOps: event operations for life sciences",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "HCP event operations, from registration to follow-up"
+  ],
+  "skips": [],
+  "headingCount": 12,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EventOps",
+      "item": "https://oco.indegene.com/eventops/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "EventOps (event operations)",
+    "description": "We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each event connects to the campaigns around it, and engaged HCPs go to your field team.",
+    "serviceType": "HCP event operations",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/eventops/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand, events and medical education teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Which event formats do you support?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Four: webinars, virtual and hybrid events; congress and conference support; speaker programs; and registration, event apps and follow-up."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Which event platforms do you work with?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Cvent, Zoom, Microsoft Teams, ON24 and SpotMe."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you run field events or rep-hosted meetings?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. Field events, rep-hosted local events and in-person field meetings stay with your field team. We run webinars, virtual and hybrid events, congress support and speaker programs, and hand engaged HCPs to your field team."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What happens after an event ends?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "We run follow-up campaigns and publish on-demand content. Engaged HCPs go to your field team at stage 08. We report attendance and engagement, and feed what we learn into the next event."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 811,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 11,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/how-we-work/": {
+  "title": "How we work: campaign operating model | Indegene",
+  "titleLen": 48,
+  "desc": "Nine lifecycle stages, the team that runs your program, five ways to work with us, and governance on your platforms, with people approving each release.",
+  "descLen": 152,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/how-we-work/",
+  "ogTitle": "How we work: campaign operating model",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "One operating model, from brief to measured result"
+  ],
+  "skips": [],
+  "headingCount": 21,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How we work",
+      "item": "https://oco.indegene.com/how-we-work/"
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 1042,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 31,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/": {
+  "title": "Omnichannel campaign, event and media operations | Indegene",
+  "titleLen": 59,
+  "desc": "Indegene runs omnichannel campaign, event and media operations for pharma, biotech and medtech, from strategy and activation to marketing operations.",
+  "descLen": 149,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/",
+  "ogTitle": "Omnichannel campaign, event and media operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Every campaign, every event, run well."
+  ],
+  "skips": [],
+  "headingCount": 16,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   }
+  ],
+  "imgs": 3,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 1,
+  "words": 717,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 44,
+  "depth": 0,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/partner-access/": {
+  "title": "Partner portal | Indegene",
+  "titleLen": 25,
+  "desc": "Sign-in for clients and partners with access to private program resources.",
+  "descLen": 74,
+  "robots": "noindex, nofollow",
+  "canonical": null,
+  "ogTitle": null,
+  "ogImage": null,
+  "ogType": null,
+  "h1": [
+   "Partner portal"
+  ],
+  "skips": [],
+  "headingCount": 2,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 62,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 0,
+  "inlinksMain": 0,
+  "depth": null,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/rfp/": {
+  "title": "RFP guide for omnichannel campaign operations | Indegene",
+  "titleLen": 56,
+  "desc": "What sourcing teams need to evaluate Omnichannel Campaign Operations, a practice of Indegene: offerings, evidence, engagement models and security.",
+  "descLen": 146,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/rfp/",
+  "ogTitle": "RFP guide for omnichannel campaign operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "What evaluators need, in one place"
+  ],
+  "skips": [],
+  "headingCount": 27,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Planning an RFP?",
+      "item": "https://oco.indegene.com/rfp/"
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 1015,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 5,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/thanks/": {
+  "title": "Thank you | Indegene",
+  "titleLen": 20,
+  "desc": "Your request has been received.",
+  "descLen": 31,
+  "robots": "noindex, nofollow",
+  "canonical": null,
+  "ogTitle": null,
+  "ogImage": null,
+  "ogType": null,
+  "h1": [
+   "Thank you"
+  ],
+  "skips": [],
+  "headingCount": 1,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 26,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 0,
+  "inlinksMain": 0,
+  "depth": null,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/trust/": {
+  "title": "Trust Center: security, privacy and AI | Indegene",
+  "titleLen": 49,
+  "desc": "Information security, privacy and HCP data, regulatory and pharmacovigilance processes, responsible AI and accessibility at Indegene.",
+  "descLen": 133,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/trust/",
+  "ogTitle": "Trust Center: security, privacy and AI",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Security, privacy, compliance and responsible AI"
+  ],
+  "skips": [],
+  "headingCount": 6,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Trust Center",
+      "item": "https://oco.indegene.com/trust/"
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 389,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 10,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/ai-search-optimization/": {
+  "title": "Pharma AI search visibility and monitoring | Indegene",
+  "titleLen": 53,
+  "desc": "With Indegene’s AI search (GEO) specialists, we baseline how AI assistants answer HCP and patient questions and improve the approved content behind them.",
+  "descLen": 153,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/ai-search-optimization/",
+  "ogTitle": "Pharma AI search visibility and monitoring",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "AI Search Optimization"
+  ],
+  "skips": [],
+  "headingCount": 7,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Search Optimization",
+      "item": "https://oco.indegene.com/what-we-do/ai-search-optimization/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI Search Optimization",
+    "description": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
+    "serviceType": "AI Search Optimization",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/ai-search-optimization/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can you guarantee our brand appears in AI answers?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. No one controls how AI assistants answer. We measure whether your brand appears and is described accurately, and improve the chance that AI tools find your approved content."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Is this the same as generative engine optimization (GEO)?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. GEO is the method Indegene's AI search specialists lead. We connect it to your omnichannel plan and your review process. We don't promise placement in AI answers."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Who does the work?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Indegene's AI search specialists, with an omnichannel orchestrator from our team."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does this change our content?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Only approved content, and only through your review. Rewrites come from Indegene's Content team."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 529,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 5,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/campaign-operations/": {
+  "title": "HCP campaign build, QA and release operations | Indegene",
+  "titleLen": 56,
+  "desc": "We build, QA and release HCP and patient campaigns for pharma brands inside your platforms, with the same release gates and service levels every time.",
+  "descLen": 150,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/campaign-operations/",
+  "ogTitle": "HCP campaign build, QA and release operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Campaign Operations"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Campaign Operations",
+      "item": "https://oco.indegene.com/what-we-do/campaign-operations/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Campaign Operations",
+    "description": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
+    "serviceType": "Campaign Operations",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/campaign-operations/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can we use only this service?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Bring us in at stages 05–06 for build, QA and release. We work from approved assets that your agency or Indegene's Content team supplies."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Which platforms do you build in?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yours. We build in your marketing automation platform or CRM, for example Salesforce Marketing Cloud, Veeva or Adobe, and send through platforms such as Infobip."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you create or approve content?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. We adapt approved content and route it to your review system. Your medical, legal and regulatory (MLR) reviewers approve it. New content comes from Indegene's Content team."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Who approves a release?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "A named person on your side. Each campaign passes proof, QA and consent checks first, following your QA and release SOP."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 880,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 19,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/": {
+  "title": "What we do: campaign, event and media operations | Indegene",
+  "titleLen": 59,
+  "desc": "Eight services in four groups: campaign and event operations, strategy and activation, marketing and media operations, and growth for life sciences.",
+  "descLen": 148,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/",
+  "ogTitle": "What we do: campaign, event and media operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "What we do"
+  ],
+  "skips": [],
+  "headingCount": 16,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "What we do",
+    "mainEntity": {
+     "@type": "ItemList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "url": "https://oco.indegene.com/what-we-do/campaign-operations/",
+       "name": "Campaign Operations"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "url": "https://oco.indegene.com/eventops/",
+       "name": "EventOps"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "url": "https://oco.indegene.com/what-we-do/omnichannel-strategy-orchestration/",
+       "name": "Omnichannel Strategy & Orchestration"
+      },
+      {
+       "@type": "ListItem",
+       "position": 4,
+       "url": "https://oco.indegene.com/what-we-do/omnichannel-activation/",
+       "name": "Omnichannel Activation"
+      },
+      {
+       "@type": "ListItem",
+       "position": 5,
+       "url": "https://oco.indegene.com/what-we-do/media-planning-operations/",
+       "name": "Media Planning & Operations"
+      },
+      {
+       "@type": "ListItem",
+       "position": 6,
+       "url": "https://oco.indegene.com/what-we-do/marketing-operations/",
+       "name": "Marketing Operations"
+      },
+      {
+       "@type": "ListItem",
+       "position": 7,
+       "url": "https://oco.indegene.com/what-we-do/lifecycle-optimization/",
+       "name": "Lifecycle Optimization"
+      },
+      {
+       "@type": "ListItem",
+       "position": 8,
+       "url": "https://oco.indegene.com/what-we-do/ai-search-optimization/",
+       "name": "AI Search Optimization"
+      }
+     ]
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What is omnichannel campaign operations?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It is the work of planning, building, releasing and measuring a brand’s campaigns, events and media across channels, so they run as one program. Omnichannel Campaign Operations is Indegene’s practice for this work in life sciences. One accountable team runs it inside your platforms, sends content through your review and reports results against the measurement plan set at the brief."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can we use only one service?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Each service can be used alone, or several can run on the same workflow, platforms and measurement."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you create or approve content?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. We adapt approved content and route it to your review system. Your medical, legal and regulatory reviewers approve it. New content comes from Indegene’s Content team."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 735,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 15,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/lifecycle-optimization/": {
+  "title": "Mature and pre-LOE brand growth for pharma | Indegene",
+  "titleLen": 53,
+  "desc": "Lifecycle management for mature and pre-LOE pharma brands: reactivate lapsed writers, reach whitespace HCPs and measure results against a control group.",
+  "descLen": 152,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/lifecycle-optimization/",
+  "ogTitle": "Mature and pre-LOE brand growth for pharma",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Lifecycle Optimization"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Lifecycle Optimization",
+      "item": "https://oco.indegene.com/what-we-do/lifecycle-optimization/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Lifecycle Optimization",
+    "description": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
+    "serviceType": "Lifecycle Optimization",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/lifecycle-optimization/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "When does a brand need this?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "When field support moves to new launches, when prescribing plateaus, or in the years before loss of exclusivity."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you compare digital and field coverage?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Digital Rep Equivalence values each digital touch in rep-call terms. You can then plan coverage in one unit. How much field coverage to keep is your decision."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you show the result?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Against a matched control group, set before launch. Each result states its method."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you run the whole marketing program for a mature brand?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Where it fits, yes. We plan and run the omnichannel program, and some programs link fees to results. Field coverage stays with your team."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 688,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 12,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/marketing-operations/": {
+  "title": "Pharma marketing operations and CRM integration | Indegene",
+  "titleLen": 58,
+  "desc": "HCP marketing operations for pharma: CRM and marketing automation integration, consent-aware data, intake, workflow and SLA reporting on your platforms.",
+  "descLen": 152,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/marketing-operations/",
+  "ogTitle": "Pharma marketing operations and CRM integration",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Marketing Operations"
+  ],
+  "skips": [],
+  "headingCount": 10,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Marketing Operations",
+      "item": "https://oco.indegene.com/what-we-do/marketing-operations/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Marketing Operations",
+    "description": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
+    "serviceType": "Marketing Operations",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/marketing-operations/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can we use only this service?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Platform work at stage 04 can be a standalone project, or the base for campaigns we run on top."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you replace our platforms?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. We work in the platforms you license, such as Salesforce, Adobe and Microsoft. Your data, consent records and configuration stay yours."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you handle consent?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Your consent and preference system stays the source of record. Audiences are checked against it before each build. Paid media can add consents too. One paid social program for an HCP education platform collected consents through its site forms."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What does the operations hub include?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "A defined team and roles, one intake path and a campaign journey, with service levels agreed at the start and reported to you."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 825,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 18,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/media-planning-operations/": {
+  "title": "Pharma media planning, buying and operations | Indegene",
+  "titleLen": 55,
+  "desc": "We plan, buy, traffic and optimize programmatic, EHR, search, social and endemic HCP media for pharma brands, in full or alongside your media agency.",
+  "descLen": 149,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/media-planning-operations/",
+  "ogTitle": "Pharma media planning, buying and operations",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Media Planning & Operations"
+  ],
+  "skips": [],
+  "headingCount": 9,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Media Planning & Operations",
+      "item": "https://oco.indegene.com/what-we-do/media-planning-operations/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Media Planning & Operations",
+    "description": "We plan, buy, traffic and optimize HCP media for pharma and biotech brands, in full or alongside your media agency.",
+    "serviceType": "Media Planning & Operations",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/media-planning-operations/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Do you buy media, or only run it?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Both. We plan, buy, traffic and optimize, in full or alongside your media agency."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you work with our media agency?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. We can take planning, buying or operations, or coordinate with your agency so all paid media follows one plan."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Who approves the creative?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Your reviewers. Creative comes from your agency or Indegene's Content team and runs only after approval in your review system."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you report results?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Against the measurement plan set at the brief. Media sits next to the other channels, so you can see what each one added."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 715,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 15,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/omnichannel-activation/": {
+  "title": "Omnichannel activation for HCP campaigns | Indegene",
+  "titleLen": 51,
+  "desc": "Take the plan live across email, rep-triggered email, web, HCP portals, social and events, sequenced by response and coordinated with your field team.",
+  "descLen": 150,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/omnichannel-activation/",
+  "ogTitle": "Omnichannel activation for HCP campaigns",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Omnichannel Activation"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Omnichannel Activation",
+      "item": "https://oco.indegene.com/what-we-do/omnichannel-activation/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Omnichannel Activation",
+    "description": "We take your pharma brand's omnichannel plan live across owned channels, change the sequence as HCPs respond and keep your field team in step.",
+    "serviceType": "Omnichannel Activation",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/omnichannel-activation/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How is this different from Campaign Operations?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Campaign Operations builds, checks and releases each asset. Activation decides which channels go live, for whom and in what order, and changes the sequence as HCPs respond."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you provide field reps?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. We coordinate with your field team through rep-triggered email, CRM suggestions, alerts and handoffs. Medical requests go to your medical team, and safety reports go to your pharmacovigilance process."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you run SMS and WhatsApp?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, where your consent records allow it. You hold the opt-in, under local rules."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do you run paid media too?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes, through Media Planning & Operations. Paid media is one input to the activation plan."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 861,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 26,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/what-we-do/omnichannel-strategy-orchestration/": {
+  "title": "Pharma omnichannel strategy and orchestration | Indegene",
+  "titleLen": 56,
+  "desc": "Pharma omnichannel orchestration: HCP segments, whitespace, journeys, channel mix and next best action, with a control group set before anything is built.",
+  "descLen": 154,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/what-we-do/omnichannel-strategy-orchestration/",
+  "ogTitle": "Pharma omnichannel strategy and orchestration",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Omnichannel Strategy & Orchestration"
+  ],
+  "skips": [],
+  "headingCount": 11,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "What we do",
+      "item": "https://oco.indegene.com/what-we-do/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Omnichannel Strategy & Orchestration",
+      "item": "https://oco.indegene.com/what-we-do/omnichannel-strategy-orchestration/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Omnichannel Strategy & Orchestration",
+    "description": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
+    "serviceType": "Omnichannel Strategy & Orchestration",
+    "provider": {
+     "@id": "https://oco.indegene.com/#practice"
+    },
+    "url": "https://oco.indegene.com/what-we-do/omnichannel-strategy-orchestration/",
+    "audience": {
+     "@type": "Audience",
+     "audienceType": "Life sciences brand and commercial teams"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Can we use only this service?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Bring us in for the plan alone and hand it to your own teams or agency, or connect it to Omnichannel Activation."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What data do you use for segmentation?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Your CRM and prescribing data, combined with Indegene's HCP data assets and tools such as Invisage™ HCP Insights. Data use follows your policies and licenses."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "What is Digital Rep Equivalence?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "A model that values each digital interaction in rep-call terms. Field and digital can then be planned in one unit."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "When is the control group set?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "At the brief, before launch. Groups are matched first, so lift is the difference between test and control."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 857,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 25,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/who-we-serve/animal-health/": {
+  "title": "Omnichannel marketing for animal health | Indegene",
+  "titleLen": 50,
+  "desc": "For animal health companies engaging veterinarians, clinic teams and animal owners across territories. See where we start, and talk to a practice lead.",
+  "descLen": 151,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/who-we-serve/animal-health/",
+  "ogTitle": "Omnichannel marketing for animal health",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Omnichannel campaign operations for animal health"
+  ],
+  "skips": [],
+  "headingCount": 14,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Who we serve",
+      "item": "https://oco.indegene.com/who-we-serve/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Animal health",
+      "item": "https://oco.indegene.com/who-we-serve/animal-health/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Omnichannel campaign operations for animal health",
+    "url": "https://oco.indegene.com/who-we-serve/animal-health/",
+    "about": "Animal health"
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Have you published an animal health program?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Not yet. The programs on this page ran for pharma clients. They use the operations we would run for veterinary audiences: campaign build and release, events and segment-led journeys."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can one program reach veterinarians, clinic staff and animal owners?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. We run campaigns for each audience from approved content, on the same workflow and release checks, so the messages stay coordinated."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you reach clinics that field teams cannot visit?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "With campaigns, webinars and virtual events that reach clinics directly, adapted from approved content and run inside your platforms."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 537,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 6,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/who-we-serve/emerging-biotech/": {
+  "title": "Launch campaign operations for emerging biotech | Indegene",
+  "titleLen": 58,
+  "desc": "For biotechs launching a first or second product without full commercial infrastructure, where every HCP and every dollar of launch budget counts.",
+  "descLen": 146,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/who-we-serve/emerging-biotech/",
+  "ogTitle": "Launch campaign operations for emerging biotech",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Launch campaign operations for emerging biotech"
+  ],
+  "skips": [],
+  "headingCount": 17,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Who we serve",
+      "item": "https://oco.indegene.com/who-we-serve/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Emerging biotech",
+      "item": "https://oco.indegene.com/who-we-serve/emerging-biotech/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Launch campaign operations for emerging biotech",
+    "url": "https://oco.indegene.com/who-we-serve/emerging-biotech/",
+    "about": "Emerging biotech"
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "We have no full field force. Can you still run a launch?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Omnichannel Activation reaches HCPs across digital channels from launch day, and EventOps runs the webinars and virtual events around it."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Do we need new platforms before launch?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Not always. Marketing Operations works in the platforms you license. For a first launch, it can set up CRM, marketing automation and consent-aware data capture."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can we start with one service?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Each service can be used alone, or several can run on the same workflow, platforms and measurement."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Who approves launch content?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Your medical, legal and regulatory reviewers. We adapt approved content and route it to your review system. New content comes from Indegene’s Content team."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 597,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 11,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/who-we-serve/": {
+  "title": "Who we serve: life sciences industries | Indegene",
+  "titleLen": 49,
+  "desc": "Campaign, event and media operations for pharma, biotech, medtech, diagnostics and animal health, with entry points for brand, ops and procurement leads.",
+  "descLen": 153,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/who-we-serve/",
+  "ogTitle": "Who we serve: life sciences industries",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Pharma, biotech, medtech and animal health teams"
+  ],
+  "skips": [],
+  "headingCount": 12,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Who we serve",
+      "item": "https://oco.indegene.com/who-we-serve/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Who we serve",
+    "mainEntity": {
+     "@type": "ItemList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "url": "https://oco.indegene.com/who-we-serve/pharmaceuticals/",
+       "name": "Pharmaceuticals"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "url": "https://oco.indegene.com/who-we-serve/emerging-biotech/",
+       "name": "Emerging biotech"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "url": "https://oco.indegene.com/who-we-serve/medtech-diagnostics/",
+       "name": "Medical devices & diagnostics"
+      },
+      {
+       "@type": "ListItem",
+       "position": 4,
+       "url": "https://oco.indegene.com/who-we-serve/animal-health/",
+       "name": "Animal health"
+      }
+     ]
+    }
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 479,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 6,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/who-we-serve/medtech-diagnostics/": {
+  "title": "Omnichannel marketing for medtech & diagnostics | Indegene",
+  "titleLen": 58,
+  "desc": "For medtech and diagnostics companies in longer, education-led sales cycles where awareness, reimbursement questions and qualified leads drive growth.",
+  "descLen": 150,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/who-we-serve/medtech-diagnostics/",
+  "ogTitle": "Omnichannel marketing for medtech & diagnostics",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Omnichannel marketing operations for medtech and diagnostics"
+  ],
+  "skips": [],
+  "headingCount": 16,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Who we serve",
+      "item": "https://oco.indegene.com/who-we-serve/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Medical devices & diagnostics",
+      "item": "https://oco.indegene.com/who-we-serve/medtech-diagnostics/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Omnichannel marketing operations for medtech and diagnostics",
+    "url": "https://oco.indegene.com/who-we-serve/medtech-diagnostics/",
+    "about": "Medical devices & diagnostics"
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Have you published a medtech or diagnostics program?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Not yet. The programs on this page ran for pharma clients. The same operations support education-led programs for devices and tests."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you help sales teams get qualified leads?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "We run education-led programs across email, web and events, and hand engaged providers to your sales team. Paid media can add consents too: one paid social program collected 2.1K HCP consents in two months."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you run webinars for providers?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. EventOps plans, runs and follows up webinars and virtual and hybrid events, and connects each event to the campaigns around it."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 576,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 7,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ },
+ "/who-we-serve/pharmaceuticals/": {
+  "title": "Omnichannel campaign operations for pharma | Indegene",
+  "titleLen": 53,
+  "desc": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.",
+  "descLen": 148,
+  "robots": "index, follow",
+  "canonical": "https://oco.indegene.com/who-we-serve/pharmaceuticals/",
+  "ogTitle": "Omnichannel campaign operations for pharma",
+  "ogImage": "https://oco.indegene.com/assets/img/og-default.png",
+  "ogType": "website",
+  "h1": [
+   "Omnichannel campaign operations for pharmaceutical brands"
+  ],
+  "skips": [],
+  "headingCount": 17,
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.indegene.com/#organization",
+    "name": "Indegene",
+    "url": "https://www.indegene.com",
+    "sameAs": [
+     "https://www.linkedin.com/company/indegene",
+     "https://www.youtube.com/@Indegeneinc"
+    ],
+    "department": {
+     "@type": "Organization",
+     "@id": "https://oco.indegene.com/#practice",
+     "name": "Omnichannel Campaign Operations",
+     "url": "https://oco.indegene.com/",
+     "logo": {
+      "@type": "ImageObject",
+      "url": "https://oco.indegene.com/assets/img/logo.webp",
+      "width": 132,
+      "height": 23
+     },
+     "description": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
+     "parentOrganization": {
+      "@id": "https://www.indegene.com/#organization"
+     }
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://oco.indegene.com/#website",
+    "name": "Omnichannel Campaign Operations",
+    "url": "https://oco.indegene.com/",
+    "inLanguage": "en-US",
+    "publisher": {
+     "@id": "https://oco.indegene.com/#practice"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://oco.indegene.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Who we serve",
+      "item": "https://oco.indegene.com/who-we-serve/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Pharmaceuticals",
+      "item": "https://oco.indegene.com/who-we-serve/pharmaceuticals/"
+     }
+    ]
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Omnichannel campaign operations for pharmaceutical brands",
+    "url": "https://oco.indegene.com/who-we-serve/pharmaceuticals/",
+    "about": "Pharmaceuticals"
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "Do you replace our field team?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. We coordinate with your field team through rep-triggered email, CRM suggestions, alerts and handoffs. How much field coverage to keep is your decision."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "How do you show that a program worked?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Against a matched control group, set at the brief before launch. Each published result states its method, so you can see how it was measured."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Can you support a brand before loss of exclusivity?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. Lifecycle Optimization helps mature brands keep growing, including in the years before loss of exclusivity, with precise targeting and coordinated digital coverage."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Which platforms do you work in?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yours. We build in your marketing automation platform or CRM, such as Salesforce Marketing Cloud, Veeva or Adobe. Your data and consent records stay yours."
+      }
+     }
+    ]
+   }
+  ],
+  "imgs": 2,
+  "imgNoAlt": [],
+  "imgEmptyAlt": 0,
+  "words": 608,
+  "hreflang": false,
+  "lang": "en-US",
+  "inlinksAll": 44,
+  "inlinksMain": 27,
+  "depth": 1,
+  "genericAnchors": [],
+  "emptyAnchors": [],
+  "extIndegene": 2,
+  "extIndegeneMain": []
+ }
+}

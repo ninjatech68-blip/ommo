@@ -1,0 +1,97 @@
+[
+ {
+  "surface": "anon",
+  "p": "/admin/login",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "anon",
+  "p": "/partner/login",
+  "vp": "1440x900",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-username. \"\"",
+   "input#p-password. \"\"",
+   "button.btn \"Sign in\"",
+   "a. \"Request access\""
+  ]
+ },
+ {
+  "surface": "anon",
+  "p": "/admin/login",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ },
+ {
+  "surface": "anon",
+  "p": "/partner/login",
+  "vp": "390x844",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Omnichannel Campaign Operations\"",
+   "input#p-username. \"\"",
+   "input#p-password. \"\"",
+   "button.btn \"Sign in\"",
+   "a. \"Request access\""
+  ]
+ },
+ {
+  "surface": "anon",
+  "p": "/admin/login",
+  "vp": "320x256",
+  "banner": false,
+  "stops": 6,
+  "noIndicator": [],
+  "fullCover": [],
+  "partCover": [],
+  "offscreen": [],
+  "order": [
+   "a.skip \"Skip to content\"",
+   "a.brand \"Site admin\"",
+   "input#email. \"\"",
+   "input#password. \"\"",
+   "button.btn \"Sign in\"",
+   "a.skip \"Skip to content\""
+  ]
+ }
+]
