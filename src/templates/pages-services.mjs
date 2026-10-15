@@ -143,6 +143,19 @@ const relatedRow = (label, items) => html`
     <ul>${items.map(([href, name, track]) => html`<li><a href="${href}" data-track="cta_click" data-cta="${track}">${name}${icon('arrow')}</a></li>`)}</ul>
   </div></nav>`;
 
+// Industry pages that list a service (industries.json "services"): linked back from the offering (SEO gap 7).
+const industryRow = (c, slug, track) => {
+  const inds = c.industries.filter((i) => (i.services || []).includes(slug));
+  return inds.length ? relatedRow('Industries we run this for', inds.map((i) => [`/who-we-serve/${i.slug}/`, i.name, `${track}_${i.slug}`])) : '';
+};
+
+// Definitional questions on /what-we-do/ (SEO gap 9), from what the site already states.
+const WWD_FAQ = [
+  { q: 'What is omnichannel campaign operations?', a: 'It is the work of planning, building, releasing and measuring a brand’s campaigns, events and media across channels, so they run as one program. Omnichannel Campaign Operations is Indegene’s practice for this work in life sciences. One accountable team runs it inside your platforms, sends content through your review and reports results against the measurement plan set at the brief.' },
+  { q: 'Can we use only one service?', a: 'Yes. Each service can be used alone, or several can run on the same workflow, platforms and measurement.' },
+  { q: 'Do you create or approve content?', a: 'No. We adapt approved content and route it to your review system. Your medical, legal and regulatory reviewers approve it. New content comes from Indegene’s Content team.' },
+];
+
 // ============================================================ WHAT WE DO (index)
 // Cases without the virtual-support (V) flag, so these slots do not depend on that wording (SEO P1-6).
 const WWD_PROOF = [
@@ -214,9 +227,16 @@ export function servicesIndex(c) {
     <div class="center-action">${linkArrow('/case-studies/', `Browse all ${c.cases.length} case studies`, 'wwd_cases')}</div>
   </div>
 </section>
+
+<section class="band" id="faq" aria-labelledby="wwd-faq-h">
+  <div class="container split split--4-8 split--top">
+    <div class="stack"><p class="kicker">FAQ</p><h2 id="wwd-faq-h">What omnichannel campaign operations means</h2></div>
+    ${faqList(WWD_FAQ)}
+  </div>
+</section>
 </div>
 ${ctaBand({ title: 'Not sure where to start? Talk to our team.', primary: { href: '/contact/?src=what-we-do', label: 'Talk to our team', track: 'wwd_cta_expert' } })}`,
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'What we do', mainEntity: { '@type': 'ItemList', itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.site.baseUrl}${svcHref(s)}`, name: s.name })) } }],
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'What we do', mainEntity: { '@type': 'ItemList', itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.site.baseUrl}${svcHref(s)}`, name: s.name })) } }, faqLd(WWD_FAQ)],
   };
 }
 
@@ -358,10 +378,11 @@ ${faqs.length ? html`<section class="band${bg()}" id="faq" aria-labelledby="sfaq
   </div>
 </section>` : ''}
 </div>
+${industryRow(c, s.slug, `svc_ind_${s.slug}`)}
 ${relatedRow(g ? `Also in ${g.name}, and next to it` : 'Related services', [...siblings.map((x) => [svcHref(x), x.name, `svc_rel_${x.slug}`]), ['/what-we-do/', 'All services', `svc_all_${s.slug}`]])}
 ${ctaBand({ title: s.cta?.title || `Talk to us about ${s.name}`, text: s.cta?.text, primary: { href: `/contact/?topic=${s.slug}&src=${s.slug}`, label: 'Talk to our team', track: `svc_cta_${s.slug}` } })}`,
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.oneLiner, serviceType: s.name, provider: { '@id': `${c.site.baseUrl}/#org` }, url: `${c.site.baseUrl}/what-we-do/${s.slug}/`, audience: { '@type': 'Audience', audienceType: 'Life sciences brand and commercial teams' } },
+      { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.oneLiner, serviceType: s.name, provider: { '@id': `${c.site.baseUrl}/#practice` }, url: `${c.site.baseUrl}/what-we-do/${s.slug}/`, audience: { '@type': 'Audience', audienceType: 'Life sciences brand and commercial teams' } },
       ...(faqs.length ? [faqLd(faqs)] : []),
     ],
   };
@@ -430,10 +451,11 @@ ${proofBlock(c, ev.featured, 'eventops', ' band--mist')}
   </div>
 </section>
 </div>
+${industryRow(c, 'event-operations', 'eventops_ind')}
 ${relatedRow('Services connected to every event', connected.map((x) => [svcHref(c.serviceMap[x.service]), `${c.serviceMap[x.service].name}: ${x.why.charAt(0).toLowerCase()}${x.why.slice(1)}`, `eventops_rel_${x.service}`]))}
 ${ctaBand({ title: ev.cta?.title || 'Tell us about your next event.', text: ev.cta?.text, primary: { href: '/contact/?topic=event-operations&src=eventops', label: 'Talk to our team', track: 'eventops_cta' }, secondary: { href: '#formats', label: 'See formats', track: 'eventops_cta_formats' } })}`,
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Service', name: 'EventOps (event operations)', description: ev.intro, serviceType: 'HCP event operations', provider: { '@id': `${c.site.baseUrl}/#org` }, url: `${c.site.baseUrl}/eventops/`, audience: { '@type': 'Audience', audienceType: 'Life sciences brand, events and medical education teams' } },
+      { '@context': 'https://schema.org', '@type': 'Service', name: 'EventOps (event operations)', description: ev.intro, serviceType: 'HCP event operations', provider: { '@id': `${c.site.baseUrl}/#practice` }, url: `${c.site.baseUrl}/eventops/`, audience: { '@type': 'Audience', audienceType: 'Life sciences brand, events and medical education teams' } },
       faqLd(faqs),
     ],
   };

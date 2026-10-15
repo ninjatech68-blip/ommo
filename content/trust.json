@@ -10,32 +10,32 @@
     {
       "id": "privacy",
       "title": "Privacy, HCP and patient data",
-      "intro": "How personal data about healthcare professionals and patients is sourced, used and retained.",
+      "intro": "Where personal data about healthcare professionals and patients comes from, how it is used and how long it is kept.",
       "facts": [
         "Privacy questions can be sent to privacyofficers@indegene.com.",
-        "This website follows the Indegene Privacy Policy, which sets out how personal data is used, the rights you have and how to exercise them.",
-        "Details sent through the forms on this website are used to respond to your request and are deleted automatically after 365 days, unless they are needed for an open legal matter."
+        "This website follows the Indegene Privacy Policy. It explains how personal data is used, the rights you have and how to use them.",
+        "We use the details you send through the forms on this website to answer your request. They are deleted automatically after 365 days, unless an open legal matter needs them."
       ],
       "placeholders": []
     },
     {
       "id": "regulatory",
       "title": "Regulatory review and pharmacovigilance",
-      "intro": "How assets reach your medical, legal and regulatory review, and how safety information is handled.",
+      "intro": "How assets reach your medical, legal and regulatory review, and how we handle safety information.",
       "facts": [
-        "We adapt approved content and route every asset through your review system before release; new content and MLR review operations sit with Indegene's Content team.",
-        "Approvals, QA and validation are structured from brief to release."
+        "We adapt approved content and send every asset through your review system before release. New content and MLR review work sit with Indegene’s Content team.",
+        "Approvals, QA and checks follow a set path from brief to release."
       ],
       "placeholders": []
     },
     {
       "id": "ai",
       "title": "Responsible AI",
-      "intro": "How GenAI is used in content adaptation and campaign operations.",
+      "intro": "How we use GenAI to adapt content and run campaigns.",
       "facts": [
-        "Generation is grounded in approved source material and structured knowledge assets.",
-        "Prompts for repeat tasks come from a library of pre-validated prompts.",
-        "Workflows include role-based human checkpoints; brand, medical and market teams keep authority over release."
+        "AI drafts start from approved source material and structured knowledge.",
+        "Repeat tasks use prompts from a library of prompts that were checked in advance.",
+        "People check the work at set points. Brand, medical and market teams decide what is released."
       ],
       "placeholders": []
     },
@@ -44,8 +44,8 @@
       "title": "Accessibility",
       "intro": "Our commitment for this website.",
       "facts": [
-        "We aim for this website to meet WCAG 2.2 level AA, including keyboard access, visible focus, sufficient contrast and reduced-motion support.",
-        "Automated accessibility checks run on every page before release, and we are working to fix any issues reported to us.",
+        "We aim for this website to meet WCAG 2.2 level AA. That covers keyboard use, visible focus, enough contrast and reduced motion.",
+        "Automated checks test every page before release. We work to fix any issue reported to us.",
         "To report an accessibility issue on this website, use the contact form and choose \"Other\"."
       ],
       "placeholders": []

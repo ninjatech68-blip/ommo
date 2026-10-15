@@ -258,7 +258,7 @@ export const proofChip = (k) => {
 // the Recognition page. One sentence, used wherever the site mentions them.
 export const certLine = (c) => {
   const cert = c.credentials.badges.find((b) => b.title === 'Certified');
-  return html`Indegene's Technical and Organizational Measures (indegene.com policies) state ISO/IEC 27001:2022 and ISO/IEC 27701:2019 certification by BSI and list SOC 2 among its security audit certifications. CMMI Level 5 appears on Indegene's recognition page.${verify(cert?.verify)}`;
+  return html`Indegene is certified to ISO/IEC 27001:2022 and ISO/IEC 27701:2019 by BSI, as its Technical and Organizational Measures state (indegene.com policies). The same document lists SOC 2 among its security audits. CMMI Level 5 is on Indegene's recognition page.${verify(cert?.verify)}`;
 };
 
 // ---- trust strip -----------------------------------------------------------
@@ -347,16 +347,26 @@ export const videoCard = (v, poster = 'campops') => {
 
 // ---- Digital Rep Equivalence chart (to scale: 800 rep-equivalents = full width) ----
 
-export const snapshot = (k) => html`
+// Program years only where the case's own period names them ("October 2021 to October 2022" -> 2021–2022);
+// a period that is not stated never gets a year. "Published" is the date the case entered the site's admin.
+export const programYears = (period) => {
+  const p = String(period || '');
+  if (!p || /^not stated/i.test(p)) return '';
+  const ys = [...new Set((p.match(/\b(?:19|20)\d{2}\b/g) || []).map(Number))].sort();
+  return ys.length ? (ys.length === 1 ? String(ys[0]) : `${ys[0]}–${ys[ys.length - 1]}`) : '';
+};
+export const snapshot = (k, { published = '' } = {}) => html`
   <dl class="snapshot">
     <div><dt>Client</dt><dd>${k.client}</dd></div>
     <div><dt>Therapy area</dt><dd>${k.therapyArea}</dd></div>
     <div><dt>Lifecycle stage</dt><dd>${k.stage}</dd></div>
     ${k.region ? html`<div><dt>Region</dt><dd>${k.region}</dd></div>` : ''}
     ${k.period && k.period !== 'Not stated' ? html`<div><dt>Period</dt><dd>${k.period}</dd></div>` : ''}
+    ${programYears(k.period) ? html`<div><dt>Program years</dt><dd>${programYears(k.period)}</dd></div>` : ''}
     <div><dt>Measurement</dt><dd>${k.method}</dd></div>
     ${k.engagementModel ? html`<div><dt>Engagement model</dt><dd>${k.engagementModel}</dd></div>` : ''}
     <div><dt>Channels</dt><dd><ul class="chips">${k.channels.map((ch) => html`<li>${ch}</li>`)}</ul></dd></div>
+    ${published ? html`<div><dt>Published</dt><dd>${published}</dd></div>` : ''}
   </dl>`;
 
 export { html, raw, join };

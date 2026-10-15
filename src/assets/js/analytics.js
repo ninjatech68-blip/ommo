@@ -67,9 +67,12 @@
   // reflow) and the value is written in the next frame, so it never invalidates the first paint.
   // The observer also follows later size changes (resize, zoom, text wrap).
   var fitObserver = null, fitFrame = 0, bannerH = 0;
+  // Short viewports (400% zoom): the banner is in the normal flow (v4-platform.css), so nothing is reserved.
+  var inFlow = window.matchMedia ? window.matchMedia('(max-height: 480px)') : { matches: false };
   function applyFit(banner) {
     fitFrame = 0;
     if (banner.hidden || !bannerH) return;
+    if (inFlow.matches) { document.documentElement.style.scrollPaddingBottom = ''; document.documentElement.style.removeProperty('--consent-h'); return; }
     var h = (bannerH + 24) + 'px';
     document.documentElement.style.scrollPaddingBottom = h;
     document.documentElement.style.setProperty('--consent-h', h);

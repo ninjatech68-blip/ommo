@@ -10,6 +10,7 @@ import {
 } from './components.mjs';
 import { PARTNER_GROUPS } from './pages-home.mjs';
 import { assembly } from './motion.mjs';
+import { ratingsBlock } from './pages-evaluate.mjs';
 
 // ---------------------------------------------------------------- helpers
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -117,10 +118,15 @@ ${ctaBand({ title: 'Tell us about your brands and teams.', text: 'A 30-minute co
 }
 
 // ============================================================ INDUSTRY PAGE
+// Proof on an industry page: the matched cases named in industries.json (2–3), else the industry's own cases.
+// Matched cases from another industry carry the page's proofNote, which says where they ran.
 export function industryPage(c, i) {
-  const cases = i.noProof ? [] : c.casesForIndustry(i);
+  const own = i.noProof ? [] : c.casesForIndustry(i);
   const featured = c.site.featuredCases?.home || [];
-  const shown = [...cases].sort((a, b) => (featured.includes(b.slug) ? 1 : 0) - (featured.includes(a.slug) ? 1 : 0)).slice(0, 3);
+  const matched = (i.matchedCases || []).map((slug) => caseOf(c, slug));
+  const cases = matched.length ? matched : own;
+  const shown = matched.length ? matched.slice(0, 3) : [...own].sort((a, b) => (featured.includes(b.slug) ? 1 : 0) - (featured.includes(a.slug) ? 1 : 0)).slice(0, 3);
+  const faqs = i.faqs || [];
   const start = startOf(c, i);
   const team = i.teamLabel || i.name.toLowerCase();
   const libraryHref = i.caseFilter ? `/case-studies/?stage=${encodeURIComponent(i.caseFilter.stage[0])}` : `/case-studies/?industry=${encodeURIComponent(i.industryKey)}`;
@@ -142,7 +148,14 @@ ${hero({
     actions: html`${button({ href: contact(`industry-${i.slug}-hero`), label: 'Talk to our team', track: `industry_hero_${i.slug}` })}${cases.length ? html`<span class="phero__aside">${linkArrow('#proof', 'See relevant programs', `industry_hero_proof_${i.slug}`)}</span>` : ''}`,
   })}
 
-<section class="band" id="challenges" aria-labelledby="ch-h">
+${(i.overview || []).length ? html`<section class="band" id="overview" aria-labelledby="ov-h">
+  <div class="container split split--4-8 split--top">
+    <div class="stack"><p class="kicker">Overview</p><h2 id="ov-h">How we work with ${team} teams</h2></div>
+    <div class="prose">${i.overview.map((p) => html`<p>${p}</p>`)}</div>
+  </div>
+</section>` : ''}
+
+<section class="band${(i.overview || []).length ? ' band--mist' : ''}" id="challenges" aria-labelledby="ch-h">
   <div class="container">
     ${bandHead({ kicker: 'What we hear', id: 'ch-h', title: `What ${team} teams tell us`, split: true })}
     <div class="grid ${gridN(i.pressures.length)} pressures">${i.pressures.map((p, n) => html`
@@ -150,7 +163,7 @@ ${hero({
   </div>
 </section>
 
-<section class="band band--mist" id="services" aria-labelledby="svc-h">
+<section class="band${(i.overview || []).length ? '' : ' band--mist'}" id="services" aria-labelledby="svc-h">
   <div class="container">
     ${bandHead({ kicker: 'Where we start', id: 'svc-h', title: `Where we start with ${team} teams`, split: true, lede: 'Use one service, or run several on the same workflow, platforms and measurement.' })}
     <div class="grid ${start.length === 4 ? 'grid--2' : gridN(start.length)} org-start">${start.map(({ s, whyHere }) => html`
@@ -163,18 +176,29 @@ ${hero({
   </div>
 </section>
 
-<section class="band" id="proof" aria-labelledby="proof-h">
+<section class="band band--mist" id="proof" aria-labelledby="proof-h">
   <div class="container">
-    ${bandHead({ kicker: 'Proof', id: 'proof-h', title: cases.length ? 'Programs relevant to this industry' : 'No published case studies yet', split: true, lede: cases.length ? (i.proofNote || `${plural(cases.length, 'published program', 'published programs')} with measured outcomes. Clients are not named for confidentiality.`) : `We have not published a case study for ${team}. Comparable programs from other industries are in the case study library.` })}
+    ${bandHead({ kicker: 'Proof', id: 'proof-h', title: !cases.length ? 'No published case studies yet' : own.length ? 'Programs relevant to this industry' : 'Comparable programs from other industries', split: true, lede: cases.length ? (i.proofNote || `${plural(own.length, 'published program', 'published programs')} with measured outcomes. Clients are not named for confidentiality.`) : `We have not published a case study for ${team}. Comparable programs from other industries are in the case study library.` })}
     ${cases.length ? html`
       <div class="grid ${shown.length === 1 ? 'grid--2' : 'grid--3'} org-proof">${shown.map((k) => caseTile(k))}${shown.length === 1 ? html`<div class="card org-proof__more"><p class="h-label">More proof</p><p>Comparable programs from other industries are in the case study library.</p>${linkArrow('/case-studies/', 'Browse all case studies')}</div>` : ''}</div>
-      ${cases.length > shown.length ? html`<div class="center-action">${linkArrow(libraryHref, `See all ${cases.length} relevant case studies`, `industry_cases_${i.slug}`)}</div>` : ''}` : html`
+      <div class="center-action">${own.length > shown.length ? linkArrow(libraryHref, `See all ${own.length} relevant case studies`, `industry_cases_${i.slug}`) : linkArrow('/case-studies/', 'Browse all case studies', `industry_cases_${i.slug}`)}</div>` : html`
       <div class="empty org-empty"><h3>Programs from other industries</h3><p>Filter the library by service or lifecycle stage to find a comparable program.</p>${linkArrow('/case-studies/', 'Browse all case studies', `industry_empty_library_${i.slug}`)}</div>`}
   </div>
 </section>
 
+${faqs.length ? html`<section class="band" id="faq" aria-labelledby="ifaq-h">
+  <div class="container split split--4-8 split--top">
+    <div class="stack"><p class="kicker">FAQ</p><h2 id="ifaq-h">Questions ${team} teams ask</h2></div>
+    <div class="faq">${faqs.map((x) => html`
+      <details class="faq__item" open data-track-toggle="faq_toggle"><summary><span>${x.q}</span>${icon('plus')}</summary><div class="faq__body"><p>${x.a}</p></div></details>`)}</div>
+  </div>
+</section>` : ''}
+
 ${ctaBand({ title: `Talk to a practice lead about ${team}.`, text: 'Bring a brand, a launch or an event calendar. We will show where we would start.', primary: { href: contact(`industry-${i.slug}-cta`), label: 'Talk to our team', track: `industry_cta_${i.slug}` }, secondary: { href: '/who-we-serve/', label: 'All industries', track: `industry_cta_all_${i.slug}` } })}`,
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: i.h1 || i.name, url: `${c.site.baseUrl}/who-we-serve/${i.slug}/`, about: INDUSTRY_LABELS[i.industryKey] || i.name }],
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'WebPage', name: i.h1 || i.name, url: `${c.site.baseUrl}/who-we-serve/${i.slug}/`, about: INDUSTRY_LABELS[i.industryKey] || i.name },
+      ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
+    ],
   };
 }
 
@@ -305,7 +329,7 @@ ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'About' }],
     kicker: 'About us',
     title: 'A practice of Indegene',
-    lede: 'Omnichannel Campaign Operations, a practice of Indegene, runs the campaigns, events and media behind life sciences brands, from the plan to the measured result, inside the platforms you already use.',
+    lede: 'Omnichannel Campaign Operations is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
     actions: html`${button({ href: contactHref({ src: 'about-hero' }), label: 'Talk to our team', track: 'about_hero_expert' })}`,
     aside: html`<div class="phero__panel org-tree">
       <div class="org-tree__node org-tree__node--parent">
@@ -341,6 +365,7 @@ ${hero({
 </section>
 
 ${trustStrip(c)}
+${ratingsBlock(c, 'Source: Indegene’s recognition page.')}
 
 <section class="band band--mist" id="people" aria-labelledby="people-h">
   <div class="container">
@@ -358,6 +383,6 @@ ${trustStrip(c)}
 </section>
 
 ${ctaBand({ title: 'Work with the practice.', text: 'A 30-minute conversation with a practice lead about your brands, channels and events.', primary: { href: contactHref({ src: 'about-cta' }), label: 'Talk to our team', track: 'about_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'about_cta_rfp' } })}`,
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Omnichannel Campaign Operations', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#org` } }],
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Omnichannel Campaign Operations', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#practice` } }],
   };
 }

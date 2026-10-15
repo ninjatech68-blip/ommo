@@ -2,6 +2,7 @@ import { html, raw, jsonLd, escape } from '../lib/html.mjs';
 import { icon, isReview, isPreview, button } from './components.mjs';
 import { downloadDialog } from './forms.mjs';
 import { SOLUTION_OPTIONS } from '../lib/form-schema.mjs';
+import { organizationLd, entityIds, pageDates, expandAbbreviations } from '../lib/seo.mjs';
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
 const abs = (site, path) => site.baseUrl.replace(/\/$/, '') + path;
@@ -57,27 +58,29 @@ export function layout(c, assets, page) {
   const canonical = abs(site, page.path);
   const robots = isReview() || isPreview() || page.noindex ? 'noindex, nofollow' : 'index, follow';
 
-  // Structured data: Indegene is the Organization (the legal entity). The practice
-  // is a department of it and the name of this WebSite. The node id stays
-  // `${baseUrl}/#org` because Service and Article markup already points there.
-  const orgId = `${site.baseUrl}/#org`;
+  // Structured data (Sprint 4): Indegene is the Organization, with an @id on indegene.com that the parent
+  // site can reuse. The practice is its department (@id ${baseUrl}/#practice); WebSite, Service, Article
+  // and AboutPage markup point at the practice. src/lib/seo.mjs builds the entity from site.json facts only.
+  const ids = entityIds(site);
+  // Content dates (admin publish timestamps): Article dates on cases, and page.lastmod for the sitemap.
+  const dates = page.noindex ? null : pageDates(page);
+  if (dates) page.lastmod = dates.lastmod;
   const hasWebSite = (page.jsonLd || []).some((o) => o['@type'] === 'WebSite');
+  const pageLd = (page.jsonLd || []).map((o) => (o['@type'] === 'Article' && dates ? { ...o, datePublished: dates.published, dateModified: dates.modified } : o));
   const ld = [
-    {
-      '@context': 'https://schema.org', '@type': 'Organization', '@id': orgId,
-      name: 'Indegene', url: site.parentSite,
-      department: { '@type': 'Organization', name: site.practiceName || 'Omnichannel Campaign Operations', url: site.baseUrl },
-    },
+    organizationLd(site),
     ...(hasWebSite ? [] : [{
-      '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.baseUrl}/#website`,
-      name: site.practiceName || 'Omnichannel Campaign Operations', url: site.baseUrl, inLanguage: 'en-US', publisher: { '@id': orgId },
+      '@context': 'https://schema.org', '@type': 'WebSite', '@id': ids.website,
+      name: site.practiceName || 'Omnichannel Campaign Operations', url: `${site.baseUrl}/`, inLanguage: 'en-US', publisher: { '@id': ids.practice },
     }]),
     ...(page.breadcrumbs ? [{
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: page.breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.label, item: abs(site, b.href) })),
     }] : []),
-    ...(page.jsonLd || []),
+    ...pageLd,
   ];
+  // HCP, NBRx, TRx, NPI and LOE are spelled out on first use in each page's running text (UX P1-7).
+  const body = raw(expandAbbreviations(page.body));
 
   return html`<!doctype html>
 <html lang="en-US"${isReview() ? raw(' class="show-flags"') : ''}>
@@ -94,6 +97,8 @@ ${page.noindex ? '' : html`<link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${cleanBase}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${canonical}">
+${page.ogType === 'article' && dates ? html`<meta property="article:published_time" content="${dates.published}">
+<meta property="article:modified_time" content="${dates.modified}">` : ''}
 <meta property="og:image" content="${abs(site, site.defaultOgImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -115,7 +120,7 @@ ${isReview() ? html`<aside class="review-bar" aria-label="Review build notice"><
 ${isPreview() ? html`<aside class="review-bar review-bar--preview" aria-label="Preview build notice"><strong>PREVIEW, NOT FOR DISTRIBUTION.</strong> <span>Unverified figures are shown without flags.</span></aside>` : ''}
 ${header(c, page)}
 <main id="main" tabindex="-1">
-${page.body}
+${body}
 </main>
 ${footer(c, page)}
 ${drawer(c, page)}
@@ -176,7 +181,8 @@ export function menus(c) {
       // Each group title opens that group on /what-we-do/ (ids from offerPanels, prefix "wwd").
       cols: groups.map((g) => col(html`<a class="mega__col-link" href="/what-we-do/#wwd-${g.id}"><span class="mega__col-num">${g.n}</span> ${g.short}</a>`, g.items.map((x) => item(x.href, x.icon, x.name, x.desc)))),
       feature: html`<div class="mega__features">${feature('/ai/', 'AI & Cortex', 'AI inside the workflow', 'Indegene Cortex is the context layer that powers how modern life sciences operations run. Here it supports targeting, content adaptation and agentic workflows; people approve each release.')}</div>`,
-      foot: html`<span class="mega__foot-label">I want to</span>${WANTS.map(([l, h]) => html`<a class="pill" href="${h}">${l}</a>`)}`,
+      // Procurement path (UX P1-6): RFP and Trust Center sit in this footer too, so they are two clicks from any page.
+      foot: html`<span class="mega__foot-label">I want to</span>${WANTS.map(([l, h]) => html`<a class="pill" href="${h}">${l}</a>`)}<span class="actions mega__eval"><span class="mega__foot-label">Evaluating us</span><a class="pill" href="/rfp/">Planning an RFP?</a><a class="pill" href="/trust/">Trust Center</a></span>`,
       all: { href: '/what-we-do/', label: 'View all services' },
     },
     industries: {

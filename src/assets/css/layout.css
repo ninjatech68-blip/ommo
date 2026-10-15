@@ -50,3 +50,10 @@
 .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-top: var(--sp-2); }
 .center-action { display: flex; justify-content: center; margin-top: var(--sp-7); }
 .table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-white); }
+/* Scroll hint (06 P2-5): a soft shadow shows on the side that has more columns; it disappears at the end. */
+.table-wrap { background:
+  linear-gradient(90deg, var(--bg-white) 30%, rgba(255,255,255,0)) left / 32px 100% no-repeat local,
+  linear-gradient(270deg, var(--bg-white) 30%, rgba(255,255,255,0)) right / 32px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgba(5,11,31,.2), rgba(5,11,31,0)) left / 12px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgba(5,11,31,.2), rgba(5,11,31,0)) right / 12px 100% no-repeat scroll,
+  var(--bg-white); }

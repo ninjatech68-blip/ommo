@@ -4,6 +4,7 @@ import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, snapshot, verify, tag,
   stageChip, stagesLabel, isReview,
 } from './components.mjs';
+import { pageDates, displayDate, entityIds } from '../lib/seo.mjs';
 
 // Uploaded case image (admin). The build sets src, width and height; alt text is required.
 const caseImage = (k) => html`<figure class="case-image"><img src="${k.image.src}" alt="${k.image.alt}"${k.image.width ? raw(` width="${Number(k.image.width)}" height="${Number(k.image.height)}"`) : ''} loading="lazy" decoding="async"></figure>`;
@@ -137,8 +138,15 @@ ${ctaBand({ title: 'Want every case study in one document?', text: 'The compendi
   };
 }
 
+// Industry pages that list this case (matchedCases) or serve its industry: linked back from the case.
+const industriesFor = (c, k) => c.industries.filter((i) => (i.matchedCases || []).includes(k.slug) || i.industryKey === k.industry || (i.caseFilter?.stage || []).includes(k.stage));
+
 // ============================================================ CASE STUDY
 export function casePage(c, k) {
+  const dates = pageDates({ key: 'case' });
+  const inds = industriesFor(c, k);
+  const ids = entityIds(c.site);
+  const heroCta = `/contact/?case=${k.slug.slice(0, 80)}&src=case-hero`;
   const related = c.cases.filter((x) => x.slug !== k.slug && x.services.some((s) => k.services.includes(s))).slice(0, 3);
   const stagesUsed = [...new Set(k.services.flatMap((s) => c.serviceMap[s].stages))];
   return {
@@ -155,19 +163,22 @@ export function casePage(c, k) {
   <section class="phero"><div class="container phero__inner">
     <div>${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }, { label: k.cardTitle }])}
       <div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}${tag(INDUSTRY_LABELS[k.industry], 'muted')}</div>
-      <h1>${k.title}${flag(k, 'title')}</h1><p class="lead">${k.summary}</p></div>
+      <h1>${k.title}${flag(k, 'title')}</h1><p class="lead">${k.summary}</p>
+      <div class="actions phero__actions">${button({ href: heroCta, label: 'Discuss a similar challenge', track: `case_hero_${k.slug}`, iconName: '' })}</div></div>
   </div></section>
   <section class="case-results on-dark" aria-label="Headline results"><div class="container"><div class="stats stats--${Math.min(k.headline.length, 4)}">${k.headline.map((m) => stat(m, { src: 'Reported result' }))}</div></div></section>
   <div class="container case__layout">
     <aside class="case__aside">
       <p class="h-label">Program snapshot</p>
-      ${snapshot(k)}
+      ${snapshot(k, { published: dates && displayDate(dates.published) })}
       <p class="h-label">Services used</p>
       <ul class="tags">${k.services.map((s) => html`<li><a class="tag" href="${c.serviceMap[s].href || `/what-we-do/${s}/`}">${c.serviceMap[s].name}</a></li>`)}</ul>
       <p class="h-label">Lifecycle stages</p>
       <p>${stageChip(stagesLabel(stagesUsed, c), '/how-we-work/#workflow')}</p>
       ${k.ip?.length ? html`<p class="h-label">Proprietary IP</p>
       <ul class="chips">${k.ip.map((x, i) => html`<li>${x}${flag(k, `ip.${i}`)}</li>`)}</ul>` : ''}
+      ${inds.length ? html`<p class="h-label">Industries</p>
+      <ul class="tags">${inds.map((i) => html`<li><a class="tag" href="/who-we-serve/${i.slug}/">${i.name}</a></li>`)}</ul>` : ''}
       ${button({ href: '/contact/', label: 'Discuss a similar challenge', track: `case_aside_${k.slug}`, iconName: '' })}
     </aside>
     <div class="case__body prose">
@@ -189,9 +200,9 @@ export function casePage(c, k) {
     <div class="grid grid--3">${related.map((x) => caseTile(x))}</div>
   </div>
 </section>
-${ctaBand({ title: 'Have a brand in a similar position?', text: 'Talk to the team behind programs like this one.', primary: { href: '/contact/', label: 'Talk to our team', track: `case_band_${k.slug}` }, secondary: compendium(c, 'case_band_compendium') })}`,
-    // No datePublished/author: content has no real publication dates yet (see fix-proof.md).
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: k.cardTitle, description: k.seoDescription || k.summary, about: [k.therapyArea, 'Omnichannel HCP engagement'], publisher: { '@id': `${c.site.baseUrl}/#org` }, mainEntityOfPage: `${c.site.baseUrl}/case-studies/${k.slug}/` }],
+${ctaBand({ title: 'Have a brand in a similar position?', text: 'Talk to our team about programs like this one.', primary: { href: '/contact/', label: 'Talk to our team', track: `case_band_${k.slug}` }, secondary: compendium(c, 'case_band_compendium') })}`,
+    // datePublished / dateModified are added by layout() from the admin publish timestamps (src/lib/seo.mjs).
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: k.cardTitle, description: k.seoDescription || k.summary, about: [k.therapyArea, 'Omnichannel HCP engagement'], author: { '@id': ids.practice }, publisher: { '@id': ids.practice }, image: `${c.site.baseUrl}${k.image?.src || c.site.defaultOgImage}`, mainEntityOfPage: `${c.site.baseUrl}/case-studies/${k.slug}/` }],
   };
 }
 
@@ -225,7 +236,7 @@ ${phero([{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-stu
     ${methodList()}
   </div>
 </section>
-${ctaBand({ title: 'Have a brand in a similar position?', text: 'Talk to the team behind these programs.', primary: { href: '/contact/', label: 'Talk to our team', track: 'outcomes_band' }, secondary: { href: '/case-studies/', label: 'All case studies', track: 'outcomes_band_cases' } })}`,
+${ctaBand({ title: 'Have a brand in a similar position?', text: 'Talk to our team about these programs.', primary: { href: '/contact/', label: 'Talk to our team', track: 'outcomes_band' }, secondary: { href: '/case-studies/', label: 'All case studies', track: 'outcomes_band_cases' } })}`,
   };
 }
 
@@ -271,7 +282,7 @@ export function insightPage(c, a) {
 </article>
 ${ctaBand({ title: 'Discuss this with the practice', primary: { href: '/contact/', label: 'Talk to our team', track: `insight_band_${a.slug}` } })}`,
     // No datePublished/author yet: insights.json has only a draft date and a placeholder author.
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.seoDescription || a.dek, publisher: { '@id': `${c.site.baseUrl}/#org` }, mainEntityOfPage: `${c.site.baseUrl}/insights/${a.slug}/` }],
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.seoDescription || a.dek, publisher: { '@id': `${c.site.baseUrl}/#practice` }, mainEntityOfPage: `${c.site.baseUrl}/insights/${a.slug}/` }],
   };
 }
 

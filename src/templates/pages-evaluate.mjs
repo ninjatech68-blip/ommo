@@ -75,6 +75,7 @@ export function rfpPage(c) {
     <div class="stats">${stat({ value: String(c.cases.length), label: 'published programs with measured outcomes' }, { src: 'Published programs' })}${stat({ value: `$${c.totals.incrementalUsdM.toFixed(1)}M`, label: `incremental revenue and sales across ${c.totals.incrementalPrograms} programs` }, { src: `Total of figures reported by ${WORDS[c.totals.incrementalPrograms] || c.totals.incrementalPrograms} programs. Measurement methods differ by program; the figures are not directly comparable.` })}${stat({ value: c.credentials.stats[0].value, label: c.credentials.stats[0].label }, { src: html`Indegene (parent company) · indegene.com` })}${stat({ value: String(r.engagementModels.length), label: 'engagement models, including gain-share' }, { src: 'Engagement models (this page)' })}</div>
   </div>
 </div></section>
+${ratingsBlock(c, 'Source: indegene.com')}
 <nav class="jump" aria-label="On this page"><div class="container"><ul>
   <li><a href="#checklist">Evaluator checklist</a></li><li><a href="#scope">What we can support</a></li><li><a href="#models">Engagement models</a></li><li><a href="#security">Security</a></li>
 </ul></div></nav>
@@ -125,6 +126,18 @@ export function rfpPage(c) {
   };
 }
 
+// The three public Indegene ratings (docs/parent-audit/01-parent-facts.md §E1), as plain text with a
+// plain-text source and no link (parent-site links stay at the minimum).
+export const ratingsBlock = (c, sourceLine) => {
+  const r = c.credentials.ratings;
+  if (!r || !(r.items || []).length) return '';
+  return html`<section class="band band--tight ratings" aria-labelledby="ratings-h"><div class="container">
+  <h2 id="ratings-h" class="h4">${r.title}</h2>
+  <ul class="checks ratings__list">${r.items.map((x) => html`<li>${icon('award')}<span><strong>${x.title}.</strong> ${x.detail}</span></li>`)}</ul>
+  <p class="small muted ratings__src">${sourceLine}</p>
+</div></section>`;
+};
+
 // ============================================================ TRUST
 export function trustPage(c) {
   return {
@@ -134,7 +147,7 @@ export function trustPage(c) {
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Trust Center', href: '/trust/' }],
     section: '/trust/',
     body: html`
-${phero([{ label: 'Home', href: '/' }, { label: 'Trust Center' }], 'Trust Center', 'Security, privacy, compliance and responsible AI', 'How we protect data, route content through your medical, legal and regulatory review, govern AI and make this website accessible.')}
+${phero([{ label: 'Home', href: '/' }, { label: 'Trust Center' }], 'Trust Center', 'Security, privacy, compliance and responsible AI', 'How we protect data and route content through your review. How we govern AI, and how we keep this website accessible.', html`<div class="actions phero__actions">${button({ href: '/contact/?topic=other&src=trust-hero', label: 'Ask a security or compliance question', track: 'trust_hero_question', iconName: '' })}</div>`)}
 <section class="trust" aria-label="Indegene certifications"><div class="container"><div class="badges-wrap" tabindex="0" role="region" aria-label="Indegene certifications (scrollable)"><ul class="badges">${c.credentials.badges.filter((b) => b.title === 'Certified' || b.title.startsWith('CMMI')).map((b) => html`<li class="badge">${b.citation ? html`<span class="visually-hidden">${b.citation}. </span>` : ''}<span class="badge__title"${b.citation ? raw(' aria-hidden="true"') : ''}>${icon('shield')}${b.title}</span><span class="badge__detail"${b.citation ? raw(' aria-hidden="true"') : ''}>${b.detail}</span><span class="badge__year">Indegene · Source: ${sourceName(b.source)}</span></li>`)}</ul></div></div></section>
 <nav class="jump" aria-label="On this page"><div class="container"><ul>${c.trust.sections.map((s) => html`<li><a href="#${s.id}">${s.title}</a></li>`)}</ul></div></nav>
 ${c.trust.sections.map((s, i) => html`

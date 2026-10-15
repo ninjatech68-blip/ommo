@@ -2,10 +2,44 @@
 onReady(function () {
   // ---- dialogs (native <dialog>: focus trap, Esc and inert background built in)
   var lastTrigger = null;
+  var mobile = document.getElementById('drawer');
+  // Mobile drawer (perf R4, INP): showModal() made the whole ~900-element document inert and
+  // restyled it inside the click. The drawer is pre-rendered off screen (components.css) and opened
+  // non-modally: the tap only flips [open] (visibility + transform), so the next frame paints at once.
+  // Modal behaviour is kept, one frame later: everything outside the drawer becomes inert (focus
+  // trap, hidden from assistive tech), focus moves in, Esc and a click outside close it, and focus
+  // returns to the menu button (the 'close' handler below).
+  var inerted = [], drawerTimer = 0;
+  var afterPaint = function (fn) { requestAnimationFrame(function () { drawerTimer = setTimeout(fn, 0); }); };
+  function openDrawer() {
+    // The attribute, not show(): show() runs the dialog focusing steps inside the tap, which forces a
+    // style and layout pass. close() and the 'close' event work the same for an [open] dialog.
+    mobile.setAttribute('open', '');
+    clearTimeout(drawerTimer);
+    afterPaint(function () {
+      if (!mobile.open) return;
+      inerted = Array.prototype.filter.call(document.body.children, function (el) { return el !== mobile && !el.inert && el.tagName !== 'SCRIPT'; });
+      inerted.forEach(function (el) { el.inert = true; });
+      var f = mobile.querySelector('[autofocus], [data-dialog-close]');
+      if (f) f.focus();
+    });
+  }
+  function drawerClosed() {
+    clearTimeout(drawerTimer);
+    inerted.forEach(function (el) { el.inert = false; });
+    inerted = [];
+  }
+  if (mobile) {
+    mobile.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mobile.open) { e.preventDefault(); mobile.close(); } });
+    // Outside the drawer everything is inert, so a tap there targets <body>/<html>: treat it as the backdrop.
+    document.addEventListener('click', function (e) { if (mobile.open && !mobile.contains(e.target) && !e.target.closest('[data-dialog-open]')) mobile.close(); });
+    mobile.addEventListener('close', drawerClosed);
+  }
   OCO.openDialog = function (id, trigger) {
     var d = document.getElementById(id);
     if (!d || typeof d.showModal !== 'function') return;
     lastTrigger = trigger || document.activeElement;
+    if (d === mobile) { if (!d.open) openDrawer(); return; }
     d.showModal();
   };
   $$('[data-dialog-open]').forEach(function (b) {
@@ -19,8 +53,7 @@ onReady(function () {
     d.addEventListener('close', function () { if (lastTrigger && lastTrigger.focus) lastTrigger.focus(); });
   });
   // Close the mobile menu after following a link (an in-page link would otherwise leave it open).
-  var mobile = document.getElementById('drawer');
-  if (mobile) mobile.addEventListener('click', function (e) { if (e.target.closest('a[href]') && mobile.open) { lastTrigger = null; mobile.close(); } });
+  if (mobile)mobile.addEventListener('click', function (e) { if (e.target.closest('a[href]') && mobile.open) { lastTrigger = null; mobile.close(); } });
 
   // ---- tabs (WAI-ARIA tabs with roving tabindex and arrow keys)
   $$('[data-tabs]').forEach(function (root) {
@@ -281,6 +314,7 @@ onReady(function () {
         panels[i].hidden = !on;
       });
       current = idx;
+      resetScrubCache();
       if (!changed) return;
       // Analytics only for a visitor's choice (click, key or link), never for scrolling.
       if (opts.track && evt && OCO.track) OCO.track(evt, { group: groups[idx], position: idx + 1, method: opts.track });
@@ -391,6 +425,8 @@ onReady(function () {
     // has slid in. Widths share one flex-grow of 1 between the two groups in motion; content
     // fades and drifts only in the outer half of each slide, so nothing swaps while visible.
     var lastP = -1, SHOW = 0.15, geo = null;
+    // Last values scrub() wrote per group (it._s); cleared whenever something else writes the same state.
+    function resetScrubCache() { items.forEach(function (it) { it._s = null; }); }
     function scrub(p) {
       if (Math.abs(p - lastP) < 0.001) return;
       lastP = p;
@@ -399,10 +435,15 @@ onReady(function () {
       var x = 0, full = geo ? geo.pill + geo.free : 0;
       items.forEach(function (it, k) {
         var w = Math.max(0, 1 - Math.abs(p - k));
+        // Perf (01 P2, 06 P1-5): every write below happens only when its value changes, so a scroll
+        // frame touches just the two groups in motion. Moving groups use transform/opacity; the
+        // clip-path cut is paint-only (no layout).
+        var s = it._s || (it._s = { head: it.querySelector('.offer__h') });
         if (geo) {
           var vis = geo.pill + w * geo.free;
-          it.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
-          it.style.clipPath = 'inset(0 ' + Math.max(0, full - vis).toFixed(1) + 'px 0 0 round 12px)';
+          var tf = 'translate3d(' + x.toFixed(1) + 'px,0,0)', cp = 'inset(0 ' + Math.max(0, full - vis).toFixed(1) + 'px 0 0 round 12px)';
+          if (s.tf !== tf) { s.tf = tf; it.style.transform = tf; }
+          if (s.cp !== cp) { s.cp = cp; it.style.clipPath = cp; }
           x += vis + geo.gap;
         }
         // A group that has slid in past SHOW is drawn as a panel, so a slide reads as one panel
@@ -410,23 +451,26 @@ onReady(function () {
         // is exposed to assistive tech; the one sliding past is inert and hidden from it.
         var shown = k === idx || w >= SHOW;
         var extra = shown && k !== idx;
-        it.classList.toggle('is-open', shown);
-        panels[k].hidden = !shown;
-        if (extra) { panels[k].setAttribute('aria-hidden', 'true'); panels[k].inert = true; }
-        else { panels[k].removeAttribute('aria-hidden'); panels[k].inert = false; }
+        if (s.shown !== shown) { s.shown = shown; it.classList.toggle('is-open', shown); panels[k].hidden = !shown; }
+        if (s.extra !== extra) {
+          s.extra = extra;
+          if (extra) { panels[k].setAttribute('aria-hidden', 'true'); panels[k].inert = true; }
+          else { panels[k].removeAttribute('aria-hidden'); panels[k].inert = false; }
+        }
         // Content fades with the slide: full from 60% width, gone below SHOW.
         var o = shown ? Math.min(1, Math.max(0, (w - SHOW) / (0.6 - SHOW))) : 1;
         if (k === idx && w >= 0.999) o = 1;
-        var head = it.querySelector('.offer__h');
-        if (head) head.style.opacity = o.toFixed(3);
-        panels[k].style.opacity = shown ? o.toFixed(3) : '';
-        if (pills[k]) pills[k].style.opacity = Math.min(1, Math.max(0, 1 - (w - 0.08) / 0.22)).toFixed(3);
+        var os = o.toFixed(2), po = shown ? os : '';
+        if (s.head && s.ho !== os) { s.ho = os; s.head.style.opacity = os; }
+        if (s.po !== po) { s.po = po; panels[k].style.opacity = po; }
+        if (pills[k]) { var pl = Math.min(1, Math.max(0, 1 - (w - 0.08) / 0.22)).toFixed(2); if (s.pl !== pl) { s.pl = pl; pills[k].style.opacity = pl; } }
       });
     }
     // Pill overlays (scroll mode): the blue pill is drawn over each panel and fades as it opens,
     // so the panel underneath never switches layout. Decorative; the real control is the title button.
     var pills = [];
     function addPills() {
+      resetScrubCache();
       pills = items.map(function (it, k) {
         var d = document.createElement('div');
         d.className = 'offer__pill';
@@ -443,7 +487,7 @@ onReady(function () {
     }
     function removePills() { pills.forEach(function (d) { if (d.parentNode) d.parentNode.removeChild(d); }); pills = []; }
     function clearScrub() {
-      lastP = -1;
+      lastP = -1; resetScrubCache();
       items.forEach(function (it, k) {
         it.style.removeProperty('flex-grow'); it.style.removeProperty('transform'); it.style.removeProperty('clip-path');
         var head = it.querySelector('.offer__h'); if (head) head.style.removeProperty('opacity');
@@ -578,3 +622,24 @@ onReady(function () {
   resolve();
   window.addEventListener('hashchange', resolve);
 });
+
+// ---- motion scripts (perf R3): GSAP, ScrollTrigger and the exploded drawing are listed in
+// <meta name="oco-motion"> (src/build.mjs) instead of static <script> tags, and are fetched only when the
+// animation can run: wide, tall enough, motion allowed. Phones and reduced motion download none of them
+// and keep the finished drawing. async=false keeps the three in order; inserted before 'load', they
+// still run before the load event.
+(function () {
+  var meta = document.querySelector('meta[name="oco-motion"]');
+  if (!meta || !window.matchMedia) return;
+  var mq = window.matchMedia('(min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
+  var done = false;
+  function load() {
+    if (done || !mq.matches) return;
+    done = true;
+    meta.getAttribute('content').split(/\s+/).filter(Boolean).forEach(function (src) {
+      var s = document.createElement('script'); s.src = src; s.async = false; document.head.appendChild(s);
+    });
+  }
+  load();
+  if (!done && mq.addEventListener) mq.addEventListener('change', load);
+})();

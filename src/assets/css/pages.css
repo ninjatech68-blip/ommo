@@ -8,13 +8,13 @@
 /* Phones: no media column, so no tall empty gradient under the CTAs. */
 @media (max-width: 47.99em) { .hero__inner { min-height: 0; padding-block: var(--sp-8) var(--sp-7); } }
 .hero__copy { display: grid; gap: var(--sp-5); max-width: none; }
-.hero h1 { font-size: var(--fs-display); line-height: 1.04; max-width: 18ch; }
+.hero h1 { font-size: var(--fs-7); line-height: 1.04; max-width: 18ch; }
 .hero h1 em { font-style: normal; color: inherit; }
-.hero .hero__statement { font-family: var(--font-hero); font-weight: 300; font-size: min(clamp(2.6rem, 1rem + 4.4vw, 5.4rem), 10svh); line-height: 1; letter-spacing: -0.045em; max-width: none; color: #fff; }
+.hero .hero__statement { font-family: var(--font-hero); font-weight: 300; font-size: min(var(--fs-7), 10svh); line-height: 1; letter-spacing: -0.045em; max-width: none; color: #fff; }
 .hero__statement strong { font-weight: 700; }
 .hero__line { display: block; }
 .hero__soft { color: #8D99B3; }
-.hero .lead { max-width: 56ch; color: var(--on-dark-2); font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); }
+.hero .lead { max-width: 56ch; color: var(--on-dark-2); font-size: var(--fs-4); }
 .hero .actions { margin-top: 0; }
 
 /* ============ page hero ============ (single definition; was light in v3.css and dark again in blueprint.css) */
@@ -39,29 +39,29 @@
 .principles { display: grid; gap: var(--sp-4); margin-top: var(--sp-7); }
 @media (min-width: 52em) { .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-.cortex-quote { border-left: 3px solid var(--cyan-500); padding-left: var(--sp-4); font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1.35; color: #fff; }
-.cortex-quote cite { display: block; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--on-dark-3); margin-top: var(--sp-2); }
+.cortex-quote { border-left: 3px solid var(--cyan-500); padding-left: var(--sp-4); font-family: var(--font-display); font-size: var(--fs-4); line-height: 1.35; color: #fff; }
+.cortex-quote cite { display: block; font-style: normal; font-family: var(--font-body); font-size: var(--fs-1); color: var(--on-dark-3); margin-top: var(--sp-2); }
 .scenario { display: grid; gap: var(--sp-3); }
 .scenario ol { list-style: none; display: grid; gap: var(--sp-2); counter-reset: sc; }
-.scenario li { counter-increment: sc; display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3); border-radius: var(--r-md); background: rgba(5,11,31,.35); border: 1px solid var(--line-dark); font-size: var(--fs-small); color: var(--on-dark-2); }
-.scenario li::before { content: counter(sc, decimal-leading-zero); font-family: var(--font-body); font-size: 13px; color: var(--cyan-300); }
+.scenario li { counter-increment: sc; display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3); border-radius: var(--r-md); background: rgba(5,11,31,.35); border: 1px solid var(--line-dark); font-size: var(--fs-2); color: var(--on-dark-2); }
+.scenario li::before { content: counter(sc, decimal-leading-zero); font-family: var(--font-body); font-size: var(--fs-1); color: var(--cyan-300); }
 
 /* ============ EventOps band ============ */
 .formats { display: grid; gap: var(--sp-4); }
 @media (min-width: 37.5em) { .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.format h3 { font-size: 1.125rem; }
-.format p { font-size: var(--fs-small); color: var(--slate); }
+.format h3 { font-size: var(--fs-4); }
+.format p { font-size: var(--fs-2); color: var(--slate); }
 
 /* ============ who we serve ============ */
 .serve-grid { position: relative; z-index: 1; }
 
-.seg-card__count { font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+.seg-card__count { font-family: var(--font-body); font-size: var(--fs-1); color: var(--muted); }
 
 /* ============ why OCO ============ */
 .proof { display: grid; gap: var(--sp-3); align-content: start; padding-top: var(--sp-5); border-top: 3px solid transparent; border-image: var(--grad-signature) 1; }
 
-.proof h3 { font-size: var(--fs-h3); }
+.proof h3 { font-size: var(--fs-4); }
 .proof p { color: var(--slate); }
 
 /* ============ case study ============ */
@@ -72,34 +72,34 @@
 .case__aside .btn { white-space: normal; text-align: center; }
 .snapshot { display: grid; gap: var(--sp-3); margin: 0; }
 .snapshot div { display: grid; gap: 2px; }
-.snapshot dt { font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+.snapshot dt { font-family: var(--font-body); font-size: var(--fs-1); color: var(--muted); }
 .snapshot dd { margin: 0; font-weight: 700; }
 .case__body section + section { margin-top: var(--sp-7); }
-.case__body h2 { font-size: var(--fs-h3); margin-bottom: var(--sp-4); }
+.case__body h2 { font-size: var(--fs-4); margin-bottom: var(--sp-4); }
 .approach { list-style: none; counter-reset: a; padding-left: 0 !important; display: grid; gap: var(--sp-3); }
 .approach li { counter-increment: a; position: relative; padding-left: 3rem; min-height: 2rem; }
-.approach li::before { content: counter(a, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--blue-600); color: var(--blue-600); display: grid; place-items: center; font-family: var(--font-body); font-size: 13px; }
+.approach li::before { content: counter(a, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--blue-600); color: var(--blue-600); display: grid; place-items: center; font-family: var(--font-body); font-size: var(--fs-1); }
 .results { list-style: none; padding-left: 0 !important; display: grid; gap: var(--sp-2); }
 .results li { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-3) var(--sp-4); background: var(--success-bg); border-radius: var(--r-md); }
 .results .icon { color: var(--success); margin-top: .25em; }
-.method-note { font-size: .8125rem; color: var(--muted); margin-top: var(--sp-3); }
+.method-note { font-size: var(--fs-1); color: var(--muted); margin-top: var(--sp-3); }
 
 /* ============ contact ============ */
 .route { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--sp-2); background: #fff; }
-.route h2 { font-size: 1.125rem; }
+.route h2 { font-size: var(--fs-4); }
 
 /* ============ article ============ */
-.article .prose { padding-block: var(--sp-8); font-size: 1.125rem; }
+.article .prose { padding-block: var(--sp-8); font-size: var(--fs-4); }
 .byline { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-top: var(--sp-4); }
 
 /* ============ design system ============ */
-.ds h2 { font-size: var(--fs-h3); margin: var(--sp-8) 0 var(--sp-4); }
+.ds h2 { font-size: var(--fs-4); margin: var(--sp-8) 0 var(--sp-4); }
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--sp-3); }
-.swatch { display: grid; gap: var(--sp-2); font-size: .8125rem; }
+.swatch { display: grid; gap: var(--sp-2); font-size: var(--fs-1); }
 .swatch__chip { height: 64px; border-radius: var(--r-md); border: 1px solid var(--line); }
 .sw-midnight { background: var(--bg-midnight); } .sw-navy { background: var(--bg-navy); } .sw-deep { background: var(--bg-deep); } .sw-blue { background: var(--blue-600); } .sw-cyan { background: var(--cyan-500); } .sw-magenta { background: var(--magenta-600); } .sw-plum { background: var(--plum); } .sw-mist { background: var(--bg-mist); } .sw-ink { background: var(--ink); }
 .ds__type { display: grid; gap: var(--sp-3); }
-.ds__display { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1; letter-spacing: -.025em; font-weight: 700; }
+.ds__display { font-family: var(--font-display); font-size: var(--fs-7); line-height: 1; letter-spacing: -.025em; font-weight: 700; }
 .ds__stack { display: grid; gap: var(--sp-3); max-width: 720px; }
 
 /* ============ mobile tidy ============ */

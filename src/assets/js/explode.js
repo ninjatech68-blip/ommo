@@ -24,12 +24,42 @@
     steps.forEach(function (s, i) { s.classList.toggle('is-on', i === n); });
   };
 
-  gsap.matchMedia().add('(min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference)', function () {
-    // The pinned frame fills the screen below the sticky header (v4-viewport.css), so it fits at any zoom.
-    var setHdr = function () { var hh = document.querySelector('.hdr'); document.documentElement.style.setProperty('--hdr-h', (hh ? hh.offsetHeight : 0) + 'px'); };
-    setHdr(); window.addEventListener('resize', setHdr, { passive: true });
+  // Perf R3: a pinned ScrollTrigger measures the page (dozens of layouts at 4x CPU) when it is created and
+  // once more in the next frame (its queued refresh-all). Those two are the only measuring passes: no refresh
+  // at fonts.ready or load from this script (it used to add up to three) or from ScrollTrigger itself
+  // (DOMContentLoaded/load auto-refresh off). A later real change in page height (a font swap that moves
+  // text, late images, the consent banner) re-measures once, through the ResizeObserver below.
+  var ST = window.ScrollTrigger;
+  ST.config({ autoRefreshEvents: 'visibilitychange,resize' });
+  var loaded = new Promise(function (ok) { if (document.readyState === 'complete') ok(); else window.addEventListener('load', ok); });
+  // The anchor lands after the first refresh that follows load (the pin spacer then has its final size).
+  var refreshedAfterLoad = new Promise(function (ok) { loaded.then(function () { var done = false; var go = function () { if (!done) { done = true; ST.removeEventListener('refresh', go); setTimeout(ok, 0); } }; ST.addEventListener('refresh', go); setTimeout(go, 400); }); });
+
+  var mq = window.matchMedia('(min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
+  var ctx = null, alive = false;
+  function enter() {
+    alive = true;
+    // The frame layout (v4-viewport.css) applies at once; the tweens and the pin follow when the page has settled.
     root.classList.add('is-animated');
+    setStep(0);
+    if (!ctx) ctx = gsap.context(build);
+    refreshedAfterLoad.then(function () { if (alive) settled(); });
+  }
+  function leave() {
+    alive = false;
+    if (ctx) { ctx.revert(); ctx = null; }
+    root.classList.remove('is-animated');
+    steps.forEach(function (s, i) { s.classList.toggle('is-on', i === steps.length - 1); });
+  }
+  // The pinned frame fills the screen below the sticky header (v4-viewport.css), so it fits at any zoom.
+  var setHdr = function () { if (!ctx) return; var hh = document.querySelector('.hdr'); document.documentElement.style.setProperty('--hdr-h', (hh ? hh.offsetHeight : 0) + 'px'); };
+  window.addEventListener('resize', setHdr, { passive: true });
+  function build() {
+    var hh0 = document.querySelector('.hdr'); document.documentElement.style.setProperty('--hdr-h', (hh0 ? hh0.offsetHeight : 0) + 'px');
     var slabs = qa('.xp-slab');
+    // Read every animated element's transform once, in one batch (one layout), before any tween writes:
+    // GSAP caches the parsed transform, so building the tweens no longer alternates write/read (layout thrash).
+    qa('.xp-slab, .xp-plate--ai, .xp-plate--plat, .xp-spans, .xp-callouts > *, .xp-ties > *, .xp-label--ai, .xp-label--plat, .xp-loop, .xp-core, .bp-grid').forEach(function (el) { gsap.getProperty(el, 'x'); });
     var hdr = document.querySelector('.hdr');
     var tl = gsap.timeline({
       defaults: { ease: 'power2.inOut', duration: 1 },
@@ -59,34 +89,30 @@
       .from(q('.xp-label--plat'), { autoAlpha: 0, duration: at(0.04) }, at(0.66))
       // beat 5: the return loop
       .from(q('.xp-loop'), { autoAlpha: 0, duration: at(0.06) }, at(0.84));
-    setStep(0);
-    return function () {
-      root.classList.remove('is-animated');
-      steps.forEach(function (s, i) { s.classList.toggle('is-on', i === steps.length - 1); });
-    };
-  });
+  }
+  if (mq.matches) enter();
+  if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) enter(); else leave(); });
 
-  // Keep the pin in step with the real page. ScrollTrigger measures when this script runs; web fonts,
-  // images and the sticky header can still change the page height afterwards, which left the pin
-  // starting too early (the drawing pinned over the section heading) and pushed anchor targets away
-  // once the pin spacer was inserted. Re-measure when anything settles, then honour the URL's anchor.
-  var ST = window.ScrollTrigger;
+  // After the single measure: honour the URL's anchor once (the pin spacer now exists), then re-measure only
+  // when the page height really changes later (late images, consent banner). The spacer's own height is
+  // recorded after each measure, so a refresh never triggers another one.
   var target = function () { var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { /* raw */ } return h ? document.getElementById(h) : null; };
-  var landed = false;
-  var settle = function () {
-    ST.refresh();
+  var landed = false, isSettled = false, queued = null, lastH = 0;
+  // A pinned trigger makes ScrollTrigger queue one full refresh in the next frame; every refresh (that one
+  // included) records the page height it produced, so only a later, real change re-measures.
+  ST.addEventListener('refresh', function () { lastH = document.documentElement.scrollHeight; });
+  function settled() {
+    isSettled = true;
+    lastH = document.documentElement.scrollHeight;
     var t = target();
-    // Only the first settle after an anchored load moves the page; later ones never fight the visitor.
     if (t && !landed) { landed = true; t.scrollIntoView({ block: 'start' }); ST.update(); }
-  };
-  var queued = null;
-  var later = function () { clearTimeout(queued); queued = setTimeout(settle, 120); };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
-  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-  // Any later change in page height (late images, review bar, consent banner) re-measures, without scrolling.
+  }
   if (window.ResizeObserver) {
-    var lastH = document.documentElement.scrollHeight;
-    new ResizeObserver(function () { var h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 4) { lastH = h; clearTimeout(queued); queued = setTimeout(function () { ST.refresh(); }, 150); } }).observe(document.body);
+    new ResizeObserver(function () {
+      if (!isSettled) return;
+      var h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastH) > 24) { clearTimeout(queued); queued = setTimeout(function () { if (Math.abs(document.documentElement.scrollHeight - lastH) > 24) ST.refresh(); }, 250); }
+    }).observe(document.body);
   }
   // In-page anchor clicks: the spacer already exists, so the browser lands correctly; refresh keeps it exact.
   window.addEventListener('hashchange', function () { var t = target(); if (t) { ST.refresh(); t.scrollIntoView({ block: 'start' }); } });

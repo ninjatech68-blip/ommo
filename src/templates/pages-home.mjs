@@ -35,7 +35,7 @@ export function home(c) {
     <div class="hero__copy">
       <p class="kicker">Omnichannel Campaign Operations</p>
       <h1 id="hero-h" class="hero__statement"><span class="hero__line">Every campaign,</span> <span class="hero__line hero__soft">every event,</span> <strong class="hero__line grad-text">run well.</strong></h1>
-      <p class="lead">We plan, run and measure omnichannel campaigns, events and media for life sciences brands, with one accountable team on your platforms.</p>
+      <p class="lead">For life sciences brands, we plan, run and measure omnichannel campaigns, events and media, with results measured in prescriptions and ROI.</p>
       <div class="actions">
         ${button({ href: '/contact/', label: 'Talk to our team', track: 'hero_expert' })}
         ${button({ href: '/how-we-work/', label: 'See how we work', variant: 'secondary', iconName: '', track: 'hero_workflow' })}
@@ -61,10 +61,25 @@ export function home(c) {
   <div class="container">
     <p class="kicker">What we do</p>
     <h2 id="do-h" class="home-h2">${grad('One team runs the whole operation.')}</h2>
+    <p class="home-body home-entity">Omnichannel Campaign Operations is Indegene’s practice for planning, running and measuring the campaigns, events and media behind life sciences brands, inside the platforms they already use.</p>
     ${offerPanels(c.offer.groups, { prefix: 'home' })}
     <div class="home-foot">${linkArrow('/what-we-do/', 'Explore what we do', 'home_services')}</div>
   </div>
 </section>
+
+${(c.credentials.whyOco || []).length ? html`<section class="band home-band" aria-labelledby="diff-h">
+  <div class="container">
+    <p class="kicker">Why teams choose us</p>
+    <h2 id="diff-h" class="home-h2">${grad('Four differences, each shown in a published case.')}</h2>
+    <div class="grid grid--2 home-diff">${c.credentials.whyOco.map((d) => html`
+      <article class="card home-diff__card">
+        <span class="icon-tile">${icon(d.icon || 'check')}</span>
+        <h3>${d.name}</h3>
+        <p>${d.text}</p>
+        ${d.case && c.caseMap[d.case] ? html`<p class="home-diff__proof"><a href="/case-studies/${d.case}/" data-track="case_card_click" data-case="${d.case}">${d.proof || c.caseMap[d.case].cardTitle}</a></p>` : ''}
+      </article>`)}</div>
+  </div>
+</section>` : ''}
 
 <section class="band band--midnight home-band" aria-labelledby="run-h">
   <div class="container home-narrow">

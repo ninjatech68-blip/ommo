@@ -137,5 +137,9 @@
     "all": "https://www.indegene.com/policies",
     "accessibility": "https://www.indegene.com/policies/accessibility-statement"
   },
-  "copyrightYear": 2026
+  "copyrightYear": 2026,
+  "sameAs": [
+    "https://www.linkedin.com/company/indegene",
+    "https://www.youtube.com/@Indegeneinc"
+  ]
 }

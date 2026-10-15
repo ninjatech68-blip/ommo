@@ -2,6 +2,17 @@
    Two typefaces only. Flat surfaces, no glows. Magenta-600 is the action colour, cyan is a sparing accent. */
 @font-face { font-family: "Outfit"; src: url("__FONT_OUTFIT__") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Nunito Sans"; src: url("__FONT_NUNITO__") format("woff2"); font-weight: 400 800; font-display: swap; }
+/* The same Outfit file for the consent bar text only, with font-display: optional: it is either ready at first
+   paint or the bar keeps its metric-matched fallback for the visit. A swap would re-wrap the bottom-docked bar
+   and move its top edge (measured CLS 0.07-0.09 on phones at Slow 4G). */
+@font-face { font-family: "Outfit UI"; src: url("__FONT_OUTFIT__") format("woff2"); font-weight: 100 900; font-display: optional; }
+/* Metric-matched fallbacks (perf 01 P1 fonts): while a web font swaps in, Arial is scaled to the same advance
+   width and line box, so the swap does not move text. Measured in Chrome on a 130-character sample
+   (sprint4-perf-log.md): size-adjust = web width / Arial width; ascent/descent = web metrics / size-adjust. */
+@font-face { font-family: "Outfit Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"); font-weight: 100 549; size-adjust: 99.2%; ascent-override: 100.8%; descent-override: 26.2%; line-gap-override: 0%; }
+@font-face { font-family: "Outfit Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Roboto Bold"); font-weight: 550 900; size-adjust: 95.8%; ascent-override: 104.4%; descent-override: 27.1%; line-gap-override: 0%; }
+@font-face { font-family: "Nunito Sans Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"); font-weight: 100 549; size-adjust: 101%; ascent-override: 100%; descent-override: 34.6%; line-gap-override: 0%; }
+@font-face { font-family: "Nunito Sans Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Roboto Bold"); font-weight: 550 900; size-adjust: 97.8%; ascent-override: 103.3%; descent-override: 35.8%; line-gap-override: 0%; }
 
 :root {
   color-scheme: light;
@@ -30,9 +41,9 @@
   --grad-hero-scrim: linear-gradient(90deg, #050B1F 0%, rgba(5,11,31,.94) 32%, rgba(5,11,31,.55) 52%, rgba(5,11,31,0) 70%);
   --grad-ai-halo: none;
   /* type */
-  --font-display: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
-  --font-hero: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Nunito Sans", "Nunito Sans Fallback", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Outfit", "Outfit Fallback", "Segoe UI", system-ui, sans-serif;
+  --font-hero: "Outfit", "Outfit Fallback", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, Consolas, monospace;
   --fs-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
   --fs-h1: clamp(2rem, 1.6rem + 1.6vw, 3rem);

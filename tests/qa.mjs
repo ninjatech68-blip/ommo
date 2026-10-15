@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 import { openDb } from '../server/db.mjs';
 import { run as adminCli } from '../server/admin-cli.mjs';
+import { TERMINOLOGY } from '../src/lib/seo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DIR = (process.env.QA_SITE_DIR || 'dist').replace(/[^a-z0-9._-]/gi, '');
@@ -34,9 +35,9 @@ const CASES = content('case-studies');
 // Case library build (8 Oct 2026): retired cases and where their URLs go (docs/case-library/CASE-LIBRARY-REVIEW.md §2b).
 const RETIRED_CASES = {
   'cardiovascular-loe-digital-rep-equivalence': '/case-studies/cardiovascular-digital-first-transition/',
-  'ophthalmology-co-promotion': '/what-we-do/lifecycle-optimization/',
+  'ophthalmology-co-promotion': '/case-studies/npi-level-media-eye-care-launch/',
   'oncology-dormant-writer-reactivation': '/case-studies/metastatic-breast-cancer-reactivation/',
-  'specialty-diagnostic-lead-generation': '/case-studies/',
+  'specialty-diagnostic-lead-generation': '/case-studies/hcp-consents-paid-social/',
 };
 // Client and brand names from the "client (internal)" lines in docs/case-library/assessments, plus details
 // the review says identify a client. Never published. Platform trademarks (Salesforce, Veeva, LinkedIn...) are allowed.
@@ -67,7 +68,7 @@ rmSync(ART, { recursive: true, force: true });
 if (!ISOLATED) rmSync(DATA, { recursive: true, force: true });
 mkdirSync(ART, { recursive: true });
 
-const results = { checks: [], pages: [], axe: [], overflow: [], console: [], csp: [], requests: [], banned: [], retiredLinks: [], wordCounts: [], pending: [], parentLinks: [] };
+const results = { checks: [], pages: [], axe: [], overflow: [], console: [], csp: [], requests: [], banned: [], retiredLinks: [], wordCounts: [], pending: [], parentLinks: [], terms: [], ld: [] };
 const check = (name, ok, detail = '') => { results.checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`); };
 
 function startServer(port, env = {}) {
@@ -152,7 +153,13 @@ for (const vp of Object.keys(VIEWPORTS)) {
         // Parent-site links (owner, 13 Oct 2026): every <a> to indegene.com (not this site's own host).
         parent: [...document.querySelectorAll('a[href]')].filter((a) => /^https?:\/\/(www\.)?indegene\.com(\/|$)/i.test(a.href)).map((a) => ({ href: a.href.replace(/\/$/, ''), dialog: !!a.closest('dialog') })),
         srcLines: (document.body.innerText.match(/Source: indegene\.com/g) || []).length,
+        // Sprint 4: structured data and main-content words, for the SEO checks after the crawl.
+        ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent),
+        mainWords: (document.querySelector('main')?.innerText || '').split(/\s+/).filter(Boolean).length,
       }));
+      // Terminology lint (UX P2-2): one form of each term in visible copy (src/lib/seo.mjs TERMINOLOGY).
+      if (p !== '/__review/' && p !== '/design-system/') for (const t of TERMINOLOGY) { const m = seen.text.match(t.banned); if (m) results.terms.push(`"${m[0]}" on ${p} (use "${t.use}")`); }
+      results.ld.push({ path: p, ld: seen.ld, words: seen.mainWords });
       if (seen.pending && p !== '/__review/') results.pending.push(`${p} (${seen.pending})`);
       if (p !== '/__review/') for (const [name, re] of BANNED) if (re.test(seen.text)) results.banned.push(`${name} on ${p}`);
       for (const h of seen.hrefs) {
@@ -191,6 +198,35 @@ check('No internal link points to a retired or redirected URL', results.retiredL
   }
   const n = results.parentLinks.map((x) => x.links.filter((l) => !l.dialog).length);
   check('No page has more than 3 indegene.com links (endorsement, Privacy Policy, one case source); no other parent-site link', bad.length === 0, bad.slice(0, 8).join('; ') || `${n.length} pages, max ${Math.max(...n)}, total ${n.reduce((a, b) => a + b, 0)}`);
+}
+check('Terminology lint: no banned variant ("white space", "Talk to the team", "Talk to an expert", ...) in visible copy', results.terms.length === 0, [...new Set(results.terms)].slice(0, 8).join('; '));
+{
+  // Sprint 4 SEO: one mergeable Organization with the practice as its department; Article dates and author
+  // on every case; FAQPage valid wherever it appears; industry pages with 500+ words, FAQs and 2+ case links.
+  const bad = [];
+  const parsed = results.ld.map((x) => { try { return { ...x, nodes: x.ld.map((t) => JSON.parse(t)) }; } catch (e) { bad.push(`${x.path}: invalid JSON-LD`); return { ...x, nodes: [] }; } });
+  for (const { path, nodes } of parsed) {
+    if (path === '/__review/' || path === '/design-system/') continue;
+    const orgs = nodes.filter((n) => n['@type'] === 'Organization');
+    const o = orgs[0];
+    if (orgs.length !== 1 || o['@id'] !== 'https://www.indegene.com/#organization' || o.department?.['@id'] !== 'https://oco.indegene.com/#practice' || !o.department?.logo?.url) bad.push(`${path}: Organization`);
+    for (const n of nodes.filter((x) => x['@type'] === 'FAQPage')) if (!n.mainEntity?.length || n.mainEntity.some((q) => !q.name || !q.acceptedAnswer?.text)) bad.push(`${path}: FAQPage`);
+    if (nodes.filter((x) => x['@type'] === 'FAQPage').length > 1) bad.push(`${path}: more than one FAQPage`);
+    if (/^\/case-studies\/[a-z0-9-]+\/$/.test(path)) {
+      const a = nodes.find((x) => x['@type'] === 'Article');
+      if (!a || !a.datePublished || !a.dateModified || a.author?.['@id'] !== 'https://oco.indegene.com/#practice' || !a.image) bad.push(`${path}: Article dates, author or image`);
+    }
+  }
+  check('Structured data: one Organization (indegene.com @id) with the practice department and logo; case Articles dated with author and image; FAQPage valid', bad.length === 0, bad.slice(0, 8).join('; ') || `${parsed.length} pages`);
+  const ind = parsed.filter((x) => /^\/who-we-serve\/[a-z0-9-]+\/$/.test(x.path));
+  const thin = [];
+  for (const x of ind) {
+    const faq = x.nodes.some((n) => n['@type'] === 'FAQPage');
+    const html = readFileSync(join(ROOT, SITE_DIR, x.path, 'index.html'), 'utf8');
+    const caseLinks = new Set([...html.matchAll(/id="proof"[\s\S]*?<\/section>/g)].flatMap((m) => [...m[0].matchAll(/href="\/case-studies\/([a-z0-9-]+)\/"/g)].map((y) => y[1])));
+    if (x.words < 500 || !faq || caseLinks.size < 2) thin.push(`${x.path} ${x.words} words, FAQ ${faq}, ${caseLinks.size} cases`);
+  }
+  check('Industry pages: 500+ words, FAQs shown and marked up, 2+ matched case studies', ind.length > 0 && thin.length === 0, (thin.length ? thin : ind.map((x) => `${x.path} ${x.words}`)).join('; '));
 }
 check('No placeholder, photograph slot, person slot or verify flag on any page', results.pending.length === 0, results.pending.slice(0, 8).join('; '));
 {

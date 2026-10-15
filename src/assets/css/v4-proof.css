@@ -2,21 +2,21 @@
 
 /* Outcomes band on /case-studies/ (folded in from /case-studies/outcomes/) */
 .proof-outcomes__stats { margin-top: var(--sp-5); }
-.proof-outcomes__caveat { margin-top: var(--sp-4); max-width: 46rem; font-size: var(--fs-small); color: var(--muted); }
+.proof-outcomes__caveat { margin-top: var(--sp-4); max-width: 46rem; font-size: var(--fs-2); color: var(--muted); }
 .proof-outcomes__table { margin-top: var(--sp-5); }
 .proof-outcomes__table > summary { cursor: pointer; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: 600; color: var(--link); }
 .proof-outcomes__table > summary .icon, .proof-outcomes__table > summary svg { width: 18px; height: 18px; flex: none; }
 .proof-outcomes__table[open] > summary { margin-bottom: var(--sp-3); }
 .proof-outcomes__table .table td .vf { margin-left: 4px; }
 .proof-outcomes__method { margin-top: var(--sp-6); max-width: 46rem; }
-.proof-outcomes__method h3 { font-size: var(--fs-h4); }
+.proof-outcomes__method h3 { font-size: var(--fs-4); }
 
 /* Insight cards: "Read" for visitors, draft label in review builds only */
 .proof-insight { display: flex; flex-direction: column; }
 .proof-insight__foot { margin-top: auto; padding-top: var(--sp-3); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
-.proof-insight__more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--link); font-size: var(--fs-small); }
+.proof-insight__more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--link); font-size: var(--fs-2); }
 .proof-insight__more svg { width: 16px; height: 16px; }
-.proof-draft { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--warning-bg); color: var(--warning); font-size: .8125rem; font-weight: 700; }
+.proof-draft { display: inline-block; padding: 2px 10px; border-radius: var(--r-pill); background: var(--warning-bg); color: var(--warning); font-size: var(--fs-1); font-weight: 700; }
 .proof-draft--banner { display: block; margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); border-left: 4px solid var(--warning); max-width: 46rem; }
 
 /* Verify flags inline in case-study body lists and chips */
@@ -29,7 +29,7 @@
 .delivered { display: grid; gap: var(--sp-2); }
 
 /* Case pages: the one provenance link to the published indegene.com case, as a small text link (13 Oct 2026) */
-.case-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-2); margin-top: var(--sp-3); font-size: .8125rem; color: var(--muted); }
+.case-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-2); margin-top: var(--sp-3); font-size: var(--fs-1); color: var(--muted); }
 .case-source a { font-weight: 400; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .case-source a:hover { color: var(--link); }
 .case-source__note { flex-basis: 100%; }

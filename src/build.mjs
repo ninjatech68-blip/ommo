@@ -123,15 +123,32 @@ const motion = [['vendor', 'gsap.min.js'], ['vendor', 'ScrollTrigger.min.js'], [
   writeFileSync(join(assetsDir, name), buf);
   return `/assets/${name}`;
 });
-const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion, fonts: [fontUrls.OUTFIT, fontUrls.NUNITO], font: fontUrls.OUTFIT };
+// Perf R3: no static motion <script> tags (layout.mjs renders none for an empty list). Pages with motion: true get
+// <meta name="oco-motion">, and ui.js fetches the three only on wide screens with motion allowed.
+// Fonts: one preload (Outfit: body copy and the hero headline); Nunito Sans (h2-h4) loads from the stylesheet.
+const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], font: fontUrls.OUTFIT };
+const motionMeta = `<meta name="oco-motion" content="${motion.join(' ')}">`;
 
-// Images: top-level files plus the partners/ and brand/ folders.
-const copyDir = (from, to) => {
+// Images: top-level files plus the partners/ folder. Each is copied under its own name (admin, partner portal,
+// og:image and content links keep working) and as a fingerprinted copy (name.<hash>.ext), which the server and
+// _headers mark immutable. Rendered pages are rewritten to the fingerprinted URLs (fingerprint() below).
+const imgUrls = {};
+const copyDir = (from, to, rel) => {
   mkdirSync(to, { recursive: true });
-  for (const f of readdirSync(from)) { const p = join(from, f); if (statSync(p).isFile()) copyFileSync(p, join(to, f)); }
+  for (const f of readdirSync(from)) {
+    const p = join(from, f);
+    if (!statSync(p).isFile()) continue;
+    const buf = readFileSync(p);
+    copyFileSync(p, join(to, f));
+    const hashed = f.replace(/\.(\w+)$/, `.${hash(buf)}.$1`);
+    writeFileSync(join(to, hashed), buf);
+    imgUrls[`/assets/img/${rel}${f}`] = `/assets/img/${rel}${hashed}`;
+  }
 };
-copyDir(join(ROOT, 'src/assets/img'), join(assetsDir, 'img'));
-copyDir(join(ROOT, 'src/assets/img/partners'), join(assetsDir, 'img', 'partners'));
+copyDir(join(ROOT, 'src/assets/img'), join(assetsDir, 'img'), '');
+copyDir(join(ROOT, 'src/assets/img/partners'), join(assetsDir, 'img', 'partners'), 'partners/');
+// Only site-relative references in attributes ("/assets/img/x" or url(/assets/img/x)); absolute og:image URLs stay as they are.
+const fingerprint = (markup) => markup.replace(/(["'(])(\/assets\/img\/[\w./-]+?)(?=["')])/g, (m, pre, u) => (imgUrls[u] ? pre + imgUrls[u] : m));
 
 // Media: hero video and poster, hashed for long-term caching.
 const media = {};
@@ -208,7 +225,8 @@ if (!production) add('/design-system/', 'design-system', () => E.designSystemPag
 const outFile = (path) => (path.endsWith('.html') ? join(DIST, path) : join(DIST, path, 'index.html'));
 const rendered = new Map();
 for (const page of pages) {
-  const markup = String(layout(c, assets, page));
+  let markup = fingerprint(String(layout(c, assets, page)));
+  if (page.motion) markup = markup.replace('</head>', `${motionMeta}\n</head>`);
   rendered.set(page.path, markup);
 }
 if (seoWarnings.length) console.warn(`  SEO notes (${seoWarnings.length}, not blocking):\n    ${seoWarnings.join('\n    ')}`);
@@ -298,7 +316,7 @@ if (isReview()) {
     ${items.map((i) => html`<tr><td><span class="status status--${i.kind === 'verify' ? 'warn' : 'bad'}">${i.kind}</span></td><td>${i.owner || '-'}</td><td>${decode(i.text)}</td><td><ul class="link-list">${[...new Set(i.pages)].map((p) => (p.startsWith('/') ? html`<li><a href="${p}">${p}</a></li>` : html`<li>${p}</li>`))}</ul></td></tr>`)}
     </tbody></table></div></div></section>`,
   };
-  rendered.set('/__review/', String(layout(c, assets, reviewPage)));
+  rendered.set('/__review/', fingerprint(String(layout(c, assets, reviewPage))));
 }
 
 // Verify flags are not rendered in production, so count them from the registry the components fill,
@@ -364,8 +382,8 @@ for (const [path, markup] of rendered) {
 
 // sitemap + robots
 const indexable = pages.filter((p) => !p.noindex && !['/404.html', '/design-system/', '/thanks/'].includes(p.path));
-// No <lastmod>: content has no real modification dates yet, and a build date would mislead crawlers.
-writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${c.site.baseUrl}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+// <lastmod>: layout() sets p.lastmod (YYYY-MM-DD) from the content's publish dates (src/lib/seo.mjs), never the build date.
+writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${c.site.baseUrl}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(DIST, 'robots.txt'), isReview() || isPreview()
   ? 'User-agent: *\nDisallow: /\n# Review build: not for indexing.\n'
   : `User-agent: *\nDisallow: /api/\nDisallow: /thanks/\nSitemap: ${c.site.baseUrl}/sitemap.xml\n`);
@@ -381,7 +399,7 @@ writeFileSync(join(DIST, '_redirects'), Object.entries(redirects).map(([a, b]) =
 // security headers for static hosts (mirrors server/security-headers.mjs)
 const { SECURITY_HEADERS: SH, HTTPS_ONLY_HEADERS, REPORTING_ENDPOINTS } = await import('../server/security-headers.mjs');
 const SECURITY_HEADERS = { ...SH, ...HTTPS_ONLY_HEADERS };
-writeFileSync(join(DIST, '_headers'), `/*\n${Object.entries(SECURITY_HEADERS).map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n/assets/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/*\n  Cache-Control: public, max-age=31536000, immutable\n${motion.map((m) => `${m}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}`);
+writeFileSync(join(DIST, '_headers'), `/*\n${Object.entries(SECURITY_HEADERS).map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n/assets/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/*\n  Cache-Control: public, max-age=31536000, immutable\n${Object.values(imgUrls).map((u) => `${u}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}${motion.map((m) => `${m}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}`);
 // Full nginx site config (TLS, HTTP/2, static + proxied routes, body limits, redirects). Reference copy: deploy/nginx.conf.
 if (REPORTS) writeFileSync(join(REPORTS, 'nginx-site.conf'), nginxSiteConf({ headers: SECURITY_HEADERS, reportingEndpoints: REPORTING_ENDPOINTS, redirects, serverName: new URL(c.site.baseUrl).host }));
 

@@ -196,9 +196,9 @@ test('content loads, validates, and totals count the duplicate saving once', () 
 // Case library build (8 Oct 2026, docs/case-library/CASE-LIBRARY-REVIEW.md §2–3).
 const RETIRED_CASES = {
   'cardiovascular-loe-digital-rep-equivalence': '/case-studies/cardiovascular-digital-first-transition/',
-  'ophthalmology-co-promotion': '/what-we-do/lifecycle-optimization/',
+  'ophthalmology-co-promotion': '/case-studies/npi-level-media-eye-care-launch/',
   'oncology-dormant-writer-reactivation': '/case-studies/metastatic-breast-cancer-reactivation/',
-  'specialty-diagnostic-lead-generation': '/case-studies/',
+  'specialty-diagnostic-lead-generation': '/case-studies/hcp-consents-paid-social/',
 };
 const NEW_CASES = ['campaign-operations-hub-european-markets', 'mid-year-vendor-transition', 'launch-ready-marketing-operations', 'segment-led-hcp-journeys', 'npi-level-media-eye-care-launch', 'hcp-consents-paid-social'];
 

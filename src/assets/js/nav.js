@@ -9,7 +9,8 @@ onReady(function () {
   function openButton() { return buttons.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0] || null; }
   function closeAll(except) {
     buttons.forEach(function (b) {
-      if (b === except) return;
+      // Runs on every click on the page: write only to a menu that is open (perf, INP).
+      if (b === except || b.getAttribute('aria-expanded') !== 'true') return;
       b.setAttribute('aria-expanded', 'false');
       var p = panelOf(b); if (p) p.hidden = true;
     });
