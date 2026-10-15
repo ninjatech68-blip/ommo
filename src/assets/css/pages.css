@@ -58,7 +58,7 @@
 
 .seg-card__count { font-family: var(--font-body); font-size: var(--fs-1); color: var(--muted); }
 
-/* ============ why OCO ============ */
+/* ============ why OMMO ============ */
 .proof { display: grid; gap: var(--sp-3); align-content: start; padding-top: var(--sp-5); border-top: 3px solid transparent; border-image: var(--grad-signature) 1; }
 
 .proof h3 { font-size: var(--fs-4); }

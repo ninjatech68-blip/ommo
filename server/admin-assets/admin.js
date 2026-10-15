@@ -1,4 +1,4 @@
-// OCO admin: progressive enhancement only (every page works without it).
+// OMMO admin: progressive enhancement only (every page works without it).
 (function () {
   'use strict';
   document.documentElement.classList.add('js');

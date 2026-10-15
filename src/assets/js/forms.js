@@ -3,7 +3,7 @@
 onReady(function () {
   // Name, email and company are kept on this device only when the visitor ticks
   // "Remember my details", and only for 90 days. Role and free text are never stored.
-  var PROFILE_KEY = 'oco-profile';
+  var PROFILE_KEY = 'ommo-profile';
   var PROFILE_TTL = 90 * 24 * 60 * 60 * 1000;
   var PROFILE_FIELDS = ['fullName', 'email', 'company'];
   var profile = (function () {
@@ -11,7 +11,7 @@ onReady(function () {
     if (!p || !p.email || !p.savedAt || Date.now() - Date.parse(p.savedAt) > PROFILE_TTL) { if (p) store.del(PROFILE_KEY); return null; }
     return p;
   })();
-  OCO.forgetProfile = function () { store.del(PROFILE_KEY); profile = null; };
+  OMMO.forgetProfile = function () { store.del(PROFILE_KEY); profile = null; };
 
   var MESSAGES = {
     valueMissing: function (el, label) { if (el.getAttribute('data-required-msg')) return el.getAttribute('data-required-msg'); return el.type === 'checkbox' ? (el.name === 'privacy' ? 'Please confirm you have read the Privacy Policy so we can respond.' : 'Please confirm to continue.') : el.tagName === 'SELECT' ? 'Choose ' + label.toLowerCase() + '.' : 'Enter your ' + label.toLowerCase() + '.'; },
@@ -163,7 +163,7 @@ onReady(function () {
     applyProfile();
     var reset = $('[data-known-reset]', form);
     if (reset) reset.addEventListener('click', function () {
-      OCO.forgetProfile(); known.hidden = true;
+      OMMO.forgetProfile(); known.hidden = true;
       if (rememberInput) rememberInput.checked = false;
       $$('[data-known]', form).forEach(function (f) { f.hidden = false; var el = $('input, select', f); el.value = ''; });
       var first = $('[data-known] input', form); if (first) first.focus();
@@ -175,13 +175,13 @@ onReady(function () {
       t.addEventListener('input', function () { if (out) out.textContent = t.value.length; });
     });
 
-    form.addEventListener('focusin', function () { pow.warm(); if (!started) { started = true; OCO.track('form_start', { form: type }); } });
+    form.addEventListener('focusin', function () { pow.warm(); if (!started) { started = true; OMMO.track('form_start', { form: type }); } });
     form.addEventListener('focusout', function (e) {
       var f = e.target.closest('.field');
       if (f && e.target.value !== '' && !f.matches('fieldset')) validateField(f);
     });
     form.addEventListener('change', function (e) { var f = e.target.closest('.field'); if (f && f.classList.contains('is-invalid')) validateField(f); });
-    window.addEventListener('pagehide', function () { if (started && !submitted) OCO.track('form_abandon', { form: type }); });
+    window.addEventListener('pagehide', function () { if (started && !submitted) OMMO.track('form_abandon', { form: type }); });
 
     function showSummary(items) {
       var list = $('ul', summary);
@@ -205,7 +205,7 @@ onReady(function () {
       $$('.field', form).forEach(function (f) { var m = validateField(f); if (m) errors.push({ f: f, m: m }); });
       if (errors.length) {
         showSummary(errors.map(function (x) { return { target: $('input:not([type="hidden"]), select, textarea', x.f), m: x.m }; }));
-        OCO.track('form_error', { form: type, fields: errors.map(function (x) { return $('input, select, textarea', x.f).name; }).join(',') });
+        OMMO.track('form_error', { form: type, fields: errors.map(function (x) { return $('input, select, textarea', x.f).name; }).join(',') });
         return;
       }
       summary.hidden = true;
@@ -230,11 +230,11 @@ onReady(function () {
         .then(function (res) {
           if (res.status === 200 && res.body.ok) {
             submitted = true;
-            OCO.track('form_submit', { form: type, route: res.body.route, asset: data.asset || undefined });
+            OMMO.track('form_submit', { form: type, route: res.body.route, asset: data.asset || undefined });
             if (rememberInput && rememberInput.checked && data.email) {
               profile = { email: data.email, fullName: data.fullName || (profile && profile.fullName) || '', company: data.company || (profile && profile.company) || '', savedAt: new Date().toISOString() };
               store.set(PROFILE_KEY, profile);
-            } else if (rememberInput && !rememberInput.checked) OCO.forgetProfile();
+            } else if (rememberInput && !rememberInput.checked) OMMO.forgetProfile();
             status.textContent = '';
             form.classList.add('is-sent');
             var ok = $('.form__success', form); ok.hidden = false;
@@ -242,7 +242,7 @@ onReady(function () {
             // The message looked like a side effect or health data: say this form is not a safety-reporting channel.
             var review = $('[data-review-notice]', ok); if (review) review.hidden = res.body.review !== 'sensitive';
             ok.focus();
-            if (res.body.download) form.dispatchEvent(new CustomEvent('oco:download', { bubbles: true, detail: res.body.download }));
+            if (res.body.download) form.dispatchEvent(new CustomEvent('ommo:download', { bubbles: true, detail: res.body.download }));
           } else if (res.status === 422 && res.body.errors) {
             var items = [];
             Object.keys(res.body.errors).forEach(function (k) {
@@ -256,7 +256,7 @@ onReady(function () {
             });
             status.textContent = '';
             showSummary(items);
-            OCO.track('form_error', { form: type, fields: Object.keys(res.body.errors).join(','), server: true });
+            OMMO.track('form_error', { form: type, fields: Object.keys(res.body.errors).join(','), server: true });
           } else if (res.status === 429) {
             status.innerHTML = ''; status.appendChild(errorBox('Too many attempts', 'Please wait a minute and try again.'));
           } else { throw new Error('bad response'); }
@@ -264,7 +264,7 @@ onReady(function () {
         .catch(function () {
           status.innerHTML = '';
           status.appendChild(errorBox('We could not send your request', 'Check your connection and try again. Your answers are still in the form.'));
-          OCO.track('form_error', { form: type, network: true });
+          OMMO.track('form_error', { form: type, network: true });
         })
         .then(function () { submit.disabled = false; submit.classList.remove('is-loading'); label.textContent = orig; if (!submitted) pow.warm(); });
     });
@@ -317,10 +317,10 @@ onReady(function () {
       $$('.field', dlForm).forEach(function (f) { setError(f, ''); });
       var sum = $('.form__summary', dlForm); if (sum) sum.hidden = true;
       dlForm.querySelector('[name="asset"]').value = id;
-      OCO.openDialog('download-dialog', b);
+      OMMO.openDialog('download-dialog', b);
     });
   });
-  dlg.addEventListener('oco:download', function (e) {
+  dlg.addEventListener('ommo:download', function (e) {
     var a = $('[data-download-link]', ready);
     a.href = e.detail.url; a.setAttribute('data-asset', e.detail.id);
     ready.hidden = false; a.focus();

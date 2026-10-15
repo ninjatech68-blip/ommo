@@ -8,7 +8,7 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
 let fails = 0;
 for (const [w, h] of VPS) {
   const ctx = await b.newContext({ viewport: { width: w, height: h } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 'x' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 'x' })); } catch (e) {} });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
   // Hero: its own height fits the space below the header (the review bar above it is review-only).

@@ -23,22 +23,22 @@ const XSS = `<img src=x onerror=alert(1)>"'`;
 // A real handler on an ephemeral port, with an admin and an editor.
 async function site(extra = {}) {
   const { createHandler } = await import('../server/server.mjs');
-  const dir = mkdtempSync(join(tmpdir(), 'oco-sec-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-sec-data-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-sec-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-sec-data-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const warnings = [];
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {}, warn: (m) => warnings.push(m) }, ...extra });
   const repo = handler.backend().repo;
-  repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
-  repo.users.create({ email: 'editor@oco.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'admin@ommo.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'editor@ommo.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
   const signIn = async (email) => {
     const g = await call(port, '/admin/login');
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    const r = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'oco_login') }, body: new URLSearchParams({ _login: token, email, password: 'the right password' }).toString() });
-    const c = cookieOf(r, 'oco_admin');
+    const r = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'ommo_login') }, body: new URLSearchParams({ _login: token, email, password: 'the right password' }).toString() });
+    const c = cookieOf(r, 'ommo_admin');
     const d = await call(port, '/admin', { headers: { cookie: c } });
     return { c, csrf: /name="_csrf" value="([^"]+)"/.exec(d.body)[1] };
   };
@@ -59,11 +59,11 @@ test('SR-01: an over-long email is rejected before the regular expression runs (
 });
 
 test('SR-02: DATA_DIR is owner-only and the database file is 0600 (POSIX)', { skip: process.platform === 'win32' && 'POSIX permissions only' }, () => {
-  const data = join(mkdtempSync(join(tmpdir(), 'oco-perm-')), 'data');
+  const data = join(mkdtempSync(join(tmpdir(), 'ommo-perm-')), 'data');
   const repo = openDb({ dataDir: data });
   try {
     assert.equal(statSync(data).mode & 0o777, 0o700);
-    assert.equal(statSync(join(data, 'oco.db')).mode & 0o777, 0o600);
+    assert.equal(statSync(join(data, 'ommo.db')).mode & 0o777, 0o600);
   } finally { repo.close(); rmSync(data, { recursive: true, force: true }); }
 });
 
@@ -91,7 +91,7 @@ test('stored XSS: lead, partner and case data are escaped in every admin view an
     s.repo.partners.create({ name: `P ${XSS}`, organisation: `O ${XSS}`, username: 'p-xss', passwordHash: await hashPassword('x'.repeat(20)) });
     const cases = s.repo.content.get('case-studies').draft; const slug = cases[0].slug;
     s.repo.content.saveDraft('case-studies', cases.map((k, i) => (i ? k : { ...k, cardTitle: `T ${XSS}`, summary: `S ${XSS}` })), null);
-    const ad = await s.signIn('admin@oco.local');
+    const ad = await s.signIn('admin@ommo.local');
     for (const p of ['/admin/cases', `/admin/cases/${slug}`, '/admin/featured', '/admin/publish', '/admin/leads', `/admin/leads/${id}`, '/admin/partners', '/admin/partner-access-log', '/admin/audit', '/admin/settings', '/admin']) {
       r = await call(s.port, p, { headers: { cookie: ad.c } });
       assert.equal(r.status, 200, p);
@@ -121,7 +121,7 @@ test('SR-03, SR-04: lead alerts stop at the hourly ceiling (leads still stored);
 test('SR-06: the Account page limits current-password guesses', async () => {
   const s = await site();
   try {
-    const ad = await s.signIn('admin@oco.local');
+    const ad = await s.signIn('admin@ommo.local');
     const post = () => call(s.port, '/admin/account', { method: 'POST', headers: { cookie: ad.c, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ _csrf: ad.csrf, current: 'wrong password!', password: 'a new long passphrase', confirm: 'a new long passphrase' }).toString() });
     for (let i = 0; i < 5; i++) assert.equal((await post()).status, 422);
     const r = await post();
@@ -134,12 +134,12 @@ test('SR-07, SR-08: editors cannot stream uploads to Admin-only routes; partner 
   const s = await site();
   try {
     const B = 'b0und4ry';
-    const ed = await s.signIn('editor@oco.local');
+    const ed = await s.signIn('editor@ommo.local');
     const body = `--${B}\r\nContent-Disposition: form-data; name="_csrf"\r\n\r\n${ed.csrf}\r\n--${B}\r\nContent-Disposition: form-data; name="file"; filename="a.pdf"\r\n\r\n%PDF-1.4 ${'x'.repeat(4096)}\r\n--${B}--\r\n`;
     const r = await call(s.port, '/admin/partner-resources/new', { method: 'POST', headers: { cookie: ed.c, 'content-type': `multipart/form-data; boundary=${B}` }, body });
     assert.equal(r.status, 415);
     assert.ok(!existsSync(join(s.data, 'uploads', 'tmp')) || readdirSync(join(s.data, 'uploads', 'tmp')).length === 0, 'nothing written to disk');
-    const ad = await s.signIn('admin@oco.local');
+    const ad = await s.signIn('admin@ommo.local');
     const link = (url) => `--${B}\r\nContent-Disposition: form-data; name="_csrf"\r\n\r\n${ad.csrf}\r\n` + Object.entries({ title: 'Demo', type: 'demo', kind: 'link', url }).map(([k, v]) => `--${B}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`).join('') + `--${B}--\r\n`;
     for (const url of ['http://demo.example/x', 'javascript:alert(1)', 'https://user:pw@demo.example/']) {
       const x = await call(s.port, '/admin/partner-resources/new', { method: 'POST', headers: { cookie: ad.c, 'content-type': `multipart/form-data; boundary=${B}` }, body: link(url) });

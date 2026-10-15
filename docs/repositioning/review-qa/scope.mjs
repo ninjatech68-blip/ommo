@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core';
 const exe = process.env.BROWSER === 'msedge' ? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' : 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const b = await chromium.launch({ executablePath: exe });
 const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
-await c.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
+await c.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
 const p = await c.newPage();
 await p.goto('http://127.0.0.1:4191/rfp/');
 const info = await p.$$eval('input[name="scope"]', (xs) => xs.map((x) => { const r = x.getBoundingClientRect(); const lab = x.closest('label') || document.querySelector(`label[for="${x.id}"]`); const lr = lab?.getBoundingClientRect(); return { v: x.value, r: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)], lab: lr ? [Math.round(lr.x), Math.round(lr.y), Math.round(lr.width), Math.round(lr.height)] : null, op: getComputedStyle(x).opacity, pos: getComputedStyle(x).position, app: getComputedStyle(x).appearance }; }));

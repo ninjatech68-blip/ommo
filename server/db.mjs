@@ -2,13 +2,14 @@
 // store can move from SQLite (node:sqlite, built in) to PostgreSQL later by
 // re-implementing this repository API; callers never see SQL.
 //
-//   const repo = openDb({ dataDir, contentDir });   // DATA_DIR/oco.db, WAL mode, migrations applied
+//   const repo = openDb({ dataDir, contentDir });   // DATA_DIR/ommo.db, WAL mode, migrations applied
 //   repo.users.byEmail('a@b.c'); repo.content.saveDraft('case-studies', [...], userId); ...
 //
 // Times are stored as integer milliseconds since the epoch.
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readdirSync, readFileSync, chmodSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolveDbFile } from '../src/lib/db-file.mjs';
 
 // Versioned migrations: append only. Each runs once inside a transaction.
 const MIGRATIONS = [
@@ -260,7 +261,7 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
   if (!path) {
     if (!dataDir) throw new Error('openDb: dataDir or file is required');
     privateDir(dataDir);
-    path = join(dataDir, 'oco.db');
+    path = resolveDbFile(dataDir, { writer: true, log: (m) => console.log(m) });   // moves a pre-rename database into place
   }
   const db = new DatabaseSync(path);
   if (path !== ':memory:') { db.exec('PRAGMA journal_mode = WAL'); for (const f of [path, `${path}-wal`, `${path}-shm`]) privateFile(f); }

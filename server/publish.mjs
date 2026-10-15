@@ -1,6 +1,6 @@
 // Publish pipeline: export the draft content from the database to a temp
 // folder, build the site from it in a child process (src/build.mjs with
-// CONTENT_DIR and OCO_OUT_DIR), and only on success swap the new build into the
+// CONTENT_DIR and OMMO_OUT_DIR), and only on success swap the new build into the
 // live folder. Every publish is kept as a release (site + content) so the last
 // five can be restored with one click. Preview builds go to a separate folder
 // that only signed-in admins can see.
@@ -107,8 +107,8 @@ export function checkDocs(docs) {
 export function runBuild({ contentDir, outDir, mediaDir, args = [], timeoutMs = 5 * 60 * 1000, buildScript = join(ROOT, 'src', 'build.mjs') }) {
   return new Promise((resolve) => {
     // MEDIA_DIR: uploaded case images (DATA_DIR/uploads/media), copied into the build with hashed names.
-    const env = { ...process.env, CONTENT_DIR: contentDir, OCO_OUT_DIR: outDir, ...(mediaDir ? { MEDIA_DIR: mediaDir } : {}) };
-    delete env.OCO_OUT;
+    const env = { ...process.env, CONTENT_DIR: contentDir, OMMO_OUT_DIR: outDir, ...(mediaDir ? { MEDIA_DIR: mediaDir } : {}) };
+    delete env.OMMO_OUT;
     const child = spawn(process.execPath, [buildScript, ...args], { cwd: ROOT, env, windowsHide: true });
     let output = '';
     const add = (d) => { output += d; if (output.length > 200000) output = output.slice(-200000); };

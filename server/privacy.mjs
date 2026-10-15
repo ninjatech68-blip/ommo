@@ -265,7 +265,7 @@ export function subjectExport(found, request, { generatedBy = null, now = Date.n
   return {
     request: request ? { reference: request.reference, type: request.type, received: iso(request.received_at) } : null,
     generatedAt: iso(now), generatedBy,
-    controller: 'Omnichannel Campaign Operations, a practice of Indegene',
+    controller: 'Omnichannel Marketing & Media Operations, a practice of Indegene',
     subject: { email: found.email },
     leads: found.leads.map((l) => ({ reference: l.reference, receivedAt: l.receivedAt, form: l.formType, route: l.route.replace(/^review:(?:pv:)?/, ''), grade: l.grade, score: l.score, data: l.data, consent: l.consent, source: l.source, status: l.status, legalHold: l.legalHold })),
     consentLedger: found.consent.map((c) => ({ type: c.consent_type, action: c.action, textVersion: c.text_version, source: c.source, lead: c.lead_ref, at: iso(c.created_at) })),

@@ -277,7 +277,7 @@ test('parent alignment: adapted cases carry an indegene.com source and parent fi
   for (const bad of ['within 3 months', 'post-deployment', '100% post-go-live', 'Verso', 'SFMC']) assert.ok(!txt.includes(bad), `L02 must not publish "${bad}"`);
   assert.ok(!JSON.stringify(c.caseMap['metastatic-breast-cancer-reactivation'].approach).includes('medical information process'));
   const cr = c.credentials;
-  assert.ok(!JSON.stringify(cr.ocoStats).match(/languages|countries|1\.8M/));
+  assert.ok(!JSON.stringify(cr.ommoStats).match(/languages|countries|1\.8M/));
   assert.ok(cr.badges.some((b) => b.citation === "Leader in ISG's Provider Lens for Life Sciences Digital Services" && b.year === '2025'));
 });
 
@@ -293,13 +293,15 @@ test('validation strips control characters', () => {
   assert.equal(r.data.company, 'Pharma Co');
 });
 
-test('titles end " | Indegene" once and stay within 60 characters', () => {
-  assert.equal(pageTitle('Trust Center'), 'Trust Center | Indegene');
-  assert.equal(pageTitle('Omnichannel campaign and event operations | Indegene'), 'Omnichannel campaign and event operations | Indegene');
-  assert.equal(pageTitle('About Omnichannel Campaign Operations at Indegene'), 'About Omnichannel Campaign Operations | Indegene');
+test('titles end " | OMMO · Indegene" once and stay within 60 characters', () => {
+  assert.equal(pageTitle('Trust Center'), 'Trust Center | OMMO · Indegene');
+  assert.equal(pageTitle('Omnichannel campaign and event operations | Indegene'), 'Omnichannel campaign and event operations | OMMO · Indegene');
+  assert.equal(pageTitle('Contact | OMMO · Indegene'), 'Contact | OMMO · Indegene');
+  assert.equal(pageTitle('About OMMO at Indegene'), 'About OMMO | OMMO · Indegene');
+  assert.equal(pageTitle('Omnichannel Marketing & Media Operations'), 'Omnichannel Marketing & Media Operations | OMMO · Indegene');
   const long = pageTitle('$28.4M incremental sales from lapsed writers ($9.4M + $19M): Oncology case study');
   assert.ok(long.length <= 60, long);
-  assert.ok(long.endsWith(' | Indegene') && !long.slice(0, -11).includes('Indegene'));
+  assert.ok(long.endsWith(' | OMMO · Indegene') && !long.slice(0, -18).includes('Indegene'));
 });
 
 test('descriptions keep whole sentences', () => {
@@ -346,8 +348,8 @@ const call = (port, path, { method = 'GET', headers = {}, body } = {}) => new Pr
 });
 
 test('server routing: health, redirects, traversal, methods, origin, inbox, rate limit', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-data-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-data-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>');
   writeFileSync(join(dir, '404.html'), '<h1>missing</h1>');
   writeFileSync(join(dir, '_redirects.json'), JSON.stringify({ '/old.html': '/new/', '/privacy/': 'https://www.indegene.com/policies/privacy-policy', '/what-we-do/measurement-analytics/': '/what-we-do/omnichannel-strategy-orchestration/#measurement', '/what-we-do/content-mlr-operations/': '/what-we-do/campaign-operations/#content-review' }));
@@ -445,7 +447,7 @@ test('admin: scrypt password hashing and password rules', async () => {
   assert.equal(await verifyPassword('a long passphrase 124', h), false);
   assert.equal(await verifyPassword('x', 'garbage'), false);
   assert.ok(passwordProblems('short', 'a@b.co').length);
-  assert.ok(passwordProblems('admin@oco.local', 'admin@oco.local').length, 'not the email');
+  assert.ok(passwordProblems('admin@ommo.local', 'admin@ommo.local').length, 'not the email');
   assert.ok(passwordProblems('aaaaaaaaaaaaaaaa', 'a@b.co').length, 'not repetitive');
   assert.deepEqual(passwordProblems('correct horse battery', 'a@b.co'), []);
   const p = generatePassword();
@@ -541,17 +543,17 @@ test('admin: hidden cases are left out of the build and blocked while referenced
   const hidden = checkDocs(docs).find((i) => i.message.includes('hidden but still shown on'));
   assert.ok(hidden, 'hidden case still referenced is reported');
   assert.doesNotMatch(hidden.message, /\w\[\d+\]|\.proof|featuredCases/, 'no JSON paths in the message (Sprint 3)');
-  const dir = mkdtempSync(join(tmpdir(), 'oco-export-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-export-'));
   try { exportDocs(docs, dir); assert.ok(!readFileSync(join(dir, 'case-studies.json'), 'utf8').includes(`"slug": "${featured}"`)); } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('admin: a failed build keeps the live site; a good one goes live and can be rolled back', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'oco-publish-'));
+  const root = mkdtempSync(join(tmpdir(), 'ommo-publish-'));
   const live = join(root, 'live'); mkdirSync(live);
   writeFileSync(join(live, 'index.html'), 'ORIGINAL');
-  // Stand-in build scripts: one fails, one writes the site title from CONTENT_DIR into OCO_OUT_DIR.
+  // Stand-in build scripts: one fails, one writes the site title from CONTENT_DIR into OMMO_OUT_DIR.
   const failing = join(root, 'fail.mjs'); writeFileSync(failing, "console.error('Content validation failed: boom'); process.exit(1);");
-  const working = join(root, 'ok.mjs'); writeFileSync(working, "import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; const s = JSON.parse(readFileSync(join(process.env.CONTENT_DIR, 'site.json'), 'utf8')); mkdirSync(process.env.OCO_OUT_DIR, { recursive: true }); writeFileSync(join(process.env.OCO_OUT_DIR, 'index.html'), s.title);");
+  const working = join(root, 'ok.mjs'); writeFileSync(working, "import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; const s = JSON.parse(readFileSync(join(process.env.CONTENT_DIR, 'site.json'), 'utf8')); mkdirSync(process.env.OMMO_OUT_DIR, { recursive: true }); writeFileSync(join(process.env.OMMO_OUT_DIR, 'index.html'), s.title);");
   const repo = memRepo();
   repo.content.insert('site', { title: 'v1' });
   const uid = repo.users.create({ email: 'a@b.co', name: 'A', passwordHash: 'x' });
@@ -583,12 +585,12 @@ test('admin: a failed build keeps the live site; a good one goes live and can be
 });
 
 test('admin routes: sign-in rotates the session, CSRF required on POST, anonymous access refused', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-admin-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-admin-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', resources: { downloads: [] }, site: { baseUrl: 'https://site.example', consentText: { version: 'v1' } }, log: { log() {}, error() {} } });
   const repo = handler.admin().repo;
-  repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'admin@ommo.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
@@ -598,7 +600,7 @@ test('admin routes: sign-in rotates the session, CSRF required on POST, anonymou
   const signIn = async (extraCookie = '') => {
     const g = await call(port, '/admin/login');
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    return call(port, '/admin/login', { method: 'POST', headers: { ...urlenc, cookie: [cookieOf(g, 'oco_login'), extraCookie].filter(Boolean).join('; ') }, body: form({ _login: token, email: 'admin@oco.local', password: 'the right password' }) });
+    return call(port, '/admin/login', { method: 'POST', headers: { ...urlenc, cookie: [cookieOf(g, 'ommo_login'), extraCookie].filter(Boolean).join('; ') }, body: form({ _login: token, email: 'admin@ommo.local', password: 'the right password' }) });
   };
   try {
     let r = await call(port, '/admin/cases');
@@ -608,11 +610,11 @@ test('admin routes: sign-in rotates the session, CSRF required on POST, anonymou
     r = await call(port, '/admin/publish', { method: 'POST', headers: urlenc, body: 'note=x' });
     // Sprint 3: refused with an HTML page that explains (never plain text); publish input is not kept.
     assert.equal(r.status, 401, 'anonymous POST refused'); assert.match(r.headers['content-type'], /text\/html/); assert.match(r.body, /session has ended/); assert.doesNotMatch(r.body, /changes are kept/);
-    r = await call(port, '/admin/login', { method: 'POST', headers: urlenc, body: form({ email: 'admin@oco.local', password: 'the right password' }) });
+    r = await call(port, '/admin/login', { method: 'POST', headers: urlenc, body: form({ email: 'admin@ommo.local', password: 'the right password' }) });
     assert.equal(r.status, 400, 'sign-in without the form token refused');
     const first = await signIn();
     assert.equal(first.status, 303); assert.equal(first.headers.location, '/admin');
-    const c1 = cookieOf(first, 'oco_admin');
+    const c1 = cookieOf(first, 'ommo_admin');
     assert.match([].concat(first.headers['set-cookie']).join(), /HttpOnly; SameSite=Strict/);
     r = await call(port, '/admin', { headers: { cookie: c1 } });
     assert.equal(r.status, 200); assert.match(r.body, /Dashboard/);
@@ -626,7 +628,7 @@ test('admin routes: sign-in rotates the session, CSRF required on POST, anonymou
     assert.equal(r.status, 303);
     // Signing in again with the old cookie rotates it: the old session stops working.
     const second = await signIn(c1);
-    const c2 = cookieOf(second, 'oco_admin');
+    const c2 = cookieOf(second, 'ommo_admin');
     assert.notEqual(c2, c1);
     assert.equal((await call(port, '/admin', { headers: { cookie: c1 } })).status, 303, 'old session gone');
     assert.equal((await call(port, '/admin', { headers: { cookie: c2 } })).status, 200);

@@ -36,8 +36,8 @@ const FORM = { 'content-type': 'application/x-www-form-urlencoded' };
 
 async function site(extra = {}) {
   const { createHandler } = await import('../server/server.mjs');
-  const dir = mkdtempSync(join(tmpdir(), 'oco-s2-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-s2-data-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-s2-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-s2-data-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing page');
   mkdirSync(join(dir, '__review')); writeFileSync(join(dir, '__review', 'index.html'), 'review');
   mkdirSync(join(dir, 'assets', 'media'), { recursive: true });
@@ -47,8 +47,8 @@ async function site(extra = {}) {
   const log = { log: (m) => logs.push(String(m)), error: (m) => logs.push(String(m?.stack || m)), warn: (m) => logs.push(String(m)) };
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', log, ...extra });
   const repo = handler.backend().repo;
-  repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
-  repo.users.create({ email: 'editor@oco.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'admin@ommo.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'editor@ommo.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
@@ -59,8 +59,8 @@ async function site(extra = {}) {
   const signIn = async (email, headers = {}, prefix = '') => {
     const g = await call(port, '/admin/login', { headers });
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    const r = await call(port, '/admin/login', { method: 'POST', headers: { ...FORM, ...headers, cookie: cookieOf(g, `${prefix}oco_login`) }, body: form({ _login: token, email, password: 'the right password' }) });
-    const c = cookieOf(r, `${prefix}oco_admin`);
+    const r = await call(port, '/admin/login', { method: 'POST', headers: { ...FORM, ...headers, cookie: cookieOf(g, `${prefix}ommo_login`) }, body: form({ _login: token, email, password: 'the right password' }) });
+    const c = cookieOf(r, `${prefix}ommo_admin`);
     const d = await call(port, '/admin', { headers: { ...headers, cookie: c } });
     return { c, csrf: /name="_csrf" value="([^"]+)"/.exec(d.body)?.[1], login: r, dash: d };
   };
@@ -151,7 +151,7 @@ test('transport: Secure cookies except plain http to localhost; HTTPS from TLS o
   assert.equal(cookieSecure(req('127.0.0.1:4173')), false);
   assert.equal(cookieSecure(req('localhost')), false);
   assert.equal(cookieSecure(req('[::1]:8080')), false);
-  assert.equal(cookieSecure(req('oco.example')), true, 'any other host');
+  assert.equal(cookieSecure(req('ommo.example')), true, 'any other host');
   assert.equal(cookieSecure(req('')), true, 'no Host header');
   assert.equal(cookieSecure(req('127.0.0.1', {}, true)), true, 'TLS socket');
   assert.equal(cookieSecure(req('10.0.0.5'), { env: { INSECURE_DEV_COOKIES: '1' } }), false, 'explicit dev opt-out');
@@ -160,9 +160,9 @@ test('transport: Secure cookies except plain http to localhost; HTTPS from TLS o
   assert.equal(requestIsHttps(req('127.0.0.1', { 'x-forwarded-proto': 'https' }), 1), true);
   assert.equal(requestIsHttps(req('127.0.0.1', { 'x-forwarded-proto': 'https, http' }), 1), false, 'the nearest proxy decides');
   assert.ok(isLoopbackHost('127.0.0.5:80'));
-  const jar = cookieJar(req('oco.example'), { sameSite: 'Strict', defaultPath: '/admin' });
-  assert.equal(jar.set('oco_admin', 'v'), '__Secure-oco_admin=v; Path=/admin; HttpOnly; SameSite=Strict; Secure');
-  assert.equal(jar.read({ oco_admin: 'old', '__Secure-oco_admin': 'new' }, 'oco_admin'), 'new');
+  const jar = cookieJar(req('ommo.example'), { sameSite: 'Strict', defaultPath: '/admin' });
+  assert.equal(jar.set('ommo_admin', 'v'), '__Secure-ommo_admin=v; Path=/admin; HttpOnly; SameSite=Strict; Secure');
+  assert.equal(jar.read({ ommo_admin: 'old', '__Secure-ommo_admin': 'new' }, 'ommo_admin'), 'new');
 });
 
 test('transport over HTTPS (trusted proxy): HSTS, upgrade-insecure-requests, __Secure- cookies that work end to end', async () => {
@@ -177,7 +177,7 @@ test('transport over HTTPS (trusted proxy): HSTS, upgrade-insecure-requests, __S
     assert.equal(r.headers['strict-transport-security'], undefined, 'no HSTS over plain http');
     assert.doesNotMatch(r.headers['content-security-policy'], /upgrade-insecure-requests/);
     // Admin sign-in behind TLS: prefixed, Secure cookies, and the session works.
-    const ad = await s.signIn('admin@oco.local', https, '__Secure-');
+    const ad = await s.signIn('admin@ommo.local', https, '__Secure-');
     assert.ok(ad.c, 'session cookie issued with the __Secure- prefix');
     assert.ok(setCookies(ad.login).every((c) => / Secure/.test(c)), setCookies(ad.login).join(' | '));
     assert.equal(ad.dash.status, 200);
@@ -185,10 +185,10 @@ test('transport over HTTPS (trusted proxy): HSTS, upgrade-insecure-requests, __S
     r = await call(s.port, '/admin', { headers: { cookie: ad.c } });
     assert.equal(r.status, 303, 'a __Secure- cookie is not accepted on plain http');
     // Plain http to a non-loopback host name: still Secure.
-    r = await call(s.port, '/admin/login', { headers: { host: 'oco.example' } });
-    assert.match(setCookies(r)[0], /^__Secure-oco_login=.*; Secure/);
+    r = await call(s.port, '/admin/login', { headers: { host: 'ommo.example' } });
+    assert.match(setCookies(r)[0], /^__Secure-ommo_login=.*; Secure/);
     r = await call(s.port, '/partner/login', { headers: https });
-    assert.match(setCookies(r)[0], /^__Secure-oco_plogin=.*SameSite=Lax; Secure/);
+    assert.match(setCookies(r)[0], /^__Secure-ommo_plogin=.*SameSite=Lax; Secure/);
   } finally { await s.close(); }
 });
 
@@ -270,10 +270,10 @@ test('CSP: report-uri/report-to everywhere, upgrade only for HTTPS hosts; report
   assert.doesNotMatch(SECURITY_HEADERS['Content-Security-Policy'], /upgrade-insecure-requests/);
   assert.match(HTTPS_ONLY_HEADERS['Content-Security-Policy'], /upgrade-insecure-requests/);
   assert.doesNotMatch(CSP, /unsafe-inline|unsafe-eval|\*/);
-  const legacy = JSON.stringify({ 'csp-report': { 'document-uri': 'https://oco.example/contact/?email=jo@pharma.example', 'violated-directive': 'script-src-elem', 'blocked-uri': 'https://evil.example/x.js?u=jo@pharma.example', 'source-file': 'https://oco.example/assets/site.js?v=1', 'line-number': 3 } });
+  const legacy = JSON.stringify({ 'csp-report': { 'document-uri': 'https://ommo.example/contact/?email=jo@pharma.example', 'violated-directive': 'script-src-elem', 'blocked-uri': 'https://evil.example/x.js?u=jo@pharma.example', 'source-file': 'https://ommo.example/assets/site.js?v=1', 'line-number': 3 } });
   const [rep] = sanitizeCspReports(legacy);
   assert.deepEqual(rep, { directive: 'script-src-elem', blocked: 'https://evil.example', page: '/contact/', source: '/assets/site.js', line: 3, column: null, disposition: 'enforce' });
-  const modern = JSON.stringify([{ type: 'csp-violation', body: { documentURL: 'https://oco.example/', effectiveDirective: 'style-src-attr', blockedURL: 'inline', disposition: 'enforce' } }, { type: 'deprecation', body: {} }]);
+  const modern = JSON.stringify([{ type: 'csp-violation', body: { documentURL: 'https://ommo.example/', effectiveDirective: 'style-src-attr', blockedURL: 'inline', disposition: 'enforce' } }, { type: 'deprecation', body: {} }]);
   assert.deepEqual(sanitizeCspReports(modern).map((r) => r.blocked), ['inline']);
   assert.deepEqual(sanitizeCspReports('not json'), []);
   const s = await site();
@@ -299,7 +299,7 @@ test('least privilege: CSV export Admin only, audit details hidden from Editors'
     await call(s.port, '/admin/login', { method: 'POST', headers: FORM, body: 'email=nobody@x.example&password=x' });
     s.repo.audit.add({ action: 'login.failed', entityType: 'ip', entityId: '203.0.113.9' });
     s.repo.audit.add({ action: 'settings.update', entityType: 'settings', entityId: 'leads', diff: { lead_alert_to: { from: 'old@pharma.example', to: 'new@pharma.example' } } });
-    const ed = await s.signIn('editor@oco.local');
+    const ed = await s.signIn('editor@ommo.local');
     let r = await call(s.port, '/admin/leads.csv', { headers: { cookie: ed.c } });
     assert.equal(r.status, 403);
     assert.ok(s.repo.audit.list({ action: 'leads.export_denied' }).length === 1);
@@ -308,7 +308,7 @@ test('least privilege: CSV export Admin only, audit details hidden from Editors'
     r = await call(s.port, '/admin/audit', { headers: { cookie: ed.c } });
     assert.equal(r.status, 200);
     assert.doesNotMatch(r.body, /203\.0\.113\.9|new@pharma\.example/); assert.match(r.body, /Admins only/);
-    const ad = await s.signIn('admin@oco.local');
+    const ad = await s.signIn('admin@ommo.local');
     r = await call(s.port, '/admin/audit', { headers: { cookie: ad.c } });
     assert.match(r.body, /203\.0\.113\.9/); assert.match(r.body, /new@pharma\.example/);
     r = await call(s.port, '/admin/leads', { headers: { cookie: ad.c } });
@@ -337,14 +337,14 @@ test('admin two-step verification: enrol (secret shown once), code required at s
   let clock = Date.now();
   const s = await site({ admin: { now: () => clock } });
   try {
-    let ad = await s.signIn('admin@oco.local');
+    let ad = await s.signIn('admin@ommo.local');
     let r = await call(s.port, '/admin/account', { headers: { cookie: ad.c } });
     assert.match(r.body, /Set up two-step verification/);
     r = await call(s.port, '/admin/account/mfa', { method: 'POST', headers: { ...FORM, cookie: ad.c }, body: form({ _csrf: ad.csrf, action: 'start' }) });
     assert.equal(r.status, 200);
     const secret = /<p class="mono secret">([A-Z2-7 ]+)<\/p>/.exec(r.body)[1].replace(/ /g, '');
-    assert.match(r.body, /otpauth:\/\/totp\/OCO%20admin:admin%40oco\.local\?secret=/);
-    const raw = s.repo.settings.get(`mfa:user:${s.repo.users.byEmail('admin@oco.local').id}`);
+    assert.match(r.body, /otpauth:\/\/totp\/OMMO%20admin:admin%40ommo\.local\?secret=/);
+    const raw = s.repo.settings.get(`mfa:user:${s.repo.users.byEmail('admin@ommo.local').id}`);
     assert.ok(!raw.includes(secret), 'the secret is stored encrypted');
     r = await call(s.port, '/admin/account/mfa', { method: 'POST', headers: { ...FORM, cookie: ad.c }, body: form({ _csrf: ad.csrf, action: 'confirm', code: '000000' }) });
     assert.equal(r.status, 422);
@@ -360,50 +360,50 @@ test('admin two-step verification: enrol (secret shown once), code required at s
     // Sign-in now needs the code.
     const g = await call(s.port, '/admin/login');
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    r = await call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookieOf(g, 'oco_login') }, body: form({ _login: token, email: 'admin@oco.local', password: 'the right password' }) });
-    assert.equal(r.status, 200); assert.match(r.body, /Two-step verification/); assert.equal(cookieOf(r, 'oco_admin'), undefined, 'no session before the code');
-    const mfaCookie = cookieOf(r, 'oco_mfa'); const t2 = /name="_login" value="([^"]+)"/.exec(r.body)[1];
-    const step = (code, lt = t2, cookies = [mfaCookie, cookieOf(r, 'oco_login')]) => call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookies.join('; ') }, body: form({ _login: lt, step: 'mfa', code }) });
+    r = await call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookieOf(g, 'ommo_login') }, body: form({ _login: token, email: 'admin@ommo.local', password: 'the right password' }) });
+    assert.equal(r.status, 200); assert.match(r.body, /Two-step verification/); assert.equal(cookieOf(r, 'ommo_admin'), undefined, 'no session before the code');
+    const mfaCookie = cookieOf(r, 'ommo_mfa'); const t2 = /name="_login" value="([^"]+)"/.exec(r.body)[1];
+    const step = (code, lt = t2, cookies = [mfaCookie, cookieOf(r, 'ommo_login')]) => call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookies.join('; ') }, body: form({ _login: lt, step: 'mfa', code }) });
     let w = await step('123456');
     assert.equal(w.status, 401); assert.match(w.body, /not correct/);
     assert.ok(s.repo.audit.list({ action: 'mfa.failed' }).length === 1);
     const t3 = /name="_login" value="([^"]+)"/.exec(w.body)[1];
-    w = await step(totp(key, clock), t3, [mfaCookie, cookieOf(w, 'oco_login')]);
+    w = await step(totp(key, clock), t3, [mfaCookie, cookieOf(w, 'ommo_login')]);
     assert.equal(w.status, 401, 'the code used to enrol cannot be replayed in the same time step');
     clock += 30000;
     const t4 = /name="_login" value="([^"]+)"/.exec(w.body)[1];
-    w = await step(totp(key, clock), t4, [mfaCookie, cookieOf(w, 'oco_login')]);
-    assert.equal(w.status, 303, w.body); assert.ok(cookieOf(w, 'oco_admin'));
+    w = await step(totp(key, clock), t4, [mfaCookie, cookieOf(w, 'ommo_login')]);
+    assert.equal(w.status, 303, w.body); assert.ok(cookieOf(w, 'ommo_admin'));
     assert.equal(JSON.parse(s.repo.audit.list({ action: 'login.success' })[0].diff_json).mfa, 'totp');
     // Recovery code: works once.
     const viaRecovery = async (code) => {
       const g2 = await call(s.port, '/admin/login');
       const lt = /name="_login" value="([^"]+)"/.exec(g2.body)[1];
-      const p = await call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookieOf(g2, 'oco_login') }, body: form({ _login: lt, email: 'admin@oco.local', password: 'the right password' }) });
-      return call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: [cookieOf(p, 'oco_mfa'), cookieOf(p, 'oco_login')].join('; ') }, body: form({ _login: /name="_login" value="([^"]+)"/.exec(p.body)[1], step: 'mfa', code }) });
+      const p = await call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookieOf(g2, 'ommo_login') }, body: form({ _login: lt, email: 'admin@ommo.local', password: 'the right password' }) });
+      return call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: [cookieOf(p, 'ommo_mfa'), cookieOf(p, 'ommo_login')].join('; ') }, body: form({ _login: /name="_login" value="([^"]+)"/.exec(p.body)[1], step: 'mfa', code }) });
     };
     assert.equal((await viaRecovery(codes[0].toUpperCase())).status, 303);
     assert.equal((await viaRecovery(codes[0])).status, 401, 'a recovery code works once');
-    // The pending step expires / is not shared: without the oco_mfa cookie the code step restarts.
-    w = await call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookieOf(g, 'oco_login') }, body: form({ _login: token, step: 'mfa', code: '000000' }) });
+    // The pending step expires / is not shared: without the ommo_mfa cookie the code step restarts.
+    w = await call(s.port, '/admin/login', { method: 'POST', headers: { ...FORM, cookie: cookieOf(g, 'ommo_login') }, body: form({ _login: token, step: 'mfa', code: '000000' }) });
     assert.equal(w.status, 401); assert.match(w.body, /expired/);
 
     // Disable needs the password and a code.
-    ad = { c: cookieOf((await viaRecovery(codes[1])), 'oco_admin') };
+    ad = { c: cookieOf((await viaRecovery(codes[1])), 'ommo_admin') };
     ad.csrf = /name="_csrf" value="([^"]+)"/.exec((await call(s.port, '/admin', { headers: { cookie: ad.c } })).body)[1];
     clock += 30000;
     r = await call(s.port, '/admin/account/mfa', { method: 'POST', headers: { ...FORM, cookie: ad.c }, body: form({ _csrf: ad.csrf, action: 'disable', password: 'wrong', code: totp(key, clock) }) });
     assert.equal(r.status, 422);
     r = await call(s.port, '/admin/account/mfa', { method: 'POST', headers: { ...FORM, cookie: ad.c }, body: form({ _csrf: ad.csrf, action: 'disable', password: 'the right password', code: totp(key, clock) }) });
     assert.equal(r.status, 303);
-    assert.equal(createMfa({ repo: s.repo }).enabled(s.repo.users.byEmail('admin@oco.local').id), false);
+    assert.equal(createMfa({ repo: s.repo }).enabled(s.repo.users.byEmail('admin@ommo.local').id), false);
     // CLI reset (for a lost device): turns it off and signs the user out.
     const m = createMfa({ repo: s.repo });
-    const uid = s.repo.users.byEmail('admin@oco.local').id;
-    const b = m.begin(uid, 'admin@oco.local');
+    const uid = s.repo.users.byEmail('admin@ommo.local').id;
+    const b = m.begin(uid, 'admin@ommo.local');
     m.confirm(uid, totp(base32Decode(b.secret)));
     assert.equal(m.enabled(uid), true);
-    const out = []; const code = await mfaCli(['reset', '--email', 'admin@oco.local'], { dataDir: s.data, out: { log: (x) => out.push(x), error: (x) => out.push(x) } });
+    const out = []; const code = await mfaCli(['reset', '--email', 'admin@ommo.local'], { dataDir: s.data, out: { log: (x) => out.push(x), error: (x) => out.push(x) } });
     assert.equal(code, 0, out.join('\n'));
     assert.equal(m.enabled(uid), false);
     assert.ok(s.repo.audit.list({ action: 'mfa.reset' }).length === 1);
@@ -411,12 +411,12 @@ test('admin two-step verification: enrol (secret shown once), code required at s
   // Required for Admins: every page leads to the enrolment page until it is on; Editors are not forced.
   const q = await site({ admin: { mfaRequired: true } });
   try {
-    const ad = await q.signIn('admin@oco.local');
+    const ad = await q.signIn('admin@ommo.local');
     assert.equal(ad.dash.status, 303); assert.equal(ad.dash.headers.location, '/admin/account/mfa');
     const r = await call(q.port, '/admin/account/mfa', { headers: { cookie: ad.c } });
     assert.equal(r.status, 200); assert.match(r.body, /Admin accounts need two-step verification/);
     assert.equal((await call(q.port, '/admin/leads', { headers: { cookie: ad.c } })).headers.location, '/admin/account/mfa');
-    const ed = await q.signIn('editor@oco.local');
+    const ed = await q.signIn('editor@ommo.local');
     assert.equal(ed.dash.status, 200);
   } finally { await q.close(); }
 });
@@ -430,7 +430,7 @@ test('password deny-list: common, breached-style and sequence passwords are refu
   assert.ok(commonPasswordReason('acmepharma2026', ['acmepharma']), 'context words (username, organisation) are refused');
   const s = await site();
   try {
-    const ad = await s.signIn('admin@oco.local');
+    const ad = await s.signIn('admin@ommo.local');
     const r = await call(s.port, '/admin/account', { method: 'POST', headers: { ...FORM, cookie: ad.c }, body: form({ _csrf: ad.csrf, current: 'the right password', password: 'Password123!', confirm: 'Password123!' }) });
     assert.equal(r.status, 422); assert.match(r.body, /common or breached/);
   } finally { await s.close(); }
@@ -443,7 +443,7 @@ test('partner portal: forced password change at first sign-in; proof of work or 
     const login = async (password, pow) => call(s.port, '/partner/login', { method: 'POST', headers: { ...FORM, 'sec-fetch-site': 'same-origin' }, body: form({ username: 'acme', password, ...(pow ? { pow } : {}) }) });
     let r = await login('one time pass 123', await s.solve('partner'));
     assert.equal(r.status, 303); assert.equal(r.headers.location, '/partner/password');
-    const c = cookieOf(r, 'oco_partner');
+    const c = cookieOf(r, 'ommo_partner');
     r = await call(s.port, '/partner/', { headers: { cookie: c } });
     assert.equal(r.status, 303); assert.equal(r.headers.location, '/partner/password', 'resources wait for the new password');
     r = await call(s.port, '/partner/password', { headers: { cookie: c } });
@@ -456,7 +456,7 @@ test('partner portal: forced password change at first sign-in; proof of work or 
     assert.equal(r.status, 422);
     r = await change('one time pass 123', 'violet harbour engine 58');
     assert.equal(r.status, 303); assert.equal(r.headers.location, '/partner/');
-    const c2 = cookieOf(r, 'oco_partner');
+    const c2 = cookieOf(r, 'ommo_partner');
     assert.equal((await call(s.port, '/partner/', { headers: { cookie: c2 } })).status, 200);
     assert.equal((await call(s.port, '/partner/', { headers: { cookie: c } })).status, 303, 'the old session ended');
     assert.equal(s.repo.partners.byId(pid).must_change_password, 0);
@@ -507,7 +507,7 @@ test('image metadata: EXIF, IPTC, XMP, comments and text chunks are removed; pix
 test('case image upload strips metadata before it is stored', async () => {
   const s = await site();
   try {
-    const ad = await s.signIn('admin@oco.local');
+    const ad = await s.signIn('admin@ommo.local');
     const slug = s.repo.content.get('case-studies').draft[0].slug;
     const B = 'b0und4ry';
     const body = Buffer.concat([

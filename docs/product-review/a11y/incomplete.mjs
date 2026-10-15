@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core';
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
 const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-await ctx.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 't' })));
+await ctx.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 't' })));
 const page = await ctx.newPage();
 const agg = {};
 for (const u of ['/', '/what-we-do/', '/what-we-do/measurement-analytics/', '/eventops/', '/ai/', '/how-we-work/', '/about/', '/rfp/', '/trust/', '/case-studies/ophthalmology-co-promotion/', '/who-we-serve/pharmaceuticals/']) {

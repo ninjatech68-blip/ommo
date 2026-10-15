@@ -23,7 +23,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const keep = argv.includes('--keep');
 const jsonOut = argv.includes('--json') ? argv[argv.indexOf('--json') + 1] : null;
-const base = mkdtempSync(join(tmpdir(), 'oco-drill-'));
+const base = mkdtempSync(join(tmpdir(), 'ommo-drill-'));
 const SRC = join(base, 'source'), BK = join(base, 'backups'), DST = join(base, 'restored');
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`); };
@@ -60,7 +60,7 @@ try {
   writeFileSync(join(deep, 'index.html'), '<!doctype html><title>release</title>');
   writeFileSync(join(SRC, 'releases', 'r00001', 'docs.json'), '{}');
   for (let i = 0; i < 50; i++) appendFileSync(join(SRC, 'events.jsonl'), JSON.stringify({ name: 'page_view', path: '/' }) + '\n');
-  const before = databaseSummary(join(SRC, 'oco.db'));
+  const before = databaseSummary(join(SRC, 'ommo.db'));
   check('seeded throwaway DATA_DIR', before.counts.leads === 25 && before.counts.partners === 1, `${Object.keys(before.counts).length} tables, ${before.counts.leads} leads`);
 
   // ---------------------------------------------------------------- 2. backup + verify
@@ -68,7 +68,7 @@ try {
   const bout = capture();
   const bcode = await cli(['backup', '--out', BK], { dataDir: SRC, out: bout });
   const backupMs = Date.now() - t;
-  const dir = existsSync(BK) ? readdirSync(BK).find((f) => /^oco-backup-/.test(f)) : null;
+  const dir = existsSync(BK) ? readdirSync(BK).find((f) => /^ommo-backup-/.test(f)) : null;
   check('backup completes', bcode === 0 && dir, `${backupMs} ms`);
   const bdir = join(BK, dir);
   const manifest = JSON.parse(readFileSync(join(bdir, 'manifest.json'), 'utf8'));
@@ -82,7 +82,7 @@ try {
   check('restore into an empty DATA_DIR completes', rcode === 0, `${restoreMs} ms`);
 
   // ---------------------------------------------------------------- 4. compare
-  const after = databaseSummary(join(DST, 'oco.db'));
+  const after = databaseSummary(join(DST, 'ommo.db'));
   const tables = Object.keys(before.counts);
   const diff = tables.filter((k) => before.counts[k] !== after.counts[k]);
   check('row counts match for every table', diff.length === 0 && tables.length === Object.keys(after.counts).length, diff.length ? diff.join(', ') : `${tables.length} tables`);
@@ -106,7 +106,7 @@ try {
   const tdb = readFileSync(join(tampered, 'uploads.tar')); tdb[tdb.length - 2048] ^= 0xff; writeFileSync(join(tampered, 'uploads.tar'), tdb);
   const fresh = join(base, 'tamper-target');
   check('a tampered backup fails verification', await cli(['verify', tampered], { dataDir: SRC, out: quiet }) === 2);
-  check('a tampered backup is not restored (target untouched)', await cli(['restore', tampered, '--target', fresh], { dataDir: SRC, out: quiet }) === 2 && !existsSync(join(fresh, 'oco.db')));
+  check('a tampered backup is not restored (target untouched)', await cli(['restore', tampered, '--target', fresh], { dataDir: SRC, out: quiet }) === 2 && !existsSync(join(fresh, 'ommo.db')));
   check('--force restores and moves the previous data aside', await cli(['restore', bdir, '--target', DST, '--force'], { dataDir: SRC, out: quiet }) === 0 && readdirSync(DST).some((f) => f.startsWith('pre-restore-')));
 
   const summary = { at: new Date().toISOString(), node: process.versions.node, backupMs, restoreMs, backupBytes: manifest.files.reduce((n, f) => n + f.bytes, 0), tables: tables.length, rows: Object.values(before.counts).reduce((a, b) => a + b, 0), passed: results.filter((r) => r.ok).length, failed: results.filter((r) => !r.ok).length };

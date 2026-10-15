@@ -40,7 +40,7 @@ export function alertMessage(rec, adminBase) {
   return {
     subject: rec.sensitive ? `Review: possible adverse event in ${rec.formType} lead ${rec.reference}` : `New ${rec.formType} lead ${rec.reference}`,
     text: [
-      'A new lead arrived on the Omnichannel Campaign Operations site.',
+      'A new lead arrived on the Omnichannel Marketing & Media Operations site.',
       ...(rec.sensitive ? ['', 'REVIEW FIRST: the message may describe an adverse event or contain health data.', 'It is hidden in lists and exports; open the lead to review it before any follow-up.'] : []),
       '',
       `Reference:   ${rec.reference}`,

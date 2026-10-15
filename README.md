@@ -1,6 +1,6 @@
-# Indegene OCO: future-state website (local implementation)
+# Indegene OMMO: future-state website (local implementation)
 
-A working build of the redesigned Omnichannel Campaign Operations website: a static site generator, a Node server with the lead API, an admin (content, publishing, leads) and a partner portal, all on Node built-ins (zero runtime dependencies).
+A working build of the redesigned Omnichannel Marketing & Media Operations website: a static site generator, a Node server with the lead API, an admin (content, publishing, leads) and a partner portal, all on Node built-ins (zero runtime dependencies).
 
 **Isolation.** This folder is its own **local git repository** (no remote; never push). It is separate from the source site at `..\Indegene_website`, which is used only as a read-only reference and is never committed to. Forms and analytics write to the local database only.
 
@@ -44,7 +44,7 @@ npm start              # http://127.0.0.1:4173/
 
 Browser suites need Chrome (`CHROME=/path/to/chrome` if it is not in the default place). Each picks its own port and data folder, so they never touch `dist/` or `local-data/`.
 
-**Isolated builds.** `OCO_OUT=name npm run build` builds into `.out-name/` (git-ignored) instead of `dist/`. A build into the live `dist/` takes `DATA_DIR/publish.lock`, the same lock the admin publish uses, and exits with code 5 while a publish runs. Pre-compressed `.br`/`.gz` files are cached by content hash in `.cache/compress` (or `DATA_DIR/cache/compress`), so an unchanged file is never compressed twice (full build ≈ 5 s cold, ≈ 2 s warm).
+**Isolated builds.** `OMMO_OUT=name npm run build` builds into `.out-name/` (git-ignored) instead of `dist/`. A build into the live `dist/` takes `DATA_DIR/publish.lock`, the same lock the admin publish uses, and exits with code 5 while a publish runs. Pre-compressed `.br`/`.gz` files are cached by content hash in `.cache/compress` (or `DATA_DIR/cache/compress`), so an unchanged file is never compressed twice (full build ≈ 5 s cold, ≈ 2 s warm).
 
 **Generated reports** go to `reports/` (git-ignored), never to `docs/`: `CONTENT-STATUS.md` (placeholders and verify flags, every build into `dist/`), `nginx-site.conf` (full nginx config), `QA-REPORT.md`.
 

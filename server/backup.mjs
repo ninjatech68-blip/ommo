@@ -4,8 +4,8 @@
 //   node server/admin-cli.mjs verify  <backupDir>
 //   node server/admin-cli.mjs restore <backupDir> [--target <dataDir>] [--force]
 //
-// A backup is one folder, <out>/oco-backup-<UTC stamp>/, holding:
-//   oco.db          consistent copy of the live database (VACUUM INTO on a read-only connection;
+// A backup is one folder, <out>/ommo-backup-<UTC stamp>/, holding:
+//   ommo.db         consistent copy of the live database (VACUUM INTO on a read-only connection;
 //                   safe while the server runs)
 //   uploads.tar     DATA_DIR/uploads (case images, partner files), without uploads/tmp
 //   releases.tar    DATA_DIR/releases (the last five published sites + their content)
@@ -27,9 +27,14 @@ import { join, resolve, sep, dirname, basename } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { vacuumInto, databaseSummary, privateDir, privateFile } from './db.mjs';
 import { readLock, lockIsStale, describeLock } from './publish.mjs';
+import { DB_NAME, LEGACY_DB_NAME, LEGACY_NAME, resolveDbFile } from '../src/lib/db-file.mjs';
 
-export const BACKUP_FORMAT = 'oco-backup/1';
-export const BACKUP_RE = /^oco-backup-(\d{8}T\d{6}Z)(?:-\d+)?$/;
+export const BACKUP_FORMAT = 'ommo-backup/1';
+// Backups written before the practice rename (src/lib/db-file.mjs) keep their old folder prefix, format
+// and database file name. They are still verified and restored, and above all pruned on schedule:
+// they hold lead PII and must not outlive the retention period.
+const LEGACY_FORMAT = `${LEGACY_NAME}-backup/1`;
+export const BACKUP_RE = new RegExp(`^(?:ommo|${LEGACY_NAME})-backup-(\\d{8}T\\d{6}Z)(?:-\\d+)?$`);
 const DAY = 864e5;
 const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 const stampTime = (s) => Date.parse(`${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}T${s.slice(9, 11)}:${s.slice(11, 13)}:${s.slice(13, 15)}Z`);
@@ -152,19 +157,19 @@ function leadRetentionDays(dbPath) {
 // ---------------------------------------------------------------- backup
 export function createBackup({ dataDir, outDir = join(dataDir, 'backups'), keepDays = 30, now = Date.now(), log = () => {} }) {
   const data = resolve(dataDir);
-  const dbPath = join(data, 'oco.db');
+  const dbPath = resolveDbFile(data, { writer: false });
   if (!existsSync(dbPath)) throw new Error(`No database at ${dbPath}. Is DATA_DIR right?`);
   const out = resolve(outDir);
   privateDir(out);
-  let name = `oco-backup-${stamp(now)}`;
-  for (let n = 1; existsSync(join(out, name)) || existsSync(join(out, `${name}.partial`)); n++) name = `oco-backup-${stamp(now)}-${n}`;
+  let name = `ommo-backup-${stamp(now)}`;
+  for (let n = 1; existsSync(join(out, name)) || existsSync(join(out, `${name}.partial`)); n++) name = `ommo-backup-${stamp(now)}-${n}`;
   const partial = join(out, `${name}.partial`);
   const final = join(out, name);
   privateDir(partial);
   const t0 = Date.now();
   try {
-    vacuumInto(dbPath, join(partial, 'oco.db'));
-    const summary = databaseSummary(join(partial, 'oco.db'));
+    vacuumInto(dbPath, join(partial, DB_NAME));
+    const summary = databaseSummary(join(partial, DB_NAME));
     if (summary.integrity !== 'ok') throw new Error(`integrity_check of the copy failed: ${summary.integrity}`);
     const uploads = tarCreate(join(data, 'uploads'), join(partial, 'uploads.tar'), { exclude: (r) => r === 'tmp' || r.startsWith('tmp/') });
     const releases = tarCreate(join(data, 'releases'), join(partial, 'releases.tar'));
@@ -175,7 +180,7 @@ export function createBackup({ dataDir, outDir = join(dataDir, 'backups'), keepD
     writeFileSync(join(partial, 'SHA256SUMS'), files.map((f) => `${f.sha256}  ${f.name}`).join('\n') + '\n', { mode: 0o600 });
     renameSync(partial, final);
     log(`Backup written to ${final} (${files.reduce((a, f) => a + f.bytes, 0)} bytes, ${Date.now() - t0} ms).`);
-    const pruned = pruneBackups({ outDir: out, keepDays: Math.min(keepDays, leadRetentionDays(join(final, 'oco.db')) ?? keepDays), now, keep: name });
+    const pruned = pruneBackups({ outDir: out, keepDays: Math.min(keepDays, leadRetentionDays(join(final, DB_NAME)) ?? keepDays), now, keep: name });
     if (pruned.length) log(`Deleted ${pruned.length} backup(s) past the retention period: ${pruned.join(', ')}`);
     return { dir: final, manifest, ms: Date.now() - t0, pruned };
   } catch (e) {
@@ -184,7 +189,7 @@ export function createBackup({ dataDir, outDir = join(dataDir, 'backups'), keepD
   }
 }
 
-// Delete oco-backup-* folders older than keepDays (by the stamp in the name), and stale .partial folders.
+// Delete ommo-backup-* folders (and pre-rename ones) older than keepDays (by the stamp in the name), and stale .partial folders.
 export function pruneBackups({ outDir, keepDays, now = Date.now(), keep = '' }) {
   if (!existsSync(outDir) || !(keepDays > 0)) return [];
   const removed = [];
@@ -203,7 +208,7 @@ export function verifyBackup(dir) {
   let manifest;
   try { manifest = JSON.parse(readFileSync(join(d, 'manifest.json'), 'utf8')); } catch { return { ok: false, problems: [`no readable manifest.json in ${d}`] }; }
   const problems = [];
-  if (manifest.format !== BACKUP_FORMAT) problems.push(`unknown format ${manifest.format}`);
+  if (manifest.format !== BACKUP_FORMAT && manifest.format !== LEGACY_FORMAT) problems.push(`unknown format ${manifest.format}`);
   for (const f of manifest.files || []) {
     const p = join(d, f.name);
     if (!/^[A-Za-z0-9._-]+$/.test(f.name)) { problems.push(`bad file name ${f.name}`); continue; }
@@ -211,13 +216,13 @@ export function verifyBackup(dir) {
     if (statSync(p).size !== f.bytes) { problems.push(`${f.name}: size ${statSync(p).size}, expected ${f.bytes}`); continue; }
     if (sha256File(p) !== f.sha256) problems.push(`${f.name}: checksum mismatch`);
   }
-  if (!(manifest.files || []).some((f) => f.name === 'oco.db')) problems.push('manifest lists no oco.db');
+  if (!(manifest.files || []).some((f) => f.name === DB_NAME || f.name === LEGACY_DB_NAME)) problems.push(`manifest lists no ${DB_NAME}`);
   return { ok: problems.length === 0, problems, manifest };
 }
 
 // ---------------------------------------------------------------- restore
 // Restores into targetDir. An existing database there is refused unless force; with force, the
-// current oco.db (+ -wal/-shm), uploads/, releases/ and events.jsonl are moved to
+// current ommo.db (+ -wal/-shm, or a pre-rename database), uploads/, releases/ and events.jsonl are moved to
 // <target>/pre-restore-<stamp>/ first (nothing is deleted). Refused while the live-site lock is held.
 export function restoreBackup({ backupDir, targetDir, force = false, now = Date.now(), log = () => {} }) {
   const t0 = Date.now();
@@ -228,10 +233,12 @@ export function restoreBackup({ backupDir, targetDir, force = false, now = Date.
   privateDir(target);
   const holder = readLock(target);
   if (holder && !lockIsStale(holder)) throw new Error(`A publish or build is running against ${target} (${describeLock(holder)}). Stop the server first.`);
-  const live = ['oco.db', 'oco.db-wal', 'oco.db-shm', 'uploads', 'releases', 'events.jsonl'].filter((f) => existsSync(join(target, f)));
+  const dbFiles = [DB_NAME, LEGACY_DB_NAME].flatMap((f) => [f, `${f}-wal`, `${f}-shm`]);
+  const live = [...dbFiles, 'uploads', 'releases', 'events.jsonl'].filter((f) => existsSync(join(target, f)));
   let movedTo = null;
-  if (live.includes('oco.db')) {
-    if (!force) throw new Error(`${join(target, 'oco.db')} exists. Stop the server, then run restore again with --force (the current data is moved to ${join(target, 'pre-restore-<time>')}/, not deleted).`);
+  const liveDb = [DB_NAME, LEGACY_DB_NAME].find((f) => live.includes(f));
+  if (liveDb) {
+    if (!force) throw new Error(`${join(target, liveDb)} exists. Stop the server, then run restore again with --force (the current data is moved to ${join(target, 'pre-restore-<time>')}/, not deleted).`);
   }
   if (live.length) {
     movedTo = join(target, `pre-restore-${stamp(now)}`);
@@ -243,14 +250,15 @@ export function restoreBackup({ backupDir, targetDir, force = false, now = Date.
     }
   }
   // Database first (to a temp name, then rename), then the file trees.
-  copyFileSync(join(src, 'oco.db'), join(target, 'oco.db.restoring'));
-  renameSync(join(target, 'oco.db.restoring'), join(target, 'oco.db'));
-  privateFile(join(target, 'oco.db'));
+  const srcDb = v.manifest.files.some((x) => x.name === DB_NAME) ? DB_NAME : LEGACY_DB_NAME;   // a pre-rename backup holds the old name
+  copyFileSync(join(src, srcDb), join(target, `${DB_NAME}.restoring`));
+  renameSync(join(target, `${DB_NAME}.restoring`), join(target, DB_NAME));
+  privateFile(join(target, DB_NAME));
   const has = (f) => v.manifest.files.some((x) => x.name === f);
   const uploads = has('uploads.tar') ? tarExtract(join(src, 'uploads.tar'), join(target, 'uploads')) : 0;
   const releases = has('releases.tar') ? tarExtract(join(src, 'releases.tar'), join(target, 'releases')) : 0;
   if (has('events.jsonl')) { cpSync(join(src, 'events.jsonl'), join(target, 'events.jsonl')); privateFile(join(target, 'events.jsonl')); }
-  const summary = databaseSummary(join(target, 'oco.db'));
+  const summary = databaseSummary(join(target, DB_NAME));
   const diffs = Object.entries(v.manifest.counts || {}).filter(([t, n]) => summary.counts[t] !== n).map(([t, n]) => `${t}: ${summary.counts[t]} restored, ${n} in the backup`);
   if (summary.integrity !== 'ok' || diffs.length) throw new Error(`Restored database does not match the backup: ${summary.integrity !== 'ok' ? summary.integrity : diffs.join('; ')}`);
   log(`Restored ${basename(src)} into ${target} in ${Date.now() - t0} ms (${uploads} upload entries, ${releases} release entries).${movedTo ? ` Previous data moved to ${movedTo}.` : ''}`);

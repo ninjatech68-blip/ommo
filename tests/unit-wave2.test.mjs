@@ -119,7 +119,7 @@ const fakeReq = (body, boundary, extra = {}) => Object.assign(Readable.from([Buf
 const mp = (boundary, parts) => parts.map((p) => `--${boundary}\r\nContent-Disposition: form-data; name="${p.name}"${p.filename !== undefined ? `; filename="${p.filename}"` : ''}\r\n${p.type ? `Content-Type: ${p.type}\r\n` : ''}\r\n${p.value}\r\n`).join('') + `--${boundary}--\r\n`;
 
 test('multipart: fields and files parsed, client filename and type distrusted, limits enforced, temp files cleaned up', async () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'oco-mp-'));
+  const tmp = mkdtempSync(join(tmpdir(), 'ommo-mp-'));
   try {
     const B = 'xYz123';
     const ok = await parseMultipart(fakeReq(mp(B, [{ name: '_csrf', value: 'tok' }, { name: 'title', value: 'Déck' }, { name: 'file', filename: '..\\..\\evil/name.pdf', type: 'text/html', value: '%PDF-1.4 hello' }]), B), { tmpDir: tmp, maxFileBytes: 1024 });
@@ -188,7 +188,7 @@ test('leads: stored in SQLite; alert has no PII; outbox when email is off; jsonl
   assert.equal(repo.leads.count({ q: 'pharma co' }), 1); assert.equal(repo.leads.count({ q: '100%' }), 0); assert.equal(repo.leads.count({ status: 'closed' }), 0);
   assert.equal(repo.leads.count({ group: 'operations' }), 1); assert.equal(repo.leads.count({ group: 'growth' }), 0);
   // Import of the wave-1 file: imported once, then moved out of DATA_DIR into backups/.
-  const dir = mkdtempSync(join(tmpdir(), 'oco-jsonl-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-jsonl-'));
   try {
     const old = { ...rec, id: 'ffffffffffffffff', reference: 'IND-250101-OLD001', receivedAt: '2025-01-01T00:00:00.000Z' };
     writeFileSync(join(dir, 'leads.jsonl'), `${JSON.stringify(old)}\n${JSON.stringify(rec)}\nnot json\n`);
@@ -217,7 +217,7 @@ test('partner portal: isolation between partners, hidden resources, expiry, deac
   let t = Date.UTC(2026, 9, 12, 12);
   const now = () => t;
   const repo = memRepo({ now });
-  const up = mkdtempSync(join(tmpdir(), 'oco-up-'));
+  const up = mkdtempSync(join(tmpdir(), 'ommo-up-'));
   mkdirSync(join(up, 'partner'), { recursive: true });
   writeFileSync(join(up, 'partner', `${'a'.repeat(32)}.pdf`), '%PDF-A');
   writeFileSync(join(up, 'partner', `${'b'.repeat(32)}.pdf`), '%PDF-B');
@@ -233,7 +233,7 @@ test('partner portal: isolation between partners, hidden resources, expiry, deac
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
   const login = (username, password, headers = { 'sec-fetch-site': 'same-origin' }) => call(port, '/partner/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', ...headers }, body: new URLSearchParams({ username, password }).toString() });
-  const cookieOf = (r) => [].concat(r.headers['set-cookie'] || []).map((c) => c.split(';')[0]).find((c) => /^oco_partner=.+/.test(c));
+  const cookieOf = (r) => [].concat(r.headers['set-cookie'] || []).map((c) => c.split(';')[0]).find((c) => /^ommo_partner=.+/.test(c));
   try {
     let r = await login('alpha', 'partner password 1', { origin: 'https://evil.example' });
     assert.equal(r.status, 403, 'cross-site sign-in refused');
@@ -241,7 +241,7 @@ test('partner portal: isolation between partners, hidden resources, expiry, deac
     assert.equal(r.status, 400, 'no form token and no same-origin signal: refused');
     r = await login('alpha', 'partner password 1');
     assert.equal(r.status, 303); assert.equal(r.headers.location, '/partner/');
-    assert.match([].concat(r.headers['set-cookie']).join(), /oco_partner=[^;]+; Path=\/partner; HttpOnly; SameSite=Lax/);
+    assert.match([].concat(r.headers['set-cookie']).join(), /ommo_partner=[^;]+; Path=\/partner; HttpOnly; SameSite=Lax/);
     const cA = cookieOf(r);
     r = await call(port, '/partner/', { headers: { cookie: cA } });
     assert.equal(r.status, 200); assert.match(r.body, /A deck/); assert.doesNotMatch(r.body, /B deck/); assert.doesNotMatch(r.body, /Hidden/);
@@ -348,7 +348,7 @@ test('content editor: text changes only, structure cannot change, FAQ list withi
 });
 
 test('build content source: published database content wins over content/, hidden cases and drafts never built; files on request', () => {
-  const data = mkdtempSync(join(tmpdir(), 'oco-src-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-src-'));
   try {
     assert.equal(resolveContentSource({ root: ROOT, env: { DATA_DIR: data } }).kind, 'files', 'no database yet: content/');
     assert.throws(() => resolveContentSource({ root: ROOT, env: { DATA_DIR: data, CONTENT_SOURCE: 'db' } }), /no content/);
@@ -372,14 +372,14 @@ test('build content source: published database content wins over content/, hidde
 
 test('admin HTTP: roles, upload guards (route, CSRF, type) and leads through the real handler', async () => {
   const { createHandler } = await import('../server/server.mjs');
-  const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-w2-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-w2-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {} } });
   const repo = handler.backend().repo;
   const consent = repo.content.get('site').published.consentText.version;
-  repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
-  repo.users.create({ email: 'editor@oco.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'admin@ommo.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'editor@ommo.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
@@ -387,8 +387,8 @@ test('admin HTTP: roles, upload guards (route, CSRF, type) and leads through the
   const signIn = async (email) => {
     const g = await call(port, '/admin/login');
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    const r = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'oco_login') }, body: new URLSearchParams({ _login: token, email, password: 'the right password' }).toString() });
-    const c = cookieOf(r, 'oco_admin');
+    const r = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'ommo_login') }, body: new URLSearchParams({ _login: token, email, password: 'the right password' }).toString() });
+    const c = cookieOf(r, 'ommo_admin');
     const d = await call(port, '/admin', { headers: { cookie: c } });
     return { c, csrf: /name="_csrf" value="([^"]+)"/.exec(d.body)[1] };
   };
@@ -405,13 +405,13 @@ test('admin HTTP: roles, upload guards (route, CSRF, type) and leads through the
     assert.equal(r.status, 200, r.body);
     const ref = JSON.parse(r.body).reference;
     assert.match(ref, /^IND-\d{6}-[0-9A-F]{6}$/, 'reference format unchanged');
-    const ed = await signIn('editor@oco.local');
+    const ed = await signIn('editor@ommo.local');
     r = await call(port, '/admin/leads', { headers: { cookie: ed.c } });
     assert.equal(r.status, 200); assert.ok(r.body.includes(ref));
     r = await call(port, '/admin/leads.csv', { headers: { cookie: ed.c } });
     assert.equal(r.status, 403, 'CSV export is Admin only (audit 03 #8)');
     assert.ok(!(await call(port, '/admin/leads', { headers: { cookie: ed.c } })).body.includes('/admin/leads.csv'), 'editors do not see the export button');
-    const adm = await signIn('admin@oco.local');
+    const adm = await signIn('admin@ommo.local');
     r = await call(port, '/admin/leads.csv', { headers: { cookie: adm.c } });
     assert.equal(r.status, 200); assert.match(r.headers['content-type'], /^text\/csv/); assert.ok(r.body.includes(`'=1+2`), 'formula prefixed');
     const id = repo.leads.byReference(ref).id;
@@ -419,7 +419,7 @@ test('admin HTTP: roles, upload guards (route, CSRF, type) and leads through the
     for (const p of ['/admin/partners', '/admin/partner-resources', '/admin/partner-access-log', '/admin/settings']) assert.equal((await call(port, p, { headers: { cookie: ed.c } })).status, 404, `editor: ${p}`);
     assert.equal((await call(port, '/admin/content', { headers: { cookie: ed.c } })).status, 200);
     // Uploads: only on upload routes; CSRF checked; type from the bytes.
-    const ad = await signIn('admin@oco.local');
+    const ad = await signIn('admin@ommo.local');
     let m = multipart({ _csrf: ad.csrf, notes: 'x' }, { name: 'a.pdf', body: '%PDF-1.4' });
     assert.equal((await call(port, `/admin/leads/${id}/notes`, { method: 'POST', headers: { cookie: ad.c, 'content-type': m.type }, body: m.body })).status, 415);
     m = multipart({ _csrf: 'wrong', title: 'T', type: 'deck', kind: 'file' }, { name: 'a.pdf', body: '%PDF-1.4' });
@@ -469,7 +469,7 @@ test('db: tx is re-entrant (nested tx becomes a SAVEPOINT; inner failure rolls b
 
 test('leads.jsonl: a deleted lead stays deleted after the archive is touched, restored and the server restarts; retention purges archives', async () => {
   const { createBackend } = await import('../server/backend.mjs');
-  const data = mkdtempSync(join(tmpdir(), 'oco-resurrect-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-resurrect-'));
   const silent = { log() {}, error(e) { throw new Error(String(e)); } };
   const t0 = Date.UTC(2026, 9, 13);
   const lead = (n) => ({ id: n.repeat(16), reference: `IND-261012-${n.repeat(6).toUpperCase()}`, receivedAt: new Date(t0 - DAY_MS).toISOString(), formType: 'expert', route: 'practice:x', data: { email: `${n}@example.com` }, consent: {}, source: {}, spam: {} });
@@ -515,7 +515,7 @@ test('leads.jsonl: a deleted lead stays deleted after the archive is touched, re
     assert.ok(b.repo.audit.list({ action: 'retention.run' }).some((a) => JSON.stringify(a).includes('leads-imported-')), 'purge audited');
     b.close();
     // Legacy marker (wave-2 size:mtime stamp): the file was imported before, so it is archived, not imported again.
-    const legacy = mkdtempSync(join(tmpdir(), 'oco-legacy-'));
+    const legacy = mkdtempSync(join(tmpdir(), 'ommo-legacy-'));
     try {
       const repo = openDb({ dataDir: legacy, contentDir: join(ROOT, 'content') });
       repo.settings.set('leads_jsonl_imported', '123:456'); repo.close();
@@ -530,12 +530,12 @@ test('leads.jsonl: a deleted lead stays deleted after the archive is touched, re
 
 test('admin HTTP: edit partner (deactivate, expiry, assign resources) and edit resource return 303, not 500', async () => {
   const { createHandler } = await import('../server/server.mjs');
-  const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-pe-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-pe-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {} } });
   const repo = handler.backend().repo;
-  repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'admin@ommo.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
@@ -543,8 +543,8 @@ test('admin HTTP: edit partner (deactivate, expiry, assign resources) and edit r
   try {
     const g = await call(port, '/admin/login');
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    const li = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'oco_login') }, body: new URLSearchParams({ _login: token, email: 'admin@oco.local', password: 'the right password' }).toString() });
-    const c = cookieOf(li, 'oco_admin');
+    const li = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'ommo_login') }, body: new URLSearchParams({ _login: token, email: 'admin@ommo.local', password: 'the right password' }).toString() });
+    const c = cookieOf(li, 'ommo_admin');
     const csrf = /name="_csrf" value="([^"]+)"/.exec((await call(port, '/admin', { headers: { cookie: c } })).body)[1];
     const post = (path, fields) => call(port, path, { method: 'POST', headers: { cookie: c, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams([['_csrf', csrf], ...fields]).toString() });
     const P = repo.partners.create({ name: 'Partner A', username: 'parta', passwordHash: 'x' });

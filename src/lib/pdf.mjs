@@ -76,7 +76,7 @@ export function makePdf({ title, banner, blocks }) {
   });
   objs[2] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${pages.length} >>`;
   const info = objs.length;
-  objs[info] = `<< /Title (${esc(ascii(title))}) /Producer (oco-future-site build) >>`;
+  objs[info] = `<< /Title (${esc(ascii(title))}) /Producer (ommo-future-site build) >>`;
 
   let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
   const offsets = [];

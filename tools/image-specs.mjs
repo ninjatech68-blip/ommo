@@ -58,18 +58,18 @@ const OG = {
     'Background: IMG-01, cropped to 1.91:1 with the people in the right 45%.',
     'Overlay: a left-to-right fade from #050B1F at 85% opacity (left edge) to 0% at 60% across. Flat colour fade only.',
     'Logo: Indegene logo, white version, 40 px tall, top-left at 72 px from the left and top edges.',
-    'Title: "Omnichannel Campaign Operations" in Outfit Medium (500), 60 px, line height 1.1, white, maximum two lines, left-aligned at 72 px, vertically centred.',
+    'Title: "Omnichannel Marketing & Media Operations" in Outfit Medium (500), 60 px, line height 1.1, white, maximum two lines, left-aligned at 72 px, vertically centred.',
     'Line under the title: "A practice of Indegene" in Nunito Sans SemiBold (600), 26 px, #C3CDE0, 20 px below the title.',
     'Keyline: 64 × 4 px bar in #00C0F3, 24 px above the title.',
     'Safe area: keep all text inside the central 1080 × 560 px. Nothing else on the card: no figures, no buttons, no slogans.',
   ],
-  alt: 'Indegene Omnichannel Campaign Operations: an operations team reviewing campaign charts.',
+  alt: 'Indegene Omnichannel Marketing & Media Operations: an operations team reviewing campaign charts.',
 };
 
 const fileNames = (im) => im.widths.map((w) => `img-${im.id.slice(4)}-${im.file}-${w}.avif / .webp / .jpg`);
 
 // ---- Markdown ----
-let md = `# Image production specs\n\nIndegene Omnichannel Campaign Operations website · 6 October 2026 · Supersedes the image list in IMAGE-BRIEF.md (art direction and ethics rules there still apply).\n\nThese are the images the site uses now. Each page hero has one photograph in its right-hand column. Heroes on other pages stay typographic, and the homepage hero is a coded panel, not an image.\n\n## Rules for every image\n\n| Item | Spec |\n|---|---|\n| Style | ${STYLE} |\n| Never show | ${AVOID} |\n| Text in images | None. All page text is live HTML. The only image with text is the social share card (IMG-16), which has its own font spec. |\n| Master | 16-bit TIFF or PNG, sRGB embedded. Keep the RAW file, or the generation prompt and seed. |\n| Delivery | AVIF (q 60–65), WebP (q 78) and progressive JPEG (q 80), all sRGB, with EXIF stripped except colour profile and copyright. |\n| File size caps | 1520 w: AVIF 160 KB, WebP 220 KB, JPEG 300 KB. 960 w: 80/110/150 KB. 760 w: 60/85/115 KB. 480 w: 30/45/60 KB. |\n| Naming | \`img-NN-<subject>-<width>.<ext>\`, lower case, hyphenated. Never "oco". |\n| People | Model releases for anyone identifiable. AI-generated people only with written approval from Indegene communications and legal. Check every generated image for errors in hands, eyes, teeth, glasses and screens. |\n\n`;
+let md = `# Image production specs\n\nIndegene Omnichannel Marketing & Media Operations website · 6 October 2026 · Supersedes the image list in IMAGE-BRIEF.md (art direction and ethics rules there still apply).\n\nThese are the images the site uses now. Each page hero has one photograph in its right-hand column. Heroes on other pages stay typographic, and the homepage hero is a coded panel, not an image.\n\n## Rules for every image\n\n| Item | Spec |\n|---|---|\n| Style | ${STYLE} |\n| Never show | ${AVOID} |\n| Text in images | None. All page text is live HTML. The only image with text is the social share card (IMG-16), which has its own font spec. |\n| Master | 16-bit TIFF or PNG, sRGB embedded. Keep the RAW file, or the generation prompt and seed. |\n| Delivery | AVIF (q 60–65), WebP (q 78) and progressive JPEG (q 80), all sRGB, with EXIF stripped except colour profile and copyright. |\n| File size caps | 1520 w: AVIF 160 KB, WebP 220 KB, JPEG 300 KB. 960 w: 80/110/150 KB. 760 w: 60/85/115 KB. 480 w: 30/45/60 KB. |\n| Naming | \`img-NN-<subject>-<width>.<ext>\`, lower case, hyphenated. Never "oco". |\n| People | Model releases for anyone identifiable. AI-generated people only with written approval from Indegene communications and legal. Check every generated image for errors in hands, eyes, teeth, glasses and screens. |\n\n`;
 md += `## Page photographs (4:3)\n\nAll page photographs share one slot: ${HERO.slot} Deliver widths ${HERO.widths.join(', ')} px from a ${HERO.master} px master. Keep the subject inside the central 90%; the slot never crops the image.\n\n`;
 for (const im of IMAGES) {
   md += `### ${im.id} · ${im.page}\n\n- **Page:** ${im.url}\n- **Aspect and size:** ${im.aspect}, master ${im.master} px, delivery widths ${im.widths.join(', ')} px\n- **Files:** ${fileNames(im).join('; ')}\n- **Scene:** ${im.scene}\n- **Focal point:** ${im.focus}\n- **Alt text:** ${im.alt}\n- **Generation prompt:** ${im.scene} ${STYLE} ${AVOID}\n\n`;
@@ -145,7 +145,7 @@ summary { cursor: pointer; font-weight: 700; color: var(--brand); }
 </style>
 <div class="wrap">
   <header class="stack">
-    <p class="eyebrow">For the image team · Indegene Omnichannel Campaign Operations website</p>
+    <p class="eyebrow">For the image team · Indegene Omnichannel Marketing &amp; Media Operations website</p>
     <h1>Image production specs</h1>
     <p>Everything needed to create the site’s photographs: what each image shows, its frame, sizes, files and alt text, plus a ready-to-paste generation prompt. ${IMAGES.length - 1} page photographs, one source photo and one social share card.</p>
   </header>
@@ -170,7 +170,7 @@ summary { cursor: pointer; font-weight: 700; color: var(--brand); }
     <h2 id="og-h">Social share card</h2>
     <div class="cards">${card(IMAGES.find((i) => i.id === 'IMG-01'))}
     <article class="og" id="img-16">
-      <div class="og__mock" role="img" aria-label="Layout sketch of the share card: logo top left, cyan keyline, two-line title, one supporting line, photo on the right."><span class="og__logo">Indegene logo (white)</span><span class="og__key"></span><span class="og__t">Omnichannel Campaign Operations</span><span class="og__s">A practice of Indegene</span><span class="og__safe" aria-hidden="true"></span></div>
+      <div class="og__mock" role="img" aria-label="Layout sketch of the share card: logo top left, cyan keyline, two-line title, one supporting line, photo on the right."><span class="og__logo">Indegene logo (white)</span><span class="og__key"></span><span class="og__t">Omnichannel Marketing &amp; Media Operations</span><span class="og__s">A practice of Indegene</span><span class="og__safe" aria-hidden="true"></span></div>
       <div class="im__body"><p class="im__id">IMG-16</p><h3>${e(OG.page)}</h3>
         <dl><div><dt>Size</dt><dd>${e(OG.size)}</dd></div><div><dt>Format</dt><dd>${e(OG.format)}</dd></div><div><dt>File</dt><dd><code>img-16-${OG.file}-1200.jpg</code></dd></div><div><dt>Alt text</dt><dd>${e(OG.alt)}</dd></div></dl>
         <ul>${OG.layout.map((l) => `<li>${e(l)}</li>`).join('')}</ul></div>

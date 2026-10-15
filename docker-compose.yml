@@ -1,21 +1,21 @@
-# OCO practice site: one container behind a TLS reverse proxy (deploy/nginx.conf).
+# OMMO practice site: one container behind a TLS reverse proxy (deploy/nginx.conf).
 #
 #   cp .env.example .env        # fill in the secrets (never commit .env)
 #   docker compose up -d --build
-#   docker compose exec oco node server/admin-cli.mjs create-admin --email you@example.com --name "You"
-#   docker compose exec oco node server/admin-cli.mjs backup        # -> /data/backups/oco-backup-<time>/
+#   docker compose exec ommo node server/admin-cli.mjs create-admin --email you@example.com --name "You"
+#   docker compose exec ommo node server/admin-cli.mjs backup        # -> /data/backups/ommo-backup-<time>/
 #
 # SCALING: exactly one replica. Rate limits, the publish lock, MFA/lockout state and SQLite assume a
 # single process (docs/backend/RUNBOOK.md, "Scaling constraint"). Do not add replicas or `--scale`.
-name: oco
+name: ommo
 
 services:
-  oco:
+  ommo:
     build:
       context: .
       args:
         BUILD_FLAGS: "--production"
-    image: oco-site:local
+    image: ommo-site:local
     init: true                         # reaps the build processes that admin publish spawns
     restart: unless-stopped
     env_file: .env
@@ -30,7 +30,7 @@ services:
       # Loopback only: the reverse proxy on this host terminates TLS and forwards to it.
       - "127.0.0.1:4173:4173"
     volumes:
-      - oco-data:/data
+      - ommo-data:/data
     read_only: true                    # only /data (volume) and /tmp are writable
     tmpfs:
       - /tmp:size=256m
@@ -47,4 +47,4 @@ services:
         max-file: "10"
 
 volumes:
-  oco-data:
+  ommo-data:

@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const c = await b.newContext({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true });
-await c.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
+await c.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
 const p = await c.newPage();
 await p.goto('http://127.0.0.1:4191/contact/?topic=ai-cortex');
 await p.fill('#expert-fullName', 'Quinn Lead'); await p.fill('#expert-email', 'm@examplepharma.com'); await p.fill('#expert-company', 'Example'); await p.selectOption('#expert-role', 'manager'); await p.check('#expert-privacy');

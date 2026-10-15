@@ -35,7 +35,7 @@ onReady(function () {
     document.addEventListener('click', function (e) { if (mobile.open && !mobile.contains(e.target) && !e.target.closest('[data-dialog-open]')) mobile.close(); });
     mobile.addEventListener('close', drawerClosed);
   }
-  OCO.openDialog = function (id, trigger) {
+  OMMO.openDialog = function (id, trigger) {
     var d = document.getElementById(id);
     if (!d || typeof d.showModal !== 'function') return;
     lastTrigger = trigger || document.activeElement;
@@ -43,7 +43,7 @@ onReady(function () {
     d.showModal();
   };
   $$('[data-dialog-open]').forEach(function (b) {
-    b.addEventListener('click', function (e) { var d = document.getElementById(b.getAttribute('data-dialog-open')); if (d && typeof d.showModal === 'function') { e.preventDefault(); OCO.openDialog(d.id, b); } });
+    b.addEventListener('click', function (e) { var d = document.getElementById(b.getAttribute('data-dialog-open')); if (d && typeof d.showModal === 'function') { e.preventDefault(); OMMO.openDialog(d.id, b); } });
   });
   $$('dialog').forEach(function (d) {
     d.addEventListener('click', function (e) {
@@ -69,7 +69,7 @@ onReady(function () {
       if (focus) tab.focus();
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t); if (evt) OCO.track(evt, { step: t.getAttribute('data-step') }); });
+      t.addEventListener('click', function () { select(t); if (evt) OMMO.track(evt, { step: t.getAttribute('data-step') }); });
       t.addEventListener('keydown', function (e) {
         var k = e.key, n = null;
         if (k === 'ArrowRight' || k === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
@@ -243,7 +243,7 @@ onReady(function () {
         var method = e.detail === 0 ? 'key' : 'click';   // e.detail is 0 when Enter/Space activated the button
         if (mode === 'scroll') {
           // Scroll mode: travel to the group; the panels slide with the scroll on the way.
-          if (evt && OCO.track && i !== current) OCO.track(evt, { group: groups[i], position: i + 1, method: method });
+          if (evt && OMMO.track && i !== current) OMMO.track(evt, { group: groups[i], position: i + 1, method: method });
           if (history.replaceState) history.replaceState(history.state, '', '#' + items[i].id);
           goTo(i, !reduce.matches);
           return;
@@ -317,7 +317,7 @@ onReady(function () {
       resetScrubCache();
       if (!changed) return;
       // Analytics only for a visitor's choice (click, key or link), never for scrolling.
-      if (opts.track && evt && OCO.track) OCO.track(evt, { group: groups[idx], position: idx + 1, method: opts.track });
+      if (opts.track && evt && OMMO.track) OMMO.track(evt, { group: groups[idx], position: idx + 1, method: opts.track });
       if (opts.updateHash && history.replaceState) history.replaceState(history.state, '', '#' + items[idx].id);
     }
 
@@ -480,7 +480,7 @@ onReady(function () {
         // No focus change on press: clicking a non-focusable overlay would otherwise move focus to <main>
         // (tabindex -1 for the skip link) and the browser would scroll to it, fighting the glide.
         d.addEventListener('mousedown', function (e) { e.preventDefault(); });
-        d.addEventListener('click', function () { if (k !== current) { if (evt && OCO.track) OCO.track(evt, { group: groups[k], position: k + 1, method: 'click' }); goTo(k, !reduce.matches); } });
+        d.addEventListener('click', function () { if (k !== current) { if (evt && OMMO.track) OMMO.track(evt, { group: groups[k], position: k + 1, method: 'click' }); goTo(k, !reduce.matches); } });
         it.appendChild(d);
         return d;
       });
@@ -624,12 +624,12 @@ onReady(function () {
 });
 
 // ---- motion scripts (perf R3): GSAP, ScrollTrigger and the exploded drawing are listed in
-// <meta name="oco-motion"> (src/build.mjs) instead of static <script> tags, and are fetched only when the
+// <meta name="ommo-motion"> (src/build.mjs) instead of static <script> tags, and are fetched only when the
 // animation can run: wide, tall enough, motion allowed. Phones and reduced motion download none of them
 // and keep the finished drawing. async=false keeps the three in order; inserted before 'load', they
 // still run before the load event.
 (function () {
-  var meta = document.querySelector('meta[name="oco-motion"]');
+  var meta = document.querySelector('meta[name="ommo-motion"]');
   if (!meta || !window.matchMedia) return;
   var mq = window.matchMedia('(min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
   var done = false;

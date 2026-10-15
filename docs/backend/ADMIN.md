@@ -9,7 +9,7 @@ node server/server.mjs        # site + admin on http://127.0.0.1:4173/admin, par
 node src/build.mjs            # rebuild the live site (dist/) from the PUBLISHED content
 ```
 
-At start-up the server opens `DATA_DIR/oco.db` (default `local-data/oco.db`, WAL mode), applies migrations, imports `content/*.json` on the very first run, imports the wave-1 `leads.jsonl` once (then moves it to `DATA_DIR/backups/`; see Retention), and runs the lead retention job (then daily).
+At start-up the server opens `DATA_DIR/ommo.db` (default `local-data/ommo.db`, WAL mode), applies migrations, imports `content/*.json` on the very first run, imports the wave-1 `leads.jsonl` once (then moves it to `DATA_DIR/backups/`; see Retention), and runs the lead retention job (then daily).
 
 ## Single source of truth
 
@@ -20,12 +20,12 @@ At start-up the server opens `DATA_DIR/oco.db` (default `local-data/oco.db`, WAL
 | Situation | Content source |
 |---|---|
 | `CONTENT_DIR=<dir>` set (the publish pipeline does this) | that folder |
-| `DATA_DIR/oco.db` exists and holds content | **database (published)**: what the admin last published. Drafts and hidden case studies never reach a plain build |
+| `DATA_DIR/ommo.db` exists and holds content | **database (published)**: what the admin last published. Drafts and hidden case studies never reach a plain build |
 | no database yet | files (`content/*.json`) |
 | `CONTENT_SOURCE=files` (or `--content=files`) | files, always (tests, or to rebuild the seed) |
 | `CONTENT_SOURCE=db` | database, and fail if it is missing |
 
-So a hand-run build no longer overwrites admin edits. To change content, use the admin. To QA the seed content in isolation: `CONTENT_SOURCE=files OCO_OUT=qa node src/build.mjs` then `QA_SITE_DIR=.out-qa node tests/qa.mjs` (`tests/qa.mjs` compares against `content/*.json`).
+So a hand-run build no longer overwrites admin edits. To change content, use the admin. To QA the seed content in isolation: `CONTENT_SOURCE=files OMMO_OUT=qa node src/build.mjs` then `QA_SITE_DIR=.out-qa node tests/qa.mjs` (`tests/qa.mjs` compares against `content/*.json`).
 
 ## Accounts
 
@@ -42,7 +42,7 @@ A random 20-character one-time password is printed once and must be changed at f
 ## Sign-in and sessions
 
 - scrypt hashes (N=2^15, r=8, p=1). 5 failed passwords lock an account for 15 minutes; rate limits per IP (20 per 15 min) and per account (10 per 15 min); one generic error message.
-- Admin cookie `oco_admin`: HttpOnly, SameSite=Strict, Path=/admin, Secure in production; idle 30 min, absolute 12 h; new id at sign-in and password change.
+- Admin cookie `ommo_admin`: HttpOnly, SameSite=Strict, Path=/admin, Secure in production; idle 30 min, absolute 12 h; new id at sign-in and password change.
 - Every POST needs the per-session CSRF token (also inside multipart uploads); cross-site POSTs are refused.
 - Admin and partner responses: `Cache-Control: no-store`, `X-Robots-Tag: noindex`, CSP with no inline script or style, `frame-ancestors 'none'`.
 
@@ -125,7 +125,7 @@ The old `leads.jsonl` (wave-1 file store) is imported once at start-up. After th
 - `/admin/partner-resources`: a resource is an **uploaded file** (pdf, pptx, docx, xlsx, mp4, png, jpg, zip; up to 50 MB) or a **link** (https only). Title, type (deck, demo, document, other), description, order, visible flag, assigned partners. Files are streamed to disk while hashed (SHA-256), checked by extension **and** content (magic bytes / Office part names), stored outside the web root as `DATA_DIR/uploads/partner/<random>.<ext>`; the client's file name and MIME type are never trusted (the name is kept for display and the download name only).
 - `/admin/partner-access-log`: sign-ins, failed sign-ins (with reason), downloads, link opens, refused requests, sign-outs; filter by partner.
 
-**Partners**: `/partner-access/` (static page) has an accessible sign-in form that works without JavaScript. It posts to `/partner/login` (cross-site posts refused; the server-rendered `/partner/login` page carries its own form token). The partner cookie `oco_partner` is separate from the admin: HttpOnly, SameSite=Lax, Path=/partner, Secure in production; idle 30 min, absolute 8 h. `/partner/` lists only that partner's assigned, visible resources (noindex, no-store). `/partner/r/<id>` checks access again, logs, then streams the file (`Content-Disposition: attachment`, `nosniff`, sandbox CSP) or redirects to the link (no referrer). A resource that is not assigned, hidden or missing returns the same 404. Rate limits (20 per IP / 10 per account per 15 min), lockout after 5 failures for 15 minutes, and inactive or expired partners are blocked (their open sessions end). "Request access" goes to `/contact/?topic=partner-access`.
+**Partners**: `/partner-access/` (static page) has an accessible sign-in form that works without JavaScript. It posts to `/partner/login` (cross-site posts refused; the server-rendered `/partner/login` page carries its own form token). The partner cookie `ommo_partner` is separate from the admin: HttpOnly, SameSite=Lax, Path=/partner, Secure in production; idle 30 min, absolute 8 h. `/partner/` lists only that partner's assigned, visible resources (noindex, no-store). `/partner/r/<id>` checks access again, logs, then streams the file (`Content-Disposition: attachment`, `nosniff`, sandbox CSP) or redirects to the link (no referrer). A resource that is not assigned, hidden or missing returns the same 404. Rate limits (20 per IP / 10 per account per 15 min), lockout after 5 failures for 15 minutes, and inactive or expired partners are blocked (their open sessions end). "Request access" goes to `/contact/?topic=partner-access`.
 
 ## Environment
 
@@ -138,15 +138,15 @@ The old `leads.jsonl` (wave-1 file store) is imported once at start-up. After th
 | `ADMIN_SESSION_SECRET`, `PARTNER_SESSION_SECRET` | generated, stored in `settings` | HMAC keys for the two session cookies (32+ chars). Set both in production |
 | `TRUST_PROXY` | `0` | Needed behind a reverse proxy so rate limits see the client IP (the server logs a warning when it sees `X-Forwarded-For` without it) |
 | `LEAD_ALERTS_MAX` | `60` | Site-wide lead alert emails per hour; past it leads are still stored, without an alert |
-| `CONTENT_DIR`, `CONTENT_SOURCE`, `MEDIA_DIR`, `OCO_OUT_DIR` | see above | Build inputs/outputs |
+| `CONTENT_DIR`, `CONTENT_SOURCE`, `MEDIA_DIR`, `OMMO_OUT_DIR` | see above | Build inputs/outputs |
 | `CRM_ADAPTER` | `db` | `db` (alias `mock`) or `jsonl` (legacy) |
 | `SMTP_*`, `ADMIN_BASE_URL` | unset | Lead alerts, see above |
 | `LOG_LEVEL`, `LOG_FORMAT`, `METRICS_TOKEN`, `READYZ_MIN_FREE_MB` | `info`, `json`, unset, `256` | Logging and health (`server/log.mjs`) |
-| `OCO_CACHE_DIR` | `DATA_DIR/cache/compress` | Build compression cache |
+| `OMMO_CACHE_DIR` | `DATA_DIR/cache/compress` | Build compression cache |
 
 `.env.example` lists every variable, including MFA, bot-check and timeout settings.
 
-`DATA_DIR` is created owner-only (0700) and `oco.db` is 0600 on Linux/macOS; on Windows keep it in a folder only the service account can read. Security review and production checklist: `docs/backend/SECURITY-REVIEW.md`.
+`DATA_DIR` is created owner-only (0700) and `ommo.db` is 0600 on Linux/macOS; on Windows keep it in a folder only the service account can read. Security review and production checklist: `docs/backend/SECURITY-REVIEW.md`.
 
 ## Back up and restore
 
@@ -159,7 +159,7 @@ node server/admin-cli.mjs restore <backupDir> [--target <dataDir>] [--force]
 node scripts/restore-drill.mjs                                    # proves backup + restore on throwaway data
 ```
 
-A backup is a timestamped folder (default `DATA_DIR/backups/oco-backup-<UTC time>/`) and is safe to take while the server runs. Restore refuses to replace an existing database without `--force`; with it, the current data is moved to `pre-restore-<time>/`, not deleted. Backups older than the lead retention period are deleted. The wave-1 `leads.jsonl` archives in `DATA_DIR/backups/` are not part of a backup and are never re-imported.
+A backup is a timestamped folder (default `DATA_DIR/backups/ommo-backup-<UTC time>/`) and is safe to take while the server runs. Restore refuses to replace an existing database without `--force`; with it, the current data is moved to `pre-restore-<time>/`, not deleted. Backups older than the lead retention period are deleted. The wave-1 `leads.jsonl` archives in `DATA_DIR/backups/` are not part of a backup and are never re-imported.
 
 ## Operations commands
 

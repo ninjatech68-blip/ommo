@@ -3,7 +3,7 @@
 // node docs/repositioning/review-qa/links.mjs > out
 const BASE = 'http://127.0.0.1:4173';
 const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-const pages = [...sm.matchAll(/<loc>https:\/\/oco\.indegene\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+const pages = [...sm.matchAll(/<loc>https:\/\/ommo\.indegene\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
 // also crawl non-sitemap but linked pages
 const extraPages = ['/insights/', '/404.html', '/thanks/', '/cookies/', '/partner-access/'];
 const htmlCache = new Map();
@@ -33,7 +33,7 @@ while (queue.length) {
     if (/^(mailto:|tel:|javascript:|data:)/.test(ref)) continue;
     if (ref.startsWith('#')) { if (ref.length > 1 && !ids(r.body).has(ref.slice(1))) problems.push(`FRAGMENT ${p} links ${ref}: no such id on page`); continue; }
     let u; try { u = new URL(ref, BASE + p); } catch { problems.push(`BADURL ${p} ${ref}`); continue; }
-    if (u.origin === BASE || u.origin === 'https://oco.indegene.com') {
+    if (u.origin === BASE || u.origin === 'https://ommo.indegene.com') {
       const key = u.pathname + u.search + u.hash;
       if (!internal.has(key)) internal.set(key, new Set());
       internal.get(key).add(p);

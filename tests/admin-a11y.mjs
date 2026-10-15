@@ -23,7 +23,7 @@ const PORT = Number(process.env.A11Y_PORT) || 4194;
 const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const OUT_NAME = 'admin-a11y';
-const DATA = mkdtempSync(join(tmpdir(), 'oco-admin-a11y-'));
+const DATA = mkdtempSync(join(tmpdir(), 'ommo-admin-a11y-'));
 const AXE = readFileSync(join(ROOT, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const IDLE_MS = 30000;   // ADMIN_IDLE_MS: the warning opens 10 s before the idle sign-out
@@ -35,10 +35,10 @@ const check = (ok, name, detail = '') => { if (ok) { passes++; console.log(`  ok
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 console.log('Building the isolated test site...');
-const b = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, env: { ...process.env, OCO_OUT: OUT_NAME, OCO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: DATA }, encoding: 'utf8' });
+const b = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, env: { ...process.env, OMMO_OUT: OUT_NAME, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: DATA }, encoding: 'utf8' });
 if (b.status !== 0) { console.error(b.stdout, b.stderr); process.exit(1); }
 let otp = '';
-await cli(['create-admin', '--email', 'a11y@oco.local', '--name', 'A11y Admin'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) otp = m[1]; }, error: console.error } });
+await cli(['create-admin', '--email', 'a11y@ommo.local', '--name', 'A11y Admin'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) otp = m[1]; }, error: console.error } });
 
 const server = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), SITE_DIR: `.out-${OUT_NAME}`, DATA_DIR: DATA, NODE_ENV: '', ADMIN_IDLE_MS: String(IDLE_MS) }, stdio: ['ignore', 'pipe', 'pipe'] });
 let serverLog = '';
@@ -48,7 +48,7 @@ for (let i = 0; i < 50; i++) { try { if ((await fetch(`${BASE}/healthz`)).ok) br
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const cspErrors = [];
 const watch = (p) => p.on('console', (m) => { if (m.type() === 'error' && /Content Security Policy|Refused to/i.test(m.text())) cspErrors.push(m.text()); });
-const signIn = async (p) => { await p.fill('#email', 'a11y@oco.local'); await p.fill('#password', PASSWORD); await p.click('form button[type=submit]'); };
+const signIn = async (p) => { await p.fill('#email', 'a11y@ommo.local'); await p.fill('#password', PASSWORD); await p.click('form button[type=submit]'); };
 
 const axe = async (p) => {
   await p.addScriptTag({ content: AXE });
@@ -86,7 +86,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage(); watch(page);
   await page.goto(`${BASE}/admin/login`);
-  await page.fill('#email', 'a11y@oco.local'); await page.fill('#password', otp); await page.click('form button[type=submit]');
+  await page.fill('#email', 'a11y@ommo.local'); await page.fill('#password', otp); await page.click('form button[type=submit]');
   await page.fill('#f_current', otp); await page.fill('#f_password', PASSWORD); await page.fill('#f_confirm', PASSWORD);
   await page.click('form.form button[type=submit]');
   check(new URL(page.url()).pathname === '/admin', 'signed in with a new password');
@@ -326,7 +326,7 @@ try {
     await p.click('.sticky-save button'); await p.waitForURL(/flash=saved/);
     check(await p.inputValue('#f_therapyArea') === 'Kept therapy area', 'restored changes saved');
     // An expired POST outside the browser flow: HTML, not plain text.
-    const db = new DatabaseSync(join(DATA, 'oco.db')); db.exec('DELETE FROM sessions'); db.close();
+    const db = new DatabaseSync(join(DATA, 'ommo.db')); db.exec('DELETE FROM sessions'); db.close();
     const r = await p.request.post(`${BASE}/admin/featured`, { form: { _csrf: 'x', 'svc-campaign-operations_line': 'kept line' }, maxRedirects: 0 });
     check(r.status() === 401 && /text\/html/.test(r.headers()['content-type']) && /session has ended/.test(await r.text()), 'expired POST returns an HTML page (401), never plain text');
     await c.close();

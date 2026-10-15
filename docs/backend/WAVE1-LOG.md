@@ -1,12 +1,12 @@
 # Wave 1 log: admin backend (12 Oct 2026)
 
 ## Built
-- **Data layer** `server/db.mjs`: SQLite (`node:sqlite`) at `DATA_DIR/oco.db`, WAL, versioned migrations. Tables: users, sessions, audit_log, content_docs, publish_history, settings. All SQL sits behind one repository API so PostgreSQL can replace it later. First use imports all 15 `content/*.json` files.
+- **Data layer** `server/db.mjs`: SQLite (`node:sqlite`) at `DATA_DIR/ommo.db`, WAL, versioned migrations. Tables: users, sessions, audit_log, content_docs, publish_history, settings. All SQL sits behind one repository API so PostgreSQL can replace it later. First use imports all 15 `content/*.json` files.
 - **Auth** `server/auth.mjs`: scrypt, HMAC-signed session ids (only hashes stored), 30 min idle / 12 h absolute, rotation at sign-in and password change, per-session CSRF, IP and account rate limits, lockout after 5 failures for 15 min, one generic error message.
 - **CLI** `server/admin-cli.mjs`: `create-admin`, `reset-password`, `list-users`. The one-time password is printed once and must be changed at first sign-in.
 - **Admin UI** (server-rendered, no inline script or style, site fonts and blue): dashboard, case studies, featured cases, publish, audit log, account. Leads, Partners and Content appear as "Soon".
 - **Case manager**: schema-driven form covering every field of the current case model, validation matching the build, create/edit/unpublish/archive, guards for referenced cases and live slugs, field-level audit diffs. A featured-case screen covers each offering's `proof` and EventOps.
-- **Publish pipeline** `server/publish.mjs`: drafts are exported and built in a child process (`CONTENT_DIR` and `OCO_OUT_DIR` added to `src/build.mjs`; the defaults are unchanged). A build is swapped in only if it passes. The baseline plus the last 5 releases are kept for rollback. Preview builds are private.
+- **Publish pipeline** `server/publish.mjs`: drafts are exported and built in a child process (`CONTENT_DIR` and `OMMO_OUT_DIR` added to `src/build.mjs`; the defaults are unchanged). A build is swapped in only if it passes. The baseline plus the last 5 releases are kept for rollback. Preview builds are private.
 - **Wiring**: `/admin*` and `/admin-assets/*` in `server/server.mjs`, loaded only when an admin URL is requested. Public routes are unchanged.
 
 ## Tests

@@ -6,4 +6,4 @@ var store = {
   del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 };
 var onReady = function (fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); };
-var OCO = window.OCO = window.OCO || {};
+var OMMO = window.OMMO = window.OMMO || {};

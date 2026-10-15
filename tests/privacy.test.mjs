@@ -132,7 +132,7 @@ test('consent ledger: written with each lead, keyed by HMAC, survives lead delet
 
 // ---------------------------------------------------------------- retention
 test('retention: one job covers every store, audit-logged with counts, content untouched', () => {
-  const data = mkdtempSync(join(tmpdir(), 'oco-ret-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-ret-'));
   try {
     const repo = openDb({ dataDir: data, contentDir: join(ROOT, 'content') });
     const now = Date.UTC(2026, 9, 14);
@@ -175,7 +175,7 @@ test('retention: one job covers every store, audit-logged with counts, content u
 
 // ---------------------------------------------------------------- data requests
 test('DSAR: find, export, erase with tombstone; import cannot resurrect; legal hold kept', async () => {
-  const data = mkdtempSync(join(tmpdir(), 'oco-dsar-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-dsar-'));
   try {
     const repo = openDb({ dataDir: data });
     const a = await submit(repo, { email: 'Erase.Me@pharma.example' });
@@ -217,14 +217,14 @@ test('DSAR: find, export, erase with tombstone; import cannot resurrect; legal h
 // ---------------------------------------------------------------- HTTP: admin screens and unsubscribe
 test('HTTP: DSAR screens Admin-only, export download, erase confirm step; reveal audit-logged; unsubscribe page', async () => {
   const { createHandler } = await import('../server/server.mjs');
-  const dir = mkdtempSync(join(tmpdir(), 'oco-site-'));
-  const data = mkdtempSync(join(tmpdir(), 'oco-priv-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-site-'));
+  const data = mkdtempSync(join(tmpdir(), 'ommo-priv-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir: data, secret: 'x', verifier: mockVerifier, log: { log() {}, error() {}, warn() {} } });
   const repo = handler.backend().repo;
   const consent = repo.content.get('site').published.consentText.version;
-  repo.users.create({ email: 'admin@oco.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
-  repo.users.create({ email: 'editor@oco.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'admin@ommo.local', name: 'Admin', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
+  repo.users.create({ email: 'editor@ommo.local', name: 'Editor', role: 'editor', passwordHash: await hashPassword('the right password'), mustChangePassword: false });
   const server = createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
@@ -232,8 +232,8 @@ test('HTTP: DSAR screens Admin-only, export download, erase confirm step; reveal
   const signIn = async (email) => {
     const g = await call(port, '/admin/login');
     const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    const r = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'oco_login') }, body: new URLSearchParams({ _login: token, email, password: 'the right password' }).toString() });
-    const c = cookieOf(r, 'oco_admin');
+    const r = await call(port, '/admin/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', cookie: cookieOf(g, 'ommo_login') }, body: new URLSearchParams({ _login: token, email, password: 'the right password' }).toString() });
+    const c = cookieOf(r, 'ommo_admin');
     const d = await call(port, '/admin', { headers: { cookie: c } });
     return { c, csrf: /name="_csrf" value="([^"]+)"/.exec(d.body)[1] };
   };
@@ -243,7 +243,7 @@ test('HTTP: DSAR screens Admin-only, export download, erase confirm step; reveal
     let r = await call(port, '/api/leads', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(lead) });
     assert.equal(r.status, 200); assert.equal(JSON.parse(r.body).review, 'sensitive');
     const l = repo.leads.byReference(JSON.parse(r.body).reference);
-    const ed = await signIn('editor@oco.local');
+    const ed = await signIn('editor@ommo.local');
     r = await call(port, '/admin/leads?queue=pv', { headers: { cookie: ed.c } });
     assert.ok(r.body.includes(l.reference) && r.body.includes('Possible adverse event') && !r.body.includes('My father'), 'review queue lists it, message not shown');
     r = await call(port, `/admin/leads/${l.id}`, { headers: { cookie: ed.c } });
@@ -252,7 +252,7 @@ test('HTTP: DSAR screens Admin-only, export download, erase confirm step; reveal
     assert.ok(r.body.includes('My father was hospitalised'));
     assert.ok(repo.audit.list({ action: 'lead.reveal' }).length === 1, 'reveal audit-logged');
     assert.equal((await call(port, '/admin/leads/requests', { headers: { cookie: ed.c } })).status, 404, 'editors cannot open data requests');
-    const adm = await signIn('admin@oco.local');
+    const adm = await signIn('admin@ommo.local');
     r = await call(port, '/admin/leads/requests', { headers: { cookie: adm.c } });
     assert.equal(r.status, 200); assert.match(r.body, /Log a new request/);
     r = await post(adm, '/admin/leads/requests/new', { email: 'bad', type: 'erasure', received: '2026-10-01' });

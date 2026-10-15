@@ -1,6 +1,6 @@
 # Image production specs
 
-Indegene Omnichannel Campaign Operations website · 6 October 2026 · Supersedes the image list in IMAGE-BRIEF.md (art direction and ethics rules there still apply).
+Indegene Omnichannel Marketing & Media Operations website · 6 October 2026 · Supersedes the image list in IMAGE-BRIEF.md (art direction and ethics rules there still apply).
 
 These are the images the site uses now. Each page hero has one photograph in its right-hand column. Heroes on other pages stay typographic, and the homepage hero is a coded panel, not an image.
 
@@ -169,8 +169,8 @@ All page photographs share one slot: Right-hand column of the page hero. Renders
 - Background: IMG-01, cropped to 1.91:1 with the people in the right 45%.
 - Overlay: a left-to-right fade from #050B1F at 85% opacity (left edge) to 0% at 60% across. Flat colour fade only.
 - Logo: Indegene logo, white version, 40 px tall, top-left at 72 px from the left and top edges.
-- Title: "Omnichannel Campaign Operations" in Outfit Medium (500), 60 px, line height 1.1, white, maximum two lines, left-aligned at 72 px, vertically centred.
+- Title: "Omnichannel Marketing & Media Operations" in Outfit Medium (500), 60 px, line height 1.1, white, maximum two lines, left-aligned at 72 px, vertically centred.
 - Line under the title: "A practice of Indegene" in Nunito Sans SemiBold (600), 26 px, #C3CDE0, 20 px below the title.
 - Keyline: 64 × 4 px bar in #00C0F3, 24 px above the title.
 - Safe area: keep all text inside the central 1080 × 560 px. Nothing else on the card: no figures, no buttons, no slogans.
-- **Alt text (og:image:alt):** Indegene Omnichannel Campaign Operations: an operations team reviewing campaign charts.
+- **Alt text (og:image:alt):** Indegene Omnichannel Marketing & Media Operations: an operations team reviewing campaign charts.

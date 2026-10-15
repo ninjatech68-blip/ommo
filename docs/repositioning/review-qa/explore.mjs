@@ -12,7 +12,7 @@ const log = (area, name, ok, detail = '') => { results.push({ area, name, ok, de
 const note = (area, msg) => console.log(`NOTE [${BROWSER}] ${area} :: ${msg}`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const want = (n) => !ONLY.length || ONLY.includes(n);
-const CONSENTED = { 'oco-consent': JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() }) };
+const CONSENTED = { 'ommo-consent': JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() }) };
 async function ctx(opts = {}, storage = CONSENTED) {
   const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
   if (storage) await c.addInitScript((s) => { try { for (const [k, v] of Object.entries(s)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); } catch (e) {} }, storage);
@@ -25,7 +25,7 @@ function watch(page, bag) {
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/__local/')) bag.push(`HTTP ${r.status()}: ${r.url()} (page ${page.url()})`); });
 }
 const sm = await (await fetch(BASE + '/sitemap.xml')).text();
-const PAGES = [...sm.matchAll(/<loc>https:\/\/oco\.indegene\.com([^<]*)<\/loc>/g)].map((m) => m[1]).concat(['/insights/', '/cookies/', '/partner-access/', '/thanks/', '/nope-404/']);
+const PAGES = [...sm.matchAll(/<loc>https:\/\/ommo\.indegene\.com([^<]*)<\/loc>/g)].map((m) => m[1]).concat(['/insights/', '/cookies/', '/partner-access/', '/thanks/', '/nope-404/']);
 const OFFER = ['/what-we-do/campaign-operations/', '/eventops/', '/what-we-do/omnichannel-strategy-orchestration/', '/what-we-do/omnichannel-activation/', '/what-we-do/media-planning-operations/', '/what-we-do/marketing-operations/', '/what-we-do/lifecycle-optimization/', '/what-we-do/ai-search-optimization/'];
 
 // ------------------------------------------------------------ 1. console / CSP / 404 sweep + overflow at 320/390

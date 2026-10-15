@@ -12,9 +12,6 @@ html:not(.show-flags) .vf { display: none; }
 
 .hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-header); background: rgba(255,255,255,.97); color: var(--ink); border-bottom: 1px solid var(--line); }
 .hdr__inner { display: flex; align-items: center; gap: var(--sp-5); min-height: 68px; }
-.brand { display: flex; align-items: center; gap: var(--sp-4); text-decoration: none; margin-right: auto; color: var(--ink); }
-.brand__logo img { width: 112px; height: auto; }
-.drawer .brand__logo { background: #fff; border-radius: var(--r-xs); padding: 4px 8px; }
 .nav { display: none; }
 .nav__list { list-style: none; display: flex; gap: 2px; }
 .nav__btn, .nav__link { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; background: none; border: 0; color: var(--ink); font-family: var(--font-body); font-weight: 600; font-size: var(--fs-2); cursor: pointer; text-decoration: none; border-radius: var(--r-sm); position: relative; white-space: nowrap; }
@@ -499,7 +496,6 @@ html:not(.show-flags) .vf { display: none; }
 .drawer summary .drawer__title { grid-column: 1; grid-row: 1; }
 .drawer summary .drawer__desc { grid-column: 1; grid-row: 2; }
 .drawer summary .icon { grid-column: 2; grid-row: 1 / 3; }
-.drawer__head .brand__logo img { width: 96px; }
 .wf__cell { font-size: var(--fs-1); }
 .wf__ai-label { display: block; margin-top: 4px; color: #E4D2FF; font-size: var(--fs-1); }
 .logos li { flex-direction: column; gap: 6px; }

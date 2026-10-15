@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------- build output
-# Review, production and isolated builds (OCO_OUT=name -> .out-name/), and the
+# Review, production and isolated builds (OMMO_OUT=name -> .out-name/), and the
 # temporary and old copies the atomic swap leaves behind if it is interrupted.
 dist/
 dist.tmp*/

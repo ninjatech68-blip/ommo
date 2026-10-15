@@ -4,7 +4,7 @@ const exe = process.env.BROWSER === 'msedge' ? 'C:/Program Files (x86)/Microsoft
 const FB = 'http://127.0.0.1:4191';
 const b = await chromium.launch({ executablePath: exe });
 const c = await b.newContext({ viewport: { width: 390, height: 700 }, isMobile: true, hasTouch: true });
-await c.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
+await c.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
 const p = await c.newPage();
 await p.goto(FB + '/contact/?topic=lifecycle-optimization');
 console.log('small fonts:', JSON.stringify(await p.$$eval('form[data-lead-form="expert"] input:not([type=hidden]):not([type=radio]):not([type=checkbox]), form[data-lead-form="expert"] select, form[data-lead-form="expert"] textarea', (x) => x.map((e) => ({ n: e.name, fs: getComputedStyle(e).fontSize })).filter((s) => parseFloat(s.fs) < 16))));

@@ -2,7 +2,7 @@
 //   node src/build.mjs                      review build (placeholders + verify flags visible, noindex)
 //   node src/build.mjs --production         production build; fails if placeholders or verify flags remain
 //   node src/build.mjs --production --allow-placeholders   production rendering for preview only
-// Generated reports (CONTENT-STATUS.md, nginx-site.conf) go to reports/ (git-ignored), or OCO_REPORTS_DIR.
+// Generated reports (CONTENT-STATUS.md, nginx-site.conf) go to reports/ (git-ignored), or OMMO_REPORTS_DIR.
 // A build into the live site folder (dist/, or SITE_DIR when it names this output) takes
 // DATA_DIR/publish.lock first, the same lock the admin publish uses, and exits with code 5 while it is held.
 import { assertRuntime } from '../server/runtime-check.mjs';
@@ -31,22 +31,22 @@ import { nginxSiteConf } from './lib/nginx-conf.mjs';
 assertRuntime();
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// OCO_OUT=name builds into .out-name/ (isolated output for parallel work); default is dist/.
-// OCO_OUT_DIR=/absolute/path builds into that folder instead (used by the admin publish pipeline).
+// OMMO_OUT=name builds into .out-name/ (isolated output for parallel work); default is dist/.
+// OMMO_OUT_DIR=/absolute/path builds into that folder instead (used by the admin publish pipeline).
 // Content source (src/lib/content-source.mjs): CONTENT_DIR=/absolute/path if set (the admin exports drafts there);
-// otherwise the PUBLISHED content in DATA_DIR/oco.db when the admin database exists, so a hand-run build never
+// otherwise the PUBLISHED content in DATA_DIR/ommo.db when the admin database exists, so a hand-run build never
 // overwrites admin edits; otherwise content/*.json (the seed). CONTENT_SOURCE=files forces content/, =db requires the database.
 // MEDIA_DIR: uploaded case images (default DATA_DIR/uploads/media), copied into assets/uploads/ with hashed names.
-const OUT_DIR = process.env.OCO_OUT_DIR ? resolve(process.env.OCO_OUT_DIR) : null;
-const OUT = OUT_DIR ? basename(OUT_DIR) : process.env.OCO_OUT ? `.out-${process.env.OCO_OUT.replace(/[^a-z0-9-]/gi, '')}` : 'dist';
+const OUT_DIR = process.env.OMMO_OUT_DIR ? resolve(process.env.OMMO_OUT_DIR) : null;
+const OUT = OUT_DIR ? basename(OUT_DIR) : process.env.OMMO_OUT ? `.out-${process.env.OMMO_OUT.replace(/[^a-z0-9-]/gi, '')}` : 'dist';
 const ISOLATED = !!OUT_DIR || OUT !== 'dist';
 const FINAL = OUT_DIR || join(ROOT, OUT);
 const DIST = `${FINAL}.tmp`;           // built here, swapped in only on success
 const PRIVATE = OUT_DIR ? `${OUT_DIR}.private` : join(ROOT, ISOLATED ? `${OUT}.private` : 'private');   // gated files: never inside the web root
 const args = new Set(process.argv.slice(2));
 const DATA_DIR = resolve(process.env.DATA_DIR || join(ROOT, 'local-data'));
-// Generated reports: never into docs/ (hand-written only). Written by builds into dist/, or anywhere OCO_REPORTS_DIR says.
-const REPORTS = process.env.OCO_REPORTS_DIR ? resolve(process.env.OCO_REPORTS_DIR) : (!ISOLATED ? join(ROOT, 'reports') : null);
+// Generated reports: never into docs/ (hand-written only). Written by builds into dist/, or anywhere OMMO_REPORTS_DIR says.
+const REPORTS = process.env.OMMO_REPORTS_DIR ? resolve(process.env.OMMO_REPORTS_DIR) : (!ISOLATED ? join(ROOT, 'reports') : null);
 // One writer to the live site at a time (engineering audit P1-3).
 const LIVE = !ISOLATED || (!!process.env.SITE_DIR && resolve(ROOT, process.env.SITE_DIR) === resolve(FINAL));
 if (LIVE && !args.has('--no-lock')) {
@@ -124,10 +124,10 @@ const motion = [['vendor', 'gsap.min.js'], ['vendor', 'ScrollTrigger.min.js'], [
   return `/assets/${name}`;
 });
 // Perf R3: no static motion <script> tags (layout.mjs renders none for an empty list). Pages with motion: true get
-// <meta name="oco-motion">, and ui.js fetches the three only on wide screens with motion allowed.
+// <meta name="ommo-motion">, and ui.js fetches the three only on wide screens with motion allowed.
 // Fonts: one preload (Outfit: body copy and the hero headline); Nunito Sans (h2-h4) loads from the stylesheet.
 const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], font: fontUrls.OUTFIT };
-const motionMeta = `<meta name="oco-motion" content="${motion.join(' ')}">`;
+const motionMeta = `<meta name="ommo-motion" content="${motion.join(' ')}">`;
 
 // Images: top-level files plus the partners/ folder. Each is copied under its own name (admin, partner portal,
 // og:image and content links keep working) and as a fingerprinted copy (name.<hash>.ext), which the server and
@@ -246,7 +246,7 @@ for (const d of c.resources.downloads) {
   if (d.generated) {
     const blocks = [
       { type: 'h1', text: 'Case-study compendium' },
-      { type: 'meta', text: `Omnichannel Campaign Operations, a practice of Indegene - ${c.cases.length} programs with measured outcomes` },
+      { type: 'meta', text: `Omnichannel Marketing & Media Operations, a practice of Indegene - ${c.cases.length} programs with measured outcomes` },
       { type: 'p', text: `Incremental sales documented across ${c.totals.incrementalPrograms} programs: $${c.totals.incrementalUsdM.toFixed(1)}M. This is a total of figures reported by each program; measurement methods differ by program, so the figures are not directly comparable. Clients are not named for confidentiality.` },
     ];
     for (const k of c.cases) {
@@ -258,10 +258,10 @@ for (const d of c.resources.downloads) {
       (k.delivered || []).forEach((d) => blocks.push({ type: 'li', text: `Delivered: ${d}` }));
       k.results.forEach((r) => blocks.push({ type: 'li', text: `Result: ${r}` }));
     }
-    pdf = makePdf({ title: 'Omnichannel Campaign Operations - Case-study compendium', banner: reviewBanner, blocks });
+    pdf = makePdf({ title: 'Omnichannel Marketing & Media Operations - Case-study compendium', banner: reviewBanner, blocks });
   } else {
     pdf = makePdf({
-      title: `Omnichannel Campaign Operations - ${d.title}`,
+      title: `Omnichannel Marketing & Media Operations - ${d.title}`,
       banner: 'PLACEHOLDER DOCUMENT - content to be supplied',
       blocks: [
         { type: 'h1', text: d.title },
@@ -365,8 +365,8 @@ for (const [from, to] of Object.entries(c.redirects.map)) {
   else if (frag && !rendered.get(targetPath).includes(`id="${frag}"`)) broken.push(`redirect ${from} -> ${to} (missing anchor #${frag} on the target page)`);
 }
 if (toRedirect.length) console.warn(`  Links to redirected URLs (${new Set(toRedirect).size}, not blocking; update them):\n    ${[...new Set(toRedirect)].slice(0, 20).join('\n    ')}`);
-if (broken.length && process.env.OCO_LINKS_WARN) {
-  console.warn(`  Warning: ${new Set(broken).size} broken internal links/anchors (OCO_LINKS_WARN set; the default build fails on these).`);
+if (broken.length && process.env.OMMO_LINKS_WARN) {
+  console.warn(`  Warning: ${new Set(broken).size} broken internal links/anchors (OMMO_LINKS_WARN set; the default build fails on these).`);
 } else if (broken.length) {
   rmSync(DIST, { recursive: true, force: true });
   console.error(`Broken internal links:\n  ${[...new Set(broken)].join('\n  ')}`);
@@ -419,7 +419,7 @@ const retry = (fn, tries = 12) => {
 // Pre-compress text files (Brotli and gzip) so any host can serve them without on-the-fly work.
 // The Node server picks the smallest encoding the browser accepts; nginx can use brotli_static/gzip_static.
 // Brotli quality 11 for fingerprinted and static assets, 9 for HTML and other per-build files (about the
-// same ratio, many times faster). Results are cached by content hash (OCO_CACHE_DIR, else
+// same ratio, many times faster). Results are cached by content hash (OMMO_CACHE_DIR, else
 // DATA_DIR/cache/compress when DATA_DIR is set, else .cache/compress), so an unchanged file is never
 // compressed twice. Compression runs in parallel on the libuv thread pool. The same walk hashes every
 // output file into a build id (private build-info.json, reported by /readyz).
@@ -427,7 +427,7 @@ const buildHash = createHash('sha256');
 {
   const TEXT = /\.(html|css|js|svg|xml|txt|json|webmanifest)$/;
   const ASSETS = join(DIST, 'assets');
-  const CACHE = process.env.OCO_CACHE_DIR ? resolve(process.env.OCO_CACHE_DIR) : process.env.DATA_DIR ? join(DATA_DIR, 'cache', 'compress') : join(ROOT, '.cache', 'compress');
+  const CACHE = process.env.OMMO_CACHE_DIR ? resolve(process.env.OMMO_CACHE_DIR) : process.env.DATA_DIR ? join(DATA_DIR, 'cache', 'compress') : join(ROOT, '.cache', 'compress');
   const br = promisify(brotliCompress), gz = promisify(gzip);
   let raw = 0, brBytes = 0, n = 0, hits = 0;
   const cached = async (key, make) => {

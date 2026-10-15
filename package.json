@@ -1,5 +1,5 @@
 {
-  "name": "oco-future-site",
+  "name": "ommo-future-site",
   "version": "0.1.0",
   "private": true,
   "description": "Local future-state implementation of the Indegene Omnichannel website. Isolated from the source repository.",

@@ -7,7 +7,7 @@ const log = []; const L = (...a) => { const s = a.map((x) => (typeof x === 'stri
 const act = (p) => p.evaluate(() => { const e = document.activeElement; return e ? (e.tagName + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '') + ' "' + (e.getAttribute('aria-label') || e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"') : 'none'; });
 async function mk(vp, { consent = true, motion = 'reduce' } = {}) {
   const ctx = await b.newContext({ viewport: vp, reducedMotion: motion });
-  if (consent) await ctx.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 't' })));
+  if (consent) await ctx.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 't' })));
   return { ctx, page: await ctx.newPage() };
 }
 const safe = async (name, fn) => { try { await fn(); } catch (e) { L('ERROR in', name, e.message.split('\n')[0]); } };

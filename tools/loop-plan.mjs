@@ -72,7 +72,7 @@ tr.rec td { background: var(--tint); }
   <header class="stack col">
     <p class="eyebrow">Plan for approval · Homepage hero</p>
     <h1>The operations loop</h1>
-    <p>A looping visual that shows, in one glance, how Omnichannel Campaign Operations works: a brief goes in, is planned, built and approved, goes live across channels and events, is measured, and the learning feeds the next brief. Everything runs on the client’s platforms, with Indegene Cortex at the centre and people approving each step.</p>
+    <p>A looping visual that shows, in one glance, how Omnichannel Marketing &amp; Media Operations works: a brief goes in, is planned, built and approved, goes live across channels and events, is measured, and the learning feeds the next brief. Everything runs on the client’s platforms, with Indegene Cortex at the centre and people approving each step.</p>
   </header>
 
   <section class="stack col" aria-labelledby="story-h">
@@ -109,7 +109,7 @@ tr.rec td { background: var(--tint); }
     </div>
     <div class="frame">
       <div class="frame__copy">
-        <span class="k">Omnichannel Campaign Operations</span>
+        <span class="k">Omnichannel Marketing &amp; Media Operations</span>
         <h4>We run the operations behind HCP campaigns and events.</h4>
         <p>Static sketch of the proposed hero. In the final build the tokens move around the loop.</p>
       </div>

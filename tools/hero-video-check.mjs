@@ -20,7 +20,7 @@ const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google
 const sizes = LUMA ? [[1440, 900], [1920, 1080], [1536, 730], [1366, 625], [1280, 600]] : [[1920, 1080], [1440, 900], [1536, 730], [1366, 768], [1366, 625], [1280, 600], [1024, 768], [390, 844]];
 for (const vp of sizes) {
   const ctx = await browser.newContext({ viewport: { width: vp[0], height: vp[1] } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
   const page = await ctx.newPage();
   const log = []; let loadAt = 0;
   page.on('request', (r) => { if (/\/media\//.test(r.url())) log.push({ url: r.url().split('/').pop(), t: Date.now() }); });

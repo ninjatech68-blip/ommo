@@ -1,5 +1,5 @@
 // ---- offer panels: single-open accordion (docs/repositioning/02-offer-component-spec.md)
-// Port: paste this block into src/assets/js/ui.js (it uses $, $$, onReady, OCO.track from core.js/analytics.js).
+// Port: paste this block into src/assets/js/ui.js (it uses $, $$, onReady, OMMO.track from core.js/analytics.js).
 // Markup ships every group open and every button aria-expanded="true", so without JS all content is readable.
 onReady(function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,7 +33,7 @@ onReady(function () {
       var changed = idx !== current;
       current = idx;
       if (!changed) return;
-      if (opts.track && evt && OCO.track) OCO.track(evt, { group: btns[idx].getAttribute('data-group'), position: idx + 1, method: opts.track });
+      if (opts.track && evt && OMMO.track) OMMO.track(evt, { group: btns[idx].getAttribute('data-group'), position: idx + 1, method: opts.track });
       if (opts.updateHash && history.replaceState) history.replaceState(null, '', '#' + items[idx].id);
       // Stacked layout: closing a long panel above can push the new header off screen; bring it back.
       if (opts.reveal && stacked.matches) {

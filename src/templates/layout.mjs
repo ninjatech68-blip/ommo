@@ -14,15 +14,17 @@ export const DESCRIPTION_MAX = 155;
 export const seoWarnings = [];
 const warn = (path, msg) => seoWarnings.push(`${path}: ${msg}`);
 
-// Every title ends " | Indegene" exactly once and stays within 60 characters.
-// Page owners supply base titles of 48 characters or fewer; longer ones are cut
+// Every title ends " | OMMO · Indegene" (site.titleSuffix) exactly once and stays within 60 characters.
+// Page owners supply base titles of 42 characters or fewer; longer ones are cut
 // at a natural break (colon, dash) or a word boundary, never mid-word.
-export function pageTitle(base, suffixWord = 'Indegene', max = TITLE_MAX) {
+export const TITLE_SUFFIX = 'OMMO · Indegene';
+export function pageTitle(base, suffixWord = TITLE_SUFFIX, max = TITLE_MAX) {
   const suffix = ` | ${suffixWord}`;
-  const word = suffixWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // A suffix the owner already typed is dropped: the configured one, the brand lockup, or plain "Indegene".
+  const word = `(?:${[...new Set([suffixWord, TITLE_SUFFIX, 'Indegene'])].sort((a, z) => z.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`;
   let b = String(base || '').trim()
     .replace(new RegExp(`\\s*[|·–—-]\\s*${word}\\s*$`, 'i'), '')        // an existing suffix
-    .replace(new RegExp(`\\s+(?:at|by|from)\\s+${word}\\s*$`, 'i'), '')  // "... at Indegene | Indegene"
+    .replace(new RegExp(`\\s+(?:at|by|from)\\s+${word}\\s*$`, 'i'), '')  // "... at Indegene | OMMO · Indegene"
     .trim();
   const room = max - suffix.length;
   if (b.length > room) {
@@ -51,7 +53,8 @@ export function layout(c, assets, page) {
   const suffixLen = (` | ${site.titleSuffix}`).length;
   const cleanBase = title.slice(0, -suffixLen);
   const fullBase = pageTitle(base, site.titleSuffix, 1000).slice(0, -suffixLen);
-  if (!page.noindex && fullBase.length > 48) warn(page.path, `base title is ${fullBase.length} chars (aim for 48 or fewer); rendered as "${title}"`);
+  const baseMax = TITLE_MAX - suffixLen;
+  if (!page.noindex && fullBase.length > baseMax) warn(page.path, `base title is ${fullBase.length} chars (aim for ${baseMax} or fewer); rendered as "${title}"`);
   const sourceDescription = page.seoDescription || page.description || '';
   const description = metaDescription(sourceDescription);
   if (!page.noindex && sourceDescription.length > DESCRIPTION_MAX) warn(page.path, `description is ${sourceDescription.length} chars (aim for ${DESCRIPTION_MAX} or fewer)${description.length > DESCRIPTION_MAX ? '; first sentence alone is too long' : '; trimmed to whole sentences'}`);
@@ -71,7 +74,7 @@ export function layout(c, assets, page) {
     organizationLd(site),
     ...(hasWebSite ? [] : [{
       '@context': 'https://schema.org', '@type': 'WebSite', '@id': ids.website,
-      name: site.practiceName || 'Omnichannel Campaign Operations', url: `${site.baseUrl}/`, inLanguage: 'en-US', publisher: { '@id': ids.practice },
+      name: site.brand || 'OMMO', alternateName: site.practiceName || 'Omnichannel Marketing & Media Operations', url: `${site.baseUrl}/`, inLanguage: 'en-US', publisher: { '@id': ids.practice },
     }]),
     ...(page.breadcrumbs ? [{
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -102,7 +105,7 @@ ${page.ogType === 'article' && dates ? html`<meta property="article:published_ti
 <meta property="og:image" content="${abs(site, site.defaultOgImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${site.ogImageAlt || 'Omnichannel Campaign Operations, a practice of Indegene'}">
+<meta property="og:image:alt" content="${site.ogImageAlt || 'Omnichannel Marketing & Media Operations, a practice of Indegene'}">
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#050B1F">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
@@ -242,13 +245,22 @@ export function contactHref(page) {
 const currentAttr = (page, href) => (page.path === href ? raw(' aria-current="page"') : page.section === href || (page.path || '').startsWith(href) ? raw(' aria-current="true"') : '');
 const isCurrentSection = (page, href) => page.section === href || (page.path || '').startsWith(href);
 
+// Brand lockup (header and menu drawer): the mark and "OMMO" (the link home), then the endorsement
+// "a practice of Indegene" as plain text beside it, outside the link. The full name is the link's
+// accessible name, so screen readers hear "OMMO, Omnichannel Marketing & Media Operations, home".
+const BRAND_MARK = '<svg class="brand__mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><rect x="0" y="0" width="39" height="10.5" fill="#00C0F3"/><rect x="39" y="0" width="11" height="10.5" fill="#0047AB"/><rect x="39" y="10.5" width="11" height="39.5" fill="#ED0677"/><rect x="0" y="16.5" width="22" height="10.5" fill="#00C0F3"/><rect x="22" y="16.5" width="11" height="10.5" fill="#0047AB"/><rect x="22" y="27" width="11" height="23" fill="#ED0677"/></svg>';
+function brandLockup({ home }) {
+  const name = html`${raw(BRAND_MARK)}<span class="brand__name">OMMO</span><span class="visually-hidden">, Omnichannel Marketing &amp; Media Operations${home ? ', home' : ''}</span>`;
+  return html`<div class="brand-lockup">${home ? html`<a class="brand" href="/">${name}</a>` : html`<span class="brand">${name}</span>`}<span class="brand__endorse">a practice of <span class="brand__parent">Indegene</span></span></div>`;
+}
+
 function header(c, page) {
   const m = menus(c);
   const { nav } = c.site;
   return html`
 <header class="hdr" data-header>
   <div class="container hdr__inner">
-    <a class="brand" href="/"><span class="brand__logo"><img src="/assets/img/logo.webp" alt="Omnichannel Campaign Operations" width="132" height="23"></span><span class="visually-hidden">, home</span></a>
+    ${brandLockup({ home: true })}
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
         ${nav.primary.map((it) => {
@@ -278,7 +290,7 @@ function drawer(c, page) {
   const subs = drawerSubs(c);
   return html`
 <dialog class="drawer" id="drawer" aria-label="Menu">
-  <div class="drawer__head"><span class="brand"><span class="brand__logo"><img src="/assets/img/logo.webp" alt="Omnichannel Campaign Operations" width="96" height="17"></span></span><button type="button" class="icon-btn" data-dialog-close aria-label="Close menu">${icon('close')}</button></div>
+  <div class="drawer__head">${brandLockup({ home: false })}<button type="button" class="icon-btn" data-dialog-close aria-label="Close menu">${icon('close')}</button></div>
   <nav class="drawer__body" aria-label="Mobile">
     <ul class="drawer__list">
       ${c.site.nav.primary.map((it) => (it.menu && m[it.menu]
@@ -301,7 +313,7 @@ function footer(c, page) {
 <footer class="footer" id="site-footer">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__about"><p class="footer__endorse"><span>Omnichannel Campaign Operations</span>A practice of <a href="https://www.indegene.com">Indegene</a>, the AI-native operating partner for modern life sciences.</p>${c.site.positioning ? html`<p class="footer__positioning">${c.site.positioning}</p>` : ''}</div>
+      <div class="footer__about"><p class="footer__endorse"><span>Omnichannel Marketing &amp; Media Operations</span>A practice of <a href="https://www.indegene.com">Indegene</a>, the AI-native operating partner for modern life sciences.</p>${c.site.positioning ? html`<p class="footer__positioning">${c.site.positioning}</p>` : ''}</div>
     </div>
     <div class="footer__cols footer__cols--3">
       ${col('What we do', [...offerings(c).flatMap((g) => g.items.map((x) => ({ href: x.href, label: x.name }))), { href: '/ai/', label: 'AI & Cortex' }])}

@@ -14,6 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { existsSync, statSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveDbFile } from './db-file.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BUILD_TIME = new Date();
@@ -51,7 +52,7 @@ export function contentDates(env = process.env) {
   if (cache) return cache;
   const mode = String(env.CONTENT_SOURCE || 'auto').toLowerCase();
   const dataDir = resolve(env.DATA_DIR || join(ROOT, 'local-data'));
-  const db = mode === 'files' ? null : fromDb(join(dataDir, 'oco.db'));
+  const db = mode === 'files' ? null : fromDb(resolveDbFile(dataDir, { writer: false }));
   const seed = join(ROOT, 'content');
   const exportDir = env.CONTENT_DIR ? resolve(env.CONTENT_DIR) : null;
   cache = new Proxy({}, {
@@ -135,7 +136,7 @@ export function entityIds(site) {
 export function organizationLd(site) {
   const ids = entityIds(site);
   const base = site.baseUrl.replace(/\/$/, '');
-  const logo = { '@type': 'ImageObject', url: `${base}${site.logo || '/assets/img/logo.webp'}`, width: 132, height: 23 };
+  const logo = { '@type': 'ImageObject', url: `${base}${site.logo || '/assets/img/logo.webp'}`, width: 440, height: 106 };
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -147,7 +148,8 @@ export function organizationLd(site) {
     department: {
       '@type': 'Organization',
       '@id': ids.practice,
-      name: site.practiceName || 'Omnichannel Campaign Operations',
+      name: site.brand || 'OMMO',
+      alternateName: site.practiceName || 'Omnichannel Marketing & Media Operations',
       url: `${base}/`,
       logo,
       description: site.positioning,

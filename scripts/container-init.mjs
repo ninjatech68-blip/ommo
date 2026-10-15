@@ -6,7 +6,7 @@
 //                    if that build fails, the previous site stays live and the error is logged
 //   otherwise        nothing
 // The image's build id (site-image.private/build-info.json) is recorded in DATA_DIR/.image-build.
-// OCO_REBUILD_ON_UPGRADE=0 skips the rebuild (then publish from the admin to refresh the site).
+// OMMO_REBUILD_ON_UPGRADE=0 skips the rebuild (then publish from the admin to refresh the site).
 // Works outside Docker too: IMAGE_SITE, DATA_DIR and SITE_DIR are read from the environment.
 import { cpSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -36,13 +36,13 @@ if (!existsSync(join(IMAGE_SITE, 'index.html'))) {
   const recorded = existsSync(MARK) ? readFileSync(MARK, 'utf8').trim() : '';
   if (recorded === String(imageId || '')) {
     log('info', `site ${SITE} is current for image build ${imageId}`);
-  } else if (process.env.OCO_REBUILD_ON_UPGRADE === '0') {
-    log('warn', `image changed (${recorded || 'unknown'} -> ${imageId}); rebuild skipped (OCO_REBUILD_ON_UPGRADE=0). Publish from the admin to refresh the site.`);
+  } else if (process.env.OMMO_REBUILD_ON_UPGRADE === '0') {
+    log('warn', `image changed (${recorded || 'unknown'} -> ${imageId}); rebuild skipped (OMMO_REBUILD_ON_UPGRADE=0). Publish from the admin to refresh the site.`);
   } else {
     const args = (process.env.PUBLISH_BUILD_ARGS || '--production').split(/\s+/).filter(Boolean);
     log('info', `image changed (${recorded || 'unknown'} -> ${imageId}); rebuilding ${SITE} from the published content (${args.join(' ') || 'review'})`);
     const t0 = Date.now();
-    const r = spawnSync(process.execPath, ['src/build.mjs', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, OCO_OUT_DIR: SITE, OCO_OUT: '', CONTENT_DIR: '' }, maxBuffer: 1 << 24 });
+    const r = spawnSync(process.execPath, ['src/build.mjs', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, OMMO_OUT_DIR: SITE, OMMO_OUT: '', CONTENT_DIR: '' }, maxBuffer: 1 << 24 });
     if (r.status === 0) { writeFileSync(MARK, String(imageId || '')); log('info', `rebuilt the live site in ${Date.now() - t0} ms`); }
     else log('error', `rebuild failed (exit ${r.status}); the previous site stays live. Output tail: ${String((r.stderr || '') + (r.stdout || '')).slice(-1500)}`);
   }

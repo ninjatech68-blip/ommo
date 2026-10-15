@@ -34,7 +34,7 @@ onReady(function () {
     empty.hidden = shown !== 0;
     var q = new URLSearchParams(f).toString();
     history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
-    if (fromUser) OCO.track('case_filter', Object.assign({ results: shown }, f));
+    if (fromUser) OMMO.track('case_filter', Object.assign({ results: shown }, f));
   }
   form.addEventListener('change', function () { apply(true); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });

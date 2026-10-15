@@ -16,13 +16,13 @@
 // (LOG_LEVEL, default info). LOG_FORMAT=text prints "ts level msg" for local reading.
 //
 // Counters (process lifetime, Prometheus text on /metrics):
-//   oco_http_requests_total{class="2xx"|...}       every request, by status class
-//   oco_http_request_duration_seconds              histogram of request latency
-//   oco_leads_total{result="accepted"|"rejected"|"spam"|"rate_limited"}
-//   oco_csrf_rejected_total                        API cross-site 403s + admin CSRF failures (audit log)
-//   oco_publish_total{result="ok"|"failed"}        admin publishes (audit log)
-//   oco_lockouts_total                             accounts locked after failed sign-ins (audit log)
-//   oco_build_info{build_id, release}              1
+//   ommo_http_requests_total{class="2xx"|...}       every request, by status class
+//   ommo_http_request_duration_seconds              histogram of request latency
+//   ommo_leads_total{result="accepted"|"rejected"|"spam"|"rate_limited"}
+//   ommo_csrf_rejected_total                        API cross-site 403s + admin CSRF failures (audit log)
+//   ommo_publish_total{result="ok"|"failed"}        admin publishes (audit log)
+//   ommo_lockouts_total                             accounts locked after failed sign-ins (audit log)
+//   ommo_build_info{build_id, release}              1
 // /metrics answers loopback callers only, or callers with "Authorization: Bearer $METRICS_TOKEN".
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomBytes } from 'node:crypto';
@@ -131,7 +131,7 @@ export function createObservability({
   };
 
   // Audit-log counters since this process started (single source of truth for security events).
-  const AUDIT = { 'login.locked': ['oco_lockouts_total'], 'csrf.rejected': ['oco_csrf_rejected_total'], publish: ['oco_publish_total', { result: 'ok' }], 'publish.failed': ['oco_publish_total', { result: 'failed' }] };
+  const AUDIT = { 'login.locked': ['ommo_lockouts_total'], 'csrf.rejected': ['ommo_csrf_rejected_total'], publish: ['ommo_publish_total', { result: 'ok' }], 'publish.failed': ['ommo_publish_total', { result: 'failed' }] };
   const auditCounts = () => {
     const out = createCounters();
     for (const [name, labels] of Object.values(AUDIT)) out.inc(name, labels, 0);
@@ -164,24 +164,24 @@ export function createObservability({
     for (const [k, v] of auditCounts().entries()) all.inc(k, null, v);
     const seen = new Set();
     const HELP = {
-      oco_http_requests_total: 'HTTP requests by status class.',
-      oco_leads_total: 'Lead submissions by result.',
-      oco_csrf_rejected_total: 'Requests refused as cross-site or with a bad CSRF token.',
-      oco_publish_total: 'Admin publishes by result.',
-      oco_lockouts_total: 'Accounts locked after repeated failed sign-ins.',
+      ommo_http_requests_total: 'HTTP requests by status class.',
+      ommo_leads_total: 'Lead submissions by result.',
+      ommo_csrf_rejected_total: 'Requests refused as cross-site or with a bad CSRF token.',
+      ommo_publish_total: 'Admin publishes by result.',
+      ommo_lockouts_total: 'Accounts locked after repeated failed sign-ins.',
     };
     for (const [k, v] of all.entries().sort()) {
       const name = k.split('{')[0];
       if (!seen.has(name)) { seen.add(name); lines.push(`# HELP ${name} ${HELP[name] || name}`, `# TYPE ${name} counter`); }
       lines.push(`${k} ${v}`);
     }
-    lines.push('# HELP oco_http_request_duration_seconds Request latency.', '# TYPE oco_http_request_duration_seconds histogram');
+    lines.push('# HELP ommo_http_request_duration_seconds Request latency.', '# TYPE ommo_http_request_duration_seconds histogram');
     let cum = 0;
-    BUCKETS.forEach((b, i) => { cum += hist[i]; lines.push(`oco_http_request_duration_seconds_bucket{le="${b}"} ${cum}`); });
-    lines.push(`oco_http_request_duration_seconds_bucket{le="+Inf"} ${histCount}`, `oco_http_request_duration_seconds_sum ${histSum.toFixed(6)}`, `oco_http_request_duration_seconds_count ${histCount}`);
+    BUCKETS.forEach((b, i) => { cum += hist[i]; lines.push(`ommo_http_request_duration_seconds_bucket{le="${b}"} ${cum}`); });
+    lines.push(`ommo_http_request_duration_seconds_bucket{le="+Inf"} ${histCount}`, `ommo_http_request_duration_seconds_sum ${histSum.toFixed(6)}`, `ommo_http_request_duration_seconds_count ${histCount}`);
     const info = buildInfo();
-    lines.push('# HELP oco_build_info Build and release being served.', '# TYPE oco_build_info gauge', `oco_build_info{build_id="${info?.buildId || 'unknown'}",release="${release() ?? 'none'}"} 1`);
-    lines.push('# HELP oco_process_start_time_seconds Process start time.', '# TYPE oco_process_start_time_seconds gauge', `oco_process_start_time_seconds ${Math.floor(startedAt / 1000)}`);
+    lines.push('# HELP ommo_build_info Build and release being served.', '# TYPE ommo_build_info gauge', `ommo_build_info{build_id="${info?.buildId || 'unknown'}",release="${release() ?? 'none'}"} 1`);
+    lines.push('# HELP ommo_process_start_time_seconds Process start time.', '# TYPE ommo_process_start_time_seconds gauge', `ommo_process_start_time_seconds ${Math.floor(startedAt / 1000)}`);
     return lines.join('\n') + '\n';
   }
 
@@ -197,16 +197,16 @@ export function createObservability({
     ctx.done = true;
     const ms = Number(process.hrtime.bigint() - ctx.t0) / 1e6;
     const status = res.writableFinished || res.headersSent ? res.statusCode : 499;   // 499: client went away
-    counters.inc('oco_http_requests_total', { class: `${Math.floor(status / 100)}xx` });
+    counters.inc('ommo_http_requests_total', { class: `${Math.floor(status / 100)}xx` });
     const s = ms / 1000;
     const bi = BUCKETS.findIndex((b) => s <= b);
     if (bi >= 0) hist[bi]++;
     histSum += s; histCount++;
     if (req.method === 'POST' && path === '/api/leads') {
       const result = status === 429 ? 'rate_limited' : ctx.spam ? 'spam' : status < 400 ? 'accepted' : 'rejected';
-      counters.inc('oco_leads_total', { result });
+      counters.inc('ommo_leads_total', { result });
     }
-    if (status === 403 && req.method === 'POST' && path.startsWith('/api/')) counters.inc('oco_csrf_rejected_total');
+    if (status === 403 && req.method === 'POST' && path.startsWith('/api/')) counters.inc('ommo_csrf_rejected_total');
     if (path === '/healthz' || path === '/readyz' || path === '/metrics') { if (status < 400) return; }
     const lvl = status >= 500 ? 'error' : 'info';
     logger.event(lvl, 'request', { reqId: ctx.reqId, method: req.method, path, status, ms: Math.round(ms * 10) / 10, bytes: Number(res.getHeader?.('content-length')) || undefined, ip: truncateIp(clientAddress(req, trustProxyHops)) || undefined });

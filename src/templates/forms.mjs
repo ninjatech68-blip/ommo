@@ -40,7 +40,7 @@ export function leadForm(type, site, { idPrefix, hidden = {}, compact = false } 
 // The privacy consent label already links the Privacy Policy, so the policy is named here without a second link.
 function collectionNotice(site, { hasMarketing, privacyLink, id }) {
   const days = leadRetentionDays();
-  const who = site.name || 'Omnichannel Campaign Operations, a practice of Indegene';
+  const who = site.name || 'Omnichannel Marketing & Media Operations, a practice of Indegene';
   return html`<div class="form__notice" id="${id}" role="note" aria-label="How we use your details">
       <p>${who} receives these details to answer your request and route it to the right team. We grade enquiries (A to C) from your role, request and email domain, only to decide the order of follow-up. Kept for ${days} days, then deleted.${hasMarketing ? ' If you tick the marketing box, we also send occasional insights until you unsubscribe.' : ''}</p>
       <p>More in the ${privacyLink ? html`<a href="${privacyLink}">Privacy Policy</a>` : 'Privacy Policy'} and the <a href="/cookies/">Cookie Policy</a>. To access, correct or erase your data, withdraw consent or raise a grievance, use the <a href="/contact/?topic=other">contact form</a>. You can also complain to the Data Protection Board of India or your local data protection authority.</p>

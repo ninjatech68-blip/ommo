@@ -14,7 +14,7 @@ function hex(h){if(h.startsWith('#')){return 'rgb('+[1,3,5].map(i=>parseInt(h.sl
 
 // ---------- per-page sweeps at 1440: gradient text, target size, link text, focus visibility
 const ctx=await b.newContext({viewport:{width:1440,height:900}});
-await ctx.addInitScript(()=>{localStorage.setItem('oco-consent',JSON.stringify({analytics:'denied',version:'2026-10-v1',at:'t'}))});
+await ctx.addInitScript(()=>{localStorage.setItem('ommo-consent',JSON.stringify({analytics:'denied',version:'2026-10-v1',at:'t'}))});
 const page=await ctx.newPage();
 R.grad=[];R.targets=[];R.links=[];R.focus=[];
 for(const p of paths){

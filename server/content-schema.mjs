@@ -29,7 +29,7 @@ export const CONTENT_DOCS = {
     title: 'Site facts', intro: 'Site name, positioning, headline figures, testimonials and form consent wording.', preview: '/',
     groups: [
       { title: 'Identity', fields: [
-        { p: 'name', label: 'Site name', max: 80 }, { p: 'practiceName', label: 'Practice name', max: 60 }, { p: 'descriptor', label: 'Descriptor', max: 120 },
+        { p: 'name', label: 'Site name', max: 80 }, { p: 'brand', label: 'Brand (short name)', max: 20 }, { p: 'practiceName', label: 'Practice name', max: 60 }, { p: 'descriptor', label: 'Descriptor', max: 120 },
         { p: 'positioning', label: 'Positioning line', max: 200, multiline: true, adminOnly: true },
         { p: 'positioningLong', label: 'Positioning (long)', max: 320, multiline: true, adminOnly: true },
         { p: 'ogImageAlt', label: 'Social share image: alt text', max: 140 },
@@ -104,9 +104,9 @@ export const CONTENT_DOCS = {
     title: 'Credentials', intro: 'Endorsement, statistics, recognitions and why-us points.', preview: '/',
     groups: [
       { title: 'Endorsement', fields: [{ p: 'endorsement', label: 'Endorsement', max: 200, multiline: true }, { p: 'endorsementSource', label: 'Endorsement source', max: 80 }, { p: 'ticker.text', label: 'Ticker text', max: 80 }] },
-      { title: 'Statistics', fields: [{ p: 'stats.*.value', label: 'Statistic {n}: value', type: 'figure' }, { p: 'stats.*.label', label: 'Statistic {n}: label', max: 80 }, { p: 'ocoStats.*.value', label: 'Practice figure {n}: value', type: 'figure' }, { p: 'ocoStats.*.label', label: 'Practice figure {n}: label', max: 60 }, { p: 'dataStats.*.value', label: 'Data figure {n}: value', type: 'figure' }, { p: 'dataStats.*.label', label: 'Data figure {n}: label', max: 80 }] },
+      { title: 'Statistics', fields: [{ p: 'stats.*.value', label: 'Statistic {n}: value', type: 'figure' }, { p: 'stats.*.label', label: 'Statistic {n}: label', max: 80 }, { p: 'ommoStats.*.value', label: 'Practice figure {n}: value', type: 'figure' }, { p: 'ommoStats.*.label', label: 'Practice figure {n}: label', max: 60 }, { p: 'dataStats.*.value', label: 'Data figure {n}: value', type: 'figure' }, { p: 'dataStats.*.label', label: 'Data figure {n}: label', max: 80 }] },
       { title: 'Recognitions', fields: [{ p: 'badges.*.title', label: 'Recognition {n}: title', max: 40 }, { p: 'badges.*.detail', label: 'Recognition {n}: detail', max: 200, multiline: true }, { p: 'badges.*.year', label: 'Recognition {n}: year', max: 4, pattern: /^\d{4}$/, patternHelp: 'Use a four-digit year.' }, { p: 'badges.*.citation', label: 'Recognition {n}: citation', max: 200 }] },
-      { title: 'Why us', fields: [{ p: 'whyOco.*.name', label: 'Point {n}: name', max: 60 }, { p: 'whyOco.*.text', label: 'Point {n}: text', max: 300, multiline: true }, { p: 'whyOco.*.points.*', label: 'Supporting point', max: 160 }] },
+      { title: 'Why us', fields: [{ p: 'whyOmmo.*.name', label: 'Point {n}: name', max: 60 }, { p: 'whyOmmo.*.text', label: 'Point {n}: text', max: 300, multiline: true }, { p: 'whyOmmo.*.points.*', label: 'Supporting point', max: 160 }] },
     ],
   },
   trust: {

@@ -21,7 +21,7 @@ p{font-size:26px;margin:0;color:#C3CDE0}
 </style><div class="wrap">
 <div class="logo"><img src="data:image/webp;base64,${logo}"></div>
 <h1><span>Every campaign,</span><span class="soft">every event,</span><b>run well.</b></h1>
-<p>Omnichannel Campaign Operations · a practice of Indegene</p>
+<p>Omnichannel Marketing &amp; Media Operations · a practice of Indegene</p>
 </div>`;
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });

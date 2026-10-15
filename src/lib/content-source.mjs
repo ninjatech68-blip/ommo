@@ -1,7 +1,7 @@
 // Where the build reads content from (single source of truth).
 //
 //   CONTENT_DIR=<dir>      that folder (the admin publish pipeline exports drafts there)
-//   otherwise              the PUBLISHED documents in DATA_DIR/oco.db when it exists and
+//   otherwise              the PUBLISHED documents in DATA_DIR/ommo.db when it exists and
 //                          holds content (what the admin last published), else content/*.json
 //   CONTENT_SOURCE=files   force content/*.json (the seed for a fresh install, and tests)
 //   CONTENT_SOURCE=db      require the database (fail if it is missing or empty)
@@ -11,6 +11,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync, writeFileSync, readdirSync, copyFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { resolveDbFile } from './db-file.mjs';
 
 // Published docs from the database, or null when there is no database or no content in it.
 export function publishedDocs(dbFile) {
@@ -36,13 +37,13 @@ export function resolveContentSource({ root, env = process.env }) {
   if (!['auto', 'db', 'files'].includes(mode)) throw new Error(`CONTENT_SOURCE must be auto, db or files (got "${env.CONTENT_SOURCE}")`);
   if (mode === 'files') return { dir: seed, label: 'files (content/*.json, CONTENT_SOURCE=files)', kind: 'files' };
   const dataDir = resolve(env.DATA_DIR || join(root, 'local-data'));
-  const dbFile = join(dataDir, 'oco.db');
+  const dbFile = resolveDbFile(dataDir, { writer: false });
   const docs = publishedDocs(dbFile);
   if (!docs) {
     if (mode === 'db') throw new Error(`CONTENT_SOURCE=db but ${dbFile} has no content. Start the server (or run the admin CLI) once to import content/.`);
     return { dir: seed, label: 'files (content/*.json; no admin database yet)', kind: 'files' };
   }
-  const dir = join(tmpdir(), `oco-content-${process.pid}-${Date.now()}`);
+  const dir = join(tmpdir(), `ommo-content-${process.pid}-${Date.now()}`);
   mkdirSync(dir, { recursive: true });
   for (const [key, value] of Object.entries(docs)) {
     if (!/^[a-z0-9-]+$/.test(key)) continue;

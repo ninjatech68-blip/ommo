@@ -320,8 +320,8 @@ export function aboutPage(c) {
   const fp = co.footprint;
   return {
     title: 'About',
-    seoTitle: 'About Omnichannel Campaign Operations',
-    description: 'Omnichannel Campaign Operations is a practice of Indegene. What the practice does, who runs your program, Indegene’s credentials and where Indegene works.',
+    seoTitle: 'Omnichannel Marketing & Media Operations',
+    description: 'Omnichannel Marketing & Media Operations is a practice of Indegene: what we do, who runs your program, Indegene’s credentials and where it works.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }],
     section: '/about/',
     body: html`
@@ -329,7 +329,7 @@ ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'About' }],
     kicker: 'About us',
     title: 'A practice of Indegene',
-    lede: 'Omnichannel Campaign Operations is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
+    lede: 'Omnichannel Marketing & Media Operations is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
     actions: html`${button({ href: contactHref({ src: 'about-hero' }), label: 'Talk to our team', track: 'about_hero_expert' })}`,
     aside: html`<div class="phero__panel org-tree">
       <div class="org-tree__node org-tree__node--parent">
@@ -339,8 +339,8 @@ ${hero({
       </div>
       <div class="org-tree__link" aria-hidden="true"></div>
       <div class="org-tree__node org-tree__node--self">
-        <p class="kicker">Practice</p><p class="org-tree__name">Omnichannel Campaign Operations</p>
-        ${(cr.ocoStats || []).length ? html`<ul class="org-tree__facts">${cr.ocoStats.slice(0, 2).map((s) => html`<li><strong>${s.value}</strong> ${s.label}</li>`)}</ul>
+        <p class="kicker">Practice</p><p class="org-tree__name">Omnichannel Marketing &amp; Media Operations</p>
+        ${(cr.ommoStats || []).length ? html`<ul class="org-tree__facts">${cr.ommoStats.slice(0, 2).map((s) => html`<li><strong>${s.value}</strong> ${s.label}</li>`)}</ul>
         <p class="org-tree__src">Practice figures</p>` : ''}
       </div>
       <ul class="org-tree__kids" aria-label="What the practice runs"><li>${cap(numWord(c.services.length))} services</li><li>${cap(numWord(c.lifecycle.stages.length))} lifecycle stages</li><li>${cap(numWord(c.phases.length))} phases</li></ul>
@@ -355,8 +355,8 @@ ${hero({
       <div class="actions">${linkArrow('/how-we-work/', 'How we work')}${linkArrow('/who-we-serve/', 'Who we serve')}</div>
     </div>
     <div class="org-figs" id="numbers">
-      ${(cr.ocoStats || []).length ? html`<p class="h-label">Practice figures</p>
-      <div class="stats org-figs__grid">${cr.ocoStats.map((s) => stat(s))}</div>
+      ${(cr.ommoStats || []).length ? html`<p class="h-label">Practice figures</p>
+      <div class="stats org-figs__grid">${cr.ommoStats.map((s) => stat(s))}</div>
       <p class="small muted">These figures describe the practice, not Indegene as a whole.</p>` : ''}
       ${(cr.dataStats || []).length ? html`<p class="h-label">Indegene data the practice works with</p>
       <div class="stats org-figs__grid">${cr.dataStats.map((s) => stat(s))}</div>` : ''}
@@ -383,6 +383,6 @@ ${ratingsBlock(c, 'Source: Indegene’s recognition page.')}
 </section>
 
 ${ctaBand({ title: 'Work with the practice.', text: 'A 30-minute conversation with a practice lead about your brands, channels and events.', primary: { href: contactHref({ src: 'about-cta' }), label: 'Talk to our team', track: 'about_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'about_cta_rfp' } })}`,
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Omnichannel Campaign Operations', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#practice` } }],
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Omnichannel Marketing & Media Operations', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#practice` } }],
   };
 }

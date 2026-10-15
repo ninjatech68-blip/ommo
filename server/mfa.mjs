@@ -8,6 +8,7 @@
 // otpauth:// URI are shown once, at enrolment; they are never shown again.
 // Reset from the command line: node server/mfa-cli.mjs reset --email <email>.
 import { createHmac, createCipheriv, createDecipheriv, randomBytes, hkdfSync, timingSafeEqual } from 'node:crypto';
+import { LEGACY_NAME } from '../src/lib/db-file.mjs';
 
 const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 export function base32Encode(buf) {
@@ -56,7 +57,7 @@ export function totpVerify(secret, code, { now = Date.now(), window = 1, lastCou
   return -1;
 }
 
-export const otpauthUri = ({ secret, account, issuer = 'OCO admin' }) =>
+export const otpauthUri = ({ secret, account, issuer = 'OMMO admin' }) =>
   `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 
 // 10 codes like "k7m2-q9xd-4tpa" (60 bits each), lower-case base32 without look-alikes in groups.
@@ -72,8 +73,10 @@ export function createMfa({ repo, masterKey = process.env.MFA_ENCRYPTION_KEY, no
     master = repo.settings.get('mfa_key');
     if (!master) { master = randomBytes(32).toString('base64url'); repo.settings.set('mfa_key', master); }
   }
-  const encKey = Buffer.from(hkdfSync('sha256', Buffer.from(String(master)), Buffer.alloc(0), Buffer.from('oco-mfa-secret-v1'), 32));
-  const macKey = Buffer.from(hkdfSync('sha256', Buffer.from(String(master)), Buffer.alloc(0), Buffer.from('oco-mfa-recovery-v1'), 32));
+  // The HKDF labels keep the pre-rename code name (LEGACY_NAME): enrolled secrets and recovery-code
+  // hashes were sealed with keys derived from them. Changing a label would lock out every MFA user.
+  const encKey = Buffer.from(hkdfSync('sha256', Buffer.from(String(master)), Buffer.alloc(0), Buffer.from(`${LEGACY_NAME}-mfa-secret-v1`), 32));
+  const macKey = Buffer.from(hkdfSync('sha256', Buffer.from(String(master)), Buffer.alloc(0), Buffer.from(`${LEGACY_NAME}-mfa-recovery-v1`), 32));
   const seal = (buf) => { const iv = randomBytes(12); const c = createCipheriv('aes-256-gcm', encKey, iv); const ct = Buffer.concat([c.update(buf), c.final()]); return `v1:${iv.toString('base64url')}:${c.getAuthTag().toString('base64url')}:${ct.toString('base64url')}`; };
   const open = (s) => {
     const [v, iv, tag, ct] = String(s || '').split(':');

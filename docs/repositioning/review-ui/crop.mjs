@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
+await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
 const p = await ctx.newPage();
 for (const [path, n] of [['/what-we-do/campaign-operations/', 'campops'], ['/what-we-do/marketing-operations/', 'mktops'], ['/eventops/', 'eventops']]) {
   await p.goto('http://127.0.0.1:4173' + path, { waitUntil: 'networkidle' });

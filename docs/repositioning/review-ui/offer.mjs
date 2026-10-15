@@ -10,7 +10,7 @@ const VPS = { 1440: [1440, 900], 1024: [1024, 768], 390: [390, 844] };
 async function ctxFor(vw, extra = {}) {
   const [w, h] = VPS[vw];
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...extra });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
   return ctx;
 }
 const geom = () => {

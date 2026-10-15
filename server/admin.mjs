@@ -71,7 +71,7 @@ export function createAdmin(opts = {}) {
   const STASH_MS = 30 * 60 * 1000;
   const stash = new Map();
   const lastResult = new Map();   // userId -> result of their last publish / preview / rollback (shown once)   // token -> { path, fields: [[name, value]], userId, exp }
-  const RESUME_COOKIE = 'oco_resume';
+  const RESUME_COOKIE = 'ommo_resume';
   const NO_STASH_PATH = /^\/admin\/(login|logout|account|session|restore|publish)(\/|$)/;
   const SECRET_FIELD = /^(_csrf|_login|password|current|confirm|code|step)$/;
   const pruneStash = () => { const t = Date.now(); for (const [k, v] of stash) if (v.exp <= t) stash.delete(k); while (stash.size > 500) stash.delete(stash.keys().next().value); };
@@ -133,7 +133,7 @@ export function createAdmin(opts = {}) {
         .replace(/(\s(?:href|src|poster|action|data-src)=")\/(?!\/|api\/|admin)/g, '$1/admin/preview/')
         .replace(/(srcset="[^"]*)/g, (m) => m.replace(/(^|[\s,"])\/assets\//g, '$1/admin/preview/assets/'))
         .replace('</head>', '<link rel="stylesheet" href="/admin-assets/preview.css"></head>')
-        .replace(/<\/body>/, '<p class="oco-admin-preview" role="note">Admin preview: draft content, not live</p></body>');
+        .replace(/<\/body>/, '<p class="ommo-admin-preview" role="note">Admin preview: draft content, not live</p></body>');
     }
     res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : body);
@@ -224,12 +224,12 @@ export function createAdmin(opts = {}) {
         const existing = sessions.lookup(sessionCookie);
         if (existing) return redirect(res, '/admin');
         const token = randomBytes(24).toString('base64url');
-        return htmlRes(res, 200, V.loginPage({ token, resume: !!stashFor(jar.read(cookies, RESUME_COOKIE)) }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
+        return htmlRes(res, 200, V.loginPage({ token, resume: !!stashFor(jar.read(cookies, RESUME_COOKIE)) }), { 'Set-Cookie': cookie('ommo_login', token, { path: '/admin/login' }) });
       }
       const body = await readForm(req, 16 * 1024);
       const token = randomBytes(24).toString('base64url');
-      const again = (error, status = 401) => htmlRes(res, status, V.loginPage({ error, email: one(body.email).slice(0, 254), token }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
-      if (!safeEqual(jar.read(cookies, 'oco_login'), one(body._login))) return again('Your sign-in form expired. Please try again.', 400);
+      const again = (error, status = 401) => htmlRes(res, status, V.loginPage({ error, email: one(body.email).slice(0, 254), token }), { 'Set-Cookie': cookie('ommo_login', token, { path: '/admin/login' }) });
+      if (!safeEqual(jar.read(cookies, 'ommo_login'), one(body._login))) return again('Your sign-in form expired. Please try again.', 400);
       const startSession = (u) => {
         // Rotate: drop any session presented with this request, then issue a new one.
         if (sessionCookie) sessions.destroy(sessionCookie);
@@ -237,18 +237,18 @@ export function createAdmin(opts = {}) {
         // Work kept from a save after the session ended: back to that page, which restores it.
         const kept = stashFor(jar.read(cookies, RESUME_COOKIE));
         const back = !u.must_change_password && kept && (kept.userId == null || kept.userId === u.id) ? `${kept.path}?restore=1` : null;
-        return redirect(res, u.must_change_password ? '/admin/account' : back || '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('oco_login', '/admin/login'), clearCookie('oco_mfa', '/admin/login')] });
+        return redirect(res, u.must_change_password ? '/admin/account' : back || '/admin', { 'Set-Cookie': [cookie(SESSION_COOKIE, s.cookie), clearCookie('ommo_login', '/admin/login'), clearCookie('ommo_mfa', '/admin/login')] });
       };
 
       // Second step: the code from the authenticator app (or a recovery code).
       if (one(body.step) === 'mfa') {
-        const pendingId = jar.read(cookies, 'oco_mfa');
+        const pendingId = jar.read(cookies, 'ommo_mfa');
         const p = pendingId && mfaPending.get(pendingId);
-        const restart = (msg) => { if (pendingId) mfaPending.delete(pendingId); return htmlRes(res, 401, V.loginPage({ error: msg, token }), { 'Set-Cookie': [cookie('oco_login', token, { path: '/admin/login' }), clearCookie('oco_mfa', '/admin/login')] }); };
+        const restart = (msg) => { if (pendingId) mfaPending.delete(pendingId); return htmlRes(res, 401, V.loginPage({ error: msg, token }), { 'Set-Cookie': [cookie('ommo_login', token, { path: '/admin/login' }), clearCookie('ommo_mfa', '/admin/login')] }); };
         if (!p || p.exp <= Date.now()) return restart('Your sign-in expired. Enter your email address and password again.');
         const u = repo.users.byId(p.userId);
         if (!u || (u.locked_until && u.locked_until > Date.now())) return restart(GENERIC_LOGIN_ERROR);
-        const codeAgain = (msg, status = 401) => htmlRes(res, status, mfaLoginPage({ token, error: msg }), { 'Set-Cookie': cookie('oco_login', token, { path: '/admin/login' }) });
+        const codeAgain = (msg, status = 401) => htmlRes(res, status, mfaLoginPage({ token, error: msg }), { 'Set-Cookie': cookie('ommo_login', token, { path: '/admin/login' }) });
         if (!mfaLimiter.hit(`login:${u.id}`)) { repo.audit.add({ userId: u.id, action: 'mfa.rate_limited', entityType: 'user', entityId: u.id }); return codeAgain('Too many attempts. Wait 15 minutes and try again.', 429); }
         const v = mfa.verify(u.id, one(body.code));
         if (!v.ok) {
@@ -271,7 +271,7 @@ export function createAdmin(opts = {}) {
       if (r.secondFactor) {
         const pendingId = randomBytes(24).toString('base64url');
         mfaPending.set(pendingId, { userId: r.user.id, exp: Date.now() + 5 * 60 * 1000, tries: 0 });
-        return htmlRes(res, 200, mfaLoginPage({ token }), { 'Set-Cookie': [cookie('oco_login', token, { path: '/admin/login' }), cookie('oco_mfa', pendingId, { path: '/admin/login' })] });
+        return htmlRes(res, 200, mfaLoginPage({ token }), { 'Set-Cookie': [cookie('ommo_login', token, { path: '/admin/login' }), cookie('ommo_mfa', pendingId, { path: '/admin/login' })] });
       }
       return startSession(r.user);
     }

@@ -18,7 +18,7 @@ const results = [];
 const slug = (p) => (p === '/' ? 'home' : p.replace(/^\/|\/$/g, '').replace(/\//g, '__'));
 for (const [vw, vp] of Object.entries(VPS)) {
   const ctx = await browser.newContext({ viewport: vp, bypassCSP: true });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
   for (const path of paths) {
     const page = await ctx.newPage();
     const errs = [];

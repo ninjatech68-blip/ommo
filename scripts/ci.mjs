@@ -25,7 +25,7 @@ const SITE = `.out-${OUT}`;
 const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome');
 const steps = [];
 // Every build in the run (CI build, the admin e2e build and its publishes) shares one compression cache.
-process.env.OCO_CACHE_DIR ||= join(ROOT, '.cache', 'compress');
+process.env.OMMO_CACHE_DIR ||= join(ROOT, '.cache', 'compress');
 
 const freePort = () => new Promise((res, rej) => { const s = createServer(); s.unref(); s.on('error', rej); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
 function sh(cmd, args, { env = {}, shell = false } = {}) {
@@ -52,7 +52,7 @@ const node = (args, env) => sh(process.execPath, args, { env });
 const sources = () => ['server', 'src', 'src/lib', 'src/templates', 'scripts', 'tests', 'tools']
   .flatMap((d) => (existsSync(join(ROOT, d)) ? readdirSync(join(ROOT, d)).filter((f) => f.endsWith('.mjs')).map((f) => `${d}/${f}`) : []));
 
-const data = mkdtempSync(join(tmpdir(), 'oco-ci-'));
+const data = mkdtempSync(join(tmpdir(), 'ommo-ci-'));
 try {
   await step('syntax (node --check)', async () => {
     const files = sources();
@@ -63,7 +63,7 @@ try {
     return bad.length ? { code: 1, note: bad.join(', ') } : { code: 0, note: `${files.length} files` };
   });
   await step('unit + security tests', () => node(['--test', 'tests/*.test.mjs']));
-  const built = await step('production build (--production --allow-placeholders, isolated)', () => node(['src/build.mjs', '--production', '--allow-placeholders'], { OCO_OUT: OUT, OCO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media')}));
+  const built = await step('production build (--production --allow-placeholders, isolated)', () => node(['src/build.mjs', '--production', '--allow-placeholders'], { OMMO_OUT: OUT, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media')}));
   await step('restore drill', () => node(['scripts/restore-drill.mjs']));
   const e2e = !argv.has('--no-e2e');
   const chromeOk = existsSync(CHROME);
@@ -77,7 +77,7 @@ try {
   await browser('offer-scroll e2e', async () => (built ? node(['tests/offer-scroll-e2e.mjs', SITE], { E2E_PORT: String(await freePort()), CHROME }) : { code: 1, note: 'no build' }));
   // qa.mjs checks review-only pages (/design-system/, /__review/), so it runs on a review build.
   if (argv.has('--qa')) {
-    const review = await step('review build for QA (isolated)', () => node(['src/build.mjs'], { OCO_OUT: `${OUT}-review`, OCO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media') }));
+    const review = await step('review build for QA (isolated)', () => node(['src/build.mjs'], { OMMO_OUT: `${OUT}-review`, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media') }));
     await browser('public QA suite (qa.mjs)', async () => (review ? node(['tests/qa.mjs'], { QA_SITE_DIR: `${SITE}-review`, QA_PORT: String(await freePort()) }) : { code: 1, note: 'no review build' }));
   }
   await step('SBOM (CycloneDX, reports/sbom.json)', () => node(['scripts/sbom.mjs']));

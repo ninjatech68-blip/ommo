@@ -10,7 +10,7 @@ const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google
 const errors = [];
 async function open(path, vp) {
   const ctx = await browser.newContext({ viewport: vp });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${path}: ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`${path}: ${e.message}`));

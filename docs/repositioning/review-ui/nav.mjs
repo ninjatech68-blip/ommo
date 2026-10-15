@@ -7,7 +7,7 @@ const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google
 const R = {};
 async function mk(w, h, opts = {}, consent = true) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts });
-  if (consent) await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
+  if (consent) await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
   const page = await ctx.newPage();
   return { ctx, page };
 }

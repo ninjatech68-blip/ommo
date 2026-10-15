@@ -72,7 +72,7 @@ vancouver sydney melbourne dubai singapore hongkong shanghai beijing america usa
 germany france italy spain mexico brazil russia china japan korea africa europe asia california texas florida
 indegene omnichannel campaign campaigns operations marketing pharma pharmacy medical medicine health healthcare
 hospital doctor nurse clinic patient science biotech oncology launch brand brands content analytics digital media
-strategy omni oco ocops admin1 admin123 admin1234 administrator1 root123 toor123 partner partners portal client clients
+strategy omni ommo ommops admin1 admin123 admin1234 administrator1 root123 toor123 partner partners portal client clients
 customer customers vendor vendors agency agencies indegene1 indegene123 omnichannel1 campaignops eventops aicortex
 qwertz azerty qwertyuiop123 asdfghjkl1 zxcvbnm1 qazwsx123 1qazxsw2 1qaz2wsx3edc qwerasdf qwerasdfzxcv poiuytrewq
 lkjhgfdsa mnbvcxz 0987654321 9876543210 987654 98765 87654321 7654321 0123456789 01234567 11223344 1122334455

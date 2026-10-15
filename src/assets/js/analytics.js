@@ -3,7 +3,7 @@
 // accepts analytics. Before consent, nothing leaves the browser.
 // Debug: add ?debug=analytics to the URL to log events to the console.
 (function () {
-  var CONSENT_KEY = 'oco-consent';
+  var CONSENT_KEY = 'ommo-consent';
   var EVENTS = ['page_view', 'cta_click', 'nav_click', 'outbound_click', 'form_start', 'form_submit', 'form_error', 'form_abandon',
     'download_request', 'download_complete', 'case_view', 'case_read_75', 'case_card_click', 'case_filter', 'solution_tile_click',
     'video_open', 'diagram_interact', 'faq_toggle', 'rfp_hub_view', 'scroll_depth', 'consent_update', 'offer_panel_open'];
@@ -98,9 +98,9 @@
       fitObserver = true;
     }
   }
-  OCO.track = track;
-  OCO.setConsent = setConsent;
-  OCO.consent = consent;
+  OMMO.track = track;
+  OMMO.setConsent = setConsent;
+  OMMO.consent = consent;
 
   onReady(function () {
     var banner = $('[data-consent]');

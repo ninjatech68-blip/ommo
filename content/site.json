@@ -1,15 +1,16 @@
 {
-  "name": "Omnichannel Campaign Operations, a practice of Indegene",
-  "practiceName": "Omnichannel Campaign Operations",
+  "name": "Omnichannel Marketing & Media Operations, a practice of Indegene",
+  "brand": "OMMO",
+  "practiceName": "Omnichannel Marketing & Media Operations",
   "descriptor": "Omnichannel campaign and event operations for life sciences",
   "positioning": "We run the campaigns, events and media behind life sciences brands, for HCP and patient audiences, inside the platforms you already use.",
-  "positioningLong": "Omnichannel Campaign Operations, a practice of Indegene, runs the campaigns, events and media behind life sciences brands, from the plan to the measured result, inside the platforms you already use.",
-  "titleSuffix": "Indegene",
-  "baseUrl": "https://oco.indegene.com",
+  "positioningLong": "Omnichannel Marketing & Media Operations, a practice of Indegene, runs the campaigns, events and media behind life sciences brands, from the plan to the measured result, inside the platforms you already use.",
+  "titleSuffix": "OMMO · Indegene",
+  "baseUrl": "https://ommo.indegene.com",
   "parentSite": "https://www.indegene.com",
   "logo": "/assets/img/logo.webp",
   "defaultOgImage": "/assets/img/og-default.png",
-  "ogImageAlt": "Omnichannel Campaign Operations, a practice of Indegene",
+  "ogImageAlt": "Omnichannel Marketing & Media Operations, a practice of Indegene",
   "locale": "en-US",
   "scale": [
     {

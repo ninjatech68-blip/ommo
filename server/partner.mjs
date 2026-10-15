@@ -2,7 +2,7 @@
 // (file stream or link redirect after an access check), /partner/logout.
 // The public sign-in form lives on the static page /partner-access/ and posts here.
 //
-// Sessions: separate table and cookie from the admin (oco_partner, HttpOnly,
+// Sessions: separate table and cookie from the admin (ommo_partner, HttpOnly,
 // SameSite=Lax, Path=/partner), 30 min idle / 8 h absolute. Sign-in is rate
 // limited per IP and per account, with lockout after 5 failures. Inactive and
 // expired partners cannot sign in, and their open sessions stop working.
@@ -18,7 +18,7 @@ import { ADMIN_HEADERS, parseCookies, readForm, one } from './admin-http.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSS = join(ROOT, 'server', 'partner-assets', 'partner.css');
 const FONTS = join(ROOT, 'src', 'assets', 'fonts');
-export const PARTNER_COOKIE = 'oco_partner';
+export const PARTNER_COOKIE = 'ommo_partner';
 export const PARTNER_IDLE_MS = 30 * 60 * 1000;
 export const PARTNER_ABSOLUTE_MS = 8 * 60 * 60 * 1000;
 export const PARTNER_LOGIN_ERROR = 'Sign-in failed. Check your username and password. After repeated failures sign-in is paused for 15 minutes. If your access has expired, contact your Indegene representative.';
@@ -62,7 +62,7 @@ function shell({ title, body }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Omnichannel Campaign Operations</a><span class="top__label">Partner portal</span></header>
+<header class="top"><a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Omnichannel Marketing &amp; Media Operations</a><span class="top__label">Partner portal</span></header>
 <main id="main" tabindex="-1">${body}</main>
 <footer class="foot"><p>Private resources for Indegene clients and partners. Do not forward links or files without permission.</p></footer>
 </body>
@@ -183,12 +183,12 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProx
     if (path === '/partner/login') {
       const fresh = (error, username = '', status = 200) => {
         const token = randomBytes(24).toString('base64url');
-        return page(res, status, loginView({ error, username, token }), { 'Set-Cookie': cookie('oco_plogin', token, { path: '/partner/login' }) });
+        return page(res, status, loginView({ error, username, token }), { 'Set-Cookie': cookie('ommo_plogin', token, { path: '/partner/login' }) });
       };
       if (method !== 'POST') { if (current(sessionCookie)) return redirect(res, '/partner/'); return fresh(''); }
       const body = await readForm(req, 16 * 1024);
       const username = one(body.username).slice(0, 100);
-      const tokenOk = body._login !== undefined ? safeEqual(jar.read(cookies, 'oco_plogin'), one(body._login)) : sameOrigin(req);
+      const tokenOk = body._login !== undefined ? safeEqual(jar.read(cookies, 'ommo_plogin'), one(body._login)) : sameOrigin(req);
       if (!tokenOk) return fresh('Your sign-in form expired. Please try again.', username, 400);
       // Bot check: the public sign-in form sends a proof of work (src/assets/js/forms.js). Without a
       // valid one (no JavaScript, or this private page) sign-in still works, under a stricter IP limit.
@@ -202,7 +202,7 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProx
       if (sessionCookie) sessions.destroy(sessionCookie);
       const s = sessions.create(r.partner.id, { ip, ua: req.headers['user-agent'] });
       log_(r.partner.id, null, 'login', ip, req);
-      return redirect(res, r.partner.must_change_password ? '/partner/password' : '/partner/', { 'Set-Cookie': [cookie(PARTNER_COOKIE, s.cookie), cookie('oco_plogin', '', { path: '/partner/login', maxAge: 0 })] });
+      return redirect(res, r.partner.must_change_password ? '/partner/password' : '/partner/', { 'Set-Cookie': [cookie(PARTNER_COOKIE, s.cookie), cookie('ommo_plogin', '', { path: '/partner/login', maxAge: 0 })] });
     }
 
     const auth = current(sessionCookie);

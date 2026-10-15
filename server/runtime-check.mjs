@@ -6,7 +6,7 @@
 //   assertRuntime();                       // exits with code 1 on an unsupported runtime
 //
 // Supported range: >=24.11 <25 (the same as "engines" in package.json and .nvmrc 24.21.0).
-// OCO_SKIP_NODE_CHECK=1 turns the exit into a warning (for trying a newer Node on purpose).
+// OMMO_SKIP_NODE_CHECK=1 turns the exit into a warning (for trying a newer Node on purpose).
 
 export const NODE_RANGE = { min: [24, 11, 0], belowMajor: 25, text: '>=24.11 <25' };
 
@@ -20,11 +20,11 @@ export function checkRuntime(version = process.versions.node, range = NODE_RANGE
   return { ok, version, message: ok ? `Node ${version} (supported: ${range.text})` : `Unsupported Node.js ${version}: this project needs ${range.text} (see .nvmrc). Put Node 24 first on PATH (nvm use / fnm use, or the portable install in README.md "Run it") and try again.` };
 }
 
-// Exits the process on an unsupported runtime unless OCO_SKIP_NODE_CHECK=1. Returns the check result.
+// Exits the process on an unsupported runtime unless OMMO_SKIP_NODE_CHECK=1. Returns the check result.
 export function assertRuntime({ version = process.versions.node, env = process.env, exit = (code) => process.exit(code), log = console } = {}) {
   const r = checkRuntime(version);
   if (r.ok) return r;
-  if (env.OCO_SKIP_NODE_CHECK === '1') { log.warn?.(`[runtime] ${r.message} Continuing because OCO_SKIP_NODE_CHECK=1.`); return r; }
+  if (env.OMMO_SKIP_NODE_CHECK === '1') { log.warn?.(`[runtime] ${r.message} Continuing because OMMO_SKIP_NODE_CHECK=1.`); return r; }
   log.error?.(`[runtime] ${r.message}`);
   exit(1);
   return r;

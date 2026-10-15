@@ -16,7 +16,7 @@ import { openDb } from '../server/db.mjs';
 import { nginxSiteConf } from '../src/lib/nginx-conf.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const tmp = (p) => mkdtempSync(join(tmpdir(), `oco-sre-${p}-`));
+const tmp = (p) => mkdtempSync(join(tmpdir(), `ommo-sre-${p}-`));
 const sink = () => { const lines = []; return { lines, write: (s) => { lines.push(s); return true; } }; };
 
 // ---------------------------------------------------------------- runtime
@@ -27,7 +27,7 @@ test('runtime check accepts 24.11+ below 25 and rejects the rest', () => {
   assertRuntime({ version: '22.0.0', env: {}, exit: (c) => { code = c; }, log: { error: () => {} } });
   assert.equal(code, 1);
   code = null;
-  assertRuntime({ version: '22.0.0', env: { OCO_SKIP_NODE_CHECK: '1' }, exit: (c) => { code = c; }, log: { warn: () => {} } });
+  assertRuntime({ version: '22.0.0', env: { OMMO_SKIP_NODE_CHECK: '1' }, exit: (c) => { code = c; }, log: { warn: () => {} } });
   assert.equal(code, null, 'the override turns the exit into a warning');
   const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.engines.node, '>=24.11 <25');
@@ -80,7 +80,7 @@ test('a build into the live site folder exits 5 while the lock is held', () => {
   const dir = tmp('buildlock');
   try {
     writeFileSync(join(dir, LOCK_FILE), JSON.stringify({ pid: process.pid, host: hostname(), what: 'publish', at: Date.now() }));
-    const r = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, OCO_OUT: 'sre-locktest', OCO_OUT_DIR: '', SITE_DIR: '.out-sre-locktest', DATA_DIR: dir, CONTENT_SOURCE: 'files' } });
+    const r = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, OMMO_OUT: 'sre-locktest', OMMO_OUT_DIR: '', SITE_DIR: '.out-sre-locktest', DATA_DIR: dir, CONTENT_SOURCE: 'files' } });
     assert.equal(r.status, 5, r.stderr);
     assert.match(r.stderr, /being built or published \(publish by pid/);
     assert.equal(existsSync(join(ROOT, '.out-sre-locktest.tmp')), false, 'nothing was built');
@@ -172,17 +172,17 @@ test('access log, counters, /healthz, /readyz and /metrics', async () => {
       const m = await fetch(`${base}/metrics`);
       assert.equal(m.status, 200);
       const text = await m.text();
-      assert.match(text, /oco_http_requests_total\{class="2xx"\} \d+/);
-      assert.match(text, /oco_http_requests_total\{class="5xx"\} 2/, 'the 500 and the 503 from /readyz');
-      assert.match(text, /oco_leads_total\{result="accepted"\} 1/);
-      assert.match(text, /oco_leads_total\{result="spam"\} 1/);
-      assert.match(text, /oco_leads_total\{result="rejected"\} 2/);
-      assert.match(text, /oco_csrf_rejected_total 2/, 'API 403 + audit csrf.rejected');
-      assert.match(text, /oco_lockouts_total 1/);
-      assert.match(text, /oco_publish_total\{result="ok"\} 1/);
-      assert.match(text, /oco_publish_total\{result="failed"\} 1/);
-      assert.match(text, /oco_http_request_duration_seconds_bucket\{le="\+Inf"\} \d+/);
-      assert.match(text, /oco_build_info\{build_id="abc123def4567890",release="none"\} 1/);
+      assert.match(text, /ommo_http_requests_total\{class="2xx"\} \d+/);
+      assert.match(text, /ommo_http_requests_total\{class="5xx"\} 2/, 'the 500 and the 503 from /readyz');
+      assert.match(text, /ommo_leads_total\{result="accepted"\} 1/);
+      assert.match(text, /ommo_leads_total\{result="spam"\} 1/);
+      assert.match(text, /ommo_leads_total\{result="rejected"\} 2/);
+      assert.match(text, /ommo_csrf_rejected_total 2/, 'API 403 + audit csrf.rejected');
+      assert.match(text, /ommo_lockouts_total 1/);
+      assert.match(text, /ommo_publish_total\{result="ok"\} 1/);
+      assert.match(text, /ommo_publish_total\{result="failed"\} 1/);
+      assert.match(text, /ommo_http_request_duration_seconds_bucket\{le="\+Inf"\} \d+/);
+      assert.match(text, /ommo_build_info\{build_id="abc123def4567890",release="none"\} 1/);
       assert.equal((await fetch(`${base}/metrics`, { headers: { 'X-Forwarded-For': '203.0.113.5' } })).status, 404, 'proxied callers do not get metrics');
     });
     const lines = out.lines.map((l) => JSON.parse(l));
@@ -256,16 +256,16 @@ test('backup + verify + restore; tamper detection; overwrite refusal; pruning', 
     const target = join(dir, 'restored');
     restoreBackup({ backupDir: r.dir, targetDir: target });
     assert.equal(readFileSync(join(target, 'uploads', 'media', 'a.png'), 'utf8'), 'png');
-    writeFileSync(join(r.dir, 'oco.db'), 'corrupted');
+    writeFileSync(join(r.dir, 'ommo.db'), 'corrupted');
     const v = verifyBackup(r.dir);
     assert.equal(v.ok, false);
-    assert.match(v.problems.join(' '), /oco\.db/);
+    assert.match(v.problems.join(' '), /ommo\.db/);
     assert.throws(() => restoreBackup({ backupDir: r.dir, targetDir: join(dir, 'other') }), /failed verification/);
     // Pruning by the stamp in the folder name.
     const outDir = join(dir, 'prune');
-    for (const n of ['oco-backup-20260101T000000Z', 'oco-backup-20261001T000000Z', 'unrelated-folder']) mkdirSync(join(outDir, n), { recursive: true });
+    for (const n of ['ommo-backup-20260101T000000Z', 'ommo-backup-20261001T000000Z', 'unrelated-folder']) mkdirSync(join(outDir, n), { recursive: true });
     const removed = pruneBackups({ outDir, keepDays: 30, now: Date.parse('2026-10-14T00:00:00Z') });
-    assert.deepEqual(removed, ['oco-backup-20260101T000000Z']);
+    assert.deepEqual(removed, ['ommo-backup-20260101T000000Z']);
     assert.ok(existsSync(join(outDir, 'unrelated-folder')));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

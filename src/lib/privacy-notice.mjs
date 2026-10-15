@@ -1,6 +1,6 @@
 // Privacy wording shared by the public forms (build time) and the server (Sprint 3, privacy audit P1-2, P1-4).
 //
-//   leadRetentionDays()   lead retention in days, as set in Admin › Settings (DATA_DIR/oco.db, read-only),
+//   leadRetentionDays()   lead retention in days, as set in Admin › Settings (DATA_DIR/ommo.db, read-only),
 //                         LEAD_RETENTION_DAYS when set, else 365. Read once per build.
 //   SENSITIVE_NOTICE      shown to a visitor whose message looks like an adverse event or health data.
 import { DatabaseSync } from 'node:sqlite';
@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FREE_TEXT_NOTICE } from './form-schema.mjs';
+import { resolveDbFile } from './db-file.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const DEFAULT_LEAD_RETENTION_DAYS = 365;
@@ -23,7 +24,7 @@ export function leadRetentionDays({ env = process.env, fresh = false } = {}) {
   const fromEnv = parseInt(env.LEAD_RETENTION_DAYS || '', 10);
   if (valid(fromEnv)) days = fromEnv;
   else {
-    const file = join(resolve(env.DATA_DIR || join(ROOT, 'local-data')), 'oco.db');
+    const file = resolveDbFile(resolve(env.DATA_DIR || join(ROOT, 'local-data')), { writer: false });
     if (existsSync(file)) {
       let db = null;
       try {

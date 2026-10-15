@@ -1,10 +1,10 @@
 // Remove CSS rules that match nothing. Conservative: a rule goes only when every selector in it
-// is dead against the built HTML (OCO_DIR, default dist) and the site/vendor scripts, AND none of
+// is dead against the built HTML (OMMO_DIR, default dist) and the site/vendor scripts, AND none of
 // its missing class/id names appear anywhere in templates, content or build code.
 //   node tools/css-prune.mjs [--dry]
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-process.env.OCO_DIR = process.env.OCO_DIR || 'dist';
+process.env.OMMO_DIR = process.env.OMMO_DIR || 'dist';
 const { parse, check, split, tpl } = await import('./css-usage.mjs');
 const P = fileURLToPath(new URL('../', import.meta.url)).split('\\').join('/');
 const vendor = readdirSync(P + 'src/assets/vendor').map((f) => readFileSync(P + 'src/assets/vendor/' + f, 'utf8')).join('\n');

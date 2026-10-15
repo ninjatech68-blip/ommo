@@ -47,7 +47,7 @@ const CLIENT_DENYLIST = [
   'PCSK9', 'hyperlipidemia', 'EUCAN', 'dry eye', 'Eloqua',
 ].map((n) => [n, new RegExp(`\\b${n}\\b`, 'i')]).concat([['BD', /\bBD\b/]]);
 // Never in visible copy (client decisions 6 and 7; copy deck §0).
-const BANNED = [['OCO', /\bOCO\b/], ['OSO', /\bOSO\b/], ['OA', /\bOA\b/], ['Tandem', /\bTandem\b/i], ['virtual MSL', /\bvirtual (?:medical science liaisons?|MSLs?)\b/i], ['virtual rep', /\bvirtual (?:sales )?rep(?:resentative)?s?\b/i]];
+const BANNED = [['OCO', /\bOCO\b/i],['OSO', /\bOSO\b/], ['OA', /\bOA\b/], ['Tandem', /\bTandem\b/i], ['virtual MSL', /\bvirtual (?:medical science liaisons?|MSLs?)\b/i], ['virtual rep', /\bvirtual (?:sales )?rep(?:resentative)?s?\b/i]];
 const BROWSERS = {
   chrome: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   edge: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -75,17 +75,17 @@ function startServer(port, env = {}) {
   const p = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(port), ...(ISOLATED ? { SITE_DIR } : {}), DATA_DIR: DATA, LEADS_RATE_MAX: '200', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   return new Promise((resolve) => { p.stdout.on('data', (d) => { if (String(d).includes('Local site')) resolve(p); }); });
 }
-// Leads are stored in SQLite (DATA_DIR/oco.db, server/lead-store.mjs); read them oldest first, in the
+// Leads are stored in SQLite (DATA_DIR/ommo.db, server/lead-store.mjs); read them oldest first, in the
 // record shape the server builds (offerGroup is the practice group for expert leads).
 let leadRepo = null;
 const leads = () => { leadRepo ||= openDb({ dataDir: DATA }); return leadRepo.leads.list({}, { limit: 100000, order: 'ASC' }).map((l) => ({ ...l, practiceGroup: l.offerGroup })); };
 // Signed-in admin session for checks that need the admin lead inbox (created with the CLI, first password changed).
 async function adminRequest(page) {
   let otp = '';
-  await adminCli(['create-admin', '--email', 'qa-admin@oco.local', '--name', 'QA Admin'], { dataDir: DATA, out: { log: (t) => { const m = /One-time password[^:]*: (\S+)/.exec(t); if (m) otp = m[1]; }, error: () => {} } });
+  await adminCli(['create-admin', '--email', 'qa-admin@ommo.local', '--name', 'QA Admin'], { dataDir: DATA, out: { log: (t) => { const m = /One-time password[^:]*: (\S+)/.exec(t); if (m) otp = m[1]; }, error: () => {} } });
   const login = await page.request.get(BASE + '/admin/login');
   const token = /name="_login" value="([^"]+)"/.exec(await login.text())[1];
-  await page.request.post(BASE + '/admin/login', { form: { _login: token, email: 'qa-admin@oco.local', password: otp } });
+  await page.request.post(BASE + '/admin/login', { form: { _login: token, email: 'qa-admin@ommo.local', password: otp } });
   const acct = await page.request.get(BASE + '/admin/account');
   const csrf = /name="_csrf" value="([^"]+)"/.exec(await acct.text())[1];
   const pw = 'tulip harbour reviewer 2026';   // not built from the email (password deny-list)
@@ -98,7 +98,7 @@ const events = () => existsSync(join(DATA, 'events.jsonl')) ? readFileSync(join(
 
 async function newPage(browser, vp, { consent = 'granted' } = {}) {
   const ctx = await browser.newContext({ viewport: VIEWPORTS[vp], acceptDownloads: true });
-  if (consent) await ctx.addInitScript(([c, v]) => { localStorage.setItem('oco-consent', JSON.stringify({ analytics: c, version: v, at: 'test' })); }, [consent, COOKIE_V]);
+  if (consent) await ctx.addInitScript(([c, v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: c, version: v, at: 'test' })); }, [consent, COOKIE_V]);
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error') results.console.push({ url: page.url(), text: m.text() }); });
   page.on('pageerror', (e) => results.console.push({ url: page.url(), text: `pageerror: ${e.message}` }));
@@ -209,12 +209,12 @@ check('Terminology lint: no banned variant ("white space", "Talk to the team", "
     if (path === '/__review/' || path === '/design-system/') continue;
     const orgs = nodes.filter((n) => n['@type'] === 'Organization');
     const o = orgs[0];
-    if (orgs.length !== 1 || o['@id'] !== 'https://www.indegene.com/#organization' || o.department?.['@id'] !== 'https://oco.indegene.com/#practice' || !o.department?.logo?.url) bad.push(`${path}: Organization`);
+    if (orgs.length !== 1 || o['@id'] !== 'https://www.indegene.com/#organization' || o.department?.['@id'] !== 'https://ommo.indegene.com/#practice' || !o.department?.logo?.url) bad.push(`${path}: Organization`);
     for (const n of nodes.filter((x) => x['@type'] === 'FAQPage')) if (!n.mainEntity?.length || n.mainEntity.some((q) => !q.name || !q.acceptedAnswer?.text)) bad.push(`${path}: FAQPage`);
     if (nodes.filter((x) => x['@type'] === 'FAQPage').length > 1) bad.push(`${path}: more than one FAQPage`);
     if (/^\/case-studies\/[a-z0-9-]+\/$/.test(path)) {
       const a = nodes.find((x) => x['@type'] === 'Article');
-      if (!a || !a.datePublished || !a.dateModified || a.author?.['@id'] !== 'https://oco.indegene.com/#practice' || !a.image) bad.push(`${path}: Article dates, author or image`);
+      if (!a || !a.datePublished || !a.dateModified || a.author?.['@id'] !== 'https://ommo.indegene.com/#practice' || !a.image) bad.push(`${path}: Article dates, author or image`);
     }
   }
   check('Structured data: one Organization (indegene.com @id) with the practice department and logo; case Articles dated with author and image; FAQPage valid', bad.length === 0, bad.slice(0, 8).join('; ') || `${parsed.length} pages`);
@@ -350,7 +350,7 @@ for (const vp of ['desktop', 'mobile']) {
   // the pinned drawing must never cover the #workflow heading.
   {
     const dc = await chrome.newContext({ viewport: { width: 1440, height: 900 } });
-    await dc.addInitScript(([v]) => { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
+    await dc.addInitScript(([v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
     await dc.route('**/*.woff2', async (r) => { await new Promise((ok) => setTimeout(ok, 2000)); await r.continue(); });
     const dp = await dc.newPage();
     for (const hash of ['#workflow', '#team']) {
@@ -364,7 +364,7 @@ for (const vp of ['desktop', 'mobile']) {
   // 125-150% Windows scaling leave 600-730 CSS px of height. Motion stays on and frames fit.
   for (const [zw, zh] of [[1366, 625], [1280, 600]]) {
     const zc = await chrome.newContext({ viewport: { width: zw, height: zh } });
-    await zc.addInitScript(([v]) => { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
+    await zc.addInitScript(([v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
     const zp = await zc.newPage();
     zp.on('pageerror', (e) => results.console.push({ url: zp.url(), text: `pageerror: ${e.message}` }));
     await zp.goto(BASE + '/'); await zp.waitForSelector('[data-offer][data-offer-ready]');
@@ -388,7 +388,7 @@ for (const vp of ['desktop', 'mobile']) {
     const openIdx = (pg) => pg.$$eval('[data-offer] .offer__item', (its) => its.map((it) => it.classList.contains('is-open')));
     for (const vpw of [[1440, 900], [1024, 768]]) {
       const sc = await chrome.newContext({ viewport: { width: vpw[0], height: vpw[1] } });
-      await sc.addInitScript(([v]) => { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
+      await sc.addInitScript(([v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
       const sp = await sc.newPage();
       sp.on('pageerror', (e) => results.console.push({ url: sp.url(), text: `pageerror: ${e.message}` }));
       for (const path of ['/what-we-do/', '/']) {
@@ -439,7 +439,7 @@ for (const vp of ['desktop', 'mobile']) {
     }
     // Reduced motion: no tall track; a click accordion that does not move the page.
     const rm = await chrome.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
-    await rm.addInitScript(([v]) => { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
+    await rm.addInitScript(([v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
     const rp = await rm.newPage();
     await rp.goto(BASE + '/what-we-do/');
     await rp.waitForSelector('[data-offer][data-offer-ready]');
@@ -470,11 +470,20 @@ for (const vp of ['desktop', 'mobile']) {
   await page.click('#mega-services a[href="/what-we-do/#wwd-growth"]');
   await page.waitForTimeout(1600);
   check('Mega menu closes after a same-page link and the group opens', !(await page.isVisible('#mega-services')) && (await page.$eval('#wwd-growth', (e) => e.classList.contains('is-open'))));
-  // Header shows the logo only; the footer keeps the endorsement line.
+  // Header lockup: "OMMO" is the link home; "a practice of Indegene" sits beside it as plain text (no link,
+  // no indegene.com link in the header). The footer keeps the endorsement line.
   {
-    const hdrText = await page.$eval('.hdr .brand', (e) => e.innerText.trim());
+    const lock = await page.$eval('.hdr .brand-lockup', (e) => ({
+      link: e.querySelector('a.brand')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      href: e.querySelector('a.brand')?.getAttribute('href'),
+      endorse: e.querySelector('.brand__endorse')?.innerText.replace(/\s+/g, ' ').trim() || '',
+      endorseInLink: !!e.querySelector('.brand__endorse')?.closest('a'),
+      parentLinks: [...e.closest('.hdr').querySelectorAll('a[href*="indegene.com"]')].length,
+      visible: e.querySelector('.brand__endorse')?.getBoundingClientRect().width > 0,
+    }));
     const endorse = await page.$eval('.footer__endorse', (e) => e.textContent);
-    check('Header logo lockup has no "a practice of Indegene" line; the footer keeps the endorsement', !/practice of Indegene/i.test(hdrText) && /practice of/i.test(endorse) && (await page.$eval('.hdr .brand img', (i) => i.alt)) === 'Omnichannel Campaign Operations', hdrText || '(logo only)');
+    check('Header lockup shows "OMMO" (link home) and "a practice of Indegene" as plain text; the footer keeps the endorsement',
+      /^OMMO\b/.test(lock.link) && lock.href === '/' && /Omnichannel Marketing & Media Operations/.test(lock.link) && lock.endorse === 'a practice of Indegene' && !lock.endorseInLink && lock.visible && lock.parentLinks === 0 && /practice of/i.test(endorse), JSON.stringify(lock));
   }
   // EventOps copy: virtual and hybrid formats on the named event platforms.
   {
@@ -885,6 +894,26 @@ await chrome.close();
   });
   walk(join(ROOT, SITE_DIR));
   check('No case-library client or brand name appears in the built site', hits.length === 0, hits.slice(0, 8).join('; '));
+}
+// The old code name "oco" never appears in a built file or folder name, or in any URL the site emits
+// (links, assets, canonical, sitemap, structured data, CSS url()). The practice is OMMO.
+{
+  const OLD = /(?<![a-z])oco(?![a-z])/i;
+  const URL_RES = [/(?:href|src|srcset|action|content|poster|data-[a-z-]+)\s*=\s*["'][^"']*\boco\b[^"']*["']/gi, /url\(\s*["']?[^)"']*\boco\b[^)]*\)/gi, /https?:\/\/[^\s"'<>]*\boco\b[^\s"'<>]*/gi, /<loc>[^<]*\boco\b[^<]*<\/loc>/gi];
+  const names = [];
+  const urls = [];
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => {
+    const p = join(d, e.name);
+    const rel = p.slice(join(ROOT, SITE_DIR).length + 1).replace(/\\/g, '/');
+    if (OLD.test(e.name)) names.push(rel);
+    if (e.isDirectory()) return walk(p);
+    if (!/\.(html|xml|txt|json|js|css|webmanifest)$/.test(e.name) && !['_redirects', '_headers'].includes(e.name)) return;
+    const txt = readFileSync(p, 'utf8');
+    for (const re of URL_RES) for (const m of txt.matchAll(re)) urls.push(`${m[0].slice(0, 80)} in ${rel}`);
+  });
+  walk(join(ROOT, SITE_DIR));
+  check('No built file or folder name contains "oco"', names.length === 0, names.slice(0, 8).join('; '));
+  check('No URL in the built site contains "oco" (links, assets, canonical, sitemap, JSON-LD, CSS)', urls.length === 0, urls.slice(0, 8).join('; '));
 }
 {
   const featured = content('services').map((x) => x.proof?.featured).filter(Boolean);

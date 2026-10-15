@@ -8,7 +8,7 @@ const VPS = [[1024, 768], [1280, 720], [1280, 800], [1366, 768], [1440, 900], [1
 let bad = 0;
 for (const path of ['/what-we-do/', '/']) for (const [w, h] of VPS) {
   const ctx = await b.newContext({ viewport: { width: w, height: h } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 'x' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: 'x' })); } catch (e) {} });
   const p = await ctx.newPage();
   await p.goto(BASE + path, { waitUntil: 'networkidle' });
   const mode = await p.$eval('[data-offer]', (e) => e.getAttribute('data-offer-mode'));

@@ -15,7 +15,7 @@ for (const w of [320, 390]) {
 }
 // mega menu stays open after same-page group link
 const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
-await c.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
+await c.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
 const p = await c.newPage();
 await p.goto('http://127.0.0.1:4173/what-we-do/');
 await p.click('button[aria-controls="mega-services"]'); await p.waitForTimeout(300);

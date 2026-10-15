@@ -16,8 +16,8 @@ const SITE = (process.argv[2] || 'dist').replace(/[^a-z0-9._-]/gi, '');
 const PORT = Number(process.env.E2E_PORT) || 4197;
 const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-if (!existsSync(join(ROOT, SITE, 'index.html'))) { console.error(`No build in ${SITE}/. Build first (e.g. OCO_OUT=x npm run build).`); process.exit(2); }
-const DATA = mkdtempSync(join(tmpdir(), 'oco-offer-e2e-'));
+if (!existsSync(join(ROOT, SITE, 'index.html'))) { console.error(`No build in ${SITE}/. Build first (e.g. OMMO_OUT=x npm run build).`); process.exit(2); }
+const DATA = mkdtempSync(join(tmpdir(), 'ommo-offer-e2e-'));
 const server = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), SITE_DIR: SITE, DATA_DIR: DATA, NODE_ENV: '' }, stdio: 'ignore' });
 for (let i = 0; i < 50; i++) { try { if ((await fetch(`${BASE}/healthz`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 200)); }
 

@@ -57,8 +57,8 @@ export function rfpPage(c) {
   const talk = '/contact/?topic=other&src=rfp';
   return {
     title: 'Planning an RFP?',
-    seoTitle: 'RFP guide for omnichannel campaign operations',
-    description: 'What sourcing teams need to evaluate Omnichannel Campaign Operations, a practice of Indegene: offerings, evidence, engagement models and security.',
+    seoTitle: 'RFP guide for campaign operations',
+    description: 'What sourcing teams need to evaluate Omnichannel Marketing & Media Operations, a practice of Indegene: offerings, evidence, engagement models and security.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Planning an RFP?', href: '/rfp/' }],
     section: '/rfp/',
     key: 'rfp',
@@ -224,11 +224,11 @@ export function legalPage(c, kind) {
       html`Privacy questions: <a href="mailto:${c.site.contacts.privacy}">${c.site.contacts.privacy}</a>.`,
     ]],
     cookies: ['Cookie Policy', 'How this website uses cookies and similar browser storage, and how to change your choice.', [
-      html`<strong>Your consent choice (strictly necessary).</strong> When you choose Accept or Reject, the choice, the version of the banner wording and the date are kept in your browser’s local storage (<code>oco-consent</code>) so we do not ask on every page. We ask again after 12 months or when the wording changes.`,
+      html`<strong>Your consent choice (strictly necessary).</strong> When you choose Accept or Reject, the choice, the version of the banner wording and the date are kept in your browser’s local storage (<code>ommo-consent</code>) so we do not ask on every page. We ask again after 12 months or when the wording changes.`,
       html`<strong>Analytics (only if you accept).</strong> Page views, clicks on calls to action, form starts and submissions, downloads and scroll depth are sent to this website’s own server to understand how the site is used. Page addresses are recorded without query strings. No third-party analytics or advertising cookies are used. If you reject, nothing is sent.`,
-      html`<strong>Remembered details (only if you ask).</strong> If you tick “Remember my name, email and company on this device” on a form, those three details are kept in your browser’s local storage (<code>oco-profile</code>) for 90 days so you do not have to type them again. Select “Not you?” on any form to remove them.`,
-      html`<strong>Partner portal sign-in (strictly necessary, only if you sign in).</strong> The partner portal sets two cookies: <code>oco_plogin</code> protects the sign-in form and is removed once you are signed in, and <code>oco_partner</code> keeps you signed in. Your session ends when you sign out, after 30 minutes without activity, or after 8 hours at most. Sign-ins and file views are logged for security.`,
-      html`<strong>Site administration (staff only).</strong> People who manage this website use a separate session cookie (<code>oco_admin</code>) that is sent only to the administration area.`,
+      html`<strong>Remembered details (only if you ask).</strong> If you tick “Remember my name, email and company on this device” on a form, those three details are kept in your browser’s local storage (<code>ommo-profile</code>) for 90 days so you do not have to type them again. Select “Not you?” on any form to remove them.`,
+      html`<strong>Partner portal sign-in (strictly necessary, only if you sign in).</strong> The partner portal sets two cookies: <code>ommo_plogin</code> protects the sign-in form and is removed once you are signed in, and <code>ommo_partner</code> keeps you signed in. Your session ends when you sign out, after 30 minutes without activity, or after 8 hours at most. Sign-ins and file views are logged for security.`,
+      html`<strong>Site administration (staff only).</strong> People who manage this website use a separate session cookie (<code>ommo_admin</code>) that is sent only to the administration area.`,
       html`<strong>Details you send through a form.</strong> They are stored on this website's server so the right team can respond, and are deleted automatically after 365 days unless they are needed for an open legal matter. Privacy requests: <a href="mailto:${c.site.contacts.privacy}">${c.site.contacts.privacy}</a>.`,
       ...(isReview() ? [html`<strong>Review builds only.</strong> <code>showFlags</code> stores a reviewer’s choice to show or hide verification flags. It is not used on the public site.`] : []),
       html`You can change your analytics choice at any time with <strong>Cookie settings</strong> at the bottom of every page.`,

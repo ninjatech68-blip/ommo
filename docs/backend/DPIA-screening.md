@@ -1,6 +1,6 @@
 # DPIA screening
 
-**Owner:** Omnichannel Campaign Operations, a practice of Indegene. This is the practice's own screening record, kept with the code.
+**Owner:** Omnichannel Marketing & Media Operations, a practice of Indegene. This is the practice's own screening record, kept with the code.
 **Scope:** public site forms, first-party analytics, admin backend, partner portal, backups. **Date:** 14 Oct 2026 (Sprint 3). Repeat when a new purpose, data category, vendor or technology is added (for example a CRM, an email service or a third-party tag).
 **Inputs:** `docs/backend/ROPA.md`, `docs/audit-2026-10/05-privacy-compliance.md`, `03-security.md`.
 

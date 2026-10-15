@@ -61,7 +61,7 @@ export const safeEqual = (a, b) => {
 export const sha256 = (s) => createHash('sha256').update(String(s)).digest('hex');
 
 // ---------------------------------------------------------------- sessions
-export const SESSION_COOKIE = 'oco_admin';
+export const SESSION_COOKIE = 'ommo_admin';
 export const IDLE_MS = 30 * 60 * 1000;
 export const ABSOLUTE_MS = 12 * 60 * 60 * 1000;
 

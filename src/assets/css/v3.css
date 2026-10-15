@@ -53,10 +53,20 @@
 .form__ref { font-size: var(--fs-2); color: var(--muted); }
 .form__ref span { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* ---- brand lockup ---- */
-.brand__logo { flex: none; display: block; }
-.brand__logo img { width: 150px; max-width: none; height: auto; }
-.drawer__head .brand__logo img { width: 120px; }
+/* ---- brand lockup: mark + "OMMO" (the link home) | "a practice of Indegene" (plain text) ---- */
+.brand-lockup { display: flex; align-items: center; gap: 12px; margin-right: auto; flex: none; min-width: 0; }
+.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--blue-650); text-decoration: none; border-radius: var(--r-xs); }
+.brand__mark { display: block; flex: none; width: 26px; height: 26px; }
+.brand__name { font-family: var(--font-hero); font-weight: 700; font-size: 1.375rem; line-height: 1; letter-spacing: .07em; }
+.brand__endorse { display: block; max-width: 7.5em; padding-left: 12px; border-left: 1px solid var(--line); font-size: .75rem; line-height: 1.25; color: var(--muted); }
+.brand__parent { font-weight: 600; color: var(--slate); }
+@media (min-width: 30em) { .brand__endorse { max-width: none; white-space: nowrap; font-size: .8125rem; } }
+@media (min-width: 70em) and (max-width: 84.99em) { .brand__endorse { max-width: 7.5em; white-space: normal; font-size: .75rem; } }
+.drawer__head .brand { color: #fff; min-height: 0; }
+.drawer__head .brand__mark { width: 22px; height: 22px; }
+.drawer__head .brand__name { font-size: 1.1875rem; }
+.drawer__head .brand__endorse { border-left-color: var(--line-dark); color: var(--on-dark-3); }
+.drawer__head .brand__parent { color: var(--on-dark-2); }
 
 @media (min-width: 70em) { .hdr__actions { flex: none; } }
 

@@ -26,7 +26,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const OUT_NAME = (process.env.E2E_OUT || 'admin-e2e').replace(/[^a-z0-9-]/gi, '');   // E2E_OUT=name: a separate build folder (parallel runs)
 const SITE = `.out-${OUT_NAME}`;
-const DATA = mkdtempSync(join(tmpdir(), 'oco-admin-e2e-'));
+const DATA = mkdtempSync(join(tmpdir(), 'ommo-admin-e2e-'));
 const SLUG = 'pain-relief-portfolio-market-share';
 const MARK = `E2E label ${Date.now().toString(36)}`;
 const NEW_PASSWORD = 'correct horse battery staple 42';
@@ -43,12 +43,12 @@ const check = (ok, name, detail = '') => { if (ok) { passes++; console.log(`  ok
 
 // 1. A fresh isolated site build (the "live" site for this test).
 console.log('Building the isolated test site...');
-const b = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, env: { ...process.env, OCO_OUT: OUT_NAME, OCO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: DATA }, encoding: 'utf8' });
+const b = spawnSync(process.execPath, ['src/build.mjs'], { cwd: ROOT, env: { ...process.env, OMMO_OUT: OUT_NAME, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: DATA }, encoding: 'utf8' });
 if (b.status !== 0) { console.error(b.stdout, b.stderr); process.exit(1); }
 
 // 2. Bootstrap the admin account; capture the one-time password from the CLI output.
 let otp = '';
-await cli(['create-admin', '--email', 'e2e-admin@oco.local', '--name', 'E2E Admin'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) otp = m[1]; }, error: console.error } });
+await cli(['create-admin', '--email', 'e2e-admin@ommo.local', '--name', 'E2E Admin'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) otp = m[1]; }, error: console.error } });
 check(otp.length === 20, 'create-admin prints a 20-character one-time password');
 
 // 3. Server on its own port with the throwaway data dir.
@@ -79,14 +79,14 @@ try {
   // Sign in: wrong password first (generic error), then the one-time password.
   await page.goto(`${BASE}/admin`);
   check(new URL(page.url()).pathname === '/admin/login', 'GET /admin lands on sign-in');
-  await page.fill('#email', 'e2e-admin@oco.local'); await page.fill('#password', 'wrong password here');
+  await page.fill('#email', 'e2e-admin@ommo.local'); await page.fill('#password', 'wrong password here');
   await page.click('button[type=submit]');
   check(await page.locator('.error-summary').isVisible() && /Sign-in failed/.test(await page.textContent('.error-summary')), 'wrong password shows the generic error');
-  await page.fill('#email', 'e2e-admin@oco.local'); await page.fill('#password', otp);
+  await page.fill('#email', 'e2e-admin@ommo.local'); await page.fill('#password', otp);
   await page.click('button[type=submit]');
   check(new URL(page.url()).pathname === '/admin/account', 'first sign-in forces a password change');
   const cookies = await context.cookies();
-  const sc = cookies.find((c) => c.name === 'oco_admin');
+  const sc = cookies.find((c) => c.name === 'ommo_admin');
   check(sc && sc.httpOnly && sc.sameSite === 'Strict' && sc.path === '/admin', 'session cookie is HttpOnly, SameSite=Strict, Path=/admin');
   await page.goto(`${BASE}/admin/cases`);
   check(new URL(page.url()).pathname === '/admin/account', 'other admin pages are blocked until the password is changed');
@@ -99,7 +99,7 @@ try {
   await page.fill('#f_current', otp); await page.fill('#f_password', NEW_PASSWORD); await page.fill('#f_confirm', NEW_PASSWORD);
   await page.click('form.form button[type=submit]');
   check(new URL(page.url()).pathname === '/admin', 'password changed, dashboard shown');
-  const sc2 = (await context.cookies()).find((c) => c.name === 'oco_admin');
+  const sc2 = (await context.cookies()).find((c) => c.name === 'ommo_admin');
   check(sc2 && sc2.value !== sc.value, 'session id rotated after the password change');
 
   // Two-step verification (Sprint 2): set up with the key shown once, confirm with a code, recovery codes shown once.
@@ -168,7 +168,7 @@ try {
   await page.waitForURL(/flash=preview/, { timeout: 120000 });
   await page.goto(`${BASE}/admin/preview/case-studies/${SLUG}/`);
   check((await page.content()).includes(MARK), 'preview shows the draft figure');
-  check(await page.locator('.oco-admin-preview').count() === 1, 'preview carries the admin preview banner');
+  check(await page.locator('.ommo-admin-preview').count() === 1, 'preview carries the admin preview banner');
   r = await fetch(`${BASE}/admin/preview/case-studies/${SLUG}/`, { redirect: 'manual' });
   check(r.status === 404, 'preview not reachable without a session');
 
@@ -253,7 +253,7 @@ try {
     check(/Yes, erase permanently/.test(await page.textContent('main')), 'erase asks for confirmation');
     await page.click('button:has-text("Yes, erase permanently")');
     check(/Everything about this address was erased/.test(await page.textContent('main')) && /Cleared when the request was closed/.test(await page.textContent('main')), 'erased; request closed and address cleared');
-    r = await fetch(`${BASE}/admin/leads?q=${encodeURIComponent(pv.reference)}`, { headers: { cookie: (await context.cookies()).filter((c) => c.name === 'oco_admin').map((c) => `${c.name}=${c.value}`).join('; ') } });
+    r = await fetch(`${BASE}/admin/leads?q=${encodeURIComponent(pv.reference)}`, { headers: { cookie: (await context.cookies()).filter((c) => c.name === 'ommo_admin').map((c) => `${c.name}=${c.value}`).join('; ') } });
     check(/0 leads match these filters/.test(await r.text()), 'erased lead is gone from the inbox');
     await page.goto(`${BASE}/admin/leads/requests`);
     check(/Completed/.test(await page.textContent('main')) && /E2E Admin/.test(await page.textContent('main')), 'register shows the completed request and who handled it');
@@ -261,11 +261,11 @@ try {
 
   // Least privilege (Sprint 2): an Editor works lead by lead but cannot export them all.
   let edOtp = '';
-  await cli(['create-admin', '--email', 'e2e-editor@oco.local', '--name', 'E2E Editor', '--role', 'editor'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) edOtp = m[1]; }, error: console.error } });
+  await cli(['create-admin', '--email', 'e2e-editor@ommo.local', '--name', 'E2E Editor', '--role', 'editor'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) edOtp = m[1]; }, error: console.error } });
   {
     const ectx = await browser.newContext(); const epage = await ectx.newPage();
     await epage.goto(`${BASE}/admin/login`);
-    await epage.fill('#email', 'e2e-editor@oco.local'); await epage.fill('#password', edOtp); await epage.click('button[type=submit]');
+    await epage.fill('#email', 'e2e-editor@ommo.local'); await epage.fill('#password', edOtp); await epage.click('button[type=submit]');
     await epage.fill('#f_current', edOtp); await epage.fill('#f_password', 'Password123!'); await epage.fill('#f_confirm', 'Password123!');
     await epage.click('form.form button[type=submit]');
     check(/common or breached/.test(await epage.textContent('main')), 'a common password is refused at the forced change');
@@ -321,7 +321,7 @@ try {
   await ppage.fill('#p-current', pwA); await ppage.fill('#p-password', 'velvet canyon radio 47'); await ppage.fill('#p-confirm', 'velvet canyon radio 47');
   await ppage.click('form button[type=submit]');
   check(new URL(ppage.url()).pathname === '/partner/', 'partner signs in from the public page and sets a password');
-  const pc = (await pctx.cookies()).find((c) => c.name === 'oco_partner');
+  const pc = (await pctx.cookies()).find((c) => c.name === 'ommo_partner');
   check(pc && pc.httpOnly && pc.sameSite === 'Lax' && pc.path === '/partner', 'partner cookie is HttpOnly, SameSite=Lax, Path=/partner');
   const plist = await ppage.textContent('main');
   check(plist.includes('Alpha deck') && !plist.includes('Bravo deck'), 'partner sees only their own resources');
@@ -421,16 +421,16 @@ try {
   for (const a of ['login.success', 'password.changed', 'case.update', 'publish', 'publish.rollback', 'lead.status', 'leads.export', 'partner.create', 'partner_resource.create', 'partner.update', 'partner_resource.update', 'content.update', 'case.image', 'featured.update', 'mfa.enabled', 'leads.export_denied', 'lead.reveal', 'dsar.create', 'dsar.export', 'dsar.erase']) check(audit.includes(a), `audit log has ${a}`);
 
   // Sign out invalidates the session.
-  const before = (await context.cookies()).find((c) => c.name === 'oco_admin');
+  const before = (await context.cookies()).find((c) => c.name === 'ommo_admin');
   await page.click('.top__user button');
   check(new URL(page.url()).pathname === '/admin/login', 'sign-out returns to sign-in');
-  r = await fetch(`${BASE}/admin`, { redirect: 'manual', headers: { cookie: `oco_admin=${before.value}` } });
+  r = await fetch(`${BASE}/admin`, { redirect: 'manual', headers: { cookie: `ommo_admin=${before.value}` } });
   check(r.status === 303, 'old session cookie no longer works after sign-out');
 
   // Sign-in again: the password is not enough any more (two-step verification).
-  await page.fill('#email', 'e2e-admin@oco.local'); await page.fill('#password', NEW_PASSWORD);
+  await page.fill('#email', 'e2e-admin@ommo.local'); await page.fill('#password', NEW_PASSWORD);
   await page.click('button[type=submit]');
-  check(await page.locator('#code').count() === 1 && !(await context.cookies()).some((c) => c.name === 'oco_admin'), 'after the password, a code is asked for (no session yet)');
+  check(await page.locator('#code').count() === 1 && !(await context.cookies()).some((c) => c.name === 'ommo_admin'), 'after the password, a code is asked for (no session yet)');
   await page.fill('#code', '000000'); await page.click('button[type=submit]');
   check(/not correct/.test(await page.textContent('main')), 'a wrong code is refused');
   await page.fill('#code', recovery[0]); await page.click('button[type=submit]');

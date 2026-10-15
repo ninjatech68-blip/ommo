@@ -56,9 +56,9 @@ test('references are described as pages and sections, never JSON paths', () => {
 });
 
 test('publish progress: steps check -> export -> build -> swap with timings', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'oco-progress-'));
+  const root = mkdtempSync(join(tmpdir(), 'ommo-progress-'));
   const live = join(root, 'live'); mkdirSync(live); mkdirSync(join(root, 'none'));
-  const script = join(root, 'ok.mjs'); writeFileSync(script, "import { mkdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; await new Promise((r) => setTimeout(r, 300)); mkdirSync(process.env.OCO_OUT_DIR, { recursive: true }); writeFileSync(join(process.env.OCO_OUT_DIR, 'index.html'), 'x');");
+  const script = join(root, 'ok.mjs'); writeFileSync(script, "import { mkdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path'; await new Promise((r) => setTimeout(r, 300)); mkdirSync(process.env.OMMO_OUT_DIR, { recursive: true }); writeFileSync(join(process.env.OMMO_OUT_DIR, 'index.html'), 'x');");
   const repo = openDb({ dataDir: join(root, 'data'), contentDir: join(root, 'none') });
   try {
     repo.content.insert('site', { title: 'v1' });
@@ -111,24 +111,24 @@ const cookieOf = (r, name) => [].concat(r.headers['set-cookie'] || []).map((c) =
 const urlenc = { 'content-type': 'application/x-www-form-urlencoded' };
 
 test('session: status, keep-alive, expired POST -> HTML page, input restored once after sign-in', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'oco-s3-site-'));
-  const dataDir = mkdtempSync(join(tmpdir(), 'oco-s3-'));
+  const dir = mkdtempSync(join(tmpdir(), 'ommo-s3-site-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'ommo-s3-'));
   writeFileSync(join(dir, 'index.html'), '<h1>home</h1>'); writeFileSync(join(dir, '404.html'), 'missing');
   const handler = createHandler({ dist: dir, privateDir: join(dir, 'private'), dataDir, secret: 'x', resources: { downloads: [] }, site: { baseUrl: 'https://site.example', consentText: { version: 'v1' } }, log: { log() {}, error() {} } });
-  handler.admin().repo.users.create({ email: 'ed@oco.local', name: 'Ed', role: 'editor', passwordHash: await hashPassword('a long enough password 1'), mustChangePassword: false });
+  handler.admin().repo.users.create({ email: 'ed@ommo.local', name: 'Ed', role: 'editor', passwordHash: await hashPassword('a long enough password 1'), mustChangePassword: false });
   const srv = createServer(handler);
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
   const port = srv.address().port;
   const signIn = async (jar = '') => {
     const g = await call(port, '/admin/login', { headers: jar ? { cookie: jar } : {} });
-    const login = cookieOf(g, 'oco_login'); const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
-    return call(port, '/admin/login', { method: 'POST', headers: { ...urlenc, cookie: [login, jar].filter(Boolean).join('; ') }, body: new URLSearchParams({ _login: token, email: 'ed@oco.local', password: 'a long enough password 1' }).toString() });
+    const login = cookieOf(g, 'ommo_login'); const token = /name="_login" value="([^"]+)"/.exec(g.body)[1];
+    return call(port, '/admin/login', { method: 'POST', headers: { ...urlenc, cookie: [login, jar].filter(Boolean).join('; ') }, body: new URLSearchParams({ _login: token, email: 'ed@ommo.local', password: 'a long enough password 1' }).toString() });
   };
   try {
     let r = await call(port, '/admin/session/status');
     assert.deepEqual(JSON.parse(r.body).signedIn, false);
     const first = await signIn();
-    const sess = cookieOf(first, 'oco_admin');
+    const sess = cookieOf(first, 'ommo_admin');
     r = await call(port, '/admin/session/status', { headers: { cookie: sess } });
     const st = JSON.parse(r.body);
     assert.equal(st.signedIn, true); assert.ok(st.remainingMs > 0 && st.warnMs === 5 * 60 * 1000);
@@ -142,13 +142,13 @@ test('session: status, keep-alive, expired POST -> HTML page, input restored onc
     r = await call(port, '/admin/cases/mid-year-vendor-transition', { method: 'POST', headers: { ...urlenc, cookie: sess }, body: new URLSearchParams({ _csrf: csrf, f_cardTitle: 'Kept after expiry', fig_value_0: '65%' }).toString() });
     assert.equal(r.status, 401); assert.match(r.headers['content-type'], /text\/html/);
     assert.match(r.body, /Your changes are kept/);
-    const resume = cookieOf(r, 'oco_resume');
+    const resume = cookieOf(r, 'ommo_resume');
     assert.ok(resume);
     r = await call(port, '/admin/login', { headers: { cookie: resume } });
     assert.match(r.body, /get back the changes/);
     const again = await signIn(resume);
     assert.equal(again.headers.location, '/admin/cases/mid-year-vendor-transition?restore=1');
-    const s2 = cookieOf(again, 'oco_admin');
+    const s2 = cookieOf(again, 'ommo_admin');
     r = await call(port, `/admin/restore?p=${encodeURIComponent('/admin/cases/mid-year-vendor-transition')}`, { headers: { cookie: `${s2}; ${resume}` } });
     const kept = JSON.parse(r.body);
     assert.deepEqual(kept.fields.find((f) => f[0] === 'f_cardTitle'), ['f_cardTitle', 'Kept after expiry']);

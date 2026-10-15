@@ -7,7 +7,7 @@ const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google
 const R = {};
 async function mk(w, h, consent = true, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts });
-  if (consent) await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
+  if (consent) await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
   return { ctx, page: await ctx.newPage() };
 }
 const pos = (page, sel) => page.evaluate((sel) => { const a = sel ? document.querySelector(sel) : document.activeElement; const r = a.getBoundingClientRect(); const c = document.querySelector('[data-consent]'); const cr = c && !c.hidden ? c.getBoundingClientRect() : null; const s = document.querySelector('.sticky-cta'); const sr = s ? s.getBoundingClientRect() : null; return { txt: (a.textContent || '').trim().slice(0, 30), top: Math.round(r.top), bottom: Math.round(r.bottom), consentTop: cr && Math.round(cr.top), stickyTop: sr && Math.round(sr.top), vh: innerHeight, hdr: Math.round(document.querySelector('.hdr').getBoundingClientRect().bottom) }; }, sel);

@@ -7,7 +7,7 @@ const offs = ['campaign-operations', 'omnichannel-strategy-orchestration', 'omni
 const R = {};
 for (const vw of [1440, 390]) for (const o of offs) {
   const ctx = await browser.newContext({ viewport: { width: vw, height: 900 } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1' })); } catch (e) {} });
   const page = await ctx.newPage();
   await page.goto(BASE + o, { waitUntil: 'networkidle' });
   R[vw + o] = await page.evaluate(() => {

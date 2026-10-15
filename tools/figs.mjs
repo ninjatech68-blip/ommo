@@ -11,7 +11,7 @@ const list = [
 ];
 const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
-await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
+await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
 const p = await ctx.newPage();
 for (const [path, sel, name] of list) {
   await p.goto('http://127.0.0.1:4173' + path, { waitUntil: 'networkidle' });

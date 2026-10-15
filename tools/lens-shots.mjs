@@ -6,7 +6,7 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
 const errs = [];
 async function shot(q, name, vp = { width: 1440, height: 900 }, wait = 3500, fn) {
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1 });
-  await ctx.addInitScript(() => { try { localStorage.setItem('oco-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: false, version: '2026-10-v1' })); } catch (e) {} });
   const p = await ctx.newPage();
   p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(`${name}: ${m.text()}`); });
   p.on('pageerror', (e) => errs.push(`${name}: ${e.message}`));

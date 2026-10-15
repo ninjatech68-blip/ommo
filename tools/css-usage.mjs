@@ -1,4 +1,4 @@
-// Selector usage check: build first (OCO_OUT=css node src/build.mjs), then: node tools/css-usage.mjs [--json]
+// Selector usage check: build first (OMMO_OUT=css node src/build.mjs), then: node tools/css-usage.mjs [--json]
 // Used set = classes/ids in .out-css/**/*.html + every identifier-like token in string literals of src/assets/js/*.js.
 // "tpl" set = tokens found anywhere in live templates/content (soft evidence).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const P = fileURLToPath(new URL('../', import.meta.url)).split('\\').join('/');
 const walk = (d, ext, acc = []) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p, ext, acc); else if (p.endsWith(ext)) acc.push(p); } return acc; };
 const cls = new Set(), ids = new Set(), tags = new Set();
-for (const f of walk(P + (process.env.OCO_DIR || '.out-css'), '.html')) {
+for (const f of walk(P + (process.env.OMMO_DIR || '.out-css'), '.html')) {
   const h = readFileSync(f, 'utf8');
   for (const m of h.matchAll(/\sclass="([^"]*)"/g)) m[1].split(/\s+/).forEach((c) => c && cls.add(c));
   for (const m of h.matchAll(/\sid="([^"]*)"/g)) ids.add(m[1]);

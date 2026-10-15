@@ -7,7 +7,7 @@ for (const w of (process.env.W || '1440,1280,1024,390').split(',').map(Number)) 
     for (let from = 0; from < 4; from++) for (let to = 0; to < 4; to++) {
       if (from === to) continue;
       const c = await b.newContext({ viewport: { width: w, height: 900 } });
-      await c.addInitScript(() => localStorage.setItem('oco-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
+      await c.addInitScript(() => localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: '2026-10-v1', at: new Date().toISOString() })));
       const p = await c.newPage();
       const t0 = Date.now(); await p.goto('http://127.0.0.1:4173' + path, { waitUntil: 'domcontentloaded' }); await p.waitForLoadState('load', { timeout: 8000 }).catch(() => console.log('LOAD SLOW', w, path, Date.now() - t0));
       const btns = await p.$$('[data-offer] .offer__trigger');
