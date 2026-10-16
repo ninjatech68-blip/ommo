@@ -282,7 +282,7 @@ export const trustStrip = (c) => {
     <div class="container">
       <h2 id="trust-h" class="visually-hidden">Part of Indegene</h2>
       <div class="trust__row">
-        <p class="trust__endorse">Omnichannel Marketing &amp; Media Operations is <strong>a practice of Indegene</strong>, the AI-native operating partner for modern life sciences.${verify(cr.verify)}</p>
+        <p class="trust__endorse">OMMO is <strong>a practice of Indegene</strong>, the AI-native operating partner for modern life sciences.${verify(cr.verify)}</p>
         <div class="stats stats--4 on-dark">${cr.stats.map((s) => stat(s, { src: `Indegene · source ${n(s.source)}` }))}</div>
       </div>
       <div class="badges-wrap" tabindex="0" role="region" aria-label="Indegene recognitions and certifications (scrollable)"><ul class="badges">${cr.badges.map((b) => html`<li class="badge">${b.citation ? html`<span class="visually-hidden">${b.citation}. </span>` : ''}<span class="badge__title"${b.citation ? raw(' aria-hidden="true"') : ''}>${icon(b.title === 'Certified' || b.title.startsWith('CMMI') ? 'shield' : 'award')}${b.title}</span><span class="badge__detail"${b.citation ? raw(' aria-hidden="true"') : ''}>${b.detail}</span><span class="badge__year">${b.year ? `${b.year} · ` : ''}Indegene · source ${n(b.source)}</span>${verify(b.verify)}</li>`)}</ul></div>

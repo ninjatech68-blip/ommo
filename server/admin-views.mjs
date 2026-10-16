@@ -120,7 +120,7 @@ export function loginPage({ error, email = '', token, resume = false }) {
   return page({ title: 'Sign in', bare: true, body: html`
 <div class="auth">
   <h1>Sign in</h1>
-  <p class="muted">Admin access for the Omnichannel Marketing &amp; Media Operations site.</p>
+  <p class="muted">Admin access for the OMMO site.</p>
   ${resume && !error ? html`<div class="notice notice--warn" role="status"><p>Sign in to get back the changes you were making when your session ended.</p></div>` : ''}
   ${error ? html`<div class="error-summary" role="alert" tabindex="-1" data-focus><h2>Sign-in failed</h2><p>${error}</p></div>` : ''}
   <form method="post" action="/admin/login" class="form" novalidate>

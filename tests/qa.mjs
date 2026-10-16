@@ -48,7 +48,7 @@ const CLIENT_DENYLIST = [
   'PCSK9', 'hyperlipidemia', 'EUCAN', 'dry eye', 'Eloqua',
 ].map((n) => [n, new RegExp(`\\b${n}\\b`, 'i')]).concat([['BD', /\bBD\b/]]);
 // Never in visible copy (client decisions 6 and 7; copy deck §0).
-const BANNED = [['OCO', /\bOCO\b/i],['OSO', /\bOSO\b/], ['OA', /\bOA\b/], ['Tandem', /\bTandem\b/i], ['virtual MSL', /\bvirtual (?:medical science liaisons?|MSLs?)\b/i], ['virtual rep', /\bvirtual (?:sales )?rep(?:resentative)?s?\b/i]];
+const BANNED = [['OCO', /\bOCO\b/i], ['Omnichannel Campaign Operations', /\bOmnichannel Campaign Operations\b/i],['OSO', /\bOSO\b/], ['OA', /\bOA\b/], ['Tandem', /\bTandem\b/i], ['virtual MSL', /\bvirtual (?:medical science liaisons?|MSLs?)\b/i], ['virtual rep', /\bvirtual (?:sales )?rep(?:resentative)?s?\b/i]];
 const BROWSERS = {
   chrome: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   edge: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',

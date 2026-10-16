@@ -111,7 +111,7 @@ ${page.ogType === 'article' && dates ? html`<meta property="article:published_ti
 <meta property="og:image" content="${abs(site, site.defaultOgImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${site.ogImageAlt || 'Omnichannel Marketing & Media Operations, a practice of Indegene'}">
+<meta property="og:image:alt" content="${site.ogImageAlt || 'OMMO, a practice of Indegene'}">
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#050B1F">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
@@ -321,7 +321,7 @@ function footer(c, page) {
 <footer class="footer" id="site-footer">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__about"><p class="footer__endorse"><span>Omnichannel Marketing &amp; Media Operations</span>A practice of <a href="https://www.indegene.com">Indegene</a>, the AI-native operating partner for modern life sciences.</p>${c.site.positioning ? html`<p class="footer__positioning">${c.site.positioning}</p>` : ''}</div>
+      <div class="footer__about"><p class="footer__endorse"><span>OMMO</span>A practice of <a href="https://www.indegene.com">Indegene</a>, the AI-native operating partner for modern life sciences.</p>${c.site.positioning ? html`<p class="footer__positioning">${c.site.positioning}</p>` : ''}</div>
     </div>
     <div class="footer__cols footer__cols--3">
       ${col('What we do', [...offerings(c).flatMap((g) => g.items.map((x) => ({ href: x.href, label: x.name }))), { href: '/ai/', label: 'AI & Cortex' }])}

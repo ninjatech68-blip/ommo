@@ -33,7 +33,7 @@ export function home(c) {
   <button type="button" class="hero__vbtn" data-hero-video-toggle hidden aria-label="Pause background video"><span class="hero__vbtn-i" aria-hidden="true"></span></button>
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="kicker">Omnichannel Marketing &amp; Media Operations</p>
+      <p class="kicker">OMMO</p>
       <h1 id="hero-h" class="hero__statement"><span class="hero__line">Every campaign,</span> <span class="hero__line hero__soft">every event,</span> <strong class="hero__line grad-text">run well.</strong></h1>
       <p class="lead">For life sciences brands, we plan, run and measure omnichannel campaigns, events and media, with results measured in prescriptions and ROI.</p>
       <div class="actions">

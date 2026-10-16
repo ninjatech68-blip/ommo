@@ -9,6 +9,8 @@
 //   - services: h1 of campaign-operations and ai-search-optimization
 //   - company: buyerRoles[procurement].cta.href
 //   - site: analytics.consentVersion
+//   - every document: OMMO as the visible name, e.g. 'Omnichannel Marketing & Media Operations, a practice of
+//     Indegene' -> 'OMMO, a practice of Indegene' (the practiceName field keeps the full name)
 // Run scripts/migrate-ommo.mjs first. Idempotent: a second run changes nothing and writes no audit row.
 // Writes one audit_log row (action content.migrate) when anything changed. Stop the server first.
 import { resolve, join, dirname } from 'node:path';
@@ -20,6 +22,15 @@ import { DB_NAME } from '../src/lib/db-file.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const seed = (key) => JSON.parse(readFileSync(join(ROOT, 'content', `${key}.json`), 'utf8'));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+const FULL = 'Omnichannel Marketing & Media Operations';
+const BRAND = [[`${FULL} is a practice`, 'OMMO is a practice'], [`${FULL}, a practice of Indegene`, 'OMMO, a practice of Indegene']];
+const brandWalk = (v, n) => {
+  if (typeof v === 'string') { let x = v; for (const [a, b] of BRAND) if (x.includes(a)) { n.fields += x.split(a).length - 1; x = x.split(a).join(b); } return x; }
+  if (Array.isArray(v)) return v.map((y) => brandWalk(y, n));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, y]) => [k, brandWalk(y, n)]));
+  return v;
+};
 
 // Each rule returns a new document (or the same object when nothing changes) and counts what it set.
 const RULES = {
@@ -80,13 +91,14 @@ export function migrate({ dataDir, dryRun = false, log = console.log }) {
     const update = repo.db.prepare('UPDATE content_docs SET draft_json = ?, published_json = ?, version = version + 1 WHERE key = ?');
     const changed = [];
     repo.tx(() => {
-      for (const [key, rule] of Object.entries(RULES)) {
+      const keys = repo.db.prepare('SELECT key FROM content_docs ORDER BY key').all().map((r) => r.key);
+      for (const key of keys) {
         const row = get.get(key);
-        if (!row) continue;
-        const src = seed(key);
+        const rule = RULES[key] || ((d) => d);
+        const src = RULES[key] ? seed(key) : null;
         const n = { fields: 0 };
-        const draft = JSON.stringify(rule(JSON.parse(row.draft_json), src, n));
-        const published = JSON.stringify(rule(JSON.parse(row.published_json), src, n));
+        const draft = JSON.stringify(brandWalk(rule(JSON.parse(row.draft_json), src, n), n));
+        const published = JSON.stringify(brandWalk(rule(JSON.parse(row.published_json), src, n), n));
         if (draft === row.draft_json && published === row.published_json) continue;
         changed.push({ key, fields: n.fields });
         if (!dryRun) update.run(draft, published, key);

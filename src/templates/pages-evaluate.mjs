@@ -59,7 +59,7 @@ export function rfpPage(c) {
   return {
     title: 'Planning an RFP?',
     seoTitle: 'RFP guide for campaign operations',
-    description: 'What sourcing teams need to evaluate Omnichannel Marketing & Media Operations, a practice of Indegene: offerings, evidence, engagement models and security.',
+    description: 'What sourcing teams need to evaluate OMMO, a practice of Indegene: offerings, evidence, engagement models and security.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Planning an RFP?', href: '/rfp/' }],
     section: '/rfp/',
     key: 'rfp',

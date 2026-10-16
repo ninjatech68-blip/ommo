@@ -246,7 +246,7 @@ for (const d of c.resources.downloads) {
   if (d.generated) {
     const blocks = [
       { type: 'h1', text: 'Case-study compendium' },
-      { type: 'meta', text: `Omnichannel Marketing & Media Operations, a practice of Indegene - ${c.cases.length} programs with measured outcomes` },
+      { type: 'meta', text: `OMMO, a practice of Indegene - ${c.cases.length} programs with measured outcomes` },
       { type: 'p', text: `Incremental sales documented across ${c.totals.incrementalPrograms} programs: $${c.totals.incrementalUsdM.toFixed(1)}M. This is a total of figures reported by each program; measurement methods differ by program, so the figures are not directly comparable. Clients are not named for confidentiality.` },
     ];
     for (const k of c.cases) {
@@ -258,10 +258,10 @@ for (const d of c.resources.downloads) {
       (k.delivered || []).forEach((d) => blocks.push({ type: 'li', text: `Delivered: ${d}` }));
       k.results.forEach((r) => blocks.push({ type: 'li', text: `Result: ${r}` }));
     }
-    pdf = makePdf({ title: 'Omnichannel Marketing & Media Operations - Case-study compendium', banner: reviewBanner, blocks });
+    pdf = makePdf({ title: 'OMMO - Case-study compendium', banner: reviewBanner, blocks });
   } else {
     pdf = makePdf({
-      title: `Omnichannel Marketing & Media Operations - ${d.title}`,
+      title: `OMMO - ${d.title}`,
       banner: 'PLACEHOLDER DOCUMENT - content to be supplied',
       blocks: [
         { type: 'h1', text: d.title },
