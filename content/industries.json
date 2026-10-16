@@ -2,12 +2,12 @@
   {
     "slug": "pharmaceuticals",
     "name": "Pharmaceuticals",
-    "h1": "Omnichannel campaign operations for pharmaceutical brands",
+    "h1": "Omnichannel marketing and media operations for pharmaceutical brands",
     "teamLabel": "pharma",
     "menuDesc": "Launches and in-market brands",
     "industryKey": "pharma",
     "seo": {
-      "title": "Omnichannel campaign operations for pharma",
+      "title": "Marketing and media operations for pharma",
       "description": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan."
     },
     "intro": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.",
@@ -95,12 +95,12 @@
   {
     "slug": "emerging-biotech",
     "name": "Emerging biotech",
-    "h1": "Launch campaign operations for emerging biotech",
+    "h1": "Launch marketing and media operations for emerging biotech",
     "teamLabel": "biotech",
     "menuDesc": "First and second launches",
     "industryKey": "biotech",
     "seo": {
-      "title": "Launch campaign operations for emerging biotech",
+      "title": "Launch marketing and media operations for emerging biotech",
       "description": "For biotechs launching a first or second product without full commercial infrastructure, where every HCP and every dollar of launch budget counts."
     },
     "intro": "For biotechs launching their first or second product without a full commercial infrastructure, where every HCP and every dollar of launch budget counts.",
@@ -280,7 +280,7 @@
   {
     "slug": "animal-health",
     "name": "Animal health",
-    "h1": "Omnichannel campaign operations for animal health",
+    "h1": "Omnichannel marketing and media operations for animal health",
     "teamLabel": "animal health",
     "menuDesc": "Vets, clinics and owners",
     "industryKey": "animal-health",

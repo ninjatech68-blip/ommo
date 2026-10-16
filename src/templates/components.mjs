@@ -289,7 +289,7 @@ export const trustStrip = (c) => {
       <p class="badges-hint">Swipe to see all recognitions</p>
       <details class="sources"><summary>${icon('info')}Sources and notes</summary>
         <ol>${sources.map((s) => html`<li>${String(s).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</li>`)}</ol>
-        <p>Figures and recognitions belong to Indegene, the parent company, as published on its website. Figures for the campaign operations practice are labeled as such.</p>
+        <p>Figures and recognitions belong to Indegene, the parent company, as published on its website. Figures for the OMMO practice are labeled as such.</p>
       </details>
     </div>
   </section>`;

@@ -247,7 +247,7 @@ export function insightsIndex(c) {
   return {
     title: 'Insights',
     seoTitle: 'Omnichannel pharma marketing insights',
-    description: 'Points of view on omnichannel measurement, whitespace growth, Digital Rep Equivalence and AI in life sciences campaign operations.',
+    description: 'Points of view on omnichannel measurement, whitespace growth, Digital Rep Equivalence and AI in life sciences marketing and media operations.',
     // Out of the index (and sitemap) while every article is still a draft.
     noindex: c.insights.every(isDraft),
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }],

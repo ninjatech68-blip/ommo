@@ -151,7 +151,7 @@ const industryRow = (c, slug, track) => {
 
 // Definitional questions on /what-we-do/ (SEO gap 9), from what the site already states.
 const WWD_FAQ = [
-  { q: 'What is omnichannel campaign operations?', a: 'It is the work of planning, building, releasing and measuring a brand’s campaigns, events and media across channels, so they run as one program. OMMO is Indegene’s practice for this work in life sciences. One accountable team runs it inside your platforms, sends content through your review and reports results against the measurement plan set at the brief.' },
+  { q: 'What is omnichannel marketing and media operations?', a: 'It is the work of planning, building, releasing and measuring a brand’s campaigns, events and media across channels, so they run as one program. OMMO is Indegene’s practice for this work in life sciences. One accountable team runs it inside your platforms, sends content through your review and reports results against the measurement plan set at the brief.' },
   { q: 'Can we use only one service?', a: 'Yes. Each service can be used alone, or several can run on the same workflow, platforms and measurement.' },
   { q: 'Do you create or approve content?', a: 'No. We adapt approved content and route it to your review system. Your medical, legal and regulatory reviewers approve it. New content comes from Indegene’s Content team.' },
 ];
@@ -230,7 +230,7 @@ export function servicesIndex(c) {
 
 <section class="band" id="faq" aria-labelledby="wwd-faq-h">
   <div class="container split split--4-8 split--top">
-    <div class="stack"><p class="kicker">FAQ</p><h2 id="wwd-faq-h">What omnichannel campaign operations means</h2></div>
+    <div class="stack"><p class="kicker">FAQ</p><h2 id="wwd-faq-h">What omnichannel marketing and media operations means</h2></div>
     ${faqList(WWD_FAQ)}
   </div>
 </section>

@@ -133,7 +133,7 @@ export function industryPage(c, i) {
   const contact = (src) => contactLink({ industry: i.industryKey, src });
   return {
     title: i.name,
-    seoTitle: i.seo?.title || `Campaign operations for ${team}`,
+    seoTitle: i.seo?.title || `Marketing and media operations for ${team}`,
     description: i.seo?.description || i.intro,
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Who we serve', href: '/who-we-serve/' }, { label: i.name, href: `/who-we-serve/${i.slug}/` }],
     section: '/who-we-serve/',

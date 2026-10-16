@@ -24,7 +24,19 @@ const seed = (key) => JSON.parse(readFileSync(join(ROOT, 'content', `${key}.json
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const FULL = 'Omnichannel Marketing & Media Operations';
-const BRAND = [[`${FULL} is a practice`, 'OMMO is a practice'], [`${FULL}, a practice of Indegene`, 'OMMO, a practice of Indegene']];
+// Order matters: a longer string comes before any string that is its prefix.
+const BRAND = [
+  [`${FULL} is a practice`, 'OMMO is a practice'],
+  [`${FULL}, a practice of Indegene`, 'OMMO, a practice of Indegene'],
+  // Practice-level "campaign operations" phrasing (the Campaign Operations service keeps its name).
+  ['Omnichannel campaign operations for pharmaceutical brands', 'Omnichannel marketing and media operations for pharmaceutical brands'],
+  ['Omnichannel campaign operations for pharma', 'Marketing and media operations for pharma'],
+  ['Launch campaign operations for emerging biotech', 'Launch marketing and media operations for emerging biotech'],
+  ['Omnichannel campaign operations for animal health', 'Omnichannel marketing and media operations for animal health'],
+  ['AI in pharma campaign operations', 'AI in pharma marketing and media operations'],
+  ['See how AI supports campaign operations here.', 'See how AI supports marketing and media operations here.'],
+  ['AI inside campaign operations, powered by Indegene Cortex', 'AI inside marketing and media operations, powered by Indegene Cortex'],
+];
 const brandWalk = (v, n) => {
   if (typeof v === 'string') { let x = v; for (const [a, b] of BRAND) if (x.includes(a)) { n.fields += x.split(a).length - 1; x = x.split(a).join(b); } return x; }
   if (Array.isArray(v)) return v.map((y) => brandWalk(y, n));

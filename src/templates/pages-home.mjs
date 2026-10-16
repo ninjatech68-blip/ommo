@@ -47,7 +47,7 @@ export function home(c) {
 <section class="band home-band" aria-labelledby="shift-h">
   <div class="container home-narrow">
     <p class="kicker">What’s changing</p>
-    <h2 id="shift-h" class="home-h2">${grad('The shifts shaping campaign operations.')}</h2>
+    <h2 id="shift-h" class="home-h2">${grad('The shifts shaping marketing and media operations.')}</h2>
     <div class="shifts">${SHIFTS.map(([t, what, us], i) => html`
       <details class="shift" name="shifts"${i === 0 ? raw(' open') : ''}>
         <summary><span class="shift__n">${pad(i + 1)}</span><span class="shift__t">${t}</span><span class="shift__i" aria-hidden="true"></span></summary>

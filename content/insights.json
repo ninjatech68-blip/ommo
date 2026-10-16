@@ -124,11 +124,11 @@
         "p": "Workflows should route tasks with role-based checkpoints before activation, so brand, medical and market teams keep authority over release decisions."
       }
     ],
-    "seoTitle": "Governed GenAI in pharma campaign operations",
+    "seoTitle": "Governed GenAI in pharma marketing and media operations",
     "services": [
       "campaign-operations",
       "marketing-operations"
     ],
-    "seoDescription": "Regulated teams cannot release what they cannot trace. Three design rules for GenAI in pharma campaign operations that reaches production."
+    "seoDescription": "Regulated teams cannot release what they cannot trace. Three design rules for GenAI in pharma marketing and media operations that reaches production."
   }
 ]
