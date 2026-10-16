@@ -475,11 +475,12 @@ for (const vp of ['desktop', 'mobile']) {
   await page.click('#mega-services a[href="/what-we-do/#wwd-growth"]');
   await page.waitForTimeout(1600);
   check('Mega menu closes after a same-page link and the group opens', !(await page.isVisible('#mega-services')) && (await page.$eval('#wwd-growth', (e) => e.classList.contains('is-open'))));
-  // Header lockup: "OMMO" is the link home; "a practice of Indegene" sits beside it as plain text (no link,
+  // Header lockup: the logo image (alt: the full name) is the link home; "a practice of Indegene" sits beside it as plain text (no link,
   // no indegene.com link in the header). The footer keeps the endorsement line.
   {
     const lock = await page.$eval('.hdr .brand-lockup', (e) => ({
-      link: e.querySelector('a.brand')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      link: e.querySelector('a.brand img')?.getAttribute('alt') || '',
+      logoShown: (e.querySelector('a.brand img')?.naturalWidth || 0) > 0,
       href: e.querySelector('a.brand')?.getAttribute('href'),
       endorse: e.querySelector('.brand__endorse')?.innerText.replace(/\s+/g, ' ').trim() || '',
       endorseInLink: !!e.querySelector('.brand__endorse')?.closest('a'),
@@ -487,8 +488,8 @@ for (const vp of ['desktop', 'mobile']) {
       visible: e.querySelector('.brand__endorse')?.getBoundingClientRect().width > 0,
     }));
     const endorse = await page.$eval('.footer__endorse', (e) => e.textContent);
-    check('Header lockup shows "OMMO" (link home) and "a practice of Indegene" as plain text; the footer keeps the endorsement',
-      /^OMMO\b/.test(lock.link) && lock.href === '/' && /Omnichannel Marketing & Media Operations/.test(lock.link) && lock.endorse === 'a practice of Indegene' && !lock.endorseInLink && lock.visible && lock.parentLinks === 0 && /practice of/i.test(endorse), JSON.stringify(lock));
+    check('Header lockup shows the logo with the full name (link home) and "a practice of Indegene" as plain text; the footer keeps the endorsement',
+      /^Omnichannel Marketing & Media Operations\b/.test(lock.link) && lock.logoShown && lock.href === '/' && lock.endorse === 'a practice of Indegene' && !lock.endorseInLink && lock.visible && lock.parentLinks === 0 && /practice of/i.test(endorse), JSON.stringify(lock));
   }
   // EventOps copy: virtual and hybrid formats on the named event platforms.
   {

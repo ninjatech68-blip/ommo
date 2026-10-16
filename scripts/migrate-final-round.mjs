@@ -9,8 +9,8 @@
 //   - services: h1 of campaign-operations and ai-search-optimization
 //   - company: buyerRoles[procurement].cta.href
 //   - site: analytics.consentVersion
-//   - every document: OMMO as the visible name, e.g. 'Omnichannel Marketing & Media Operations, a practice of
-//     Indegene' -> 'OMMO, a practice of Indegene' (the practiceName field keeps the full name)
+//   - every document: the full name as the visible name, e.g. 'OMMO, a practice of Indegene' ->
+//     'Omnichannel Marketing & Media Operations, a practice of Indegene'; site.titleSuffix back to 'Indegene'
 // Run scripts/migrate-ommo.mjs first. Idempotent: a second run changes nothing and writes no audit row.
 // Writes one audit_log row (action content.migrate) when anything changed. Stop the server first.
 import { resolve, join, dirname } from 'node:path';
@@ -26,8 +26,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const FULL = 'Omnichannel Marketing & Media Operations';
 // Order matters: a longer string comes before any string that is its prefix.
 const BRAND = [
-  [`${FULL} is a practice`, 'OMMO is a practice'],
-  [`${FULL}, a practice of Indegene`, 'OMMO, a practice of Indegene'],
+  // The full name, not OMMO alone, is the visible name (owner decision, 16 Oct 2026).
+  ['OMMO is a practice', `${FULL} is a practice`],
+  ['OMMO, a practice of Indegene', `${FULL}, a practice of Indegene`],
   // Practice-level "campaign operations" phrasing (the Campaign Operations service keeps its name).
   ['Omnichannel campaign operations for pharmaceutical brands', 'Omnichannel marketing and media operations for pharmaceutical brands'],
   ['Omnichannel campaign operations for pharma', 'Marketing and media operations for pharma'],
@@ -87,10 +88,11 @@ const RULES = {
     }) };
   },
   site: (doc, src, n) => {
+    let out = doc;
     const v = src.analytics?.consentVersion;
-    if (!v || !doc?.analytics || doc.analytics.consentVersion === v) return doc;
-    n.fields++;
-    return { ...doc, analytics: { ...doc.analytics, consentVersion: v } };
+    if (v && out?.analytics && out.analytics.consentVersion !== v) { n.fields++; out = { ...out, analytics: { ...out.analytics, consentVersion: v } }; }
+    if (out?.titleSuffix && src.titleSuffix && out.titleSuffix !== src.titleSuffix) { n.fields++; out = { ...out, titleSuffix: src.titleSuffix }; }
+    return out;
   },
 };
 

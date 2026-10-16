@@ -43,7 +43,7 @@ export function pvForwardMessage(rec, { by, adminBase }) {
   return {
     subject: `Forwarded for safety review: possible adverse event in lead ${rec.reference}`,
     text: [
-      'A lead on the OMMO site was reviewed and may describe an adverse event.',
+      'A lead on the Omnichannel Marketing & Media Operations site was reviewed and may describe an adverse event.',
       'It is forwarded to this safety review address for your pharmacovigilance procedure.',
       '',
       `Reference:   ${rec.reference}`,
@@ -66,7 +66,7 @@ export function alertMessage(rec, adminBase) {
   return {
     subject: rec.sensitive ? `Review: possible adverse event in ${rec.formType} lead ${rec.reference}` : `New ${rec.formType} lead ${rec.reference}`,
     text: [
-      'A new lead arrived on the OMMO site.',
+      'A new lead arrived on the Omnichannel Marketing & Media Operations site.',
       ...(rec.sensitive ? ['', 'REVIEW FIRST: the message may describe an adverse event or contain health data.', 'It is hidden in lists and exports; open the lead to review it before any follow-up.'] : []),
       '',
       `Reference:   ${rec.reference}`,
@@ -87,7 +87,7 @@ export function downloadMessage(rec, dl) {
   return {
     subject: `Your download: ${dl.title}`,
     text: [
-      `You asked for "${dl.title}" on the OMMO site.`,
+      `You asked for "${dl.title}" on the Omnichannel Marketing & Media Operations site.`,
       '',
       `Download it here (the link works until ${dl.expiresAt.slice(0, 16).replace('T', ' ')} UTC):`,
       dl.url,

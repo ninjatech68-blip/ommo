@@ -293,15 +293,14 @@ test('validation strips control characters', () => {
   assert.equal(r.data.company, 'Pharma Co');
 });
 
-test('titles end " | OMMO · Indegene" once and stay within 60 characters', () => {
-  assert.equal(pageTitle('Trust Center'), 'Trust Center | OMMO · Indegene');
-  assert.equal(pageTitle('Omnichannel campaign and event operations | Indegene'), 'Omnichannel campaign and event operations | OMMO · Indegene');
-  assert.equal(pageTitle('Contact | OMMO · Indegene'), 'Contact | OMMO · Indegene');
-  assert.equal(pageTitle('About OMMO at Indegene'), 'About OMMO | OMMO · Indegene');
-  assert.equal(pageTitle('Omnichannel Marketing & Media Operations'), 'Omnichannel Marketing & Media Operations | OMMO · Indegene');
+test('titles end " | Indegene" once and stay within 60 characters', () => {
+  assert.equal(pageTitle('Trust Center'), 'Trust Center | Indegene');
+  assert.equal(pageTitle('Omnichannel campaign and event operations | Indegene'), 'Omnichannel campaign and event operations | Indegene');
+  assert.equal(pageTitle('Contact | OMMO · Indegene'), 'Contact | Indegene');   // the earlier suffix is dropped too
+  assert.equal(pageTitle('About Omnichannel Marketing & Media Operations at Indegene'), 'About Omnichannel Marketing & Media Operations | Indegene');
   const long = pageTitle('$28.4M incremental sales from lapsed writers ($9.4M + $19M): Oncology case study');
   assert.ok(long.length <= 60, long);
-  assert.ok(long.endsWith(' | OMMO · Indegene') && !long.slice(0, -18).includes('Indegene'));
+  assert.ok(long.endsWith(' | Indegene') && !long.slice(0, -11).includes('Indegene'));
 });
 
 test('descriptions keep whole sentences', () => {

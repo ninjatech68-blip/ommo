@@ -14,17 +14,17 @@ export const DESCRIPTION_MAX = 155;
 export const seoWarnings = [];
 const warn = (path, msg) => seoWarnings.push(`${path}: ${msg}`);
 
-// Every title ends " | OMMO · Indegene" (site.titleSuffix) exactly once and stays within 60 characters.
+// Every title ends " | Indegene" (site.titleSuffix) exactly once and stays within 60 characters.
 // Page owners supply base titles of 42 characters or fewer; longer ones are cut
 // at a natural break (colon, dash) or a word boundary, never mid-word.
-export const TITLE_SUFFIX = 'OMMO · Indegene';
+export const TITLE_SUFFIX = 'Indegene';
 export function pageTitle(base, suffixWord = TITLE_SUFFIX, max = TITLE_MAX) {
   const suffix = ` | ${suffixWord}`;
   // A suffix the owner already typed is dropped: the configured one, the brand lockup, or plain "Indegene".
-  const word = `(?:${[...new Set([suffixWord, TITLE_SUFFIX, 'Indegene'])].sort((a, z) => z.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`;
+  const word = `(?:${[...new Set([suffixWord, TITLE_SUFFIX, 'OMMO · Indegene', 'Indegene'])].sort((a, z) => z.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`;
   let b = String(base || '').trim()
     .replace(new RegExp(`\\s*[|·–—-]\\s*${word}\\s*$`, 'i'), '')        // an existing suffix
-    .replace(new RegExp(`\\s+(?:at|by|from)\\s+${word}\\s*$`, 'i'), '')  // "... at Indegene | OMMO · Indegene"
+    .replace(new RegExp(`\\s+(?:at|by|from)\\s+${word}\\s*$`, 'i'), '')  // "... at Indegene | Indegene"
     .trim();
   const room = max - suffix.length;
   if (b.length > room) {
@@ -80,7 +80,7 @@ export function layout(c, assets, page) {
     organizationLd(site),
     ...(hasWebSite ? [] : [{
       '@context': 'https://schema.org', '@type': 'WebSite', '@id': ids.website,
-      name: site.brand || 'OMMO', alternateName: site.practiceName || 'Omnichannel Marketing & Media Operations', url: `${site.baseUrl}/`, inLanguage: 'en-US', publisher: { '@id': ids.practice },
+      name: site.practiceName || 'Omnichannel Marketing & Media Operations', alternateName: site.brand || 'OMMO', url: `${site.baseUrl}/`, inLanguage: 'en-US', publisher: { '@id': ids.practice },
     }]),
     ...(page.breadcrumbs ? [{
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -111,7 +111,7 @@ ${page.ogType === 'article' && dates ? html`<meta property="article:published_ti
 <meta property="og:image" content="${abs(site, site.defaultOgImage)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${site.ogImageAlt || 'OMMO, a practice of Indegene'}">
+<meta property="og:image:alt" content="${site.ogImageAlt || 'Omnichannel Marketing & Media Operations, a practice of Indegene'}">
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#050B1F">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
@@ -253,12 +253,13 @@ const contactAttrs = (page) => raw(contactLink(contactContext(page)).attrs);
 const currentAttr = (page, href) => (page.path === href ? raw(' aria-current="page"') : page.section === href || (page.path || '').startsWith(href) ? raw(' aria-current="true"') : '');
 const isCurrentSection = (page, href) => page.section === href || (page.path || '').startsWith(href);
 
-// Brand lockup (header and menu drawer): the mark and "OMMO" (the link home), then the endorsement
-// "a practice of Indegene" as plain text beside it, outside the link. The full name is the link's
-// accessible name, so screen readers hear "OMMO, Omnichannel Marketing & Media Operations, home".
-const BRAND_MARK = '<svg class="brand__mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><rect x="0" y="0" width="39" height="10.5" fill="#00C0F3"/><rect x="39" y="0" width="11" height="10.5" fill="#0047AB"/><rect x="39" y="10.5" width="11" height="39.5" fill="#ED0677"/><rect x="0" y="16.5" width="22" height="10.5" fill="#00C0F3"/><rect x="22" y="16.5" width="11" height="10.5" fill="#0047AB"/><rect x="22" y="27" width="11" height="23" fill="#ED0677"/></svg>';
+// Brand lockup (header and menu drawer): the logo (the link home), then the endorsement
+// "a practice of Indegene" as plain text beside it, outside the link.
+// The logo is an image of the full lockup (tools/logo-image.mjs): the transparent version on the white
+// header, the white-word version in the dark menu drawer. 978x193 source, shown at 172x34.
 function brandLockup({ home }) {
-  const name = html`${raw(BRAND_MARK)}<span class="brand__name">OMMO</span><span class="visually-hidden">, Omnichannel Marketing &amp; Media Operations${home ? ', home' : ''}</span>`;
+  const src = home ? '/assets/img/logo.webp' : '/assets/img/logo-on-dark.webp';
+  const name = html`<img class="brand__logo" src="${src}" alt="Omnichannel Marketing &amp; Media Operations${home ? ', home' : ''}" width="172" height="34" decoding="async">`;
   return html`<div class="brand-lockup">${home ? html`<a class="brand" href="/">${name}</a>` : html`<span class="brand">${name}</span>`}<span class="brand__endorse">a practice of <span class="brand__parent">Indegene</span></span></div>`;
 }
 
@@ -321,7 +322,7 @@ function footer(c, page) {
 <footer class="footer" id="site-footer">
   <div class="container">
     <div class="footer__top">
-      <div class="footer__about"><p class="footer__endorse"><span>OMMO</span>A practice of <a href="https://www.indegene.com">Indegene</a>, the AI-native operating partner for modern life sciences.</p>${c.site.positioning ? html`<p class="footer__positioning">${c.site.positioning}</p>` : ''}</div>
+      <div class="footer__about"><p class="footer__endorse"><span>Omnichannel Marketing &amp; Media Operations</span>A practice of <a href="https://www.indegene.com">Indegene</a>, the AI-native operating partner for modern life sciences.</p>${c.site.positioning ? html`<p class="footer__positioning">${c.site.positioning}</p>` : ''}</div>
     </div>
     <div class="footer__cols footer__cols--3">
       ${col('What we do', [...offerings(c).flatMap((g) => g.items.map((x) => ({ href: x.href, label: x.name }))), { href: '/ai/', label: 'AI & Cortex' }])}

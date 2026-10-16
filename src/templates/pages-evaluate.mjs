@@ -58,8 +58,8 @@ export function rfpPage(c) {
   const talk = contactLink({ topic: 'rfp', src: 'rfp' });
   return {
     title: 'Planning an RFP?',
-    seoTitle: 'RFP guide for OMMO',
-    description: 'What sourcing teams need to evaluate OMMO, a practice of Indegene: offerings, evidence, engagement models and security.',
+    seoTitle: 'RFP and vendor evaluation guide',
+    description: 'What sourcing teams need to evaluate Omnichannel Marketing & Media Operations, a practice of Indegene: offerings, evidence, engagement models and security.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Planning an RFP?', href: '/rfp/' }],
     section: '/rfp/',
     key: 'rfp',
@@ -171,7 +171,7 @@ ${c.trust.sections.map((s, i) => html`
 export function contactPage(c) {
   return {
     title: 'Talk to our team',
-    seoTitle: 'Contact the OMMO team',
+    seoTitle: 'Contact our marketing and media operations team',
     description: 'Talk to an Indegene practice lead about campaigns, events, media, marketing operations or AI, plan an RFP, or find careers and privacy contacts.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }],
     section: '/contact/',

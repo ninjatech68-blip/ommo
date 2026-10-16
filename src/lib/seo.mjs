@@ -190,8 +190,8 @@ export function organizationLd(site) {
     department: {
       '@type': 'Organization',
       '@id': ids.practice,
-      name: site.brand || 'OMMO',
-      alternateName: site.practiceName || 'Omnichannel Marketing & Media Operations',
+      name: site.practiceName || 'Omnichannel Marketing & Media Operations',
+      alternateName: site.brand || 'OMMO',
       url: `${base}/`,
       logo,
       description: site.positioning,

@@ -178,7 +178,7 @@ export function servicesIndex(c) {
 <section class="phero" aria-labelledby="wwd-h"><div class="container phero__inner">
   <div>
     ${breadcrumbs([HOME, { label: 'What we do' }])}
-    <p class="kicker">OMMO</p>
+    <p class="kicker">Omnichannel Marketing &amp; Media Operations</p>
     <h1 id="wwd-h">What we do</h1>
     <p class="lead">Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.</p>
     <div class="actions">

@@ -61,14 +61,14 @@ test('pre-rename backups are still recognized (verify, restore and retention pru
   assert.ok(!BACKUP_RE.test('ommo-backup-latest'));
 });
 
-test('the practice entity is OMMO with the full name as alternateName, "&" left raw in JSON-LD', () => {
+test('the practice entity is the full name with OMMO as alternateName, "&" left raw in JSON-LD', () => {
   const site = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8'));
   const ld = organizationLd(site);
-  assert.equal(ld.department.name, 'OMMO');
-  assert.equal(ld.department.alternateName, 'Omnichannel Marketing & Media Operations');
+  assert.equal(ld.department.name, 'Omnichannel Marketing & Media Operations');
+  assert.equal(ld.department.alternateName, 'OMMO');
   assert.equal(site.baseUrl, 'https://ommo.indegene.com');
   const out = String(jsonLd(ld));
-  assert.ok(out.includes('"alternateName":"Omnichannel Marketing & Media Operations"') && !out.includes('&amp;'), 'JSON-LD is JSON, not HTML: no entity');
+  assert.ok(out.includes('"name":"Omnichannel Marketing & Media Operations"') && !out.includes('&amp;'), 'JSON-LD is JSON, not HTML: no entity');
 });
 
 // Guard: the old code name stays out of everything that reaches the site: content, templates, client

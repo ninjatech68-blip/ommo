@@ -317,8 +317,8 @@ export function aboutPage(c) {
   const fp = co.footprint;
   return {
     title: 'About',
-    seoTitle: 'About OMMO',
-    description: 'OMMO is a practice of Indegene: what we do, who runs your program, Indegene’s credentials and where it works.',
+    seoTitle: 'About Omnichannel Marketing & Media Operations',
+    description: 'Omnichannel Marketing & Media Operations is a practice of Indegene: what we do, who runs your program, Indegene’s credentials and where it works.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }],
     section: '/about/',
     body: html`
@@ -326,7 +326,7 @@ ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'About' }],
     kicker: 'About us',
     title: 'A practice of Indegene',
-    lede: 'OMMO (Omnichannel Marketing & Media Operations) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
+    lede: 'Omnichannel Marketing & Media Operations (OMMO) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
     actions: html`${button({ ...contactLink({ src: 'about-hero' }), label: 'Talk to our team', track: 'about_hero_expert' })}`,
     aside: html`<div class="phero__panel org-tree">
       <div class="org-tree__node org-tree__node--parent">
@@ -336,7 +336,7 @@ ${hero({
       </div>
       <div class="org-tree__link" aria-hidden="true"></div>
       <div class="org-tree__node org-tree__node--self">
-        <p class="kicker">Practice</p><p class="org-tree__name">OMMO</p>
+        <p class="kicker">Practice</p><p class="org-tree__name">Omnichannel Marketing &amp; Media Operations</p>
         ${(cr.ommoStats || []).length ? html`<ul class="org-tree__facts">${cr.ommoStats.slice(0, 2).map((s) => html`<li><strong>${s.value}</strong> ${s.label}</li>`)}</ul>
         <p class="org-tree__src">Practice figures</p>` : ''}
       </div>
@@ -380,6 +380,6 @@ ${ratingsBlock(c, 'Source: Indegene’s recognition page.')}
 </section>
 
 ${ctaBand({ title: 'Work with the practice.', text: 'A 30-minute conversation with a practice lead about your brands, channels and events.', primary: { ...contactLink({ src: 'about-cta' }), label: 'Talk to our team', track: 'about_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'about_cta_rfp' } })}`,
-    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About OMMO', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#practice` } }],
+    jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Omnichannel Marketing & Media Operations', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#practice` } }],
   };
 }

@@ -33,7 +33,7 @@ export function home(c) {
   <button type="button" class="hero__vbtn" data-hero-video-toggle hidden aria-label="Pause background video"><span class="hero__vbtn-i" aria-hidden="true"></span></button>
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="kicker">OMMO</p>
+      <p class="kicker">Omnichannel Marketing &amp; Media Operations</p>
       <h1 id="hero-h" class="hero__statement"><span class="hero__line">Every campaign,</span> <span class="hero__line hero__soft">every event,</span> <strong class="hero__line grad-text">run well.</strong></h1>
       <p class="lead">For life sciences brands, we plan, run and measure omnichannel campaigns, events and media, with results measured in prescriptions and ROI.</p>
       <div class="actions">
@@ -61,7 +61,7 @@ export function home(c) {
   <div class="container">
     <p class="kicker">What we do</p>
     <h2 id="do-h" class="home-h2">${grad('One team runs the whole operation.')}</h2>
-    <p class="home-body home-entity">OMMO (Omnichannel Marketing &amp; Media Operations) is Indegene’s practice for planning, running and measuring the campaigns, events and media behind life sciences brands, inside the platforms they already use.</p>
+    <p class="home-body home-entity">Omnichannel Marketing &amp; Media Operations (OMMO) is Indegene’s practice for planning, running and measuring the campaigns, events and media behind life sciences brands, inside the platforms they already use.</p>
     ${offerPanels(c.offer.groups, { prefix: 'home' })}
     <div class="home-foot">${linkArrow('/what-we-do/', 'Explore what we do', 'home_services')}</div>
   </div>

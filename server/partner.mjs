@@ -88,7 +88,7 @@ ${csrf ? raw('<script src="/partner/assets/partner.js" defer></script>') : ''}
 </head>
 <body${csrf ? raw(' data-session="1"') : ''}>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>OMMO</a><span class="top__label">Partner portal</span></header>
+<header class="top"><a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Omnichannel Marketing &amp; Media Operations</a><span class="top__label">Partner portal</span></header>
 <main id="main" tabindex="-1">${body}</main>
 <footer class="foot"><p>Private resources for Indegene clients and partners. Do not forward links or files without permission.</p></footer>
 <div id="partner-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
