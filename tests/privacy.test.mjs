@@ -23,7 +23,7 @@ import { FREE_TEXT_NOTICE } from '../src/lib/form-schema.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const memRepo = () => openDb({ file: ':memory:' });
 const call = (port, path, { method = 'GET', headers = {}, body } = {}) => new Promise((resolve, reject) => {
-  const req = request({ host: '127.0.0.1', port, path, method, headers }, (res) => { let data = ''; res.on('data', (c) => { data += c; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data })); });
+  const req = request({ host: '127.0.0.1', port, path, method, headers, agent: false }, (res) => { let data = ''; res.on('data', (c) => { data += c; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data })); });
   req.on('error', reject);
   if (body) req.write(body);
   req.end();

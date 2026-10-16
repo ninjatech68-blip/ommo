@@ -136,6 +136,30 @@ export function parseCaseForm(body, existing = {}) {
     }
   }
   if (body.f_adminStatus && STATUSES[str(body.f_adminStatus)]) out.adminStatus = str(body.f_adminStatus);
+  return stampCaseDates(existing, out);
+}
+
+// ---------------------------------------------------------------- per-case dates
+// Each case carries its own dates (re-audit 04 gap 2): addedAt, when it entered the library, and
+// updatedAt, its last content change. src/lib/seo.mjs uses them for the case page's Article
+// datePublished / dateModified, article:* meta and sitemap <lastmod>, so editing one case never
+// re-dates the other cases. Neither is an editable field and neither is shown on the page.
+// A save that changes nothing (only the status, or nothing at all) keeps the stored dates.
+export const DATE_KEYS = ['addedAt', 'updatedAt'];
+const IGNORED_FOR_DATES = new Set([...DATE_KEYS, 'adminStatus']);
+const stable = (v) => JSON.stringify(v, (key, val) => (val && typeof val === 'object' && !Array.isArray(val)
+  ? Object.fromEntries(Object.keys(val).sort().map((x) => [x, val[x]])) : val));
+const contentOf = (k) => stable(Object.fromEntries(Object.entries(k || {}).filter(([key]) => !IGNORED_FOR_DATES.has(key))));
+export function caseContentChanged(before, after) { return contentOf(before) !== contentOf(after); }
+export function stampCaseDates(before = {}, after = {}, now = new Date()) {
+  const out = { ...after };
+  const at = now.toISOString();
+  const isNew = !before || !before.slug;
+  if (isNew) { out.addedAt = out.addedAt || at; out.updatedAt = at; return out; }
+  if (before.addedAt) out.addedAt = before.addedAt;
+  if (caseContentChanged(before, after)) out.updatedAt = at;
+  else if (before.updatedAt) out.updatedAt = before.updatedAt;
+  else delete out.updatedAt;
   return out;
 }
 

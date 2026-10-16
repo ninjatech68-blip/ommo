@@ -126,7 +126,7 @@ const motion = [['vendor', 'gsap.min.js'], ['vendor', 'ScrollTrigger.min.js'], [
 // Perf R3: no static motion <script> tags (layout.mjs renders none for an empty list). Pages with motion: true get
 // <meta name="ommo-motion">, and ui.js fetches the three only on wide screens with motion allowed.
 // Fonts: one preload (Outfit: body copy and the hero headline); Nunito Sans (h2-h4) loads from the stylesheet.
-const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], font: fontUrls.OUTFIT };
+const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], fontDisplay: fontUrls.NUNITO, font: fontUrls.OUTFIT };
 const motionMeta = `<meta name="ommo-motion" content="${motion.join(' ')}">`;
 
 // Images: top-level files plus the partners/ folder. Each is copied under its own name (admin, partner portal,

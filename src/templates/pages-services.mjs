@@ -7,7 +7,7 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, tag,
-  ctaBand, faqList, verify, offerPanels,
+  ctaBand, faqList, verify, offerPanels, contactLink,
 } from './components.mjs';
 import { activation, systemContext, measurement, fieldHandoff, mediaFlow, aiLayers, eventOps } from './drawings.mjs';
 
@@ -182,7 +182,7 @@ export function servicesIndex(c) {
     <h1 id="wwd-h">What we do</h1>
     <p class="lead">Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.</p>
     <div class="actions">
-      ${button({ href: '/contact/?src=what-we-do', label: 'Talk to our team', track: 'wwd_hero_expert', size: 'lg' })}
+      ${button({ ...contactLink({ src: 'what-we-do' }), label: 'Talk to our team', track: 'wwd_hero_expert', size: 'lg' })}
     </div>
   </div>
   <div class="phero__panel wwd-jump">
@@ -235,7 +235,7 @@ export function servicesIndex(c) {
   </div>
 </section>
 </div>
-${ctaBand({ title: 'Not sure where to start? Talk to our team.', primary: { href: '/contact/?src=what-we-do', label: 'Talk to our team', track: 'wwd_cta_expert' } })}`,
+${ctaBand({ title: 'Not sure where to start? Talk to our team.', primary: { ...contactLink({ src: 'what-we-do' }), label: 'Talk to our team', track: 'wwd_cta_expert' } })}`,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'What we do', mainEntity: { '@type': 'ItemList', itemListElement: all.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.site.baseUrl}${svcHref(s)}`, name: s.name })) } }, faqLd(WWD_FAQ)],
   };
 }
@@ -317,10 +317,10 @@ export function servicePage(c, s) {
   <div>
     ${breadcrumbs([HOME, WWD, { label: s.name }])}
     <p class="kicker">${kickerFor(c, s.slug)}</p>
-    <h1 id="svc-h">${s.name}</h1>
+    <h1 id="svc-h">${s.h1 || s.name}</h1>
     <p class="lead">${s.intro}${verify(s.introVerify)}</p>
     <div class="actions phero__actions">
-      ${button({ href: `/contact/?topic=${s.slug}&src=${s.slug}`, label: 'Talk to our team', track: `svc_hero_${s.slug}` })}
+      ${button({ ...contactLink({ topic: s.slug, src: s.slug }), label: 'Talk to our team', track: `svc_hero_${s.slug}` })}
     </div>
   </div>
 </div></section>
@@ -380,7 +380,7 @@ ${faqs.length ? html`<section class="band${bg()}" id="faq" aria-labelledby="sfaq
 </div>
 ${industryRow(c, s.slug, `svc_ind_${s.slug}`)}
 ${relatedRow(g ? `Also in ${g.name}, and next to it` : 'Related services', [...siblings.map((x) => [svcHref(x), x.name, `svc_rel_${x.slug}`]), ['/what-we-do/', 'All services', `svc_all_${s.slug}`]])}
-${ctaBand({ title: s.cta?.title || `Talk to us about ${s.name}`, text: s.cta?.text, primary: { href: `/contact/?topic=${s.slug}&src=${s.slug}`, label: 'Talk to our team', track: `svc_cta_${s.slug}` } })}`,
+${ctaBand({ title: s.cta?.title || `Talk to us about ${s.name}`, text: s.cta?.text, primary: { ...contactLink({ topic: s.slug, src: s.slug }), label: 'Talk to our team', track: `svc_cta_${s.slug}` } })}`,
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.oneLiner, serviceType: s.name, provider: { '@id': `${c.site.baseUrl}/#practice` }, url: `${c.site.baseUrl}/what-we-do/${s.slug}/`, audience: { '@type': 'Audience', audienceType: 'Life sciences brand and commercial teams' } },
       ...(faqs.length ? [faqLd(faqs)] : []),
@@ -409,7 +409,7 @@ export function eventopsPage(c) {
     <h1 id="ev-h">${ev.headline}</h1>
     <p class="lead">${ev.intro}</p>
     <div class="actions phero__actions">
-      ${button({ href: '/contact/?topic=event-operations&src=eventops', label: 'Talk to our team', track: 'eventops_hero' })}
+      ${button({ ...contactLink({ topic: 'event-operations', src: 'eventops' }), label: 'Talk to our team', track: 'eventops_hero' })}
     </div>
   </div>
 </div></section>
@@ -453,7 +453,7 @@ ${proofBlock(c, ev.featured, 'eventops', ' band--mist')}
 </div>
 ${industryRow(c, 'event-operations', 'eventops_ind')}
 ${relatedRow('Services connected to every event', connected.map((x) => [svcHref(c.serviceMap[x.service]), `${c.serviceMap[x.service].name}: ${x.why.charAt(0).toLowerCase()}${x.why.slice(1)}`, `eventops_rel_${x.service}`]))}
-${ctaBand({ title: ev.cta?.title || 'Tell us about your next event.', text: ev.cta?.text, primary: { href: '/contact/?topic=event-operations&src=eventops', label: 'Talk to our team', track: 'eventops_cta' }, secondary: { href: '#formats', label: 'See formats', track: 'eventops_cta_formats' } })}`,
+${ctaBand({ title: ev.cta?.title || 'Tell us about your next event.', text: ev.cta?.text, primary: { ...contactLink({ topic: 'event-operations', src: 'eventops' }), label: 'Talk to our team', track: 'eventops_cta' }, secondary: { href: '#formats', label: 'See formats', track: 'eventops_cta_formats' } })}`,
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'Service', name: 'EventOps (event operations)', description: ev.intro, serviceType: 'HCP event operations', provider: { '@id': `${c.site.baseUrl}/#practice` }, url: `${c.site.baseUrl}/eventops/`, audience: { '@type': 'Audience', audienceType: 'Life sciences brand, events and medical education teams' } },
       faqLd(faqs),
@@ -483,7 +483,7 @@ export function aiPage(c) {
     <h1 id="ai-h">${ai.headline}</h1>
     <p class="lead">${ai.intro}</p>
     <div class="actions phero__actions">
-      ${button({ href: '/contact/?topic=ai-cortex&src=ai', label: 'Talk to our team', track: 'ai_hero' })}
+      ${button({ ...contactLink({ topic: 'ai-cortex', src: 'ai' }), label: 'Talk to our team', track: 'ai_hero' })}
     </div>
   </div>
 </div></section>
@@ -537,7 +537,7 @@ export function aiPage(c) {
   </div>
 </section>
 </div>
-${ctaBand({ title: 'See how AI would work in your operation', text: 'Talk to us about the AI tools, workflows and checkpoints that fit your brands.', primary: { href: '/contact/?topic=ai-cortex&src=ai', label: 'Talk to our team', track: 'ai_cta' }, secondary: { href: '/trust/#ai', label: 'Read our AI governance', track: 'ai_cta_trust' } })}`,
+${ctaBand({ title: 'See how AI would work in your operation', text: 'Talk to us about the AI tools, workflows and checkpoints that fit your brands.', primary: { ...contactLink({ topic: 'ai-cortex', src: 'ai' }), label: 'Talk to our team', track: 'ai_cta' }, secondary: { href: '/trust/#ai', label: 'Read our AI governance', track: 'ai_cta_trust' } })}`,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'AI & Cortex', description: ai.seo?.description || ai.intro, url: `${c.site.baseUrl}/ai/`, about: ['Indegene Cortex', 'Salesforce Agentforce', 'Generative AI in life sciences marketing operations'] }],
   };
 }

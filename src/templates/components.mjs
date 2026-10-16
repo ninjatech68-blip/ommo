@@ -107,6 +107,17 @@ export const term = (word, display = word) => {
 // ---- primitives ------------------------------------------------------------
 export const button = ({ href, label, variant = 'primary', size = '', track, iconName = 'arrow', attrs: extra = '' }) =>
   html`<a class="btn btn--${variant}${size ? ` btn--${size}` : ''}" href="${href}"${track ? html` data-track="cta_click" data-cta="${track}"` : ''}${raw(extra)}><span>${label}</span>${iconName ? icon(iconName) : ''}</a>`;
+// Contact links (re-audit 04 gap 4): the URL carries at most the topic to preselect
+// (/contact/?topic=<slug>), never tracking context, so crawlers see a handful of contact URLs
+// instead of 93. Where the click came from (src, case, industry, role) goes in data-contact-*
+// attributes on the link; the analytics click event already records data-cta. Values are slugs.
+export const CONTACT_CONTEXT = ['src', 'case', 'industry', 'role'];
+const ctxSlug = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+export function contactLink(q = {}) {
+  const topic = ctxSlug(q.topic);
+  const attrs = CONTACT_CONTEXT.map((k) => [k, ctxSlug(q[k])]).filter(([, v]) => v).map(([k, v]) => ` data-contact-${k}="${v}"`).join('');
+  return { href: `/contact/${topic ? `?topic=${topic}` : ''}`, attrs };
+}
 export const linkArrow = (href, label, track) => html`<a class="link-arrow" href="${href}"${track ? html` data-track="cta_click" data-cta="${track}"` : ''}>${label}${icon('arrow')}</a>`;
 export const tag = (text, variant = '') => html`<span class="tag${variant ? ` tag--${variant}` : ''}">${text}</span>`;
 export const stageChip = (label, href) => (href ? html`<a class="stage-chip" href="${href}">${label}</a>` : html`<span class="stage-chip">${label}</span>`);
@@ -348,14 +359,15 @@ export const videoCard = (v, poster = 'campops') => {
 // ---- Digital Rep Equivalence chart (to scale: 800 rep-equivalents = full width) ----
 
 // Program years only where the case's own period names them ("October 2021 to October 2022" -> 2021–2022);
-// a period that is not stated never gets a year. "Published" is the date the case entered the site's admin.
+// a period that is not stated never gets a year. No "Published" line: the 19 cases share one import date, which
+// is not a publication date (re-audit 08 4b). Each case is dated in its Article markup instead (caseDates, seo.mjs).
 export const programYears = (period) => {
   const p = String(period || '');
   if (!p || /^not stated/i.test(p)) return '';
   const ys = [...new Set((p.match(/\b(?:19|20)\d{2}\b/g) || []).map(Number))].sort();
   return ys.length ? (ys.length === 1 ? String(ys[0]) : `${ys[0]}–${ys[ys.length - 1]}`) : '';
 };
-export const snapshot = (k, { published = '' } = {}) => html`
+export const snapshot = (k) => html`
   <dl class="snapshot">
     <div><dt>Client</dt><dd>${k.client}</dd></div>
     <div><dt>Therapy area</dt><dd>${k.therapyArea}</dd></div>
@@ -366,7 +378,6 @@ export const snapshot = (k, { published = '' } = {}) => html`
     <div><dt>Measurement</dt><dd>${k.method}</dd></div>
     ${k.engagementModel ? html`<div><dt>Engagement model</dt><dd>${k.engagementModel}</dd></div>` : ''}
     <div><dt>Channels</dt><dd><ul class="chips">${k.channels.map((ch) => html`<li>${ch}</li>`)}</ul></dd></div>
-    ${published ? html`<div><dt>Published</dt><dd>${published}</dd></div>` : ''}
   </dl>`;
 
 export { html, raw, join };

@@ -79,8 +79,6 @@
 @media (min-width: 52em) { .org-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); } }
 .org-more__col { display: grid; gap: var(--sp-4); align-content: start; }
 .org-more__col h3 { font-size: var(--fs-4); }
-.org-ext { list-style: none; display: grid; gap: var(--sp-2); }
-@media (min-width: 37.5em) { .org-ext { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---- how we work: who runs your program (#team) ---- */
 .org-team { scroll-margin-top: 80px; }

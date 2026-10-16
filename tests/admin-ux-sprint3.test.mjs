@@ -86,7 +86,8 @@ test('views: every table is named, empty tables get a row, counters are not live
   const out = V.publishPage({ user, csrf: 't', summary: [], issues: [], history: [], preview: null });
   assert.match(out, /<table class="table"><caption class="visually-hidden">Publish history<\/caption>/);
   assert.match(out, /Nothing to show yet/);
-  assert.match(out, /usually in under 10 seconds/i);
+  assert.match(out, /usually takes under a minute/i);   // honest: publishing measured 31 to 57 s (final round)
+  assert.doesNotMatch(out, /10 seconds/);
   assert.match(out, /id="build-progress"/);
   assert.doesNotMatch(out, /about 10 seconds/);
   assert.match(out, /role="dialog"|<dialog class="idle"/);
@@ -104,7 +105,7 @@ test('views: every table is named, empty tables get a row, counters are not live
 
 // ---------------------------------------------------------------- HTTP: expired session keeps the form
 const call = (port, path, { method = 'GET', headers = {}, body } = {}) => new Promise((resolve, reject) => {
-  const req = request({ host: '127.0.0.1', port, path, method, headers }, (res) => { let b = ''; res.on('data', (d) => { b += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: b })); });
+  const req = request({ host: '127.0.0.1', port, path, method, headers, agent: false }, (res) => { let b = ''; res.on('data', (d) => { b += d; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: b })); });
   req.on('error', reject); if (body) req.write(body); req.end();
 });
 const cookieOf = (r, name) => [].concat(r.headers['set-cookie'] || []).map((c) => c.split(';')[0]).find((c) => c.startsWith(`${name}=`));

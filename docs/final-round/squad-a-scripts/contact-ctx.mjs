@@ -1,0 +1,22 @@
+// Squad A: contact attribution carried by data-contact-* (final round). node contact-ctx.mjs <base-url>
+import { chromium } from 'playwright-core';
+const [BASE] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+ctx.setDefaultTimeout(90000); const page = await ctx.newPage(); const errs = []; page.on('pageerror', (e) => errs.push(e.message));
+const hidden = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-lead-form] input[type=hidden][data-from-query]')].map((h) => [h.name, h.value])));
+let fails = 0; const check = (ok, n, d) => { if (!ok) fails++; console.log(ok ? '  ok  ' : '  FAIL', n, d ? JSON.stringify(d) : ''); };
+await page.goto(BASE + '/how-we-work/', { waitUntil: 'domcontentloaded' });
+await page.click('a[data-cta="how_hero_expert"]'); await page.waitForURL('**/contact/**'); await page.waitForLoadState('domcontentloaded');
+let h = await hidden(); check(h.src === 'how-we-work-hero' && page.url().endsWith('/contact/'), 'How we work hero click: src in the form, clean URL', { url: page.url(), h });
+await page.reload({ waitUntil: 'domcontentloaded' }); h = await hidden(); check(h.src === 'how-we-work-hero', 'reload keeps the source', h);
+await page.goto(BASE + '/case-studies/oncology-co-commercialized-launch/', { waitUntil: 'domcontentloaded' });
+await page.click('.phero a.btn--primary'); await page.waitForURL('**/contact/**'); await page.waitForLoadState('domcontentloaded');
+h = await hidden(); check(h.caseRef && h.caseRef.length > 2, 'case hero click: case ref in the form (replaces the earlier context)', h);
+const p2 = await ctx.newPage(); await p2.goto(BASE + '/contact/', { waitUntil: 'domcontentloaded' });
+const h2 = await p2.evaluate(() => Object.fromEntries([...document.querySelectorAll('[data-lead-form] input[type=hidden][data-from-query]')].map((x) => [x.name, x.value])));
+check(!h2.src && !h2.caseRef, 'typed /contact/ (no referrer): no stored context', h2);
+await p2.goto(BASE + '/contact/?src=old-link', { waitUntil: 'domcontentloaded' });
+check((await p2.evaluate(() => document.querySelector('[data-lead-form] input[name=src]').value)) === 'old-link', 'old ?src= link still fills src');
+check(!errs.length, 'no page errors', errs);
+await browser.close(); console.log(fails ? `${fails} failed` : 'all passed'); process.exit(fails ? 1 : 0);

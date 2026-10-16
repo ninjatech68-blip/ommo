@@ -6,17 +6,24 @@
 // SameSite=Lax, Path=/partner), 30 min idle / 8 h absolute. Sign-in is rate
 // limited per IP and per account, with lockout after 5 failures. Inactive and
 // expired partners cannot sign in, and their open sessions stop working.
+//
+// Session timeout warning (WCAG 2.2.1, final round): signed-in pages carry a dialog that
+// partner-assets/partner.js opens 5 minutes before the idle sign-out, with "Stay signed in"
+// (POST /partner/session/keepalive) and "Sign out". GET /partner/session/status is read-only, so
+// the warning reflects activity in every tab. PARTNER_IDLE_MS (10 s to 30 min) shortens the idle
+// timeout for tests.
 import { createReadStream, existsSync, statSync, readFileSync } from 'node:fs';
 import { join, normalize, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { html, raw } from '../src/lib/html.mjs';
-import { createSessions, csrfValid, createLimiter, verifyPassword, dummyVerify, safeEqual, rateKey, hashPassword, passwordProblems, LOCK_AFTER, LOCK_MS } from './auth.mjs';
+import { createSessions, csrfValid, createLimiter, verifyPassword, dummyVerify, safeEqual, rateKey, hashPassword, passwordProblems, sha256, LOCK_AFTER, LOCK_MS } from './auth.mjs';
 import { cookieJar } from './transport.mjs';
 import { ADMIN_HEADERS, parseCookies, readForm, one } from './admin-http.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CSS = join(ROOT, 'server', 'partner-assets', 'partner.css');
+const JS = join(ROOT, 'server', 'partner-assets', 'partner.js');
 const FONTS = join(ROOT, 'src', 'assets', 'fonts');
 export const PARTNER_COOKIE = 'ommo_partner';
 export const PARTNER_IDLE_MS = 30 * 60 * 1000;
@@ -49,7 +56,25 @@ export async function attemptPartnerLogin({ repo, username, password, ip, ipLimi
 }
 
 // ---------------------------------------------------------------- views
-function shell({ title, body }) {
+// The idle warning dialog (signed-in pages only). Without JavaScript it never shows.
+const idleDialog = (csrf) => html`<dialog class="idle" id="idle-dialog" aria-labelledby="idle-title" aria-describedby="idle-desc">
+  <div data-idle-warn>
+    <h2 id="idle-title">Are you still there?</h2>
+    <p id="idle-desc">You have not used the portal for a while. To keep your account safe you will be signed out in <strong data-idle-left>5 minutes</strong>.</p>
+    <div class="inline-actions">
+      <form method="post" action="/partner/session/keepalive" data-keepalive><input type="hidden" name="_csrf" value="${csrf}"><button class="btn" type="submit" autofocus>Stay signed in</button></form>
+      <form method="post" action="/partner/logout"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet" type="submit">Sign out</button></form>
+    </div>
+  </div>
+  <div data-idle-ended hidden>
+    <h2 id="idle-ended-title" tabindex="-1">You have been signed out</h2>
+    <p>You were signed out after a period without activity. Sign in again to see your resources.</p>
+    <div class="inline-actions"><a class="btn" href="/partner/login">Sign in again</a></div>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-idle-live></p>
+</dialog>`;
+
+function shell({ title, body, csrf = '' }) {
   return String(html`<!doctype html>
 <html lang="en-US">
 <head>
@@ -59,12 +84,15 @@ function shell({ title, body }) {
 <title>${title} · Indegene partner portal</title>
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="/partner/assets/partner.css">
+${csrf ? raw('<script src="/partner/assets/partner.js" defer></script>') : ''}
 </head>
-<body>
+<body${csrf ? raw(' data-session="1"') : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span>Omnichannel Marketing &amp; Media Operations</a><span class="top__label">Partner portal</span></header>
 <main id="main" tabindex="-1">${body}</main>
 <footer class="foot"><p>Private resources for Indegene clients and partners. Do not forward links or files without permission.</p></footer>
+<div id="partner-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+${csrf ? idleDialog(csrf) : ''}
 </body>
 </html>`);
 }
@@ -101,7 +129,7 @@ export function passwordView({ csrf, forced, errors = {} }) {
     <button class="btn" type="submit">Save password</button>
   </form>
   ${forced ? '' : html`<p><a href="/partner/">Back to your resources</a></p>`}
-</div>` });
+</div>`, csrf });
 }
 
 export function listView({ partner, csrf, resources }) {
@@ -113,7 +141,7 @@ ${resources.length ? html`<ul class="resources">${resources.map((r) => html`<li 
   <h2 class="resource__title">${r.title}</h2>
   ${r.description ? html`<p>${r.description}</p>` : ''}
   <p><a class="btn btn--small" href="/partner/r/${r.id}"${r.kind === 'link' ? raw(' rel="noopener noreferrer"') : ''}>${r.kind === 'file' ? 'Download' : 'Open link'}<span class="visually-hidden">: ${r.title}</span></a></p>
-</li>`)}</ul>` : html`<div class="empty"><p>No resources have been shared with you yet. Your Indegene contact can add them.</p></div>`}` });
+</li>`)}</ul>` : html`<div class="empty"><p>No resources have been shared with you yet. Your Indegene contact can add them.</p></div>`}`, csrf });
 }
 
 const notFoundView = () => shell({ title: 'Not available', body: html`<h1>This resource is not available</h1><p>It may have been removed, or it has not been shared with your account.</p><p><a href="/partner/">Back to your resources</a></p>` });
@@ -122,10 +150,14 @@ const notFoundView = () => shell({ title: 'Not available', body: html`<h1>This r
 // secureCookies: undefined = decided per request (server/transport.mjs: Secure + __Secure- prefix except plain
 // http to localhost); true/false force it. pow: the proof-of-work verifier (server/bot-check.mjs). A sign-in
 // without a valid proof (no JavaScript, or the private /partner/login page) is held to a stricter per-IP limit.
-export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProxyHops = 0, pow = null, log = console, sessionSecret, now = () => Date.now(), loginIpMax = 20, loginAccountMax = 10, unverifiedIpMax = 8 }) {
+export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProxyHops = 0, pow = null, log = console, sessionSecret, now = () => Date.now(), loginIpMax = 20, loginAccountMax = 10, unverifiedIpMax = 8, idleMs: idleOpt }) {
+  const envIdle = Number(process.env.PARTNER_IDLE_MS);
+  const idleMs = idleOpt ?? (envIdle >= 10 * 1000 && envIdle <= PARTNER_IDLE_MS ? envIdle : PARTNER_IDLE_MS);
+  // The warning opens this long before the idle sign-out (5 minutes, or a third of a short timeout).
+  const warnMs = Math.min(5 * 60 * 1000, Math.round(idleMs / 3));
   let secret = sessionSecret || process.env.PARTNER_SESSION_SECRET;
   if (!secret) { secret = repo.settings.get('partner_session_secret'); if (!secret) { secret = randomBytes(48).toString('base64url'); repo.settings.set('partner_session_secret', secret); } }
-  const sessions = createSessions({ repo, secret, idleMs: PARTNER_IDLE_MS, absoluteMs: PARTNER_ABSOLUTE_MS, now, store: repo.partnerSessions, users: repo.partners });
+  const sessions = createSessions({ repo, secret, idleMs, absoluteMs: PARTNER_ABSOLUTE_MS, now, store: repo.partnerSessions, users: repo.partners });
   const ipLimiter = createLimiter({ max: loginIpMax, windowMs: 15 * 60 * 1000 });
   const accountLimiter = createLimiter({ max: loginAccountMax, windowMs: 15 * 60 * 1000 });
   const unverifiedLimiter = createLimiter({ max: unverifiedIpMax, windowMs: 15 * 60 * 1000 });
@@ -167,11 +199,11 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProx
   async function handle(req, res, url, ip) {
     const path = url.pathname;
     const method = req.method;
-    if (path === '/partner/assets/partner.css' || /^\/partner\/assets\/fonts\/(outfit-latin-var|nunito-sans-latin-var)\.woff2$/.test(path)) {
+    if (path === '/partner/assets/partner.css' || path === '/partner/assets/partner.js' || /^\/partner\/assets\/fonts\/(outfit-latin-var|nunito-sans-latin-var)\.woff2$/.test(path)) {
       if (method !== 'GET' && method !== 'HEAD') return send(res, 405, '');
-      const file = path.endsWith('.css') ? CSS : join(FONTS, path.split('/').pop());
+      const file = path.endsWith('.css') ? CSS : path.endsWith('.js') ? JS : join(FONTS, path.split('/').pop());
       const body = readFileSync(file);
-      return send(res, 200, method === 'HEAD' ? undefined : body, { 'Content-Type': path.endsWith('.css') ? 'text/css; charset=utf-8' : 'font/woff2', 'Cache-Control': 'public, max-age=3600' });
+      return send(res, 200, method === 'HEAD' ? undefined : body, { 'Content-Type': path.endsWith('.css') ? 'text/css; charset=utf-8' : path.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'font/woff2', 'Cache-Control': 'public, max-age=3600' });
     }
     if (method !== 'GET' && method !== 'HEAD' && method !== 'POST') return send(res, 405, '', { Allow: 'GET, HEAD, POST' });
     if (method === 'POST' && crossSite(req)) return send(res, 403, 'Cross-site request refused', { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -205,7 +237,17 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProx
       return redirect(res, r.partner.must_change_password ? '/partner/password' : '/partner/', { 'Set-Cookie': [cookie(PARTNER_COOKIE, s.cookie), cookie('ommo_plogin', '', { path: '/partner/login', maxAge: 0 })] });
     }
 
+    // Session status for the timeout warning (partner.js). Read-only: it does not extend the session.
+    const remaining = () => {
+      const id = String(sessionCookie || '').split('.')[0];
+      const row = id ? repo.partnerSessions.get(sha256(id)) : null;
+      return row ? Math.max(0, Math.min(row.last_seen_at + idleMs, row.expires_at) - now()) : 0;
+    };
+    const statusJson = (r_, status = 200) => { const left = remaining(); return send(r_, status, JSON.stringify({ signedIn: left > 0, remainingMs: left, idleMs, warnMs }), { 'Content-Type': 'application/json; charset=utf-8' }); };
+    if (path === '/partner/session/status' && method === 'GET') return statusJson(res);
+
     const auth = current(sessionCookie);
+    if (!auth && path === '/partner/session/keepalive' && method === 'POST') { req.resume(); return statusJson(res, 401); }
     if (!auth) {
       const clear = sessionCookie ? { 'Set-Cookie': cookie(PARTNER_COOKIE, '', { maxAge: 0 }) } : {};
       if (method === 'POST') return send(res, 403, 'Session expired. Sign in again.', { 'Content-Type': 'text/plain; charset=utf-8', ...clear });
@@ -220,6 +262,15 @@ export function createPartnerPortal({ repo, uploadsDir, secureCookies, trustProx
       sessions.destroy(sessionCookie);
       log_(partner.id, null, 'logout', ip, req);
       return redirect(res, '/partner-access/', { 'Set-Cookie': cookie(PARTNER_COOKIE, '', { maxAge: 0 }) });
+    }
+
+    // "Stay signed in": an explicit touch (lookup only touches after 15 s), then the new status.
+    if (path === '/partner/session/keepalive') {
+      if (method !== 'POST') return redirect(res, '/partner/');
+      const body = await readForm(req, 16 * 1024);
+      if (!csrfValid(session, one(body._csrf))) return send(res, 403, JSON.stringify({ signedIn: true, error: 'csrf' }), { 'Content-Type': 'application/json; charset=utf-8' });
+      repo.partnerSessions.touch(sha256(String(sessionCookie).split('.')[0]), now());
+      return statusJson(res);
     }
 
     // Password change: forced at the first sign-in with the one-time password (and after a reset),

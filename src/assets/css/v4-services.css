@@ -1,7 +1,7 @@
 /* v4: service, EventOps and AI page patterns (owned by the services pass). */
 
 /* ---- hero ---------------------------------------------------------------- */
-.svx--v4 .phero .svc-hero__intro { color: #C3CDE0; }
+
 .svx--v4 ul.phero__meta { list-style: none; padding: 0; }
 .svx--v4 ul.phero__meta li { margin: 0; }
 
@@ -86,8 +86,6 @@
 .svx--v4 .cx-text { margin: 0; color: var(--slate); }
 
 /* ---- repositioned offering pages (docs/repositioning/03-architecture.md §2.7) ---- */
-.svx--v4 .phero .svc-hero__parent { margin: var(--sp-4) 0 0; }
-.svx--v4 .phero .svc-hero__parent .icon { width: 16px; height: 16px; }
 
 .svc-how__note { margin: var(--sp-5) 0 0; max-width: 72ch; color: var(--slate); }
 .svc-runby { display: grid; gap: 6px; margin: var(--sp-6) 0 0; padding-top: var(--sp-5); border-top: 1px solid var(--line); color: var(--slate); max-width: 80ch; }

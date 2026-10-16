@@ -24,7 +24,7 @@ import { sanitizeCspReports, securityTxt } from '../server/server.mjs';
 import { buildSbom } from '../scripts/sbom.mjs';
 
 const call = (port, path, { method = 'GET', headers = {}, body } = {}) => new Promise((resolve, reject) => {
-  const req = request({ host: '127.0.0.1', port, path, method, headers }, (res) => { const chunks = []; res.on('data', (c) => chunks.push(c)); res.on('end', () => { const buf = Buffer.concat(chunks); resolve({ status: res.statusCode, headers: res.headers, body: buf.toString('utf8'), buf }); }); });
+  const req = request({ host: '127.0.0.1', port, path, method, headers, agent: false }, (res) => { const chunks = []; res.on('data', (c) => chunks.push(c)); res.on('end', () => { const buf = Buffer.concat(chunks); resolve({ status: res.statusCode, headers: res.headers, body: buf.toString('utf8'), buf }); }); });
   req.on('error', reject);
   if (body) req.write(body);
   req.end();

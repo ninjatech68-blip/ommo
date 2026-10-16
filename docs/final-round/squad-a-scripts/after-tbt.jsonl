@@ -1,0 +1,4 @@
+{"path":"/how-we-work/","dev":"desktop","tbt":191,"allBlocking":700,"longest":554,"fcp":3196,"lcp":3196,"kb":145,"reqs":6,"runsTbt":[0,191,236],"machineCpu":[53,81,75]}
+{"path":"/how-we-work/","dev":"mobile","tbt":388,"allBlocking":643,"longest":427,"fcp":3224,"lcp":3224,"kb":145,"reqs":6,"runsTbt":[388,643,348],"machineCpu":[57,74,74]}
+{"path":"/","dev":"desktop","tbt":859,"allBlocking":1414,"longest":832,"fcp":1896,"lcp":3748,"kb":2234,"reqs":8,"runsTbt":[47,859,1900],"machineCpu":[72,78,78]}
+{"path":"/","dev":"mobile","tbt":651,"allBlocking":716,"longest":492,"fcp":5612,"lcp":5612,"kb":143,"reqs":7,"runsTbt":[100,804,651],"machineCpu":[77,85,79]}

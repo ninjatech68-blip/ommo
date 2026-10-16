@@ -17,16 +17,15 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { run as cli } from '../server/admin-cli.mjs';
+import { startServer, until, solvePow } from './helpers/serve.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = Number(process.env.A11Y_PORT) || 4194;
-const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const OUT_NAME = 'admin-a11y';
+const OUT_NAME = (process.env.A11Y_OUT || 'admin-a11y').replace(/[^a-z0-9-]/gi, '');   // A11Y_OUT=name: a separate build folder (parallel runs)
 const DATA = mkdtempSync(join(tmpdir(), 'ommo-admin-a11y-'));
 const AXE = readFileSync(join(ROOT, 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
-const IDLE_MS = 30000;   // ADMIN_IDLE_MS: the warning opens 10 s before the idle sign-out
+const IDLE_MS = 30000;   // ADMIN_IDLE_MS of the short-idle server only: the warning opens 10 s before the idle sign-out
 const PASSWORD = 'quiet harbour lantern 58';
 const CASE = 'mid-year-vendor-transition';   // featured on Campaign Operations, figures 65% and 40%
 
@@ -40,10 +39,13 @@ if (b.status !== 0) { console.error(b.stdout, b.stderr); process.exit(1); }
 let otp = '';
 await cli(['create-admin', '--email', 'a11y@ommo.local', '--name', 'A11y Admin'], { dataDir: DATA, out: { log: (s) => { const m = /One-time password[^:]*: (\S+)/.exec(s); if (m) otp = m[1]; }, error: console.error } });
 
-const server = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), SITE_DIR: `.out-${OUT_NAME}`, DATA_DIR: DATA, NODE_ENV: '', ADMIN_IDLE_MS: String(IDLE_MS) }, stdio: ['ignore', 'pipe', 'pipe'] });
-let serverLog = '';
-server.stdout.on('data', (d) => { serverLog += d; }); server.stderr.on('data', (d) => { serverLog += d; });
-for (let i = 0; i < 50; i++) { try { if ((await fetch(`${BASE}/healthz`)).ok) break; } catch { /* starting */ } await wait(200); }
+// A11Y_PORT is a preference: on a clash the helper moves to a free port; it waits for /healthz (no fixed sleeps).
+// The main server keeps the normal 30-minute idle timeout: a publish can take a minute on a loaded machine,
+// and a 30 s idle session expired in the middle of it (re-audit 07). Only the session-timeout section uses a
+// second server on the same data with ADMIN_IDLE_MS=30 s (started there, on its own port).
+const srv = await startServer({ port: Number(process.env.A11Y_PORT) || 0, env: { SITE_DIR: `.out-${OUT_NAME}`, DATA_DIR: DATA } });
+const server = srv.child;
+const BASE = srv.base;
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const cspErrors = [];
@@ -94,7 +96,7 @@ try {
   const consentV = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8')).consentText.version;
   const ch = await (await fetch(`${BASE}/api/pow`)).json();
   const lz = (buf) => { let n = 0; for (const x of buf) { if (x === 0) { n += 8; continue; } return n + Math.clz32(x) - 24; } return n; };
-  let nonce = 0; while (lz(createHash('sha256').update(`${ch.challenge}:${nonce}`).digest()) < ch.difficulty) nonce++;
+  const nonce = (await solvePow(ch.challenge, ch.difficulty)).split(':').pop();   // non-blocking (helpers/serve.mjs)
   const lr = await fetch(`${BASE}/api/leads`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ formType: 'expert', fullName: 'Ada Buyer', email: 'ada@examplepharma.com', company: 'Example Pharma', role: 'director', topic: 'campaign-operations', message: 'Interested.', privacy: true, privacyVersion: consentV, fillMs: 9000, pow: `${ch.challenge}:${nonce}` }) });
   const leadRef = (await lr.json()).reference;
   await page.goto(`${BASE}/admin/leads`);
@@ -116,7 +118,8 @@ try {
   await page.goto(BASE + p7);
   await page.click(`a[href="/admin/partner-resources/new?partner=${p7id}"]`);
   check(await page.locator(`input[name="partners"][value="${p7id}"]`).isChecked() && await page.locator('input[name="partners"]:checked').count() === 1, 'new resource from a partner page ticks that partner only');
-  check(await page.locator('#rf-filter').isVisible(), 'partner filter box shown (12 partners)');
+  // The filter box is revealed by admin.js (deferred): wait for it rather than reading it at once.
+  check(await page.locator('#rf-filter').waitFor({ state: 'visible', timeout: 10000 }).then(() => true, () => false), 'partner filter box shown (12 partners)');
   await page.fill('#rf-filter', 'zephyr');
   const visible = await page.locator('#rf-filter-list label.check:visible').count();
   check(visible === 1 && /Showing 1 of 12/.test(await page.textContent('[data-filter-count]')), 'filter narrows the partner list (ticked partner kept)', String(visible));
@@ -179,7 +182,7 @@ try {
   // Remove figure: in-page confirm, announced; the second press removes it (the case has no other use of figure 2's value? 40% is used by featured proof)
   await page.fill('#f_summary', `${await page.inputValue('#f_summary')} Edited.`);
   await listen();
-  await page.focus('button[name="fig_remove"][value="1"]'); await page.keyboard.press('Enter'); await wait(250);
+  await page.focus('button[name="fig_remove"][value="1"]'); await page.keyboard.press('Enter'); await until(() => page.evaluate(() => /Press the button again/.test(window.__said.join(' '))), { timeoutMs: 10000 });
   const armed = await page.evaluate(() => window.__said.join(' '));
   check(/Remove figure 2 \(40%\).*Press the button again/.test(armed) && /Press again to confirm/.test(await page.textContent('button[value="1"][data-confirm]')), 'confirm state announced in the status region', armed);
   await page.keyboard.press('Enter');
@@ -208,7 +211,7 @@ try {
 
   // ---------------------------------------------------------------- publish: progress region and plain result
   await page.goto(`${BASE}/admin/publish`);
-  check(/Usually under 10 seconds/i.test(await page.textContent('main')) && !/about 10 seconds/.test(await page.textContent('main')), 'time estimate says usually under 10 seconds');
+  check(/usually takes under a minute/i.test(await page.textContent('main')) && !/10 seconds/.test(await page.textContent('main')), 'time estimate is honest: usually under a minute');
   // The page cannot be queried while the publish POST is pending, so the progress region's state
   // is recorded into sessionStorage (it survives the navigation to the result).
   await page.evaluate(() => {
@@ -222,11 +225,11 @@ try {
   await page.waitForURL(/flash=published/, { timeout: 120000 });
   const prog = await page.evaluate(() => JSON.parse(sessionStorage.getItem('a11yProgress') || 'null'));
   check(prog && prog.shown && prog.focused && prog.polite === 'polite', 'progress region shown, focused, polite live region', JSON.stringify(prog)?.slice(0, 200));
-  check(prog && prog.live.some((t) => /usually takes under 10 seconds/.test(t)) && prog.live.some((t) => /^Step \d of 4: /.test(t)) && prog.steps.length === 4, 'progress announces the steps', prog?.live.join(' | '));
+  check(prog && prog.live.some((t) => /usually takes under a minute/.test(t)) && prog.live.some((t) => /^Step \d of 4: /.test(t)) && prog.steps.length === 4, 'progress announces the steps', prog?.live.join(' | '));
   check(prog && /Elapsed: \d+ seconds/.test(prog.elapsed), 'elapsed time shown', prog?.elapsed);
   const result = await page.textContent('.notice--success');
   check(/Published\. Release #\d+ is live \(it took \d+\.\d seconds\)/.test(result) && /What changed: Case studies/.test(result), 'plain-language success summary with the time', result.trim().slice(0, 120));
-  check(await page.evaluate(() => document.activeElement?.classList.contains('notice--success')), 'focus moves to the result');
+  check(await until(() => page.evaluate(() => document.activeElement?.classList.contains('notice--success')), { timeoutMs: 10000 }), 'focus moves to the result');
   const st = await (await page.request.get(`${BASE}/admin/publish/status`)).json();
   check(st.progress && st.progress.ok === true && st.progress.steps.map((s) => s.label).join('>') === 'Check the drafts>Export the drafts>Build the site>Put the new build live' && st.progress.steps.every((s) => s.state === 'done'), 'status endpoint reports check > export > build > swap, all done', JSON.stringify(st.progress?.steps?.map((s) => s.state)));
 
@@ -270,10 +273,11 @@ try {
     const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true }); const p = await c.newPage();
     await p.goto(`${BASE}/partner/login`);
     await p.fill('#p-username', 'a11y-p07'); await p.fill('#p-password', 'not the password'); await p.click('form button[type=submit]');
-    check(await p.evaluate(() => document.activeElement?.id === 'signin-error'), 'partner sign-in error summary receives focus');
+    // autofocus is applied after the page loads; under load the click can return first, so poll (10 s).
+    check(await until(() => p.evaluate(() => document.activeElement?.id === 'signin-error'), { timeoutMs: 10000 }), 'partner sign-in error summary receives focus');
     await p.fill('#p-username', 'a11y-p07'); await p.fill('#p-password', partnerPw['a11y-p07']); await p.click('form button[type=submit]');
     await p.fill('#p-current', partnerPw['a11y-p07']); await p.fill('#p-password', 'x'); await p.fill('#p-confirm', 'y'); await p.click('form button[type=submit]');
-    check(await p.evaluate(() => document.activeElement?.id === 'pw-errors'), 'partner password errors receive focus');
+    check(await until(() => p.evaluate(() => document.activeElement?.id === 'pw-errors'), { timeoutMs: 10000 }), 'partner password errors receive focus');
     let v = await axe(p); check(v.length === 0, 'axe 1440px partner password errors', v.join(' '));
     await p.fill('#p-current', partnerPw['a11y-p07']); await p.fill('#p-password', 'lilac orchard engine 34'); await p.fill('#p-confirm', 'lilac orchard engine 34'); await p.click('form button[type=submit]');
     check(new URL(p.url()).pathname === '/partner/' && /A11y deck/.test(await p.textContent('main')), 'partner signed in and sees the assigned resource');
@@ -288,6 +292,9 @@ try {
       await p.setViewportSize({ width, height: 640 });
       for (const path of [...adminPages, '/admin/login']) { await p.goto(BASE + path); const o = await overflow(p); check(o <= 0, `reflow ${width}px ${path}`, `${o}px wider than the viewport`); }
     }
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.goto(`${BASE}/admin`);
+    check(await p.isHidden('.menu-btn') && await p.isVisible('#admin-nav'), '1440px: no Menu button, navigation shown');
     await p.setViewportSize({ width: 320, height: 640 });
     await p.goto(`${BASE}/admin`);
     check(await p.isHidden('#admin-nav') && await p.isVisible('.menu-btn'), '320px: navigation collapsed behind the Menu button');
@@ -303,14 +310,19 @@ try {
 
   // ---------------------------------------------------------------- session timeout: warning, stay signed in, recovery
   {
-    const c = await browser.newContext({ storageState: state, viewport: { width: 1440, height: 900 } }); const p = await c.newPage(); watch(p);
-    await p.goto(`${BASE}/admin/cases/${CASE}`);
+    const short = await startServer({ env: { SITE_DIR: `.out-${OUT_NAME}`, DATA_DIR: DATA, ADMIN_IDLE_MS: String(IDLE_MS) } });
+    const SB = short.base;
+    const c = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage(); watch(p);
+    try {
+    await p.goto(`${SB}/admin/login`); await signIn(p); await p.waitForURL((u) => u.pathname === '/admin');
+    await p.goto(`${SB}/admin/cases/${CASE}`);
     await p.fill('#f_therapyArea', 'Kept therapy area');
-    await p.waitForSelector('#idle-dialog[open]', { timeout: IDLE_MS });
+    await p.waitForSelector('#idle-dialog[open]', { timeout: IDLE_MS + 30000 });   // timers run late under load
     check(await p.evaluate(() => document.activeElement?.textContent.trim() === 'Stay signed in'), 'timeout warning opens as a modal dialog with focus on "Stay signed in"');
     const said = await p.textContent('[data-idle-live]');
     check(/You will be signed out in \d+ seconds?/.test(said), 'remaining time announced politely', said);
-    await p.keyboard.press('Enter'); await wait(500);
+    await p.keyboard.press('Enter');
+    await until(() => p.evaluate(() => !document.getElementById('idle-dialog').open && /still signed in/.test(document.getElementById('admin-status').textContent)), { timeoutMs: 15000 });
     check(!(await p.evaluate(() => document.getElementById('idle-dialog').open)) && /still signed in/.test(await p.textContent('#admin-status')), '"Stay signed in" keeps the session and closes the dialog');
     // Now let it expire: the dialog turns into "signed out" and offers to keep the changes.
     await p.waitForSelector('[data-idle-ended]:not([hidden])', { timeout: IDLE_MS + 90000 });   // generous: CI runs this beside other heavy suites
@@ -321,25 +333,50 @@ try {
     await p.click('a:has-text("Sign in again")');
     check(/get back the changes/.test(await p.textContent('main')), 'sign-in page says the changes will come back');
     await signIn(p);
-    await p.waitForSelector('.notice--warn:has-text("unsaved changes are back")', { timeout: 10000 });
+    await p.waitForSelector('.notice--warn:has-text("unsaved changes are back")', { timeout: 30000 });
     check(new URL(p.url()).pathname === `/admin/cases/${CASE}` && await p.inputValue('#f_therapyArea') === 'Kept therapy area', 'after signing in the same form opens with the changes restored');
     await p.click('.sticky-save button'); await p.waitForURL(/flash=saved/);
     check(await p.inputValue('#f_therapyArea') === 'Kept therapy area', 'restored changes saved');
     // An expired POST outside the browser flow: HTML, not plain text.
     const db = new DatabaseSync(join(DATA, 'ommo.db')); db.exec('DELETE FROM sessions'); db.close();
-    const r = await p.request.post(`${BASE}/admin/featured`, { form: { _csrf: 'x', 'svc-campaign-operations_line': 'kept line' }, maxRedirects: 0 });
+    const r = await p.request.post(`${SB}/admin/featured`, { form: { _csrf: 'x', 'svc-campaign-operations_line': 'kept line' }, maxRedirects: 0 });
     check(r.status() === 401 && /text\/html/.test(r.headers()['content-type']) && /session has ended/.test(await r.text()), 'expired POST returns an HTML page (401), never plain text');
-    await c.close();
+    } finally { await c.close(); await short.stop(); }
+  }
+  // ---------------------------------------------------------------- partner portal: idle warning (WCAG 2.2.1)
+  {
+    const short = await startServer({ env: { SITE_DIR: `.out-${OUT_NAME}`, DATA_DIR: DATA, PARTNER_IDLE_MS: String(IDLE_MS) } });
+    // bypassCSP only so that axe can be injected; partner.js loading is proven by the dialog opening.
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true }); const p = await c.newPage(); watch(p);
+    try {
+      await p.goto(`${short.base}/partner/login`);
+      await p.fill('#p-username', 'a11y-p07'); await p.fill('#p-password', 'lilac orchard engine 34'); await p.click('form button[type=submit]');
+      await p.waitForURL((u) => u.pathname === '/partner/');
+      check(await p.locator('#idle-dialog').count() === 1 && !(await p.evaluate(() => document.getElementById('idle-dialog').open)), 'partner: timeout dialog present, closed at first');
+      await p.waitForSelector('#idle-dialog[open]', { timeout: IDLE_MS + 30000 });
+      check(await p.evaluate(() => document.activeElement?.textContent.trim() === 'Stay signed in'), 'partner: warning opens as a modal dialog with focus on "Stay signed in"');
+      check(/You will be signed out in \d+ seconds?/.test(await p.textContent('[data-idle-live]')), 'partner: remaining time announced politely', await p.textContent('[data-idle-live]'));
+      const v = await (async () => { await p.addScriptTag({ content: AXE }); return p.evaluate(async (tags) => (await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] })).violations.map((x) => x.id), TAGS); })();
+      check(v.length === 0, 'axe 390px partner timeout dialog open', v.join(' '));
+      const before = (await (await p.request.get(`${short.base}/partner/session/status`)).json()).remainingMs;
+      await p.keyboard.press('Enter');
+      await until(() => p.evaluate(() => !document.getElementById('idle-dialog').open && /still signed in/.test(document.getElementById('partner-status').textContent)), { timeoutMs: 15000 });
+      const after = (await (await p.request.get(`${short.base}/partner/session/status`)).json()).remainingMs;
+      check(!(await p.evaluate(() => document.getElementById('idle-dialog').open)) && /still signed in/.test(await p.textContent('#partner-status')) && after > before, 'partner: "Stay signed in" extends the session, closes the dialog and says so', `${before} -> ${after}`);
+      await p.waitForSelector('[data-idle-ended]:not([hidden])', { timeout: IDLE_MS + 90000 });
+      check(await p.evaluate(() => document.activeElement?.id === 'idle-ended-title') && await p.isVisible('#idle-dialog a[href="/partner/login"]'), 'partner: after expiry the dialog says so, focus on its heading, with a sign-in link');
+      await p.goto(`${short.base}/partner/`);
+      check(new URL(p.url()).pathname === '/partner/login', 'partner: the session really ended');
+    } finally { await c.close(); await short.stop(); }
   }
   check(cspErrors.length === 0, 'no CSP violations', cspErrors.slice(0, 3).join(' | '));
 } catch (e) {
   failures++;
   console.error('A11y test error:', e);
-  console.error(serverLog.slice(-3000));
+  console.error(srv.log().slice(-3000));
 } finally {
   await browser.close();
-  server.kill();
-  await wait(300);
+  await srv.stop();
   if (!process.env.E2E_KEEP) rmSync(DATA, { recursive: true, force: true });
   else console.log(`Data kept in ${DATA}`);
 }

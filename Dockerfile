@@ -7,9 +7,11 @@
 #   docker build --build-arg BUILD_FLAGS="--production --allow-placeholders" -t ommo-site:preview .
 #   docker compose up -d          (see docker-compose.yml and .env.example)
 #
-# Pin the base image by digest for reproducible builds once a registry is chosen:
+# The base image is pinned by digest (reproducible builds). This digest was built and run on 15 Oct 2026
+# (final round, Squad B2: build, compose up, /healthz, /readyz, pages, create-admin, backup, publish). To
+# take Node security updates, pull node:24-slim, check it, and replace the digest:
 #   --build-arg NODE_IMAGE=node:24-slim@sha256:<digest>
-ARG NODE_IMAGE=node:24-slim
+ARG NODE_IMAGE=node:24-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5
 
 # ---------------------------------------------------------------- build: render the seed site
 FROM ${NODE_IMAGE} AS build

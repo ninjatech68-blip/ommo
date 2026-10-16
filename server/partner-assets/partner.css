@@ -50,3 +50,11 @@ input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; bord
 .empty { padding: 24px; background: var(--white); border: 1px dashed var(--line-strong); border-radius: 12px; }
 .error-summary:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 480px) { .auth { padding: 20px 16px; } .head__actions { width: 100%; } }
+
+/* Session timeout warning (WCAG 2.2.1): partner.js opens it before the idle sign-out. */
+dialog.idle { max-width: min(520px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line-strong); border-radius: 16px; color: var(--ink); background: var(--white); }
+dialog.idle::backdrop { background: rgba(15, 23, 42, .55); }
+dialog.idle h2 { margin-top: 0; font-size: 1.25rem; }
+dialog.idle h2:focus { outline: none; }
+dialog.idle form { margin: 0; }
+.inline-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }

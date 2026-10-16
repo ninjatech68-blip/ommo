@@ -92,18 +92,62 @@
   .xp__steps { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); list-style: none; font-size: var(--fs-1); color: #8D99B3; min-height: 1.5em; }
   .xp__step { display: none; gap: var(--sp-2); align-items: baseline; }
   .xp__step span { font-weight: 700; color: #8D99B3; }
-  .is-animated .xp__step { display: flex; }
-  .is-animated .xp__step.is-on { color: #fff; }
-  .is-animated .xp__step.is-on span { color: var(--cyan-300); }
-  
-  
   .xp__sheet .bp__cap { font-size: var(--fs-1); }
 }
 .xp-svg .bp-label, .xp-svg .bp-note { font-size: 15px; }
-
-/* ---- D-02 hero schematic ---- */
-
 .xp-svg .bp-grid { opacity: 0; }
 .xp-core { display: none; }
-.is-animated .xp-core { display: inline; }
 .xp-face { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+
+/* How we work drawing, CSS scroll-driven (final round, owner approved): no GSAP and no JS measuring.
+   The markup is the finished drawing. Only where the browser supports scroll timelines, on wide
+   screens with motion allowed, #assembly becomes a tall track: the frame sticks below the header
+   and the drawing assembles over the track (view timeline --xp; its contain range is the time the
+   frame is stuck, 220% of the screen as before). Everywhere else, and under reduced motion, the
+   static finished drawing shows. Scroll-linked animations apply only while their timeline is
+   active, so nothing can stay hidden when it is not. Beat positions follow the GSAP storyboard
+   (docs/blueprint/04-motion-grammar.md §4a). Part offsets are read from data-dx/data-dy with typed attr(); where that is unsupported, ui.js copies
+   them to --dx/--dy once (CSSOM). */
+@supports (animation-timeline: view()) {
+  @media (min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+    .xp .xp__pin { height: calc(320svh - var(--hdr-h, 69px)); padding-block: 0; view-timeline: --xp block; view-timeline-inset: var(--hdr-h, 69px) 0px; }
+    .xp .xp__inner { position: sticky; top: var(--hdr-h, 69px); height: calc(100svh - var(--hdr-h, 69px)); box-sizing: border-box; padding-block: clamp(10px, 2svh, 24px); display: flex; flex-direction: column; gap: clamp(6px, 1.2svh, 14px); min-height: 0; }
+    .xp .xp__sheet { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+    .xp .xp__sheet .bp__draw { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
+    .xp .xp__sheet .xp-svg { height: 100%; width: auto; max-width: 100%; }
+    @media (max-height: 780px) { .xp .xp__sheet .bp__cap { line-height: 1.4; } }
+    .xp-svg .bp-grid, .xp-svg .xp-slab, .xp-svg .xp-plate, .xp-svg .xp-core, .xp-svg .xp-spans, .xp-callouts > *, .xp-ties > *, .xp-svg .xp-label, .xp-svg .xp-loop { animation: xp-in linear both; animation-timeline: --xp; }
+    .xp-svg .bp-grid { animation-name: xp-grid; animation-range: contain 0% contain 100%; }
+    .xp-core { display: inline; }
+    .xp-svg .xp-core { animation-name: xp-out; animation-range: contain 20% contain 26%; }
+    .xp-svg .xp-slab { animation-name: xp-slide; animation-range: contain 20% contain 40%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+    .xp-svg .xp-plate--ai { animation-name: xp-drop; animation-range: contain 48% contain 60%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    .xp-svg .xp-plate--plat { animation-name: xp-drop; animation-range: contain 60% contain 70%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+    .xp-svg .xp-spans { animation-name: xp-rise; animation-range: contain 36% contain 42%; }
+    .xp-callouts > * { animation-range: contain 38% contain 41%; }
+    .xp-callouts > :nth-child(n+7) { animation-range: contain 39% contain 42%; }
+    .xp-callouts > :nth-child(n+13) { animation-range: contain 40% contain 43%; }
+    .xp-ties > * { animation-range: contain 54% contain 57%; }
+    .xp-ties > :nth-child(n+4) { animation-range: contain 55% contain 58%; }
+    .xp-svg .xp-label--ai { animation-range: contain 56% contain 60%; }
+    .xp-svg .xp-label--plat { animation-range: contain 66% contain 70%; }
+    .xp-svg .xp-loop { animation-range: contain 84% contain 90%; }
+    /* The beat list: the current beat is lit (GSAP beats at 22 / 50 / 66 / 84 %). */
+    .xp .xp__step { display: flex; }
+    .xp .xp__step, .xp .xp__step span { animation: xp-on linear none; animation-timeline: --xp; }
+    .xp .xp__step span { animation-name: xp-on-num; }
+    .xp .xp__step:nth-child(1), .xp .xp__step:nth-child(1) span { animation-range: contain 0% contain 22%; animation-fill-mode: backwards; }
+    .xp .xp__step:nth-child(2), .xp .xp__step:nth-child(2) span { animation-range: contain 22% contain 50%; }
+    .xp .xp__step:nth-child(3), .xp .xp__step:nth-child(3) span { animation-range: contain 50% contain 66%; }
+    .xp .xp__step:nth-child(4), .xp .xp__step:nth-child(4) span { animation-range: contain 66% contain 84%; }
+    .xp .xp__step:nth-child(5), .xp .xp__step:nth-child(5) span { animation-range: contain 84% contain 100%; animation-fill-mode: forwards; }
+  }
+}
+@keyframes xp-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@keyframes xp-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@keyframes xp-rise { from { opacity: 0; visibility: hidden; transform: translateY(8px); } to { opacity: 1; visibility: visible; transform: none; } }
+@keyframes xp-slide { from { transform: translateX(var(--dx, attr(data-dx px, 0px))); } to { transform: none; } }
+@keyframes xp-drop { from { transform: translateY(var(--dy, attr(data-dy px, 0px))); } to { transform: none; } }
+@keyframes xp-grid { 0% { opacity: 0; } 6%, 90% { opacity: .7; } 96%, 100% { opacity: 0; } }
+@keyframes xp-on { from, to { color: #fff; } }
+@keyframes xp-on-num { from, to { color: var(--cyan-300); } }

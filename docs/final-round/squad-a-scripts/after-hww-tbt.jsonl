@@ -1,0 +1,4 @@
+{"path":"/how-we-work/","dev":"desktop","tbt":471,"allBlocking":570,"longest":306,"fcp":4300,"lcp":4300,"kb":143,"reqs":6,"runsTbt":[592,471,89],"machineCpu":[85,85,85]}
+{"path":"/how-we-work/","dev":"mobile","tbt":0,"allBlocking":2253,"longest":1025,"fcp":3624,"lcp":3624,"kb":143,"reqs":6,"runsTbt":[0,0,537],"machineCpu":[86,78,62]}
+{"path":"/how-we-work/","sel":"#assembly","p95":52.3,"p50":16.7,"over33":17,"over50":6,"frames":115,"sectionPx":2811,"runsP95":[52.3,66.7,50],"machineCpu":[75,84,52]}
+{"path":"/how-we-work/","sel":"#workflow","p95":99.9,"p50":16.7,"over33":23,"over50":16,"frames":136,"sectionPx":3885,"runsP95":[116.8,83.3,99.9],"machineCpu":[41,47,36]}

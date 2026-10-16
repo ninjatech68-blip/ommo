@@ -1,3 +1,5 @@
+/* NOT LOADED since the final round (15 Oct 2026): the How we work drawing is a CSS scroll-driven animation
+   (v3.css), and no page sets motion: true. Kept only because src/build.mjs still copies it; drop it there. */
 /* D-01 exploded campaign assembly: scroll-driven with GSAP ScrollTrigger
    (self-hosted; GSAP writes styles through the CSSOM, so CSP holds).
    The markup is the finished drawing. This script only starts from the

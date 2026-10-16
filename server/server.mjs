@@ -46,7 +46,7 @@ import { handleLead, mockVerifier, verifyDownload } from './leads.mjs';
 import { handleUnsubscribe, privacySecret } from './privacy.mjs';
 import { createAdmin } from './admin.mjs';
 import { rateKey } from './auth.mjs';
-import { assertRuntime } from './runtime-check.mjs';
+import { assertRuntime, assertProductionSecrets } from './runtime-check.mjs';
 import { createObservability } from './log.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -209,6 +209,7 @@ export function createHandler(opts = {}) {
   // Site-wide ceiling on lead alert emails per hour (security review SR-03): past it, leads are
   // still stored (and listed in the admin inbox) but no alert is sent, so a bot flood cannot flood the inbox.
   const ALERTS_MAX = opts.leadAlertsMax ?? 60;
+  const DOWNLOAD_MAIL_MAX = opts.downloadMailMax ?? 120;   // download-link emails per hour, site-wide
   const EVENTS_MAX_BYTES = (opts.eventsMaxMb ?? 50) * 1024 * 1024;
   const HOPS = opts.trustProxyHops || 0;
   const SECRET = opts.secret || randomBytes(32).toString('hex');
@@ -226,6 +227,8 @@ export function createHandler(opts = {}) {
     return fileDoc(name);
   };
   const site = opts.site || fileDoc('site');
+  // Base of the download links emailed to visitors (PUBLIC_BASE_URL, else site.baseUrl).
+  const PUBLIC_BASE = opts.publicBaseUrl || process.env.PUBLIC_BASE_URL || site.baseUrl;
   const allowedOrigins = new Set([new URL(site.baseUrl).origin, ...(opts.allowedOrigins || [])].map((o) => o.toLowerCase().replace(/\/$/, '')));
   // Admin backend (/admin, /admin-assets) and partner portal (/partner/): created on first use. opts.admin = false disables both.
   let admin = null; let partner = null;
@@ -397,6 +400,8 @@ export function createHandler(opts = {}) {
 
       // ---------------------------------------------------------------- admin (never cached, see server/admin.mjs)
       if (opts.admin !== false && isAdminPath(url.pathname)) return getAdmin()(req, res, url, ip);
+      // Draft preview, isolated from the admin session (token-scoped, sandboxed: server/admin.mjs).
+      if (opts.admin !== false && (url.pathname === '/preview' || url.pathname.startsWith('/preview/'))) return getAdmin().preview(req, res, url);
       // ---------------------------------------------------------------- partner portal (sessions separate from the admin)
       if (opts.admin !== false && isPartnerPath(url.pathname)) return getPartner()(req, res, url, ip);
 
@@ -416,8 +421,14 @@ export function createHandler(opts = {}) {
         const adapter = { ...baseAdapter, createLead: (r) => baseAdapter.createLead(r), notify: async (r) => {
           if (limited('*', 'lead-alerts', ALERTS_MAX, 60 * 60 * 1000)) { log.warn?.(`[leads] alert ceiling (${ALERTS_MAX}/h) reached: ${r.reference} stored without an alert`); return; }
           return baseAdapter.notify(r);
+        }, sendDownloadLink: async (r, dl) => {
+          // Download links go to the visitor's address: a site-wide hourly ceiling keeps the form from being
+          // used to mail-bomb third parties (the per-IP lead limit and the bot check apply first).
+          if (!baseAdapter.sendDownloadLink) return;
+          if (limited('*', 'download-mail', DOWNLOAD_MAIL_MAX, 60 * 60 * 1000)) { log.warn?.(`[leads] download email ceiling (${DOWNLOAD_MAIL_MAX}/h) reached: ${r.reference} stored, link not sent`); return; }
+          return baseAdapter.sendDownloadLink(r, dl);
         } };
-        const result = await handleLead(input, { adapter, verifier, ip, limitUnverified: () => limited(ip, 'leads-unverified', UNVERIFIED_MAX, 10 * 60 * 1000) || limited('*', 'leads-unverified-all', UNVERIFIED_GLOBAL_MAX, 60 * 60 * 1000), downloads: liveDoc('resources').downloads, secret: SECRET, consentVersion: live.consentText.version, userAgent: req.headers['user-agent'], referer: req.headers.referer });
+        const result = await handleLead(input, { adapter, verifier, ip, limitUnverified: () => limited(ip, 'leads-unverified', UNVERIFIED_MAX, 10 * 60 * 1000) || limited('*', 'leads-unverified-all', UNVERIFIED_GLOBAL_MAX, 60 * 60 * 1000), downloads: liveDoc('resources').downloads, secret: SECRET, baseUrl: PUBLIC_BASE, consentVersion: live.consentText.version, userAgent: req.headers['user-agent'], referer: req.headers.referer });
         if (result.spam === 'honeypot') log.log('[leads] discarded (honeypot)');
         else if (result.record) log.log(`[leads] ${result.record.reference} ${result.record.formType} -> ${result.record.route}${result.record.nurture ? ' +nurture' : ''} (grade ${result.record.grade})${result.record.spam.suspect ? ' [flagged for review]' : ''}${result.record.spam.verified === false ? ' [no proof of work]' : ''}`);
         const wantsHtml = !(req.headers.accept || '').includes('application/json') && !(req.headers['content-type'] || '').includes('application/json');
@@ -430,6 +441,8 @@ export function createHandler(opts = {}) {
       if (url.pathname === '/api/events') {
         if (limited(ip, 'events', 240, 60 * 1000)) return json(res, 429, { ok: false });
         const raw = await readBody(req, 64 * 1024);
+        // Global Privacy Control: a browser that signals an opt-out is never recorded, even if a script sends.
+        if (String(req.headers['sec-gpc'] || '').trim() === '1') return send(res, 204, '');
         let body; try { body = JSON.parse(raw); } catch { return json(res, 400, { ok: false }); }
         const events = sanitizeEvents(body);
         if (events.length) {
@@ -508,14 +521,10 @@ const isMain = !!process.argv[1] && samePath(resolve(process.argv[1]), fileURLTo
 if (isMain) {
   assertRuntime();
   const production = process.env.NODE_ENV === 'production';
-  if (production && !process.env.DOWNLOAD_SECRET) {
-    console.error('DOWNLOAD_SECRET must be set in production (download links must survive restarts and work across instances).');
-    process.exit(1);
-  }
-  // Production configuration checks (security review SR-03, SR-11).
-  if (production) {
-    for (const k of ['ADMIN_SESSION_SECRET', 'PARTNER_SESSION_SECRET']) if (!process.env[k] || process.env[k].length < 32) console.warn(`[security] ${k} is not set (32+ characters): a generated key stored in the database is used. Set it from the secret store.`);
-  }
+  // Production refuses to start without DOWNLOAD_SECRET, ADMIN_SESSION_SECRET and PARTNER_SESSION_SECRET
+  // (32+ characters, not a placeholder, all different): server/runtime-check.mjs. Development keeps the
+  // generated fallbacks stored in the database.
+  assertProductionSecrets();
   // A bot check must be active: the self-hosted proof of work is the default; BOT_CHECK=mock is refused here.
   let verifier;
   try { verifier = verifierFromEnv(process.env, { mock: mockVerifier }); if (production) assertProductionVerifier(verifier); } catch (e) { console.error(`[security] ${e.message}`); process.exit(1); }

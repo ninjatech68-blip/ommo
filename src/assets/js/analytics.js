@@ -19,7 +19,12 @@
   // Query strings and fragments can carry personal data (emails, campaign ids): never pass them on.
   var bare = function (u) { return u ? String(u).split(/[?#]/)[0] : u; };
 
+  // Global Privacy Control (navigator.globalPrivacyControl, sent as Sec-GPC: 1) is an analytics opt-out:
+  // it counts as "denied" whatever was stored, so the banner is not shown and nothing is sent.
+  var gpc = navigator.globalPrivacyControl === true;
+  if (gpc) document.documentElement.setAttribute('data-gpc', '1');
   function consent() {
+    if (gpc) return 'denied';
     var c = store.get(CONSENT_KEY);
     var version = document.body.getAttribute('data-consent-version');
     if (!c || c.version !== version) return null;

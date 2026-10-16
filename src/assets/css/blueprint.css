@@ -240,10 +240,9 @@
 .proof-feature__big > span:not(.vf) { display: block; font-size: var(--fs-4); line-height: 1.5; letter-spacing: 0; color: var(--slate); margin-top: var(--sp-3); max-width: 40ch; }
 
 /* Footer recognitions line */
-.footer__recog { font-size: var(--fs-1); color: var(--muted); margin-top: var(--sp-3); max-width: 70ch; }
+
 .home-narrow { max-width: var(--container); }
 .home-narrow > .shifts, .home-narrow > .run-lines { max-width: 60rem; }
-.footer__recog a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Compact bands (How we work: engagement models, governance) */
 .lite { display: grid; gap: var(--sp-5); }

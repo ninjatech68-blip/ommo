@@ -95,8 +95,10 @@ export function createCounters() {
 
 export function createObservability({
   dataDir = process.env.DATA_DIR || join(ROOT, 'local-data'),
-  dist = process.env.SITE_DIR ? join(ROOT, process.env.SITE_DIR) : join(ROOT, 'dist'),
-  privateDir = process.env.SITE_DIR ? join(ROOT, `${process.env.SITE_DIR}.private`) : join(ROOT, 'private'),
+  // resolve(), not join(), exactly as server.mjs does: an absolute SITE_DIR (container, systemd) is used
+  // as given. join(ROOT, '/data/site') pointed inside the repo, so /readyz reported the site missing.
+  dist = process.env.SITE_DIR ? resolve(ROOT, process.env.SITE_DIR) : join(ROOT, 'dist'),
+  privateDir = process.env.SITE_DIR ? resolve(ROOT, `${process.env.SITE_DIR}.private`) : join(ROOT, 'private'),
   getDb = () => null,                     // () => DatabaseSync (repo.db); readiness and audit counters
   trustProxyHops = process.env.TRUST_PROXY ? Math.max(0, parseInt(process.env.TRUST_PROXY, 10) || 0) : 0,
   minFreeMb = Number(process.env.READYZ_MIN_FREE_MB || 256),

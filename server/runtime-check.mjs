@@ -29,3 +29,44 @@ export function assertRuntime({ version = process.versions.node, env = process.e
   exit(1);
   return r;
 }
+
+// ---------------------------------------------------------------- production secrets
+// Production refuses to start without these (final round B1, security re-audit #1): a missing
+// session secret would otherwise fall back to a key generated and stored in the same database,
+// so a copy of the database would let anyone forge admin or partner session cookies.
+// Development keeps the generated fallbacks (nothing to set for `npm run dev`).
+export const REQUIRED_PRODUCTION_SECRETS = ['DOWNLOAD_SECRET', 'ADMIN_SESSION_SECRET', 'PARTNER_SESSION_SECRET'];
+export const SECRET_MIN = 32;
+// Values that look like a placeholder, not a generated key.
+const PLACEHOLDER = /^(?:change|replace|placeholder|example|your[-_ ]|<)/i;
+
+// Why a secret value is not acceptable, or '' when it is.
+export function secretProblem(value) {
+  const v = String(value ?? '');
+  if (!v) return 'is not set';
+  if (v.length < SECRET_MIN) return `is shorter than ${SECRET_MIN} characters`;
+  if (new Set(v).size < 10) return 'is too repetitive (fewer than 10 different characters)';
+  if (PLACEHOLDER.test(v)) return 'looks like a placeholder';
+  return '';
+}
+
+// Returns a list of problems ("ADMIN_SESSION_SECRET is not set"); empty means the start-up may continue.
+export function checkProductionSecrets(env = process.env) {
+  const out = [];
+  for (const k of REQUIRED_PRODUCTION_SECRETS) { const p = secretProblem(env[k]); if (p) out.push(`${k} ${p}`); }
+  // One key reused for two purposes: a leak of one is a leak of both.
+  const set = REQUIRED_PRODUCTION_SECRETS.map((k) => env[k]).filter(Boolean);
+  if (new Set(set).size !== set.length) out.push('DOWNLOAD_SECRET, ADMIN_SESSION_SECRET and PARTNER_SESSION_SECRET must all be different');
+  return out;
+}
+
+// Exits in production when a required secret is missing or weak. Returns the problems found.
+export function assertProductionSecrets({ env = process.env, exit = (code) => process.exit(code), log = console } = {}) {
+  if (env.NODE_ENV !== 'production') return [];
+  const problems = checkProductionSecrets(env);
+  if (!problems.length) return problems;
+  for (const p of problems) log.error?.(`[security] ${p}.`);
+  log.error?.(`[security] Refusing to start in production. Set each secret to ${SECRET_MIN}+ random characters: node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))" (docs/backend/RUNBOOK.md §7.1).`);
+  exit(1);
+  return problems;
+}

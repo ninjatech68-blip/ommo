@@ -42,11 +42,19 @@
     {
       "id": "accessibility",
       "title": "Accessibility",
-      "intro": "Our commitment for this website.",
+      "intro": "Our accessibility statement for this website: the standard we aim for, where we are today and how to report a problem.",
       "facts": [
         "We aim for this website to meet WCAG 2.2 level AA. That covers keyboard use, visible focus, enough contrast and reduced motion.",
+        "Conformance status: partially conformant with WCAG 2.2 level AA. This means some parts do not yet fully meet the standard. They are listed below.",
+        "Last assessed on 15 Oct 2026, in an internal review. We ran automated checks on every page. We also checked keyboard use, visible focus, contrast, zoom and reflow, and reduced motion by hand.",
         "Automated checks test every page before release. We work to fix any issue reported to us.",
-        "To report an accessibility issue on this website, use the contact form and choose \"Other\"."
+        "To report an accessibility issue on this website, use the contact form and choose \"Something else\". Tell us the page and what went wrong. We will reply to you."
+      ],
+      "knownIssuesTitle": "Known issues",
+      "knownIssues": [
+        "Partner portal: you are signed out after 30 minutes without activity, and no warning is shown first.",
+        "Trust Center, on narrow screens with increased text spacing: the edge of the \"Ask a security or compliance question\" button is cut off. The text can still be read.",
+        "This website has not yet been tested with a screen reader. Our checks used the page code, the keyboard and focus behavior."
       ],
       "placeholders": []
     }

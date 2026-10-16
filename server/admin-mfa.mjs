@@ -1,11 +1,12 @@
 // Admin two-step verification screens (server/mfa.mjs holds the crypto and storage):
 //   - the code step of sign-in (rendered by /admin/login after a correct password);
-//   - /admin/account/mfa: turn on (secret + otpauth URI shown once, confirm with a code,
+//   - /admin/account/mfa: turn on (QR code, secret + otpauth URI shown once, confirm with a code,
 //     recovery codes shown once), turn off (password + code).
 import { html, raw } from '../src/lib/html.mjs';
 import { page, errorSummary, notice } from './admin-views.mjs';
 import { one } from './admin-http.mjs';
 import { verifyPassword } from './auth.mjs';
+import { qrSvg } from './qr.mjs';
 
 export function mfaLoginPage({ token, error }) {
   return page({ title: 'Two-step verification', bare: true, body: html`
@@ -35,8 +36,10 @@ export function mfaPage({ user, csrf, status, setup, codes, errors = {}, forced,
   } else if (setup) {
     body = html`${errorSummary(errors)}
 <ol class="steps">
-  <li>Open your authenticator app (for example Microsoft Authenticator, Google Authenticator or 1Password) and add an account with a setup key.</li>
-  <li>Enter this key (time-based, 6 digits, 30 seconds):<p class="mono secret">${setup.secret.replace(/(.{4})/g, '$1 ').trim()}</p>
+  <li>Open your authenticator app (for example Microsoft Authenticator, Google Authenticator or 1Password) and add an account.</li>
+  <li>Scan this QR code with the app:
+    <div class="qr-box">${raw(qrSvg(setup.uri, { id: 'mfa-qr', title: 'QR code for setting up two-step verification in your authenticator app. If you cannot scan it, use the setup key below.' }))}</div>
+    Or, if you cannot scan it, add the account with this setup key (time-based, 6 digits, 30 seconds):<p class="mono secret">${setup.secret.replace(/(.{4})/g, '$1 ').trim()}</p>
     Or paste this link into an app that accepts it: <p class="mono secret secret--wrap">${setup.uri}</p></li>
   <li>Type the code the app shows to confirm.</li>
 </ol>

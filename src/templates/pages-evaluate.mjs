@@ -1,7 +1,7 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, tag, alert, stageChip as chip,
-  faqList, serviceCard, aiServiceCard, term, insightCard, stageChip, isReview, certLine,
+  faqList, serviceCard, aiServiceCard, term, insightCard, stageChip, isReview, certLine, contactLink,
 } from './components.mjs';
 import { leadForm } from './forms.mjs';
 import { phero } from './pages-proof.mjs';
@@ -53,8 +53,9 @@ const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
 // ============================================================ RFP HUB
 export function rfpPage(c) {
   const r = c.resources;
-  // One way in: the contact form, with the topic preset and the source recorded (no RFP desk, form or document pack).
-  const talk = '/contact/?topic=other&src=rfp';
+  // One way in: the contact form with the "RFP or vendor evaluation" topic preselected (no RFP desk, form or
+  // document pack). The source goes in a data attribute, not the URL (contactLink).
+  const talk = contactLink({ topic: 'rfp', src: 'rfp' });
   return {
     title: 'Planning an RFP?',
     seoTitle: 'RFP guide for campaign operations',
@@ -68,7 +69,7 @@ export function rfpPage(c) {
     <p class="kicker">For sourcing and evaluation teams</p>
     <h1>What evaluators need, in one place</h1>
     <p class="lead">Offerings, evidence, engagement models, governance and security, in one place.</p>
-    <div class="actions">${button({ href: talk, label: 'Talk to our team', track: 'rfp_hero_contact' })}</div>
+    <div class="actions">${button({ ...talk, label: 'Talk to our team', track: 'rfp_hero_contact' })}</div>
   </div>
   <div class="phero__panel">
     <p class="kicker">At a glance</p>
@@ -104,7 +105,7 @@ ${ratingsBlock(c, 'Source: indegene.com')}
   <div class="container">
     ${bandHead({ kicker: 'Engagement models', id: 'models-h', title: 'How we can be contracted', lede: 'Each model has been used in a published program unless noted. Every model is run by the same client-facing team.', split: true })}
     <div class="grid grid--3">${r.engagementModels.map((m) => html`<article class="card card--plain"><h3 class="h4">${m.name}</h3><p class="small muted">${m.text}</p>${m.evidence ? html`<p class="small"><strong>Evidence:</strong> ${/^no published case study/i.test(m.evidence) ? 'not yet in a published case study.' : m.evidence}</p>` : ''}</article>`)}</div>
-    <div class="rfp-team" aria-labelledby="rfp-team-h"><h3 class="h4" id="rfp-team-h">Who runs your program</h3>
+    <div class="rfp-team" role="group" aria-labelledby="rfp-team-h"><h3 class="h4" id="rfp-team-h">Who runs your program</h3>
       <dl class="rfp-team__list">${TEAM_ROLES.map(([name, text]) => html`<div><dt>${name}</dt><dd>${text}</dd></div>`)}</dl>
       ${linkArrow('/how-we-work/#team', 'How the team works')}</div>
   </div>
@@ -147,8 +148,9 @@ export function trustPage(c) {
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Trust Center', href: '/trust/' }],
     section: '/trust/',
     body: html`
-${phero([{ label: 'Home', href: '/' }, { label: 'Trust Center' }], 'Trust Center', 'Security, privacy, compliance and responsible AI', 'How we protect data and route content through your review. How we govern AI, and how we keep this website accessible.', html`<div class="actions phero__actions">${button({ href: '/contact/?topic=other&src=trust-hero', label: 'Ask a security or compliance question', track: 'trust_hero_question', iconName: '' })}</div>`)}
+${phero([{ label: 'Home', href: '/' }, { label: 'Trust Center' }], 'Trust Center', 'Security, privacy, compliance and responsible AI', 'How we protect data and route content through your review. How we govern AI, and how we keep this website accessible.', html`<div class="actions phero__actions">${button({ ...contactLink({ topic: 'other', src: 'trust-hero' }), label: 'Ask a security or compliance question', track: 'trust_hero_question', iconName: '' })}</div>`)}
 <section class="trust" aria-label="Indegene certifications"><div class="container"><div class="badges-wrap" tabindex="0" role="region" aria-label="Indegene certifications (scrollable)"><ul class="badges">${c.credentials.badges.filter((b) => b.title === 'Certified' || b.title.startsWith('CMMI')).map((b) => html`<li class="badge">${b.citation ? html`<span class="visually-hidden">${b.citation}. </span>` : ''}<span class="badge__title"${b.citation ? raw(' aria-hidden="true"') : ''}>${icon('shield')}${b.title}</span><span class="badge__detail"${b.citation ? raw(' aria-hidden="true"') : ''}>${b.detail}</span><span class="badge__year">Indegene · Source: ${sourceName(b.source)}</span></li>`)}</ul></div></div></section>
+${ratingsBlock(c, 'Source: Indegene’s recognition page.')}
 <nav class="jump" aria-label="On this page"><div class="container"><ul>${c.trust.sections.map((s) => html`<li><a href="#${s.id}">${s.title}</a></li>`)}</ul></div></nav>
 ${c.trust.sections.map((s, i) => html`
 <section class="band${i % 2 ? ' band--mist' : ''}" id="${s.id}" aria-labelledby="${s.id}-h">
@@ -157,6 +159,8 @@ ${c.trust.sections.map((s, i) => html`
     <div class="stack">
       ${s.facts.length ? html`<ul class="checks">${s.facts.map((f) => html`<li>${icon('check')}<span>${f}</span></li>`)}</ul>` : ''}
       ${s.id === 'security' ? html`<ul class="checks"><li>${icon('check')}<span>${certLine(c)}</span></li></ul>` : ''}
+      ${s.knownIssues?.length ? html`<h3 class="h4" id="${s.id}-issues-h">${s.knownIssuesTitle || 'Known issues'}</h3>
+      <ul>${s.knownIssues.map((x) => html`<li>${x}</li>`)}</ul>` : ''}
     </div>
   </div>
 </section>`)}`,
@@ -188,7 +192,7 @@ export function contactPage(c) {
       <div class="contact__other">
         <h2>Other enquiries</h2>
         <dl>
-          <div id="rfp"><dt>RFPs and supplier onboarding</dt><dd><a href="/rfp/" data-track="contact_route_rfp">Planning an RFP?</a>, or use this form and choose “Something else”.</dd></div>
+          <div id="rfp"><dt>RFPs and supplier onboarding</dt><dd><a href="/rfp/" data-track="contact_route_rfp">Planning an RFP?</a>, or use this form and choose “RFP or vendor evaluation”.</dd></div>
           <div><dt>Careers</dt><dd>indegene.com/careers</dd></div>
           <div><dt>Privacy requests</dt><dd><a href="mailto:${c.site.contacts.privacy}">${c.site.contacts.privacy}</a></dd></div>
         </dl>
@@ -272,7 +276,7 @@ export function notFoundPage(c) {
   return {
     title: 'Page not found', description: 'The page you were looking for does not exist.', noindex: true, stickyCta: false,
     body: html`${phero([{ label: 'Home', href: '/' }, { label: 'Not found' }], '404', 'We could not find that page', 'This page may have moved. Start with one of these.')}
-    <section class="band" aria-labelledby="nf-h"><div class="container"><h2 id="nf-h" class="visually-hidden">Good places to start</h2><ul class="nf-links">${c.offer.groups.map((g) => html`<li><a href="/what-we-do/#wwd-${g.id}">${g.name}</a><span>${g.intro}</span></li>`)}<li><a href="/what-we-do/">All of what we do</a><span>Every offering on one page.</span></li><li><a href="/contact/?src=404">Talk to our team</a><span>Tell us what you were looking for.</span></li></ul><p class="small muted">${TM_NOTE}</p></div></section>`,
+    <section class="band" aria-labelledby="nf-h"><div class="container"><h2 id="nf-h" class="visually-hidden">Good places to start</h2><ul class="nf-links">${c.offer.groups.map((g) => html`<li><a href="/what-we-do/#wwd-${g.id}">${g.name}</a><span>${g.intro}</span></li>`)}<li><a href="/what-we-do/">All of what we do</a><span>Every offering on one page.</span></li><li><a href="/contact/" data-contact-src="404">Talk to our team</a><span>Tell us what you were looking for.</span></li></ul><p class="small muted">${TM_NOTE}</p></div></section>`,
   };
 }
 

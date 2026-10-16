@@ -8,7 +8,7 @@ import { privateDir, privateFile } from './db.mjs';
 import { practiceGroup, PRACTICE_GROUPS } from './leads.mjs';
 import { resolveTopic } from '../src/lib/form-schema.mjs';
 import { validEmail } from './mailer.mjs';
-import { RETENTION, retentionValue, runStoreRetention, privacySecret, emailHash, recordLeadConsent, screenSubmission, maskedData, screeningSummary } from './privacy.mjs';
+import { RETENTION, retentionValue, runStoreRetention, privacySecret, emailHash, recordLeadConsent, screenSubmission, maskedData, screeningSummary, leadRefTombstoned, tombstoneLeadRefs } from './privacy.mjs';
 
 export const DEFAULT_RETENTION_DAYS = RETENTION.find((r) => r.id === 'leads').def;
 export const DAY_MS = 24 * 60 * 60 * 1000;
@@ -31,6 +31,32 @@ export function offerGroupOf(rec) {
 
 export const retentionDays = (repo) => retentionValue(repo, RETENTION.find((r) => r.id === 'leads'));
 export const alertAddress = (repo) => repo.settings.get('lead_alert_to') || '';
+// Possible adverse events (final round B1, privacy re-audit P1-2): the recipient is a setting, never a named
+// owner in code. "Safety review address" (Admin > Settings), else the lead alert address.
+export const safetyAddressSetting = (repo) => repo.settings.get('pv_review_to') || '';
+export const safetyAddress = (repo) => safetyAddressSetting(repo) || alertAddress(repo);
+
+// The forward of a reviewed possible adverse event: reference, form, received time, who forwarded it and a
+// link. Never the message or contact details (the recipient reads them in the admin).
+export function pvForwardMessage(rec, { by, adminBase }) {
+  const link = `${String(adminBase || '').replace(/\/$/, '')}/admin/leads/${encodeURIComponent(rec.id)}`;
+  return {
+    subject: `Forwarded for safety review: possible adverse event in lead ${rec.reference}`,
+    text: [
+      'A lead on the Omnichannel Marketing & Media Operations site was reviewed and may describe an adverse event.',
+      'It is forwarded to this safety review address for your pharmacovigilance procedure.',
+      '',
+      `Reference:   ${rec.reference}`,
+      `Form:        ${rec.formType}`,
+      `Received:    ${rec.receivedAt}`,
+      `Forwarded by: ${by || '-'}`,
+      '',
+      `Open it in the admin (sign-in required): ${link}`,
+      '',
+      'Contact details and the message are not included in this email.',
+    ].join('\n'),
+  };
+}
 
 // Alert text: reference, form, offer group, grade and a link. Never the visitor's
 // message, name, email or company: the full record stays in the admin.
@@ -55,10 +81,27 @@ export function alertMessage(rec, adminBase) {
   };
 }
 
+// Email with the signed download link (the email gate). Sent to the address the visitor typed; holds
+// the link and nothing else about the person.
+export function downloadMessage(rec, dl) {
+  return {
+    subject: `Your download: ${dl.title}`,
+    text: [
+      `You asked for "${dl.title}" on the Omnichannel Marketing & Media Operations site.`,
+      '',
+      `Download it here (the link works until ${dl.expiresAt.slice(0, 16).replace('T', ' ')} UTC):`,
+      dl.url,
+      '',
+      `Reference: ${rec.reference}`,
+      'If you did not ask for this, you can ignore this email.',
+    ].join('\n'),
+  };
+}
+
 export function createLeadStore({ repo, mailer = null, adminBase = '', log = console }) {
   const pending = new Set();
   async function deliver(rec) {
-    const to = alertAddress(repo);
+    const to = rec.sensitive ? safetyAddress(repo) : alertAddress(repo);
     const { subject, text } = alertMessage(rec, adminBase);
     if (!to || !validEmail(to)) { repo.outbox.add({ kind: 'lead_alert', to: to || null, subject, body: text, ref: rec.reference, status: 'no_recipient', error: 'No alert address set (Admin > Settings).' }); return; }
     if (!mailer || !mailer.configured) { repo.outbox.add({ kind: 'lead_alert', to, subject, body: text, ref: rec.reference, status: 'not_configured', error: 'Not sent: email not configured (SMTP_* environment variables).' }); return; }
@@ -83,6 +126,37 @@ export function createLeadStore({ repo, mailer = null, adminBase = '', log = con
     async notify(record) {
       const p = deliver({ ...record, offerGroup: record.offerGroup ?? offerGroupOf(record) }).catch((e) => log.error?.(e)).finally(() => pending.delete(p));
       pending.add(p);
+    },
+    // The email gate: the signed link goes only to the submitted address, recorded in the outbox
+    // (kind download_link, erased with the person, purged by outbox retention).
+    async sendDownloadLink(record, dl) {
+      const p = (async () => {
+        const to = String(record?.data?.email || '').trim();
+        const { subject, text } = downloadMessage(record, dl);
+        if (!validEmail(to)) { repo.outbox.add({ kind: 'download_link', to: to || null, subject, body: text, ref: record.reference, status: 'no_recipient', error: 'No valid address on the lead.' }); return; }
+        if (!mailer || !mailer.configured) { repo.outbox.add({ kind: 'download_link', to, subject, body: text, ref: record.reference, status: 'not_configured', error: 'Not sent: email not configured (SMTP_* environment variables).' }); return; }
+        try {
+          await mailer.send({ to, subject, text });
+          repo.outbox.add({ kind: 'download_link', to, subject, body: text, ref: record.reference, status: 'sent' });
+        } catch (e) {
+          log.error?.(`[leads] download link for ${record.reference} not sent: ${e.message}`);
+          repo.outbox.add({ kind: 'download_link', to, subject, body: text, ref: record.reference, status: 'failed', error: String(e.message).slice(0, 500) });
+        }
+      })().catch((e) => log.error?.(e)).finally(() => pending.delete(p));
+      pending.add(p);
+    },
+    // Forward a reviewed possible adverse event to the safety review address (awaited: the result is shown
+    // and recorded on the lead). Returns { to, status, error, outboxId }.
+    async forwardPv(rec, { by } = {}) {
+      const to = safetyAddress(repo);
+      const { subject, text } = pvForwardMessage(rec, { by, adminBase });
+      const row = (status, error = null) => ({ to: to || null, status, error, outboxId: repo.outbox.add({ kind: 'pv_forward', to: to || null, subject, body: text, ref: rec.reference, status, error }) });
+      if (!to || !validEmail(to)) return row('no_recipient', 'No safety review or alert address set (Admin > Settings).');
+      if (!mailer || !mailer.configured) return row('not_configured', 'Not sent: email not configured (SMTP_* environment variables).');
+      try { await mailer.send({ to, subject, text }); return row('sent'); } catch (e) {
+        log.error?.(`[leads] safety forward for ${rec.reference} not sent: ${e.message}`);
+        return row('failed', String(e.message).slice(0, 500));
+      }
     },
     flush: () => Promise.all([...pending]),
   };
@@ -129,10 +203,11 @@ export function importLeadsJsonl(repo, dataDir, { now = Date.now() } = {}) {
   const sha256 = createHash('sha256').update(text).digest('hex');
   const marker = importMarker(repo);
   const legacy = repo.settings.get('leads_jsonl_imported'); // wave-2 marker (size:mtime): the file was imported before
-  let imported = 0; let skipped = 0; let bad = 0; let erased = 0; let newest = 0; const refs = [];
+  let imported = 0; let skipped = 0; let bad = 0; let erased = 0; let deletedRefs = 0; let newest = 0; const refs = [];
   const already = !!legacy || marker.some((m) => m.sha256 === sha256);
   if (!already) {
     const secret = privacySecret(repo);
+    const deletedInAudit = new Set(repo.db.prepare("SELECT entity_id FROM audit_log WHERE action = 'lead.delete' AND entity_id IS NOT NULL").all().map((r) => r.entity_id));
     repo.tx(() => {
       for (const line of text.split('\n')) {
         if (!line.trim()) continue;
@@ -140,13 +215,16 @@ export function importLeadsJsonl(repo, dataDir, { now = Date.now() } = {}) {
         if (!rec || !rec.reference || !rec.id || !rec.formType || !rec.route) { bad++; continue; }
         // A person erased on request never comes back from a file (erasure tombstone, privacy.mjs).
         if (rec.data?.email && repo.tombstones.has(emailHash(secret, rec.data.email))) { erased++; continue; }
+        // A lead deleted in the admin (or by retention) stays deleted: its reference is tombstoned.
+        // Deletes from before the tombstone existed are known from their audit entry (entity id = reference).
+        if (leadRefTombstoned(repo, secret, rec.reference) || deletedInAudit.has(String(rec.reference))) { deletedRefs++; continue; }
         rec.offerGroup = offerGroupOf(rec);
         if (rec.sensitive === undefined) { const sc = screenSubmission(rec.formType, rec.data); if (sc) { rec.sensitive = true; rec.screening = sc; } }
         refs.push(rec.reference);
         const t = Date.parse(rec.receivedAt); if (t > newest) newest = t;
         if (repo.leads.insert(rec, { importedFrom: 'leads.jsonl' })) { imported++; recordLeadConsent(repo, secret, rec); } else skipped++;
       }
-      repo.audit.add({ action: 'leads.import', entityType: 'leads', entityId: 'leads.jsonl', diff: { imported, skipped, unreadable: bad, erasedNotImported: erased, sha256 } });
+      repo.audit.add({ action: 'leads.import', entityType: 'leads', entityId: 'leads.jsonl', diff: { imported, skipped, unreadable: bad, erasedNotImported: erased, deletedNotImported: deletedRefs, sha256 } });
     });
     // Verify before the file leaves DATA_DIR: every valid record must now be in the table.
     const missing = refs.filter((r) => !repo.leads.byReference(r));
@@ -160,7 +238,7 @@ export function importLeadsJsonl(repo, dataDir, { now = Date.now() } = {}) {
     if (legacy) repo.settings.set('leads_jsonl_imported', ''); // superseded by the hash marker
     repo.audit.add({ action: 'leads.archive', entityType: 'leads', entityId: 'leads.jsonl', diff: { archive, notifications: archivedNotes, sha256, imported: already ? 'not imported again (already imported)' : imported } });
   });
-  return already ? { imported: 0, skipped: 0, already: true, archive } : { imported, skipped, bad, archive };
+  return already ? { imported: 0, skipped: 0, already: true, archive } : { imported, skipped, bad, erased, deleted: deletedRefs, archive };
 }
 
 // Archived jsonl files (backups/) past the retention period: archived before the cutoff,
@@ -193,6 +271,7 @@ export function runRetention(repo, { now = Date.now(), userId = null, dataDir = 
   const days = retentionDays(repo);
   const cutoff = now - days * DAY_MS;
   const refs = repo.leads.deleteOlderThan(cutoff);
+  if (refs.length) tombstoneLeadRefs(repo, privacySecret(repo), refs, 'retention');
   const archives = purgeLeadArchives(repo, dataDir, cutoff);
   const stores = runStoreRetention(repo, { now, dataDir });
   const counts = { leadsDeleted: refs.length, archivesDeleted: archives.length, outboxDeleted: stores.outboxDeleted, accessLogDeleted: stores.accessLogDeleted, auditAnonymized: stores.auditAnonymized, eventsDeleted: stores.eventsDeleted, sessionsDeleted: stores.sessionsDeleted };

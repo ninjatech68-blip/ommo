@@ -10,8 +10,8 @@ import { html, raw } from '../src/lib/html.mjs';
 import { FORMS } from '../src/lib/form-schema.mjs';
 import { page, notice, errorSummary, fmtTime, leadHeading, leadStatusNow } from './admin-views.mjs';
 import { one } from './admin-http.mjs';
-import { OFFER_GROUPS, leadsCsv, alertAddress, runRetention } from './lead-store.mjs';
-import { RETENTION, FIXED_RETENTION, RETENTION_MIN, RETENTION_MAX, retentionValues, screeningSummary, MASKED_TEXT } from './privacy.mjs';
+import { OFFER_GROUPS, leadsCsv, alertAddress, runRetention, safetyAddressSetting, safetyAddress } from './lead-store.mjs';
+import { RETENTION, FIXED_RETENTION, RETENTION_MIN, RETENTION_MAX, retentionValues, screeningSummary, MASKED_TEXT, privacySecret, tombstoneLeadRefs, exportAuditFilters } from './privacy.mjs';
 import { privacyRoutes } from './admin-privacy.mjs';
 import { validEmail } from './mailer.mjs';
 
@@ -72,7 +72,7 @@ ${f.queue === 'pv' ? html`<p class="help">Messages here may describe a side effe
 <div class="table-wrap" tabindex="0" role="region" aria-label="Leads (scrollable)"><table class="table">
 <thead><tr><th scope="col">Reference</th><th scope="col">Received</th><th scope="col">Form</th><th scope="col">Offer group</th><th scope="col">Contact</th><th scope="col">Grade</th><th scope="col">Status</th></tr></thead>
 <tbody>${rows.map((l) => html`<tr>
-  <th scope="row"><a class="mono" href="/admin/leads/${encodeURIComponent(l.id)}">${l.reference}</a>${l.spam?.suspect ? html`<br><span class="pill pill--warn">Flagged for review</span>` : ''}${l.sensitive ? html`<br><span class="pill pill--failed">Possible adverse event</span>` : ''}</th>
+  <th scope="row"><a class="mono" href="/admin/leads/${encodeURIComponent(l.id)}">${l.reference}</a>${l.spam?.suspect ? html`<br><span class="pill pill--warn">Flagged for review</span>` : ''}${l.sensitive ? html`<br><span class="pill pill--failed">Possible adverse event</span> ${pvReviewState(l).reviewed ? html`<span class="pill">${pvReviewState(l).forwards.length ? 'Reviewed, forwarded' : 'Reviewed'}</span>` : html`<span class="pill pill--warn">Not reviewed</span>`}` : ''}</th>
   <td>${fmtTime(l.createdAt)}</td><td>${FORM_LABELS[l.formType] || l.formType}</td><td>${groupNames(l.offerGroup) || html`<span class="muted">-</span>`}</td>
   <td>${l.data.fullName || ''}${l.data.fullName ? html`<br>` : ''}<span class="muted">${l.data.company || ''}${l.data.company && l.data.email ? ' · ' : ''}${l.data.email || ''}</span></td>
   <td>${l.grade || ''}</td><td><span class="pill pill--lead-${l.status}">${STATUS_LABELS[l.status]}</span></td></tr>`)}</tbody>
@@ -81,7 +81,29 @@ ${!rows.length ? html`<p>No leads${qs ? ' match these filters' : ' yet'}.</p>` :
 ${pages > 1 ? html`<nav class="pager" aria-label="Pages">${pageNo > 1 ? html`<a href="/admin/leads?${qs ? `${qs}&` : ''}page=${pageNo - 1}">Newer</a>` : ''} <span>Page ${pageNo} of ${pages}</span> ${pageNo < pages ? html`<a href="/admin/leads?${qs ? `${qs}&` : ''}page=${pageNo + 1}">Older</a>` : ''}</nav>` : ''}` });
 }
 
-function leadPage({ user, csrf, l, flash, errors = {}, revealed = false }) {
+// Safety review state of a flagged lead (final round B1, privacy re-audit P1-2): when it was reviewed, the
+// outcome, and when and to which address it was forwarded. Each action is also an audit entry.
+const PV_OUTCOMES = { not_ae: 'Reviewed: not an adverse event', possible_ae: 'Reviewed: possible adverse event' };
+const OUT_LABELS = { sent: 'sent', failed: 'not sent (failed)', not_configured: 'not sent: email not configured', no_recipient: 'not sent: no address set' };
+export function pvReviewState(l) {
+  const r = l.screening?.review || {};
+  return { reviewed: !!r.reviewedAt, outcome: r.outcome || null, reviewedAt: r.reviewedAt || null, reviewedBy: r.reviewedBy || null, forwards: Array.isArray(r.forwards) ? r.forwards : [] };
+}
+const isoTime = (s) => { const t = Date.parse(s); return Number.isFinite(t) ? fmtTime(t) : s; };
+function pvReview(l, csrf, pvTo) {
+  const st = pvReviewState(l);
+  return html`<h3>Safety review</h3>
+<dl class="dl"><dt>Received</dt><dd>${fmtTime(l.createdAt)}</dd>
+<dt>Review</dt><dd>${st.reviewed ? `${PV_OUTCOMES[st.outcome] || st.outcome} · ${isoTime(st.reviewedAt)}${st.reviewedBy ? ` · ${st.reviewedBy}` : ''}` : html`<strong>Not reviewed yet</strong>`}</dd>
+<dt>Forwarded</dt><dd>${st.forwards.length ? st.forwards.map((x) => `${isoTime(x.at)} to ${x.to || '(no address)'} by ${x.by || '-'} (${OUT_LABELS[x.status] || x.status})`).join('; ') : 'Not forwarded'}</dd></dl>
+<form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/pv" class="inline-actions"><input type="hidden" name="_csrf" value="${csrf}">
+<button class="btn btn--quiet btn--small" type="submit" name="pv" value="not_ae">Record review: not an adverse event</button>
+<button class="btn btn--quiet btn--small" type="submit" name="pv" value="possible_ae">Record review: possible adverse event</button>
+${pvTo ? html`<button class="btn btn--quiet btn--small" type="submit" name="pv" value="forward">Forward to ${pvTo}</button>` : html`<span class="muted">Set the safety review address in Settings to forward.</span>`}
+</form><p class="help">The forward email has the reference and a link only, never the message or contact details.</p>`;
+}
+
+function leadPage({ user, csrf, l, flash, errors = {}, revealed = false, pvTo = '' }) {
   const isAdmin = user.role === 'admin';
   const dl = (pairs) => html`<dl class="dl">${pairs.filter(([, v]) => v !== '' && v != null).map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>`;
   const c = l.consent || {};
@@ -96,7 +118,8 @@ ${leadHeading(l, { statusLabel: STATUS_LABELS[l.status], pills: html`${l.spam?.s
 ${notice('success', flash)}
 ${errorSummary(errors)}
 ${l.sensitive ? html`<div class="notice notice--warn" role="note"><p><strong>Possible adverse event or health data.</strong> The message matched: ${screeningSummary(l.screening) || 'the screening rules'}. It may need to go through your pharmacovigilance procedure (forward to the product's manufacturer within the agreed time) before any sales follow-up. Do not copy the text into email or other systems.</p>
-${revealed ? html`<p>The message is shown below. This viewing was recorded in the audit log.</p>` : html`<form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/reveal" class="inline-actions"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit">Show the message (recorded in the audit log)</button></form>`}</div>` : ''}
+${revealed ? html`<p>The message is shown below. This viewing was recorded in the audit log.</p>` : html`<form method="post" action="/admin/leads/${encodeURIComponent(l.id)}/reveal" class="inline-actions"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--small" type="submit">Show the message (recorded in the audit log)</button></form>`}
+${pvReview(l, csrf, pvTo)}</div>` : ''}
 <div class="cards">
   <section class="card"><h2>Lead</h2>${dl([['Received', fmtTime(l.createdAt)], ['Form', FORM_LABELS[l.formType] || l.formType], ['Offer group', groupNames(l.offerGroup)], ['Route', html`<span class="mono">${l.route}</span>`], ['Grade', `${l.grade ?? '-'} (score ${l.score ?? '-'})`], ['Marketing nurture', l.nurture ? 'Yes (opted in)' : 'No'], ['Imported from', l.importedFrom || '']])}</section>
   <section class="card"><h2>Notice and consent record</h2>${dl([['Privacy notice', c.privacy?.given ? `Acknowledged · version ${c.privacy.version || '?'}${c.privacy.at ? ` · ${c.privacy.at}` : ''}` : 'Not given'], ['Marketing opt-in', c.marketing?.given ? `Yes · version ${c.marketing.version || '?'}${c.marketing.at ? ` · ${c.marketing.at}` : ''}` : 'No']])}<p class="help">Also kept in the consent ledger, which outlives this lead.</p></section>
@@ -147,6 +170,8 @@ ${errorSummary(errors)}
   <section class="group" aria-labelledby="s-alerts"><h2 id="s-alerts">Lead alerts</h2>
   <div class="field${errors.alert ? ' field--error' : ''}"><label for="f_alert">Shared inbox for lead alerts</label><p class="help" id="f_alert-help">One address. Each new lead (not those flagged for review) sends a short alert: reference, form, offer group and a link to this admin. A lead whose message may describe an adverse event is alerted with "Review" in the subject. Contact details and messages are never emailed. Leave empty to stop alerts.</p>${errors.alert ? html`<p class="field__error" id="f_alert-err">${errors.alert}</p>` : ''}
   <input id="f_alert" name="alert" type="email" value="${values.alert}" spellcheck="false" autocomplete="off"${raw(errors.alert ? ' aria-invalid="true" aria-describedby="f_alert-err f_alert-help"' : ' aria-describedby="f_alert-help"')}></div>
+  <div class="field${errors.pv ? ' field--error' : ''}"><label for="f_pv">Safety review address</label><p class="help" id="f_pv-help">One address for leads whose message may describe an adverse event: their alert goes here, and "Forward" on the lead sends the reference and a link here. Leave empty to use the lead alert address.</p>${errors.pv ? html`<p class="field__error" id="f_pv-err">${errors.pv}</p>` : ''}
+  <input id="f_pv" name="pv" type="email" value="${values.pv || ''}" spellcheck="false" autocomplete="off"${raw(errors.pv ? ' aria-invalid="true" aria-describedby="f_pv-err f_pv-help"' : ' aria-describedby="f_pv-help"')}></div>
   <p class="help">Email sending: <strong>${mailer.configured ? `configured (${mailer.describe()})` : 'not configured'}</strong>. ${mailer.configured ? '' : 'Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and SMTP_FROM on the server. Until then alerts are kept in the outbox below as "not sent".'}</p>
   </section>
   <section class="group" aria-labelledby="s-retention"><h2 id="s-retention">Retention</h2>
@@ -173,10 +198,10 @@ ${errorSummary(errors)}
 // ---------------------------------------------------------------- routes
 export function leadRoutes(ctx) {
   const { repo, backend, htmlRes, send, redirect, notFound } = ctx;
-  const FLASH = { status: 'Status changed.', notes: 'Notes saved.', hold: 'Legal hold updated.', deleted: 'Lead deleted.', settings: 'Settings saved.', test: 'Test alert processed. See the outbox below.' };
+  const FLASH = { pv_review: 'Safety review recorded.', pv_forward: 'Forwarded to the safety review address. Recorded on this lead and in the audit log.', pv_forward_unsent: 'The forward was recorded, but the email was not sent. See Safety review on this page and the outbox in Settings.', status: 'Status changed.', notes: 'Notes saved.', hold: 'Legal hold updated.', deleted: 'Lead deleted.', settings: 'Settings saved.', test: 'Test alert processed. See the outbox below.' };
   const settingsValues = () => {
     const v = retentionValues(repo);
-    return { alert: alertAddress(repo), ...Object.fromEntries(RETENTION.map((it) => [it.id === 'leads' ? 'retention' : `ret_${it.id}`, String(v[it.id])])) };
+    return { alert: alertAddress(repo), pv: safetyAddressSetting(repo), ...Object.fromEntries(RETENTION.map((it) => [it.id === 'leads' ? 'retention' : `ret_${it.id}`, String(v[it.id])])) };
   };
   const lastResult = () => { try { return JSON.parse(repo.settings.get('retention_last_result') || 'null'); } catch { return null; } };
   const settingsCtx = () => ({ outbox: repo.outbox.list(50), mailer: backend.mailer, lastRun: Number(repo.settings.get('retention_last_run')) || null, lastResult: lastResult() });
@@ -208,28 +233,49 @@ export function leadRoutes(ctx) {
         send(res, 403, 'Exporting leads is limited to Admins.', { 'Content-Type': 'text/plain; charset=utf-8' });
         return true;
       }
-      const { query, qs } = leadFilters(url.searchParams);
+      const { f, query, qs } = leadFilters(url.searchParams);
       const rows = repo.leads.list(query, { limit: 50000, offset: 0 });
-      repo.audit.add({ userId: user.id, action: 'leads.export', entityType: 'leads', entityId: qs || 'all', diff: { rows: rows.length, maskedSensitive: rows.filter((l) => l.sensitive).length } });
+      // Filter names and non-personal values only: the search text (often an email) is never stored.
+      const filters = exportAuditFilters(f);
+      repo.audit.add({ userId: user.id, action: 'leads.export', entityType: 'leads', entityId: qs ? 'filtered' : 'all', diff: { filters, rows: rows.length, maskedSensitive: rows.filter((l) => l.sensitive).length } });
       send(res, 200, leadsCsv(rows), { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="leads-${new Date().toISOString().slice(0, 10)}.csv"`, 'X-Content-Type-Options': 'nosniff' });
       return true;
     }
-    const m = /^\/admin\/leads\/([a-f0-9]{8,32})(?:\/(status|notes|hold|delete|reveal))?$/.exec(path);
+    const m = /^\/admin\/leads\/([a-f0-9]{8,32})(?:\/(status|notes|hold|delete|reveal|pv))?$/.exec(path);
     if (m) {
       const l = repo.leads.get(m[1]);
       if (!l) return notFound(res, auth);
       const back = `/admin/leads/${encodeURIComponent(l.id)}`;
       if (!m[2]) {
         if (method !== 'GET' && method !== 'HEAD') return notFound(res, auth);
-        htmlRes(res, 200, leadPage({ user, csrf, l, flash }));
+        htmlRes(res, 200, leadPage({ user, csrf, l, flash, pvTo: safetyAddress(repo) }));
         return true;
       }
       if (method !== 'POST') return notFound(res, auth);
       if (m[2] === 'reveal') {
         // Viewing a possibly sensitive message is recorded (who, when, which lead; never the text).
         if (l.sensitive) repo.audit.add({ userId: user.id, action: 'lead.reveal', entityType: 'lead', entityId: l.reference, diff: { fields: l.screening?.fields || ['message'] } });
-        htmlRes(res, 200, leadPage({ user, csrf, l, revealed: true }));
+        htmlRes(res, 200, leadPage({ user, csrf, l, revealed: true, pvTo: safetyAddress(repo) }));
         return true;
+      }
+      if (m[2] === 'pv') {
+        if (!l.sensitive) { redirect(res, back); return true; }
+        const action = one(body.pv);
+        const screening = { ...(l.screening || {}) };
+        const review = { ...(screening.review || {}), forwards: [...(screening.review?.forwards || [])] };
+        const at = new Date().toISOString();
+        if (action === 'not_ae' || action === 'possible_ae') {
+          review.outcome = action; review.reviewedAt = at; review.reviewedBy = user.email;
+          repo.tx(() => { repo.leads.update(l.id, { screening: { ...screening, review } }); repo.audit.add({ userId: user.id, action: 'lead.pv_review', entityType: 'lead', entityId: l.reference, diff: { outcome: action, at } }); });
+          redirect(res, `${back}?flash=pv_review`); return true;
+        }
+        if (action === 'forward') {
+          const r = backend.leadStore?.forwardPv ? await backend.leadStore.forwardPv(l, { by: user.email }) : { to: safetyAddress(repo) || null, status: 'not_configured' };
+          review.forwards.push({ at, to: r.to, by: user.email, status: r.status });
+          repo.tx(() => { repo.leads.update(l.id, { screening: { ...screening, review } }); repo.audit.add({ userId: user.id, action: 'lead.pv_forward', entityType: 'lead', entityId: l.reference, diff: { to: r.to, status: r.status, at, recipientSetting: safetyAddressSetting(repo) ? 'safety review address' : 'lead alert address' } }); });
+          redirect(res, `${back}?flash=${r.status === 'sent' ? 'pv_forward' : 'pv_forward_unsent'}`); return true;
+        }
+        redirect(res, back); return true;
       }
       if (m[2] === 'status') {
         const status = one(body.status);
@@ -250,7 +296,8 @@ export function leadRoutes(ctx) {
         redirect(res, `${back}?flash=hold`); return true;
       }
       if (m[2] === 'delete') {
-        repo.tx(() => { repo.leads.delete(l.id); repo.audit.add({ userId: user.id, action: 'lead.delete', entityType: 'lead', entityId: l.reference, diff: { form: l.formType, received: l.receivedAt } }); });
+        // Final: the reference is tombstoned so a changed legacy file cannot re-import it.
+        repo.tx(() => { repo.leads.delete(l.id); tombstoneLeadRefs(repo, privacySecret(repo), [l.reference], 'lead.delete'); repo.audit.add({ userId: user.id, action: 'lead.delete', entityType: 'lead', entityId: l.reference, diff: { form: l.formType, received: l.receivedAt } }); });
         redirect(res, '/admin/leads?flash=deleted'); return true;
       }
     }
@@ -262,6 +309,8 @@ export function leadRoutes(ctx) {
         const alert = one(body.alert).trim().toLowerCase();
         const errors = {};
         if (alert && !validEmail(alert)) errors.alert = 'Enter a valid email address, for example leads@example.com, or leave it empty.';
+        const pv = body.pv === undefined ? safetyAddressSetting(repo) : one(body.pv).trim().toLowerCase();
+        if (pv && !validEmail(pv)) errors.pv = 'Enter a valid email address for safety review, or leave it empty to use the lead alert address.';
         const raws = {}; const days = {};
         for (const it of RETENTION) {
           const name = it.id === 'leads' ? 'retention' : `ret_${it.id}`;
@@ -272,14 +321,16 @@ export function leadRoutes(ctx) {
           if (!/^\d{1,4}$/.test(raws[name]) || n < RETENTION_MIN || n > RETENTION_MAX) errors[name] = `${it.label}: enter a whole number of days from ${RETENTION_MIN} to ${RETENTION_MAX}.`;
           else days[it.id] = n;
         }
-        if (Object.keys(errors).length) { htmlRes(res, 422, settingsPage({ user, csrf, values: { alert, ...raws }, errors, ...settingsCtx() })); return true; }
+        if (Object.keys(errors).length) { htmlRes(res, 422, settingsPage({ user, csrf, values: { alert, pv, ...raws }, errors, ...settingsCtx() })); return true; }
         const before = settingsValues();
         const beforeDays = retentionValues(repo);
         const diff = {};
         if (before.alert !== alert) diff.lead_alert_to = { from: before.alert || null, to: alert || null };
+        if (before.pv !== pv) diff.pv_review_to = { from: before.pv || null, to: pv || null };
         for (const it of RETENTION) if (beforeDays[it.id] !== days[it.id]) diff[it.key] = { from: beforeDays[it.id], to: days[it.id] };
         if (Object.keys(diff).length) repo.tx(() => {
           repo.settings.set('lead_alert_to', alert);
+          repo.settings.set('pv_review_to', pv);
           for (const it of RETENTION) repo.settings.set(it.key, String(days[it.id]));
           repo.audit.add({ userId: user.id, action: 'settings.update', entityType: 'settings', entityId: 'leads', diff });
         });

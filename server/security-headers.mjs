@@ -28,8 +28,19 @@ export const CSP = [
 // http://127.0.0.1 it would send every asset request to https and break local use.
 export const withUpgrade = (csp) => (/upgrade-insecure-requests/.test(csp) ? csp : `${csp}; upgrade-insecure-requests`);
 
+// Trusted Types (final round B1, security re-audit #5), report-only for now. Enforcing
+// `require-trusted-types-for 'script'` would break these string sinks, which are in files other squads own:
+//   src/assets/js/forms.js   status.innerHTML = '' (x2), list.innerHTML = ''      -> replaceChildren()
+//   server/admin-assets/admin.js  note.innerHTML = '<p>…', list.innerHTML = '', li.innerHTML = '<span…'  -> DOM building
+// (ui.js no longer injects a script element, 15 Oct 2026.) Violations are reported to /api/csp-report
+// (directive "require-trusted-types-for"). Once the sinks are fixed, move TRUSTED_TYPES into CSP and ADMIN_CSP
+// with `trusted-types 'none'`.
+export const TRUSTED_TYPES = "require-trusted-types-for 'script'";
+export const CSP_TRUSTED_TYPES_REPORT_ONLY = [TRUSTED_TYPES, ...CSP_REPORTING].join('; ');
+
 export const SECURITY_HEADERS = {
   'Content-Security-Policy': CSP,
+  'Content-Security-Policy-Report-Only': CSP_TRUSTED_TYPES_REPORT_ONLY,
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',

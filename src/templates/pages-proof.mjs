@@ -2,9 +2,9 @@ import { html, raw } from '../lib/html.mjs';
 import { STAGES, INDUSTRY_LABELS } from '../lib/content.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, snapshot, verify, tag,
-  stageChip, stagesLabel, isReview,
+  stageChip, stagesLabel, isReview, contactLink,
 } from './components.mjs';
-import { pageDates, displayDate, entityIds } from '../lib/seo.mjs';
+import { caseDates, entityIds } from '../lib/seo.mjs';
 
 // Uploaded case image (admin). The build sets src, width and height; alt text is required.
 const caseImage = (k) => html`<figure class="case-image"><img src="${k.image.src}" alt="${k.image.alt}"${k.image.width ? raw(` width="${Number(k.image.width)}" height="${Number(k.image.height)}"`) : ''} loading="lazy" decoding="async"></figure>`;
@@ -31,7 +31,8 @@ const compendium = (c, track) => {
   const d = (c.resources.downloads || []).find((x) => x.id === 'case-study-compendium' && x.gate === 'email');
   if (!d) return null;
   const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  return { href: `/contact/?topic=other&src=download-${d.id}`, label: 'Get the compendium', track, iconName: 'download', attrs: ` data-download-gate="${esc(d.id)}" data-asset-title="${esc(d.title)}" data-asset="${esc(d.id)}"` };
+  const link = contactLink({ topic: 'other', src: `download-${d.id}` });
+  return { href: link.href, label: 'Get the compendium', track, iconName: 'download', attrs: `${link.attrs} data-download-gate="${esc(d.id)}" data-asset-title="${esc(d.title)}" data-asset="${esc(d.id)}"` };
 };
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 
@@ -143,10 +144,10 @@ const industriesFor = (c, k) => c.industries.filter((i) => (i.matchedCases || []
 
 // ============================================================ CASE STUDY
 export function casePage(c, k) {
-  const dates = pageDates({ key: 'case' });
+  const dates = caseDates(k);
   const inds = industriesFor(c, k);
   const ids = entityIds(c.site);
-  const heroCta = `/contact/?case=${k.slug.slice(0, 80)}&src=case-hero`;
+  const heroCta = contactLink({ case: k.slug, src: 'case-hero' });
   const related = c.cases.filter((x) => x.slug !== k.slug && x.services.some((s) => k.services.includes(s))).slice(0, 3);
   const stagesUsed = [...new Set(k.services.flatMap((s) => c.serviceMap[s].stages))];
   return {
@@ -158,19 +159,20 @@ export function casePage(c, k) {
     section: '/case-studies/',
     ogType: 'article',
     key: 'case',
+    dates,
     body: html`
 <article class="case" data-case-slug="${k.slug}">
   <section class="phero"><div class="container phero__inner">
     <div>${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }, { label: k.cardTitle }])}
       <div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}${tag(INDUSTRY_LABELS[k.industry], 'muted')}</div>
       <h1>${k.title}${flag(k, 'title')}</h1><p class="lead">${k.summary}</p>
-      <div class="actions phero__actions">${button({ href: heroCta, label: 'Discuss a similar challenge', track: `case_hero_${k.slug}`, iconName: '' })}</div></div>
+      <div class="actions phero__actions">${button({ ...heroCta, label: 'Discuss a similar challenge', track: `case_hero_${k.slug}`, iconName: '' })}</div></div>
   </div></section>
   <section class="case-results on-dark" aria-label="Headline results"><div class="container"><div class="stats stats--${Math.min(k.headline.length, 4)}">${k.headline.map((m) => stat(m, { src: 'Reported result' }))}</div></div></section>
   <div class="container case__layout">
     <aside class="case__aside">
       <p class="h-label">Program snapshot</p>
-      ${snapshot(k, { published: dates && displayDate(dates.published) })}
+      ${snapshot(k)}
       <p class="h-label">Services used</p>
       <ul class="tags">${k.services.map((s) => html`<li><a class="tag" href="${c.serviceMap[s].href || `/what-we-do/${s}/`}">${c.serviceMap[s].name}</a></li>`)}</ul>
       <p class="h-label">Lifecycle stages</p>
@@ -201,7 +203,7 @@ export function casePage(c, k) {
   </div>
 </section>
 ${ctaBand({ title: 'Have a brand in a similar position?', text: 'Talk to our team about programs like this one.', primary: { href: '/contact/', label: 'Talk to our team', track: `case_band_${k.slug}` }, secondary: compendium(c, 'case_band_compendium') })}`,
-    // datePublished / dateModified are added by layout() from the admin publish timestamps (src/lib/seo.mjs).
+    // datePublished / dateModified are added by layout() from this case's own dates (caseDates in src/lib/seo.mjs).
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'Article', headline: k.cardTitle, description: k.seoDescription || k.summary, about: [k.therapyArea, 'Omnichannel HCP engagement'], author: { '@id': ids.practice }, publisher: { '@id': ids.practice }, image: `${c.site.baseUrl}${k.image?.src || c.site.defaultOgImage}`, mainEntityOfPage: `${c.site.baseUrl}/case-studies/${k.slug}/` }],
   };
 }

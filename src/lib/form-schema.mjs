@@ -27,6 +27,9 @@ const TOPIC_OPTIONS = [
   ['lifecycle-optimization', 'Lifecycle Optimization'],
   ['ai-search-optimization', 'AI Search Optimization'],
   ['ai-cortex', 'AI & Cortex'],
+  // Procurement and sourcing teams (re-audit 08 §8): /rfp/ and the procurement role card preselect it.
+  // Not an offering, so leads.mjs routes it to the general queue (practice:rfp, group "general").
+  ['rfp', 'RFP or vendor evaluation'],
   ['other', 'Something else'],
 ];
 
@@ -97,7 +100,8 @@ export const FORMS = {
   download: {
     title: 'Get the document',
     submit: 'Send me the document',
-    success: 'Your download is ready.',
+    // Final round (B1): the signed link is emailed through the outbox, never shown on the page. No arrival time is promised.
+    success: 'We have sent a link to the document to the email address you entered.',
     fields: {
       email, company: { ...company, required: false },
       asset: { type: 'hidden', required: true, max: 60 },

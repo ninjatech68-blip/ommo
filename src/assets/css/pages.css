@@ -33,6 +33,23 @@
 .phero .img-slot { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.26); color: var(--on-dark-2); }
 .phero .img-slot__label { color: #fff; } .phero .img-slot__id { color: var(--cyan-300); } .phero .img-slot__note { color: var(--on-dark-3); }
 @media (max-width: 63.99em) { .phero .img-slot { aspect-ratio: 21 / 9; } }
+/* Inner heroes with no aside (offerings, cases, AI, EventOps, industries, hubs) left the right ~45%
+   empty at desktop (UX R-P2-1). Their own copy now splits into two balanced columns: the title on the
+   left, the lede and actions beside it on the right. Existing content only, nothing added. */
+@media (min-width: 64em) {
+  .phero__inner:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .phero__inner > :only-child:has(> h1 + .lead) {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+    grid-template-areas: "crumbs crumbs" "kicker kicker" "title lead" "title actions" "title more"; grid-template-rows: auto auto auto auto 1fr; align-items: start;
+  }
+  .phero__inner > :only-child:has(> h1 + .lead) > .crumbs { grid-area: crumbs; }
+  .phero__inner > :only-child:has(> h1 + .lead) > .crumbs ol { margin-bottom: 0; }   /* a grid item does not collapse it into the crumbs margin */
+  .phero__inner > :only-child:has(> h1 + .lead) > :is(.kicker, .tags) { grid-area: kicker; }
+  .phero__inner > :only-child:has(> h1 + .lead) > h1 { grid-area: title; max-width: 18ch; }
+  .phero__inner > :only-child:has(> h1 + .lead) > .lead { grid-area: lead; margin-top: .35rem; max-width: 46ch; }
+  .phero__inner > :only-child:has(> h1 + .lead) > :is(.phero__actions, .phero__meta) { grid-area: actions; }
+  .phero__inner > :only-child:has(> h1 + .lead) > :not(.crumbs, .kicker, .tags, h1, .lead, .phero__actions, .phero__meta) { grid-column: 2; }
+}
 
 /* ============ AI band ============ */
 
@@ -90,7 +107,6 @@
 
 /* ============ article ============ */
 .article .prose { padding-block: var(--sp-8); font-size: var(--fs-4); }
-.byline { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-top: var(--sp-4); }
 
 /* ============ design system ============ */
 .ds h2 { font-size: var(--fs-4); margin: var(--sp-8) 0 var(--sp-4); }

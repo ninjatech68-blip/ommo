@@ -154,9 +154,9 @@ Change the value in `.env` (or the secret store), then `docker compose up -d` (a
 
 | Secret | What rotation does | Notes |
 |---|---|---|
-| `ADMIN_SESSION_SECRET` | Every admin session cookie stops verifying: all admins sign in again. | Rotate after a suspected compromise and yearly. When unset, a generated key in `settings` is used; setting the variable replaces it. |
-| `PARTNER_SESSION_SECRET` | Every partner is signed out. | Same. |
-| `DOWNLOAD_SECRET` | Signed download links already sent stop working (visitors request a new link). | Required in production. |
+| `ADMIN_SESSION_SECRET` | Every admin session cookie stops verifying: all admins sign in again. | Rotate after a suspected compromise and yearly. **Required in production**: the server refuses to start when it is unset, shorter than 32 characters, repetitive (fewer than 10 different characters), a placeholder, or equal to another secret. In development an unset value falls back to a generated key in `settings`. |
+| `PARTNER_SESSION_SECRET` | Every partner is signed out. | Same (required in production). |
+| `DOWNLOAD_SECRET` | Signed download links already emailed stop working (visitors request a new link; links are valid 72 hours anyway). | Required in production, same rules as the session secrets. |
 | `MFA_ENCRYPTION_KEY` | **Existing TOTP enrolments can no longer be decrypted.** Order: (1) for every admin, `node server/mfa-cli.mjs reset --email <e>` (turns two-step off and signs them out; audited); (2) change the key and restart; (3) each admin enrols again at the next sign-in. | Rotate only after a key leak; announce it first. `node server/mfa-cli.mjs status --email <e>` shows the state. |
 | `POW_SECRET` | The bot-check HMAC key that signs proof-of-work challenges (`/api/pow`). Rotation only invalidates challenges already handed out; open forms fetch a new one automatically. | Harmless; rotate with the others. Unset = random per process. |
 | `SMTP_PASS` / `BOT_CHECK_SECRET` / `METRICS_TOKEN` | Change at the provider first, then here. | Update the Prometheus scrape config with a new `METRICS_TOKEN`. |
@@ -193,7 +193,7 @@ Rotating the session secrets (§7.1) has the same effect for cookies already iss
 Run the server in the foreground to see the first error: `docker compose run --rm ommo` or `node server/server.mjs`.
 
 1. **`Unsupported Node.js`**: install Node 24.11+ (below 25), or put it first on PATH (on the development workstation the default `node` is 22: see README "Run it"). The image pins `node:24-slim`.
-2. **`DOWNLOAD_SECRET must be set in production`**: set it in `.env`.
+2. **`[security] ADMIN_SESSION_SECRET is not set` (or `DOWNLOAD_SECRET` / `PARTNER_SESSION_SECRET`, or "is shorter than 32 characters", "is too repetitive", "looks like a placeholder", "must all be different") followed by `Refusing to start in production`**: generate a separate value for each (`node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`) and set them in `.env`. Setting `ADMIN_SESSION_SECRET` / `PARTNER_SESSION_SECRET` for the first time signs everyone out once.
 3. **`[security] No bot verifier is active`**: remove `BOT_CHECK=mock` from production settings.
 4. **`EADDRINUSE`**: something else listens on `PORT`; stop it or change `PORT` (and nginx's upstream).
 5. **`EACCES` / `EPERM` on `/data`**: the volume must be writable by the `node` user (uid 1000): `docker compose run --rm --user root --entrypoint chown ommo -R node:node /data`.

@@ -467,11 +467,12 @@ export function openDb({ dataDir, file, contentDir, now = () => Date.now() } = {
     count(filters = {}) { const { sql, args } = leadWhere(filters); return q(`SELECT COUNT(*) AS n FROM leads ${sql}`).get(...args).n; },
     countByStatus: () => Object.fromEntries(q('SELECT status, COUNT(*) AS n FROM leads GROUP BY status').all().map((r) => [r.status, r.n])),
     update(id, fields) {
-      const cols = { status: 'status', notes: 'notes', legalHold: 'legal_hold' };
+      // screening: the adverse-event screening record, including its review state (admin-leads.mjs pv route).
+      const cols = { status: 'status', notes: 'notes', legalHold: 'legal_hold', screening: 'screen_json' };
       for (const [k, v] of Object.entries(fields)) {
         if (!cols[k]) throw new Error(`leads.update: ${k}`);
         if (k === 'status' && !LEAD_STATUSES.includes(v)) throw new Error('leads.update: bad status');
-        q(`UPDATE leads SET ${cols[k]} = ?, updated_at = ? WHERE id = ?`).run(k === 'legalHold' ? (v ? 1 : 0) : String(v), now(), String(id));
+        q(`UPDATE leads SET ${cols[k]} = ?, updated_at = ? WHERE id = ?`).run(k === 'legalHold' ? (v ? 1 : 0) : k === 'screening' ? (v ? JSON.stringify(v) : null) : String(v), now(), String(id));
       }
     },
     delete: (id) => q('DELETE FROM leads WHERE id = ?').run(String(id)).changes > 0,

@@ -13,6 +13,24 @@ onReady(function () {
   })();
   OMMO.forgetProfile = function () { store.del(PROFILE_KEY); profile = null; };
 
+  // Contact attribution (final round, with Squad C): contact links carry only ?topic= in the URL; where the click
+  // came from is in data-contact-src / -case / -industry / -role. A click on such a link keeps them for this tab
+  // (sessionStorage, replaced on every contact-link click, so an old context never sticks to a new one), and the
+  // form fills its hidden fields from them below. Old ?src= style links still work and win.
+  var CTX_KEY = 'ommo-contact-ctx', CTX_FIELDS = ['src', 'case', 'industry', 'role'], SLUG = /^[a-z0-9-]{1,80}$/;
+  function keepContext(e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="/contact/"]');
+    if (!a) return;
+    var c = {};
+    CTX_FIELDS.forEach(function (k) { var v = (a.getAttribute('data-contact-' + k) || '').toLowerCase(); if (SLUG.test(v)) c[k] = v; });
+    try { sessionStorage.setItem(CTX_KEY, JSON.stringify(c)); } catch (err) { /* storage blocked: the URL topic still applies */ }
+  }
+  document.addEventListener('click', keepContext, true);
+  document.addEventListener('auxclick', keepContext, true);
+  // Only after a same-site click through: a visitor who types /contact/ or arrives from outside gets no stored context.
+  var fromSite = false; try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) { /* no referrer */ }
+  var savedContext = !fromSite ? {} : (function () { try { return JSON.parse(sessionStorage.getItem(CTX_KEY) || '{}') || {}; } catch (err) { return {}; } })();
+
   var MESSAGES = {
     valueMissing: function (el, label) { if (el.getAttribute('data-required-msg')) return el.getAttribute('data-required-msg'); return el.type === 'checkbox' ? (el.name === 'privacy' ? 'Please confirm you have read the Privacy Policy so we can respond.' : 'Please confirm to continue.') : el.tagName === 'SELECT' ? 'Choose ' + label.toLowerCase() + '.' : 'Enter your ' + label.toLowerCase() + '.'; },
     typeMismatch: function () { return 'Enter an email address in the format name@company.com.'; },
@@ -126,7 +144,8 @@ onReady(function () {
     var qs = new URLSearchParams(location.search);
     $$('input[type="hidden"][data-from-query]', form).forEach(function (h) {
       var v = (qs.get(h.getAttribute('data-from-query')) || '').toLowerCase();
-      if (/^[a-z0-9-]{1,80}$/.test(v)) h.value = v;
+      if (!SLUG.test(v)) v = String(savedContext[h.getAttribute('data-from-query')] || '').toLowerCase();
+      if (SLUG.test(v)) h.value = v;
     });
     // Prefill the topic from ?topic= on the contact page. A retired topic value
     // (old links) is mapped to the offering that replaced it (data-aliases from the schema).
@@ -185,7 +204,7 @@ onReady(function () {
 
     function showSummary(items) {
       var list = $('ul', summary);
-      list.innerHTML = '';
+      list.textContent = '';
       items.forEach(function (x) {
         var li = document.createElement('li');
         if (x.target) {
@@ -258,11 +277,11 @@ onReady(function () {
             showSummary(items);
             OMMO.track('form_error', { form: type, fields: Object.keys(res.body.errors).join(','), server: true });
           } else if (res.status === 429) {
-            status.innerHTML = ''; status.appendChild(errorBox('Too many attempts', 'Please wait a minute and try again.'));
+            status.textContent = ''; status.appendChild(errorBox('Too many attempts', 'Please wait a minute and try again.'));
           } else { throw new Error('bad response'); }
         })
         .catch(function () {
-          status.innerHTML = '';
+          status.textContent = '';
           status.appendChild(errorBox('We could not send your request', 'Check your connection and try again. Your answers are still in the form.'));
           OMMO.track('form_error', { form: type, network: true });
         })

@@ -5,10 +5,10 @@
 // Test another build (for example an isolated squad build) without touching dist/ or reports/:
 //   QA_SITE_DIR=.out-plat QA_PORT=4186 node tests/qa.mjs
 //   -> serves .out-plat/, keeps lead/event data in qa-artifacts/data and writes qa-artifacts/QA-REPORT.md.
-//   Only qa-artifacts/ is cleared in this mode.
-import { spawn } from 'node:child_process';
+//   Only qa-artifacts/ (or QA_ARTIFACTS_DIR) is cleared in this mode.
+import { startServer as serve, solvePow } from './helpers/serve.mjs';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
@@ -20,9 +20,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_DIR = (process.env.QA_SITE_DIR || 'dist').replace(/[^a-z0-9._-]/gi, '');
 const ISOLATED = SITE_DIR !== 'dist';
 const PORT = Number(process.env.QA_PORT) || 4174;
-const RL_PORT = PORT + 1;
-const BASE = `http://127.0.0.1:${PORT}`;
-const ART = join(ROOT, 'qa-artifacts');
+let BASE = `http://127.0.0.1:${PORT}`;   // set to the port the server really got (see startServer)
+// QA_ARTIFACTS_DIR: a separate artifacts folder (CI uses one per run, so a QA run elsewhere on the machine
+// cannot hold or clear it: re-audit 07 test isolation). Default qa-artifacts/.
+const ART = process.env.QA_ARTIFACTS_DIR ? resolve(ROOT, process.env.QA_ARTIFACTS_DIR) : join(ROOT, 'qa-artifacts');
 const DATA = ISOLATED ? join(ART, 'data') : join(ROOT, 'local-data', 'qa');
 const REPORT = ISOLATED ? join(ART, 'QA-REPORT.md') : join(ROOT, 'reports', 'QA-REPORT.md');   // generated: never into docs/
 const content = (name) => JSON.parse(readFileSync(join(ROOT, 'content', `${name}.json`), 'utf8'));
@@ -71,9 +72,12 @@ mkdirSync(ART, { recursive: true });
 const results = { checks: [], pages: [], axe: [], overflow: [], console: [], csp: [], requests: [], banned: [], retiredLinks: [], wordCounts: [], pending: [], parentLinks: [], terms: [], ld: [] };
 const check = (name, ok, detail = '') => { results.checks.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`); };
 
-function startServer(port, env = {}) {
-  const p = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(port), ...(ISOLATED ? { SITE_DIR } : {}), DATA_DIR: DATA, LEADS_RATE_MAX: '200', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
-  return new Promise((resolve) => { p.stdout.on('data', (d) => { if (String(d).includes('Local site')) resolve(p); }); });
+// The shared helper proves the port is ours (no hang on EADDRINUSE: it moves to a free port) and waits
+// for /healthz. The rate-limit server no longer assumes PORT + 1 is free.
+async function startServer(port, env = {}) {
+  const srv = await serve({ port, env: { ...(ISOLATED ? { SITE_DIR } : {}), DATA_DIR: DATA, LEADS_RATE_MAX: '200', ...env } });
+  srv.child.base = srv.base;
+  return srv.child;
 }
 // Leads are stored in SQLite (DATA_DIR/ommo.db, server/lead-store.mjs); read them oldest first, in the
 // record shape the server builds (offerGroup is the practice group for expert leads).
@@ -112,11 +116,12 @@ const backdate = (page, sel = 'body') => page.$$eval(`${sel} form[data-lead-form
 const powToken = async (page, purpose = 'lead') => {
   const ch = await (await page.request.get(`${BASE}/api/pow?for=${purpose}`)).json();
   const lz = (b) => { let n = 0; for (const x of b) { if (x === 0) { n += 8; continue; } return n + Math.clz32(x) - 24; } return n; };
-  let nonce = 0; while (lz(createHash('sha256').update(`${ch.challenge}:${nonce}`).digest()) < ch.difficulty) nonce++;
+  const nonce = (await solvePow(ch.challenge, ch.difficulty)).split(':').pop();   // non-blocking (helpers/serve.mjs)
   return `${ch.challenge}:${nonce}`;
 };
 
 const server = await startServer(PORT);
+BASE = server.base;
 const sitemap = readFileSync(join(ROOT, SITE_DIR, 'sitemap.xml'), 'utf8');
 const paths = [...sitemap.matchAll(/<loc>[^<]*?(\/[^<]*)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, ''));
 const extra = ['/design-system/', '/__review/', '/thanks/', '/partner-access/'];
@@ -287,7 +292,7 @@ for (const vp of ['desktop', 'mobile']) {
     const foot = await page.$$eval('#site-footer .footer__col', (cols) => cols.map((col) => ({ h: col.querySelector('h2').textContent.trim(), n: col.querySelectorAll('a').length, hrefs: [...col.querySelectorAll('a')].map((a) => a.getAttribute('href')) })));
     // The parent-site "Indegene" column was removed (owner, 13 Oct 2026); the legal row keeps only the Privacy Policy as a parent link.
     const legal = await page.$$eval('#site-footer .footer__legal a', (as) => as.map((a) => a.getAttribute('href')));
-    check('Footer legal row: Privacy Policy (indegene.com) and this site\'s Cookie Policy only', JSON.stringify(legal) === JSON.stringify([content('site').policies.privacy, '/cookies/']), legal.join(', '));
+    check('Footer legal row: Privacy Policy (indegene.com), this site\'s Cookie Policy and the accessibility statement only', JSON.stringify(legal) === JSON.stringify([content('site').policies.privacy, '/cookies/', '/trust/#accessibility']), legal.join(', '));
     check('Footer has three columns (What we do, Who we serve, Practice) and no parent-site column', JSON.stringify(foot.map((f) => f.h)) === JSON.stringify(['What we do', 'Who we serve', 'Practice']) && !foot.flatMap((f) => f.hrefs).some((h) => /indegene\.com/.test(h)) && foot[0].n === OFFERINGS.length + 1 && foot[2].hrefs.includes('/rfp/') && !foot.flatMap((f) => f.hrefs).includes('/partner-access/'), foot.map((f) => `${f.h} (${f.n})`).join(', '));
   }
   // Offer panels (What we offer): single-open accordion on / and /what-we-do/
@@ -373,8 +378,8 @@ for (const vp of ['desktop', 'mobile']) {
     await zp.goto(BASE + '/how-we-work/'); await zp.waitForTimeout(600);
     const top = await zp.evaluate(() => document.querySelector('.xp__pin').getBoundingClientRect().top + scrollY);
     await zp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(top + 400)); await zp.waitForTimeout(800);
-    const xz = await zp.evaluate(() => { const pin = document.querySelector('.xp__pin').getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); return { animated: document.querySelector('[data-xp]').classList.contains('is-animated'), top: Math.round(pin.top), bottom: Math.round(pin.bottom), hdr: Math.round(hd.bottom), vh: innerHeight }; });
-    check(`Short screen ${zw}x${zh}: How we work drawing animates and its pinned frame fits below the header`, xz.animated && xz.top >= xz.hdr - 1 && xz.bottom <= xz.vh + 1, JSON.stringify(xz));
+    const xz = await zp.evaluate(() => { const pin = document.querySelector('.xp__inner').getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); return { animated: getComputedStyle(document.querySelector('.xp-slab')).animationName === 'xp-slide', top: Math.round(pin.top), bottom: Math.round(pin.bottom), hdr: Math.round(hd.bottom), vh: innerHeight }; });
+    check(`Short screen ${zw}x${zh}: How we work drawing animates (CSS scroll-driven) and its sticky frame fits below the header`, xz.animated && xz.top >= xz.hdr - 1 && xz.bottom <= xz.vh + 1, JSON.stringify(xz));
     await zc.close();
   }
   // ---- Offer panels unfold with scroll on desktop (client request, 8 Oct 2026)
@@ -383,7 +388,7 @@ for (const vp of ['desktop', 'mobile']) {
       const t = document.querySelector('[data-offer-track]'); const r = document.querySelector('[data-offer]');
       const n = r.querySelectorAll('.offer__item').length; const frame = t.querySelector('.offer__frame');
       const top = parseFloat(t.style.getPropertyValue('--offer-top')) || 0;
-      return { mode: r.getAttribute('data-offer-mode'), n, top, trackTop: t.getBoundingClientRect().top + scrollY, step: (parseFloat(t.style.height) - frame.offsetHeight) / n };
+      return { mode: r.getAttribute('data-offer-mode'), n, top, trackTop: t.getBoundingClientRect().top + scrollY, step: parseFloat(t.style.getPropertyValue('--offer-step')) || (parseFloat(t.style.height) - frame.offsetHeight) / n, range: parseFloat(t.style.height) - frame.offsetHeight };
     });
     const openIdx = (pg) => pg.$$eval('[data-offer] .offer__item', (its) => its.map((it) => it.classList.contains('is-open')));
     for (const vpw of [[1440, 900], [1024, 768]]) {
@@ -407,7 +412,7 @@ for (const vp of ['desktop', 'mobile']) {
         // scrolls sideways (regression: panels grew without bound inside the home page's grid).
         let contained = true, worst = '';
         for (let k = 0; k <= 24; k++) {
-          await sp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(g.trackTop - g.top + (k / 24) * g.n * g.step));
+          await sp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(g.trackTop - g.top + (k / 24) * g.range));
           await sp.waitForTimeout(320);   // the slide eases over 220ms; measure the settled frame
           const c = await sp.evaluate(() => { const row = document.querySelector('[data-offer]').getBoundingClientRect(); const right = Math.max(...[...document.querySelectorAll('[data-offer] .offer__item')].map((i) => { const r = i.getBoundingClientRect(); const cp = (i.style.clipPath || '').split(' '); const cut = cp[0] && cp[0].indexOf('inset') === 0 ? parseFloat(cp[1]) || 0 : 0; return r.right - cut; }));   /* visible extent: panels are clipped to their slide width */ return { ok: right <= row.right + 5 && /* the row clips; allow sub-transition rounding */ document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, right: Math.round(right), row: Math.round(row.right) }; });
           if (!c.ok) { contained = false; worst = `items end at ${c.right}px, row at ${c.row}px`; break; }
@@ -503,7 +508,7 @@ for (const vp of ['desktop', 'mobile']) {
   // Exploded lifecycle lives on How we work: animates on desktop, every stage linked
   await page.goto(BASE + '/how-we-work/');
   check('How we work lists every stage once, each with an anchor', (await page.$$('#workflow [id^="stage-"]')).length === JSON.parse(readFileSync(join(ROOT, 'content/lifecycle.json'), 'utf8')).stages.length);
-  check('Exploded lifecycle animates on desktop (GSAP loaded)', await page.evaluate(() => !!window.gsap && document.querySelector('[data-xp]').classList.contains('is-animated')));
+  check('Exploded lifecycle animates on desktop (CSS scroll-driven, no GSAP)', await page.evaluate(() => !window.gsap && !document.querySelector('script[src*="gsap"]') && getComputedStyle(document.querySelector('[data-xp] .xp-slab')).animationName === 'xp-slide'));
   // Verify flags: every flag was resolved (13 Oct 2026), so /about/ shows none. If one is added again,
   // it must show by default in review builds and the review toggle must hide it.
   await page.goto(BASE + '/about/');
@@ -608,9 +613,9 @@ for (const vp of ['desktop', 'mobile']) {
   check('Lead stored with route, grade and consent version', lead && lead.route === 'practice:omnichannel-strategy-orchestration' && lead.practiceGroup === 'strategy-activation' && lead.consent.privacy.given && /^\d{4}-\d{2}-v\d+$/.test(lead.consent.privacy.version) && lead.grade === 'A', lead ? `${lead.route} ${lead.practiceGroup} grade ${lead.grade}` : 'missing');
   check('Browser form solved the proof-of-work bot check (lead verified, not flagged)', lead && lead.spam.verified === true && lead.spam.suspect === false, lead ? JSON.stringify(lead.spam) : 'missing');
   // Progressive profiling on the next visit, and the /rfp/ CTA presets the topic and records the source.
-  await page.goto(BASE + '/contact/?topic=other&src=rfp');
+  await page.goto(BASE + '/contact/?topic=rfp');
   check('Progressive profiling hides known fields', await page.isVisible('form[data-lead-form="expert"] .form__known') && !(await page.isVisible('#expert-email')));
-  check('/rfp/ CTA presets the topic ("Something else") and records the source', await page.isChecked('form[data-lead-form="expert"] input[name="topic"][value="other"]') && (await page.inputValue('form[data-lead-form="expert"] input[name="src"]')) === 'rfp');
+  check('/rfp/ CTA presets the topic ("RFP or vendor evaluation")', await page.isChecked('form[data-lead-form="expert"] input[name="topic"][value="rfp"]'));
   {
     // API: an old topic value is still accepted (CRM and old forms) and lands in the new queue.
     const r = await page.request.post(BASE + '/api/leads', { data: { formType: 'expert', fullName: 'Alias Buyer', email: 'alias@examplepharma.com', company: 'Example', role: 'manager', topic: 'field-virtual-engagement', privacy: 'on', privacyVersion: CONSENT_V, fillMs: 9000, pow: await powToken(page) }, headers: { Accept: 'application/json' } });
@@ -624,8 +629,14 @@ for (const vp of ['desktop', 'mobile']) {
   await page.check('#dl-privacy');
   await backdate(page, '#download-dialog');
   await page.click('#download-dialog button[type="submit"]');
-  await page.waitForSelector('#download-dialog .download-ready:not([hidden])');
-  const href = await page.getAttribute('[data-download-link]', 'href');
+  // Email gate (final round B1): the signed link is emailed (outbox row), never returned to the browser.
+  await page.waitForSelector('#download-dialog .form__success:not([hidden])');
+  check('Download gate does not reveal the link in the page', await page.isHidden('#download-dialog .download-ready'));
+  const dlRef = await page.textContent('#download-dialog [data-ref]');
+  const mail = (leadRepo ||= openDb({ dataDir: DATA })).outbox.list(500).find((o) => o.kind === 'download_link' && o.ref === dlRef);
+  check('Download link emailed to the submitted address (outbox)', !!mail && /@/.test(mail.to_addr || ''), mail ? mail.status : 'missing');
+  const mailed = new URL(/https?:\/\/\S+\/api\/download\/\S+/.exec(mail?.body || '')?.[0] || 'http://x/none');
+  const href = mailed.pathname + mailed.search;
   const pdf = await page.request.get(BASE + href);
   check('Gated download returns a PDF via signed link', pdf.status() === 200 && pdf.headers()['content-type'] === 'application/pdf' && (await pdf.body()).subarray(0, 5).toString() === '%PDF-', href.slice(0, 60));
   const bad = await page.request.get(BASE + href.replace(/sig=[^&]+/, 'sig=bad'));
@@ -634,7 +645,7 @@ for (const vp of ['desktop', 'mobile']) {
   const trustHtml = await (await page.request.get(BASE + '/trust/')).text();
   const contactHtml = await (await page.request.get(BASE + '/contact/')).text();
   // Owner decision (13 Oct 2026): no vendor pack, no RFP desk or RFP form, no response-time promise, no document requests.
-  check('/rfp/ has no vendor pack, RFP desk, RFP form or response-time promise, and one CTA to the contact form', !/id="downloads"|id="rfp-form"|Vendor pack|RFP desk|data-lead-form="rfp"|first response|data-download-gate|In preparation|On request/i.test(rfpHtml) && rfpHtml.includes('href="/contact/?topic=other&amp;src=rfp"'));
+  check('/rfp/ has no vendor pack, RFP desk, RFP form or response-time promise, and one CTA to the contact form', !/id="downloads"|id="rfp-form"|Vendor pack|RFP desk|data-lead-form="rfp"|first response|data-download-gate|In preparation|On request/i.test(rfpHtml) && /href="\/contact\/\?topic=rfp"[^>]*data-contact-src="rfp"/.test(rfpHtml));
   check('/trust/ and /contact/ offer no document request or RFP desk', !/security-request|data-lead-form="security"|Request (security )?document/i.test(trustHtml) && !/RFP desk|#rfp-form/.test(contactHtml));
   await ctx.close();
 }
@@ -768,10 +779,10 @@ for (const vp of ['desktop', 'mobile']) {
 }
 {
   // Rate limit on a separate server with a low limit
-  const rl = await startServer(RL_PORT, { LEADS_RATE_MAX: '2' });
+  const rl = await startServer(0, { LEADS_RATE_MAX: '2' });
   const { ctx, page } = await newPage(chrome, 'desktop');
   const codes = [];
-  for (let i = 0; i < 3; i++) codes.push((await page.request.post(`http://127.0.0.1:${RL_PORT}/api/leads`, { data: { formType: 'subscribe' }, headers: { Accept: 'application/json' } })).status());
+  for (let i = 0; i < 3; i++) codes.push((await page.request.post(`${rl.base}/api/leads`, { data: { formType: 'subscribe' }, headers: { Accept: 'application/json' } })).status());
   check('Lead endpoint rate-limits repeated submissions (429)', codes[2] === 429, codes.join(','));
   await ctx.close();
   rl.kill();
@@ -796,10 +807,12 @@ for (const vp of ['desktop', 'mobile']) {
   check('Sticky mobile CTA appears after scrolling', await page.$eval('[data-sticky-cta]', (e) => e.classList.contains('is-visible')));
   // Sticky and drawer CTAs carry the page context to /contact/ (QA D3).
   {
+    // Final round (re-audit 04 gap 4): the URL carries only the topic; src is a data-contact-src attribute.
     const sticky = await page.$eval('[data-sticky-cta] a', (a) => a.getAttribute('href'));
+    const stickySrc = await page.$eval('[data-sticky-cta] a', (a) => a.getAttribute('data-contact-src'));
     const drawerCta = await page.$eval('#drawer .drawer__foot a', (a) => a.getAttribute('href'));
     const q = new URL(sticky, BASE).searchParams;
-    check('Sticky and drawer CTAs on an offering page pass topic and src to /contact/ (QA D3)', q.get('topic') === 'campaign-operations' && /^[a-z0-9-]+$/.test(q.get('src') || '') && drawerCta === sticky, sticky);
+    check('Sticky and drawer CTAs on an offering page pass the topic in the URL and src as a data attribute (QA D3)', q.get('topic') === 'campaign-operations' && !q.has('src') && /^[a-z0-9-]+$/.test(stickySrc || '') && drawerCta === sticky, `${sticky} src=${stickySrc}`);
     await page.goto(BASE + sticky);
     check('Following the sticky CTA preselects the topic on /contact/', await page.isChecked('input[name="topic"][value="campaign-operations"]'));
   }
@@ -832,7 +845,7 @@ for (const vp of ['desktop', 'mobile']) {
   const ctx = await chrome.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(BASE + '/how-we-work/');
-  const still = await page.evaluate(() => !document.querySelector('[data-xp]').classList.contains('is-animated'));
+  const still = await page.evaluate(() => [...document.querySelectorAll('[data-xp] .xp-svg *')].every((e) => getComputedStyle(e).animationName === 'none'));
   const cardsVisible = await page.$$eval('[data-xp] .xp-slab, [data-xp] .xp-section', (a) => a.length > 0 && a.every((e) => getComputedStyle(e).opacity === '1' && !e.getAttribute('style')));
   check('Reduced motion: lifecycle shown complete without animation', still && cardsVisible);
   // Internal terms: checked on every crawled page (see the crawl section).

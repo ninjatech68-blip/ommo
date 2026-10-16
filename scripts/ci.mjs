@@ -6,7 +6,8 @@
 //   node scripts/ci.mjs [--qa] [--no-e2e] [--keep]
 //
 // Everything is isolated: the build goes to .out-ci/ (deleted afterwards unless --keep) with an empty
-// throwaway DATA_DIR, each browser suite gets a free port and its own data folder, and nothing reads or
+// throwaway DATA_DIR, each browser suite gets a preferred free port (tests/helpers/serve.mjs moves to another
+// one if it is taken meanwhile and waits for /healthz) and its own data folder, and nothing reads or
 // writes dist/ or local-data/. npm audit only warns when the registry cannot be reached (offline).
 // Env: CHROME (path to Chrome for the browser suites), CI_AUDIT_LEVEL (default high).
 import { spawn } from 'node:child_process';
@@ -20,7 +21,8 @@ import { assertRuntime } from '../server/runtime-check.mjs';
 assertRuntime();
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = new Set(process.argv.slice(2));
-const OUT = 'ci';
+// One build folder per run (.out-ci-<pid>), so two CI runs on one machine do not overwrite each other.
+const OUT = process.env.CI_OUT || `ci-${process.pid}`;
 const SITE = `.out-${OUT}`;
 const CHROME = process.env.CHROME || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome');
 const steps = [];
@@ -49,10 +51,18 @@ async function step(name, fn, { warnOnly = false } = {}) {
 }
 const node = (args, env) => sh(process.execPath, args, { env });
 
-const sources = () => ['server', 'src', 'src/lib', 'src/templates', 'scripts', 'tests', 'tools']
+const sources = () => ['server', 'src', 'src/lib', 'src/templates', 'scripts', 'tests', 'tests/helpers', 'tools']
   .flatMap((d) => (existsSync(join(ROOT, d)) ? readdirSync(join(ROOT, d)).filter((f) => f.endsWith('.mjs')).map((f) => `${d}/${f}`) : []));
 
 const data = mkdtempSync(join(tmpdir(), 'ommo-ci-'));
+// Everything this run built starts with .out-ci-<pid> (CI build, review build, e2e/a11y builds, publish
+// leftovers). Removed at the end, and also when the run is interrupted (Ctrl+C, a supervisor's timeout).
+const cleanup = () => {
+  try { rmSync(data, { recursive: true, force: true }); } catch { /* best effort */ }
+  if (argv.has('--keep')) return;
+  for (const d of readdirSync(ROOT).filter((n) => n === SITE || n.startsWith(`${SITE}.`) || n.startsWith(`${SITE}-`))) { try { rmSync(join(ROOT, d), { recursive: true, force: true }); } catch { /* in use */ } }
+};
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { console.log(`\nCI interrupted (${sig}): cleaning up`); cleanup(); process.exit(130); });
 try {
   await step('syntax (node --check)', async () => {
     const files = sources();
@@ -63,7 +73,7 @@ try {
     return bad.length ? { code: 1, note: bad.join(', ') } : { code: 0, note: `${files.length} files` };
   });
   await step('unit + security tests', () => node(['--test', 'tests/*.test.mjs']));
-  const built = await step('production build (--production --allow-placeholders, isolated)', () => node(['src/build.mjs', '--production', '--allow-placeholders'], { OMMO_OUT: OUT, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media')}));
+  const built = await step('production build (--production, isolated: fails on placeholders)', () => node(['src/build.mjs', '--production'], { OMMO_OUT: OUT, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media')}));
   await step('restore drill', () => node(['scripts/restore-drill.mjs']));
   const e2e = !argv.has('--no-e2e');
   const chromeOk = existsSync(CHROME);
@@ -72,13 +82,13 @@ try {
     if (!chromeOk) return { code: 1, note: `Chrome not found at ${CHROME} (set CHROME)` };
     return fn();
   });
-  await browser('admin + partner e2e', async () => node(['tests/admin-e2e.mjs'], { E2E_PORT: String(await freePort()), CHROME }));
-  await browser('admin + partner accessibility (axe, reflow, keyboard, session)', async () => node(['tests/admin-a11y.mjs'], { A11Y_PORT: String(await freePort()), CHROME }));
+  await browser('admin + partner e2e', async () => node(['tests/admin-e2e.mjs'], { E2E_PORT: String(await freePort()), E2E_OUT: `${OUT}-admin-e2e`, CHROME }));
+  await browser('admin + partner accessibility (axe, reflow, keyboard, session)', async () => node(['tests/admin-a11y.mjs'], { A11Y_PORT: String(await freePort()), A11Y_OUT: `${OUT}-admin-a11y`, CHROME }));
   await browser('offer-scroll e2e', async () => (built ? node(['tests/offer-scroll-e2e.mjs', SITE], { E2E_PORT: String(await freePort()), CHROME }) : { code: 1, note: 'no build' }));
   // qa.mjs checks review-only pages (/design-system/, /__review/), so it runs on a review build.
   if (argv.has('--qa')) {
     const review = await step('review build for QA (isolated)', () => node(['src/build.mjs'], { OMMO_OUT: `${OUT}-review`, OMMO_OUT_DIR: '', CONTENT_DIR: '', CONTENT_SOURCE: 'files', DATA_DIR: data, MEDIA_DIR: join(data, 'media') }));
-    await browser('public QA suite (qa.mjs)', async () => (review ? node(['tests/qa.mjs'], { QA_SITE_DIR: `${SITE}-review`, QA_PORT: String(await freePort()) }) : { code: 1, note: 'no review build' }));
+    await browser('public QA suite (qa.mjs)', async () => (review ? node(['tests/qa.mjs'], { QA_SITE_DIR: `${SITE}-review`, QA_PORT: String(await freePort()), QA_ARTIFACTS_DIR: `${SITE}-qa-artifacts` }) : { code: 1, note: 'no review build' }));
   }
   await step('SBOM (CycloneDX, reports/sbom.json)', () => node(['scripts/sbom.mjs']));
   await step('npm audit', async () => {
@@ -90,8 +100,7 @@ try {
     return { code: 1, note: `advisories at ${level} or above` };
   });
 } finally {
-  rmSync(data, { recursive: true, force: true });
-  if (!argv.has('--keep')) for (const d of [SITE, `${SITE}.private`, `${SITE}-review`, `${SITE}-review.private`]) rmSync(join(ROOT, d), { recursive: true, force: true });
+  cleanup();
 }
 
 console.log('\n=== CI summary');

@@ -198,7 +198,7 @@
       var items = steps.map(function (s) { var li = document.createElement('li'); li.className = 'is-pending'; li.innerHTML = '<span class="progress__state">Waiting</span> <span></span>'; li.lastChild.textContent = s; list.appendChild(li); return li; });
       region.hidden = false;
       region.focus();
-      live.textContent = title + ' started. This usually takes under 10 seconds.';
+      live.textContent = title + ' started. This usually takes under a minute.';
       var t0 = Date.now(); var lastStep = ''; var stopped = false;
       var tick = setInterval(function () { elapsed.textContent = 'Elapsed: ' + ((Date.now() - t0) / 1000).toFixed(0) + ' seconds'; }, 500);
       var set = function (i, state) { var li = items[i]; if (!li) return; li.className = 'is-' + state; li.firstChild.textContent = state === 'done' ? 'Done' : state === 'active' ? 'In progress' : state === 'failed' ? 'Failed' : 'Waiting'; };

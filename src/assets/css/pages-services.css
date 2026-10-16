@@ -5,7 +5,7 @@
 .svx .jump { margin-bottom: 0; }
 
 /* ============ shared: page hero extras ============ */
-.svc-hero__intro { margin-top: var(--sp-4); color: var(--on-dark-2); max-width: 60ch; font-size: var(--fs-2); }
+
 .phero .actions { margin-top: var(--sp-5); }
 
 /* ============ coverage matrix (dark band) ============ */

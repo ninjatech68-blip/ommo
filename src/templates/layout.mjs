@@ -1,5 +1,5 @@
 import { html, raw, jsonLd, escape } from '../lib/html.mjs';
-import { icon, isReview, isPreview, button } from './components.mjs';
+import { icon, isReview, isPreview, button, contactLink } from './components.mjs';
 import { downloadDialog } from './forms.mjs';
 import { SOLUTION_OPTIONS } from '../lib/form-schema.mjs';
 import { organizationLd, entityIds, pageDates, expandAbbreviations } from '../lib/seo.mjs';
@@ -45,6 +45,12 @@ export function metaDescription(text, max = DESCRIPTION_MAX) {
   for (const x of sentences) { const next = (out + ' ' + x.trim()).trim(); if (next.length > max) break; out = next; }
   return out || sentences[0].trim();
 }
+
+// Font preloads (final round, perf #11): Outfit (body, h1, hero) on every page, plus Nunito Sans (h2-h4, figures),
+// which renders in the first screen of every page measured except /contact/ (docs/final-round/squad-a-log.md).
+// Both are variable fonts, so one file each covers every weight. assets.fontDisplay is Nunito Sans's hashed URL;
+// until src/build.mjs passes it, only Outfit is preloaded, as before.
+export const preloadFonts = (assets, page) => [...assets.fonts, ...(assets.fontDisplay && page.key !== 'contact' && !assets.fonts.includes(assets.fontDisplay) ? [assets.fontDisplay] : [])];
 
 export function layout(c, assets, page) {
   const { site } = c;
@@ -109,7 +115,7 @@ ${page.ogType === 'article' && dates ? html`<meta property="article:published_ti
 <meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#050B1F">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
-${assets.fonts.map((f) => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`)}
+${preloadFonts(assets, page).map((f) => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`)}
 <link rel="stylesheet" href="${assets.css}">
 <script src="${assets.js}" defer></script>
 ${page.motion ? assets.motion.map((m) => html`<script src="${m}" defer></script>`) : ''}
@@ -128,7 +134,7 @@ ${body}
 ${footer(c, page)}
 ${drawer(c, page)}
 ${String(page.body).includes('data-download-gate') ? downloadDialog(site) : ''}
-${page.stickyCta === false ? '' : html`<aside class="sticky-cta" data-sticky-cta aria-label="Quick contact"><a class="btn btn--primary btn--block" href="${contactHref(page)}" data-track="cta_click" data-cta="sticky_expert">Talk to our team</a></aside>`}
+${page.stickyCta === false ? '' : html`<aside class="sticky-cta" data-sticky-cta aria-label="Quick contact"><a class="btn btn--primary btn--block" href="${contactHref(page)}"${contactAttrs(page)} data-track="cta_click" data-cta="sticky_expert">Talk to our team</a></aside>`}
 </body>
 </html>`;
 }
@@ -225,21 +231,23 @@ function industryTitle(list) {
   return names.length ? names.map((n, k) => (k ? n.charAt(0).toLowerCase() + n.slice(1) : n)).join(names.length === 2 ? ' & ' : ', ') : 'Industries';
 }
 
-// Sticky and drawer CTAs carry the page's context to /contact/ (QA D3): src is the page path as a
-// slug (the src field accepts [a-z0-9-] only), and offering pages preselect their topic.
+// Sticky and drawer CTAs carry the page's context to /contact/ (QA D3). Offering pages preselect
+// their topic in the URL (/contact/?topic=<slug>); the page itself (src, the path as a slug) and the
+// case go in data-contact-* attributes, not the URL (re-audit 04 gap 4, contactLink in components.mjs).
 // A page may set page.ctaTopic to override the inferred topic (or false for none).
-const TOPIC_BY_PATH = { '/eventops/': 'event-operations', '/ai/': 'ai-cortex' };
-export function contactHref(page) {
+const TOPIC_BY_PATH = { '/eventops/': 'event-operations', '/ai/': 'ai-cortex', '/rfp/': 'rfp' };
+export function contactContext(page) {
   const path = String(page.path || '/');
-  if (path === '/contact/' || path === '/404.html') return '/contact/';
+  if (path === '/contact/' || path === '/404.html') return {};
   const src = path.replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 80) || 'home';
   const m = path.match(/^\/what-we-do\/([a-z0-9-]+)\/$/);
   const inferred = TOPIC_BY_PATH[path] || (m && SOLUTION_OPTIONS.some(([v]) => v === m[1]) ? m[1] : '');
   const topic = page.ctaTopic === false ? '' : page.ctaTopic || inferred;
   const caseSlug = (path.match(/^\/case-studies\/([a-z0-9-]+)\/$/) || [])[1];
-  const q = [topic && `topic=${topic}`, caseSlug && `case=${caseSlug.slice(0, 80)}`, `src=${src}`].filter(Boolean).join('&');
-  return `/contact/?${q}`;
+  return { topic, case: caseSlug, src };
 }
+export const contactHref = (page) => contactLink(contactContext(page)).href;
+const contactAttrs = (page) => raw(contactLink(contactContext(page)).attrs);
 
 // aria-current for plain links: "page" on the page itself, "true" inside its section.
 const currentAttr = (page, href) => (page.path === href ? raw(' aria-current="page"') : page.section === href || (page.path || '').startsWith(href) ? raw(' aria-current="true"') : '');
@@ -300,7 +308,7 @@ function drawer(c, page) {
       ${c.site.nav.utility.map((u) => html`<li class="drawer__plain drawer__plain--utility"><a href="${u.href}"${currentAttr(page, u.href)}>${u.label}</a></li>`)}
     </ul>
   </nav>
-  <div class="drawer__foot"><a class="btn btn--primary btn--block" href="${contactHref(page)}" data-track="cta_click" data-cta="drawer_expert">Talk to our team</a></div>
+  <div class="drawer__foot"><a class="btn btn--primary btn--block" href="${contactHref(page)}"${contactAttrs(page)} data-track="cta_click" data-cta="drawer_expert">Talk to our team</a></div>
 </dialog>`;
 }
 
@@ -322,7 +330,7 @@ function footer(c, page) {
     </div>
     <div class="footer__legal">
       <p>© ${c.site.copyrightYear || new Date().getFullYear()} ${c.site.copyright}. All rights reserved.</p>
-      <ul><li><a href="${policies.privacy}">Privacy Policy</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li></ul>
+      <ul><li><a href="${policies.privacy}">Privacy Policy</a></li><li><a href="/cookies/">Cookie Policy</a></li><li><a href="/trust/#accessibility">Accessibility</a></li><li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li></ul>
     </div>
   </div>
 </footer>`;
@@ -334,7 +342,7 @@ function consentBanner() {
   return html`
 <section class="consent" data-consent hidden aria-labelledby="consent-t">
   <div class="consent__inner">
-    <div><p class="consent__title" id="consent-t">Analytics cookies</p><p>We would like to measure how this site is used so we can improve it. Nothing is collected unless you accept. <a href="/cookies/">How this site uses cookies</a>.</p></div>
+    <div><p class="consent__title" id="consent-t">Site usage measurement</p><p>May we measure how this site is used, so we can improve it? Only if you accept, page views, clicks, scroll depth and form use are sent to this website’s own server. No cookies are set for this and nothing goes to third parties. Your choice is kept in your browser’s storage. <a href="/cookies/">How this site uses cookies and browser storage</a>.</p></div>
     <div class="consent__actions"><button type="button" class="btn btn--primary" data-consent-choice="denied">Reject</button><button type="button" class="btn btn--primary" data-consent-choice="granted">Accept analytics</button></div>
   </div>
 </section>`;

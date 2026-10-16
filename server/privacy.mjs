@@ -12,7 +12,7 @@
 // The HMAC key is PRIVACY_HMAC_SECRET (32+ characters) or, if unset, a random key generated once
 // and kept in the settings table. Changing it breaks the link between old ledger rows and addresses.
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, renameSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { FORMS } from '../src/lib/form-schema.mjs';
 import { SENSITIVE_NOTICE } from '../src/lib/privacy-notice.mjs';
@@ -34,7 +34,7 @@ export const FIXED_RETENTION = [
   ['Admin and partner sessions', 'Deleted by the daily job once expired (8 hours at most; 30 minutes idle).'],
   ['Consent ledger', 'Kept independently of leads as proof of consent and for the unsubscribe list. Holds a keyed hash of the email address, never the address. Deleted on erasure (a hashed suppression entry stays).'],
   ['Data requests register', 'Kept as the record of requests. The email address is cleared when a request is closed; the hash, dates and outcome stay.'],
-  ['Erasure tombstones', 'A keyed hash of each erased address, so an import or restore cannot bring the person back.'],
+  ['Erasure tombstones', 'A keyed hash of each erased address, and of the reference of each deleted lead, so an import or restore cannot bring the person or the lead back.'],
   ['Backups', 'Never kept longer than the lead period (docs/backend/RUNBOOK.md §5).'],
 ];
 export const RETENTION_MIN = 1;
@@ -72,7 +72,7 @@ export function runStoreRetention(repo, { now = Date.now(), dataDir = null } = {
   const cut = (id) => now - v[id] * DAY_MS;
   const out = {
     accessLogDeleted: repo.accessLog.purgeOlderThan(cut('accessLog')),
-    auditAnonymized: repo.audit.anonymizeOlderThan(cut('auditIp')),
+    auditAnonymized: repo.audit.anonymizeOlderThan(cut('auditIp')) + redactExportSearches(repo),
     outboxDeleted: repo.outbox.purgeOlderThan(cut('outbox')),
     sessionsDeleted: repo.sessions.purgeExpired(now) + repo.partnerSessions.purgeExpired(now),
     eventsDeleted: 0,
@@ -90,6 +90,95 @@ export function privacySecret(repo, env = process.env) {
   return s;
 }
 export const emailHash = (secret, email) => createHmac('sha256', secret).update(`email|${normEmail(email)}`).digest('hex');
+
+// ---------------------------------------------------------------- deleted-lead tombstones
+// A plain Delete (or a retention delete) is final (final round B1, privacy re-audit P1-1c): a keyed hash
+// of the lead's reference, its stable key, goes into erasure_tombstones, and the legacy importer refuses
+// a tombstoned reference even from a changed copy of leads.jsonl. The reference, not the email, so a person
+// who sends a new enquiry later is not blocked.
+export const referenceHash = (secret, ref) => createHmac('sha256', secret).update(`lead-ref|${String(ref || '').trim()}`).digest('hex');
+export function tombstoneLeadRefs(repo, secret, refs, why = 'lead.delete') {
+  let n = 0;
+  for (const ref of refs || []) if (ref) { repo.tombstones.add(referenceHash(secret, ref), why); n++; }
+  return n;
+}
+export const leadRefTombstoned = (repo, secret, ref) => !!ref && repo.tombstones.has(referenceHash(secret, ref));
+
+// ---------------------------------------------------------------- legacy import archive (DATA_DIR/backups)
+// The one-off leads.jsonl import leaves its file in backups/leads-imported-*.jsonl.bak (and the companion
+// notifications-archived-*.jsonl.bak) until lead retention deletes it. Erasure must reach it too (P1-1a).
+export const ARCHIVE_DIR = 'backups';
+const ARCHIVE_FILE = /^(leads-imported|notifications-archived)-.*\.jsonl\.bak$/;
+function archiveLineMatches(kind, obj, email, refs) {
+  if (!obj || typeof obj !== 'object') return false;
+  if (kind === 'leads-imported') return normEmail(obj.data?.email) === email || refs.has(String(obj.reference || ''));
+  return refs.has(String(obj.reference || '')) || String(obj.subject || '').toLowerCase().includes(email);
+}
+function scanArchives(dataDir, email, refs) {
+  const dir = dataDir ? join(dataDir, ARCHIVE_DIR) : null;
+  if (!dir || !existsSync(dir) || !email) return [];
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const m = ARCHIVE_FILE.exec(name);
+    if (!m) continue;
+    const file = join(dir, name);
+    const lines = readFileSync(file, 'utf8').split('\n');
+    const hits = []; const keep = [];
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      let obj = null; try { obj = JSON.parse(line); } catch { /* unreadable line: kept, it cannot be attributed */ }
+      if (archiveLineMatches(m[1], obj, email, refs)) hits.push(obj); else keep.push(line);
+    }
+    if (hits.length) out.push({ file, name, kind: m[1], hits, keep });
+  }
+  return out;
+}
+// Records about one address in the archive files (for "data held" and the export).
+export function archivedFor(dataDir, email, refs = []) {
+  const e = normEmail(email);
+  const leadRefs = new Set(refs.map(String));
+  const leads = scanArchives(dataDir, e, leadRefs).filter((a) => a.kind === 'leads-imported');
+  for (const a of leads) for (const r of a.hits) if (r.reference) leadRefs.add(String(r.reference));
+  return scanArchives(dataDir, e, leadRefs).map(({ name, kind, hits }) => ({ file: name, kind, records: hits }));
+}
+// Rewrite each archive file without the person's lines (temp file + rename). Returns the lines removed.
+export function purgeArchivesFor(dataDir, email, refs = []) {
+  const e = normEmail(email);
+  const leadRefs = new Set(refs.map(String));
+  for (const a of scanArchives(dataDir, e, leadRefs)) if (a.kind === 'leads-imported') for (const r of a.hits) if (r?.reference) leadRefs.add(String(r.reference));
+  let removed = 0;
+  for (const a of scanArchives(dataDir, e, leadRefs)) {
+    const tmp = `${a.file}.erase-${process.pid}`;
+    writeFileSync(tmp, a.keep.length ? `${a.keep.join('\n')}\n` : '', { mode: 0o600 });
+    renameSync(tmp, a.file);
+    removed += a.hits.length;
+  }
+  return removed;
+}
+
+// ---------------------------------------------------------------- lead export audit
+// A filtered CSV export is audited with the filter names and non-personal values only: the search text
+// (often an email address) is never stored (P1-1b). Older rows that kept the query string are redacted
+// by the retention job and on erasure.
+export const EXPORT_SEARCH_REDACTED = '[search redacted]';
+export function exportAuditFilters(f) {
+  const out = {};
+  for (const [k, v] of Object.entries(f || {})) {
+    if (!v) continue;
+    out[k] = k === 'q' ? EXPORT_SEARCH_REDACTED : v;
+  }
+  return out;
+}
+export function redactExportSearches(repo) {
+  const rows = repo.db.prepare("SELECT id, entity_id FROM audit_log WHERE action = 'leads.export' AND entity_id LIKE '%q=%'").all();
+  const upd = repo.db.prepare('UPDATE audit_log SET entity_id = ? WHERE id = ?');
+  for (const r of rows) {
+    const sp = new URLSearchParams(String(r.entity_id));
+    sp.set('q', EXPORT_SEARCH_REDACTED);
+    upd.run(sp.toString(), r.id);
+  }
+  return rows.length;
+}
 
 // ---------------------------------------------------------------- consent ledger
 // One "given" row per consent on the lead (privacy notice acknowledgement, marketing opt-in).
@@ -241,7 +330,7 @@ const EVENTS_NOTE = 'Analytics events (events.jsonl) carry no name, email, IP ad
 const partnerPublic = (p) => { if (!p) return null; const { password_hash, ...rest } = p; return rest; };
 
 // Everything held about one address.
-export function findSubject(repo, secret, email) {
+export function findSubject(repo, secret, email, { dataDir = null } = {}) {
   const e = normEmail(email);
   const h = emailHash(secret, e);
   const leads = repo.leads.byEmail(e);
@@ -254,10 +343,12 @@ export function findSubject(repo, secret, email) {
     partner,
     accessLog: partner ? repo.accessLog.list({ partnerId: partner.id, limit: 100000 }) : [],
     tombstoned: repo.tombstones.has(h),
+    archived: archivedFor(dataDir, e, leads.map((l) => l.reference)),
+    dataDir,
     events: EVENTS_NOTE,
   };
 }
-export const subjectCounts = (f) => ({ leads: f.leads.length, consent: f.consent.length, outbox: f.outbox.length, partner: f.partner ? 1 : 0, accessLog: f.accessLog.length, onHold: f.leads.filter((l) => l.legalHold).length });
+export const subjectCounts = (f) => ({ leads: f.leads.length, consent: f.consent.length, outbox: f.outbox.length, partner: f.partner ? 1 : 0, accessLog: f.accessLog.length, archived: (f.archived || []).reduce((n, a) => n + a.records.length, 0), onHold: f.leads.filter((l) => l.legalHold).length });
 
 // The JSON export handed to the person (Art. 15 / 20): every field, including consent times, browser and referrer.
 export function subjectExport(found, request, { generatedBy = null, now = Date.now() } = {}) {
@@ -273,13 +364,14 @@ export function subjectExport(found, request, { generatedBy = null, now = Date.n
     partnerAccount: found.partner ? { name: found.partner.name, organisation: found.partner.organisation, username: found.partner.username, active: !!found.partner.active, created: iso(found.partner.created_at), lastSignIn: iso(found.partner.last_login_at), expires: iso(found.partner.expires_at) } : null,
     partnerAccessLog: found.accessLog.map((a) => ({ action: a.action, resource: a.resource_title, ip: a.ip, browser: a.ua, at: iso(a.at) })),
     analyticsEvents: found.events,
+    legacyImportArchive: (found.archived || []).map((a) => ({ file: a.file, kind: a.kind === 'leads-imported' ? 'imported lead records' : 'old alert notes', records: a.records })),
     backups: 'Backups made before an erasure keep the data until they age out (never longer than the lead retention period).',
   };
 }
 
 // Erase everything about the person (hard delete), keep a hashed tombstone, audit with the request reference.
 // Leads on legal hold are not deleted (reported back). Returns the counts.
-export function eraseSubject(repo, secret, found, { requestRef, userId = null } = {}) {
+export function eraseSubject(repo, secret, found, { requestRef, userId = null, dataDir = found.dataDir ?? null } = {}) {
   const result = repo.tx(() => {
     const held = found.leads.filter((l) => l.legalHold).map((l) => l.reference);
     let leads = 0;
@@ -293,7 +385,12 @@ export function eraseSubject(repo, secret, found, { requestRef, userId = null } 
       partner = repo.partners.delete(found.partner.id) ? 1 : 0;
     }
     repo.tombstones.add(found.emailHash, requestRef);
-    const r = { leads, leadReferences: found.leads.filter((l) => !l.legalHold).map((l) => l.reference), heldOnLegalHold: held, outbox, consent, partner, accessLog, auditScrubbed };
+    // Every deleted reference is tombstoned too, so a changed legacy file cannot bring a lead back.
+    tombstoneLeadRefs(repo, secret, found.leads.filter((l) => !l.legalHold).map((l) => l.reference), `erased:${requestRef}`);
+    const exportSearches = redactExportSearches(repo);
+    // Legacy import archive (backups/*.jsonl.bak): rewritten without the person's lines.
+    const archived = purgeArchivesFor(dataDir, found.email, found.leads.filter((l) => !l.legalHold).map((l) => l.reference));
+    const r = { leads, archived, exportSearchesRedacted: exportSearches, leadReferences: found.leads.filter((l) => !l.legalHold).map((l) => l.reference), heldOnLegalHold: held, outbox, consent, partner, accessLog, auditScrubbed };
     repo.audit.add({ userId, action: 'dsar.erase', entityType: 'dsar', entityId: requestRef, diff: r });
     return r;
   });

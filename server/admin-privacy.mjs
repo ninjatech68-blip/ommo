@@ -76,6 +76,7 @@ ${found ? html`<section class="group" aria-labelledby="dr-found"><h2 id="dr-foun
 <tr><th scope="row">Alert outbox</th><td>${c.outbox}</td></tr>
 <tr><th scope="row">Partner portal account</th><td>${c.partner ? 'Yes' : 'No'}</td></tr>
 <tr><th scope="row">Partner access log</th><td>${c.accessLog}</td></tr>
+<tr><th scope="row">Legacy import archive</th><td>${c.archived}</td></tr>
 <tr><th scope="row">Analytics events</th><td>None linkable (no name, email, IP or ID is stored)</td></tr>
 <tr><th scope="row">Erased before</th><td>${found.tombstoned ? 'Yes (tombstone present)' : 'No'}</td></tr>
 </tbody></table>
@@ -83,7 +84,7 @@ ${found.leads.length ? html`<ul>${found.leads.map((l) => html`<li><a class="mono
 </section>
 <section class="group" aria-labelledby="dr-act"><h2 id="dr-act">Actions</h2>
 <div class="inline-actions"><a class="btn btn--quiet" href="${base}/export.json">Export JSON (download)</a></div>
-${confirm ? html`<div class="notice notice--warn" role="alert"><p><strong>Erase everything about ${r.email}?</strong> This permanently deletes ${c.leads - c.onHold} lead(s), ${c.consent} consent record(s), ${c.outbox} outbox row(s)${c.partner ? `, the partner account and ${c.accessLog} access log row(s)` : ''}. It cannot be undone. A keyed hash of the address is kept so the person is not imported again. Export the data first if the person asked for a copy.</p>
+${confirm ? html`<div class="notice notice--warn" role="alert"><p><strong>Erase everything about ${r.email}?</strong> This permanently deletes ${c.leads - c.onHold} lead(s), ${c.consent} consent record(s), ${c.outbox} outbox row(s)${c.archived ? `, ${c.archived} line(s) in the legacy import archive` : ''}${c.partner ? `, the partner account and ${c.accessLog} access log row(s)` : ''}. It cannot be undone. A keyed hash of the address is kept so the person is not imported again. Export the data first if the person asked for a copy.</p>
 <form method="post" action="${base}/erase" class="inline-actions"><input type="hidden" name="_csrf" value="${csrf}"><input type="hidden" name="confirm" value="${r.reference}"><button class="btn btn--danger" type="submit">Yes, erase permanently</button> <a href="${base}">Cancel</a></form></div>`
     : html`<form method="post" action="${base}/erase" class="inline-actions"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet btn--danger" type="submit">Erase all…</button></form>`}
 </section>` : ''}
@@ -93,7 +94,8 @@ ${open ? html`<section class="group" aria-labelledby="dr-close"><h2 id="dr-close
 <form method="post" action="${base}/complete"><input type="hidden" name="_csrf" value="${csrf}"><input type="hidden" name="status" value="rejected"><button class="btn btn--quiet btn--small" type="submit" data-confirm="Close this request without action?">Close without action</button></form></div></section>` : ''}` });
 }
 
-export function privacyRoutes({ repo, htmlRes, send, redirect, notFound }) {
+export function privacyRoutes({ repo, backend, htmlRes, send, redirect, notFound }) {
+  const dataDir = backend?.dataDir || null;   // legacy import archive (backups/*.jsonl.bak)
   const FLASH = { created: 'Request logged. The due date is 30 days from receipt.', completed: 'Request closed. The email address was cleared from the register.', erased: 'Everything about this address was erased and the request closed.' };
   return async function route(req, res, { path, method, url, body, user, csrf, auth }) {
     if (user.role !== 'admin') return notFound(res, auth);
@@ -128,7 +130,7 @@ export function privacyRoutes({ repo, htmlRes, send, redirect, notFound }) {
     const r = repo.dsar.get(m[1]);
     if (!r) return notFound(res, auth);
     const base = `/admin/leads/requests/${r.id}`;
-    const found = r.email ? findSubject(repo, secret, r.email) : null;
+    const found = r.email ? findSubject(repo, secret, r.email, { dataDir }) : null;
     if (!m[2]) {
       if (method !== 'GET' && method !== 'HEAD') return notFound(res, auth);
       htmlRes(res, 200, requestPage({ user, csrf, r, found, flash, now }));
@@ -146,7 +148,7 @@ export function privacyRoutes({ repo, htmlRes, send, redirect, notFound }) {
     if (m[2] === 'erase') {
       if (!found || r.status !== 'open') { htmlRes(res, 409, requestPage({ user, csrf, r, found, error: 'This request is closed; log a new request to erase data.', now })); return true; }
       if (one(body.confirm) !== r.reference) { htmlRes(res, 200, requestPage({ user, csrf, r, found, confirm: true, now })); return true; }
-      const result = eraseSubject(repo, secret, found, { requestRef: r.reference, userId: user.id });
+      const result = eraseSubject(repo, secret, found, { requestRef: r.reference, userId: user.id, dataDir });
       repo.tx(() => { repo.dsar.setResult(r.id, { erased: 'yes', ...result }); repo.dsar.complete(r.id, user.id, 'completed'); repo.audit.add({ userId: user.id, action: 'dsar.complete', entityType: 'dsar', entityId: r.reference, diff: { status: 'completed' } }); });
       redirect(res, `${base}?flash=erased`); return true;
     }

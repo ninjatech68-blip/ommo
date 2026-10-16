@@ -187,3 +187,73 @@ span.offer__trigger:hover { background: transparent; }
   .offer__track[data-offer-scroll], .offer__track[data-offer-scroll] .offer__frame, .offer__track[data-offer-scroll] .offer__row { width: 100%; }
   .offer__track[data-offer-scroll] .offer__row { overflow: hidden; }
 }
+
+/* ============ scroll mode on short screens and the slide (folded from v4-viewport.css, final round) ============ */
+/* ---- Offer panels: the sticky frame shrinks with the screen; the photo strip gives way first. */
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(360px, calc(100svh - var(--offer-top, 88px) - 24px), 640px); }
+}
+@media (min-width: 64em) and (max-height: 780px) {
+  .offer__track[data-offer-scroll] .offer__strip { display: none; }
+  .offer__track[data-offer-scroll] .offer__item.is-open { padding: clamp(16px, 2.6svh, 28px); }
+  .offer__track[data-offer-scroll] .offer__cards { margin-top: 12px; gap: 14px; }
+  .offer-card { min-height: 0; }
+}
+
+/* ---- Offer panels, scroll mode: zero layout shift (CLS) and no repaint while scrolling.
+   Every group is laid out once as a full-size open panel, absolutely placed in the row. Its content
+   sits in .offer__body (added by ui.js in this mode). ui.js moves the group (a rounded overflow clip)
+   so its right edge is at the visible width and moves the body back by the same amount: both are
+   compositor-only transforms, so a slide never changes layout or repaints (the earlier clip-path cut
+   repainted both moving panels every frame). Closed panels keep their box ([hidden] is visibility
+   only here), so a group opening or closing mid-slide re-lays out nothing. The blue pill is an
+   overlay (.offer__pill) that fades as its panel opens. Values follow the scroll directly; there are
+   no smoothing transitions (each one restarted on every scroll frame). */
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { position: relative; display: block; overflow: hidden; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item,
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item.is-open {
+    position: absolute; top: 0; bottom: 0; left: 0; width: var(--offer-full-w, 800px); flex: none;
+    padding: 0; border: 0; border-radius: 12px; background: transparent;
+    overflow: hidden; will-change: transform; pointer-events: none; transition: none;
+  }
+  .offer__track[data-offer-scroll] .offer__body {
+    position: absolute; inset: 0; display: flex; flex-direction: column; min-width: 0;
+    padding: var(--offer-pad, 28px); border-radius: 12px; background: var(--bg-mist, #F8F8F8);
+    will-change: transform; pointer-events: auto;
+  }
+  .band--mist .offer__track[data-offer-scroll] .offer__body { background: #fff; }
+  .offer__track[data-offer-scroll] .offer__item .offer__panel { width: var(--offer-open-w, 760px); max-width: none; flex: 0 0 auto; transition: none; }
+  .offer__track[data-offer-scroll] .offer__item .offer__panel[hidden] { display: flex; visibility: hidden; }
+  .offer__track[data-offer-scroll] .offer__h, .offer__track[data-offer-scroll] .offer__pill { transition: none; }
+  /* Every title keeps the open-panel layout (no rotated pill text inside the panel itself). */
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__trigger { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 0; padding: 0; gap: 14px; color: var(--ink); background: transparent; cursor: default; width: var(--offer-open-w, 760px); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__num { width: 44px; height: 44px; background: var(--grad-text-light); color: #fff; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__label { writing-mode: horizontal-tb; transform: none; white-space: nowrap; font-weight: 800; font-size: var(--fs-5); line-height: 1.15; max-height: none; overflow: visible; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__plus { display: none; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__h { width: var(--offer-open-w, 760px); flex: 0 0 auto; }
+  /* The pill overlay: same look as the click-mode pill. */
+  .offer__pill { display: none; }
+  .offer__track[data-offer-scroll] .offer__pill {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    width: 100%; padding: clamp(22px, 2.3vw, 32px) 0 18px; background: var(--btn-blue, #0047AB); color: #fff; border-radius: 12px; cursor: pointer;
+  }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill > * { width: var(--offer-pill-w, 80px); display: flex; justify-content: center; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__num { width: 44px; height: 44px; margin-inline: calc((var(--offer-pill-w, 80px) - 44px) / 2); background: #fff; color: var(--btn-blue, #0047AB); border-radius: var(--r-sm, 8px); display: inline-grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-4); white-space: nowrap; overflow: hidden; flex: 1 1 auto; min-height: 0; align-items: center; padding-block: 16px; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { width: 24px; height: 24px; margin-inline: calc((var(--offer-pill-w, 80px) - 24px) / 2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .offer__track[data-offer-scroll] .offer__item:hover .offer__pill { background: var(--blue-650, #00308A); }
+  /* The real control (the title button) sits under the pill; show its focus on the pill. */
+  .offer__track[data-offer-scroll] .offer__item:has(.offer__trigger:focus-visible) .offer__pill { outline: 3px solid var(--focus, #004E9D); outline-offset: -5px; }
+}
+@media (prefers-reduced-motion: reduce) { .offer__track[data-offer-scroll] .offer__item, .offer__pill { transition: none !important; } }
+
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 700; line-height: 1.25; max-height: 100%; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__num { background: #fff; color: var(--btn-blue, #0047AB); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { display: block; }
+}
+
+/* The pill overlay only takes clicks while its group is closed. On the open group it has faded out
+   but still covered the panel, so every card inside was unclickable. */
+.offer__track[data-offer-scroll] .offer__item.is-open .offer__pill { pointer-events: none; }

@@ -5,7 +5,7 @@
 //   node tests/offer-scroll-e2e.mjs [siteDir=dist]
 //   Env: E2E_PORT (4197), CHROME. Serves the build with a throwaway DATA_DIR; nothing in local-data/ is touched.
 import { chromium } from 'playwright-core';
-import { spawn } from 'node:child_process';
+import { startServer } from './helpers/serve.mjs';
 import { mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -13,13 +13,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = (process.argv[2] || 'dist').replace(/[^a-z0-9._-]/gi, '');
-const PORT = Number(process.env.E2E_PORT) || 4197;
-const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 if (!existsSync(join(ROOT, SITE, 'index.html'))) { console.error(`No build in ${SITE}/. Build first (e.g. OMMO_OUT=x npm run build).`); process.exit(2); }
 const DATA = mkdtempSync(join(tmpdir(), 'ommo-offer-e2e-'));
-const server = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), SITE_DIR: SITE, DATA_DIR: DATA, NODE_ENV: '' }, stdio: 'ignore' });
-for (let i = 0; i < 50; i++) { try { if ((await fetch(`${BASE}/healthz`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 200)); }
+// E2E_PORT is a preference: on a clash the helper moves to a free port; it waits for /healthz (no fixed sleeps).
+const server = await startServer({ port: Number(process.env.E2E_PORT) || 0, env: { SITE_DIR: SITE, DATA_DIR: DATA } });
+const BASE = server.base;
 
 let fails = 0; let passes = 0;
 const check = (ok, name, detail = '') => { if (ok) { passes++; console.log(`  ok   ${name}`); } else { fails++; console.log(`  FAIL ${name}${detail ? ` -- ${detail}` : ''}`); } };
@@ -35,10 +34,14 @@ try {
       const geo = await page.evaluate(() => {
         const t = document.querySelector('[data-offer-track]'); const f = t && t.querySelector('.offer__frame'); const root = document.querySelector('[data-offer]');
         const n = root.querySelectorAll('.offer__item').length;
-        return { mode: root.getAttribute('data-offer-mode'), docTop: t.getBoundingClientRect().top + scrollY, top: parseFloat(t.style.getPropertyValue('--offer-top')) || 0, step: (t.offsetHeight - f.offsetHeight) / n, n };
+        return { mode: root.getAttribute('data-offer-mode'), docTop: t.getBoundingClientRect().top + scrollY, top: parseFloat(t.style.getPropertyValue('--offer-top')) || 0, step: parseFloat(t.style.getPropertyValue('--offer-step')) || 0, scrollRange: t.offsetHeight - f.offsetHeight, vh: innerHeight, n };
       });
       const tag = `${path} ${w}x${h}`;
       check(geo.mode === 'scroll' && geo.step > 200, `${tag}: scroll mode with a measured track`, JSON.stringify(geo));
+      // Final round (UX R-P1-2): the pinned scroll is about 40% shorter than the old 4 steps of 80% of the screen.
+      check(geo.scrollRange <= 0.62 * 4 * 0.8 * geo.vh && geo.scrollRange >= (geo.n - 1) * geo.step, `${tag}: pinned scroll is at most 62% of the old length`, `${geo.scrollRange}px vs old ${Math.round(4 * 0.8 * geo.vh)}px`);
+      // No repaint per frame: groups slide by transform (content in a body layer), never by clip-path.
+      check(await page.evaluate(() => [...document.querySelectorAll('[data-offer] .offer__item')].every((it) => !it.style.clipPath && it.querySelector(':scope > .offer__body'))), `${tag}: groups slide by transform (body layer, no clip-path)`);
       const seen = [];
       for (const [f, want] of [[0.1, 0], [1.2, 1], [2.2, 2], [3.1, 3]]) {
         await page.evaluate((y) => window.scrollTo(0, y), Math.round(geo.docTop - geo.top + f * geo.step));
@@ -46,8 +49,8 @@ try {
         const s = await page.evaluate(() => {
           const items = [...document.querySelectorAll('[data-offer] .offer__item')];
           const open = items.findIndex((it) => it.classList.contains('is-open') && !it.querySelector('.offer__panel').inert);
-          // Visible width of each group = its box width minus the clip-path right inset.
-          const widths = items.map((it) => { const m = /inset\(0px ([\d.]+)px/.exec(it.style.clipPath || ''); return Math.round(it.getBoundingClientRect().width - (m ? +m[1] : 0)); });
+          // Visible width of each group: from its body's left edge to the group's (clipping) right edge.
+          const widths = items.map((it) => { const b = it.querySelector('.offer__body'); const r = it.getBoundingClientRect(); return Math.round(b ? r.right - b.getBoundingClientRect().left : r.width); });
           return { open, widths };
         });
         seen.push(s);
@@ -60,8 +63,7 @@ try {
   }
 } finally {
   await browser.close();
-  server.kill();
-  await new Promise((r) => setTimeout(r, 300));
+  await server.stop();
   try { rmSync(DATA, { recursive: true, force: true }); } catch { /* Windows may hold the db briefly */ }
 }
 console.log(`\nOffer scroll E2E: ${passes} passed, ${fails} failed`);

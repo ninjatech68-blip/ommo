@@ -111,15 +111,57 @@ export function createAdmin(opts = {}) {
     return true;
   }
 
-  // Preview pages: the review build of the drafts, links rewritten to stay inside /admin/preview/.
-  async function servePreview(req, res, rest) {
+  // Preview isolation (final round B1, security re-audit #3). Draft pages run the site's own scripts, so they
+  // must not run with the admin's credentials. A signed-in GET of /admin/preview/<path> redirects to
+  // /preview/<token>/<path>: outside the admin cookie's Path=/admin, authorised by a random token bound to
+  // the admin session (it stops working at sign-out, session end or after PREVIEW_TOKEN_MS), and served with
+  // CSP `sandbox` without allow-same-origin, so the page runs in an opaque origin: it cannot read /admin
+  // responses or send the SameSite=Strict session cookie, even if a draft carried a script.
+  const PREVIEW_TOKEN_MS = 30 * 60 * 1000;
+  const previewTokens = new Map();   // token -> { sid (session id hash), exp }
+  const previewTokenFor = (sid) => {
+    const t = Date.now();
+    for (const [k, v] of previewTokens) if (v.exp <= t) previewTokens.delete(k);
+    for (const [k, v] of previewTokens) if (v.sid === sid && v.exp - t > 5 * 60 * 1000) return k;
+    const token = randomBytes(24).toString('base64url');
+    previewTokens.set(token, { sid, exp: t + PREVIEW_TOKEN_MS });
+    while (previewTokens.size > 1000) previewTokens.delete(previewTokens.keys().next().value);
+    return token;
+  };
+  const previewTokenValid = (token) => {
+    const e = previewTokens.get(token);
+    if (!e || e.exp <= Date.now()) { previewTokens.delete(token); return false; }
+    const s = repo.sessions.get(e.sid);
+    const t = Date.now();
+    if (!s || s.expires_at <= t || s.last_seen_at + sessions.idleMs <= t) { previewTokens.delete(token); return false; }
+    return true;
+  };
+  const PREVIEW_CSP = `${SECURITY_HEADERS['Content-Security-Policy']}; sandbox allow-scripts allow-popups allow-forms`;
+  const previewHeaders = (ext) => ({
+    ...SECURITY_HEADERS,
+    'Content-Security-Policy': PREVIEW_CSP,
+    'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer',
+    'Content-Type': SITE_TYPES[ext] || 'application/octet-stream',
+    // The sandboxed page has an opaque origin, so its own CSS, fonts and images are cross-origin loads.
+    'Cross-Origin-Resource-Policy': 'cross-origin',
+    ...(ext !== '.html' ? { 'Access-Control-Allow-Origin': '*' } : {}),
+  });
+
+  // Preview pages: the review build of the drafts, links rewritten to stay inside /preview/<token>/.
+  async function servePreview(req, res, rest, token) {
     const base = publisher.previewSite;
+    const root = `/preview/${token}`;
+    if (rest === '/__preview.css') {
+      const css = await readFile(join(ASSETS, 'preview.css')).catch(() => null);
+      res.writeHead(css ? 200 : 404, previewHeaders('.css'));
+      return res.end(req.method === 'HEAD' ? undefined : css || '');
+    }
     let p; try { p = decodeURIComponent(rest || '/'); } catch { return send(res, 400, 'Bad request'); }
     if (p.includes('\\') || p.includes('\0') || p.includes('//') || p.split('/').some((s) => s.startsWith('.'))) return send(res, 404, 'Not found');
     let file = normalize(join(base, p));
     if (!file.startsWith(base + sep) && file !== base) return send(res, 404, 'Not found');
     const st = await stat(file).catch(() => null);
-    if (st?.isDirectory()) { if (!p.endsWith('/')) return redirect(res, `/admin/preview${encodeURI(p)}/`); file = join(file, 'index.html'); }
+    if (st?.isDirectory()) { if (!p.endsWith('/')) return send(res, 303, '', { Location: `${root}${encodeURI(p)}/`, 'Referrer-Policy': 'no-referrer' }); file = join(file, 'index.html'); }
     if (!existsSync(file)) {
       if (!existsSync(base)) return htmlRes(res, 404, V.errorPage({ title: 'No preview yet', text: 'Build a preview from the Publish page first.' }));
       file = join(base, '404.html');
@@ -127,16 +169,29 @@ export function createAdmin(opts = {}) {
     const ext = extname(file);
     let body = await readFile(file).catch(() => null);
     if (!body) return send(res, 404, 'Not found');
-    const headers = { ...SECURITY_HEADERS, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': SITE_TYPES[ext] || 'application/octet-stream', 'Referrer-Policy': 'same-origin' };
     if (ext === '.html') {
       body = body.toString('utf8')
-        .replace(/(\s(?:href|src|poster|action|data-src)=")\/(?!\/|api\/|admin)/g, '$1/admin/preview/')
-        .replace(/(srcset="[^"]*)/g, (m) => m.replace(/(^|[\s,"])\/assets\//g, '$1/admin/preview/assets/'))
-        .replace('</head>', '<link rel="stylesheet" href="/admin-assets/preview.css"></head>')
+        .replace(/(\s(?:href|src|poster|action|data-src)=")\/(?!\/|api\/|admin)/g, `$1${root}/`)
+        .replace(/(srcset="[^"]*)/g, (m) => m.replace(/(^|[\s,"])\/assets\//g, `$1${root}/assets/`))
+        .replace('</head>', `<link rel="stylesheet" href="${root}/__preview.css"></head>`)
         .replace(/<\/body>/, '<p class="ommo-admin-preview" role="note">Admin preview: draft content, not live</p></body>');
     }
-    res.writeHead(200, headers);
+    res.writeHead(200, previewHeaders(ext));
     res.end(req.method === 'HEAD' ? undefined : body);
+  }
+  // /preview/<token>/... (mounted by server/server.mjs). No cookie is read here.
+  async function previewHandler(req, res, url) {
+    try {
+      if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, '', { Allow: 'GET, HEAD' });
+      const m = /^\/preview\/([A-Za-z0-9_-]{32})(\/.*)?$/.exec(url.pathname);
+      if (!m || !previewTokenValid(m[1])) return send(res, 404, 'Preview link expired. Open the preview again from the admin.', { 'Content-Type': 'text/plain; charset=utf-8', 'Referrer-Policy': 'no-referrer' });
+      if (!m[2]) return send(res, 303, '', { Location: `/preview/${m[1]}/`, 'Referrer-Policy': 'no-referrer' });
+      return await servePreview(req, res, m[2], m[1]);
+    } catch (err) {
+      log.error?.(err);
+      if (!res.headersSent) return send(res, 500, 'Server error', { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end();
+    }
   }
 
   // ---------------------------------------------------------------- content helpers
@@ -396,10 +451,12 @@ export function createAdmin(opts = {}) {
       for (const route of sectionRoutes) if ((await route(req, res, { path, method, url, body, user, csrf, auth, ip })) !== false) return;
     } finally { if (body?.__files) discardFiles(body.__files); }
 
-    // ---------- preview (signed-in only)
+    // ---------- preview (signed-in only): redirect to the isolated, token-scoped /preview/<token>/ (see above)
     if (path === '/admin/preview' || path.startsWith('/admin/preview/')) {
       if (method !== 'GET' && method !== 'HEAD') return send(res, 405, '');
-      return servePreview(req, res, path.slice('/admin/preview'.length));
+      const token = previewTokenFor(sha256(String(sessionCookie).split('.')[0]));
+      const rest = path.slice('/admin/preview'.length) || '/';
+      return redirect(res, `/preview/${token}${rest}${url.search}`);
     }
 
     // ---------- dashboard
@@ -588,6 +645,7 @@ export function createAdmin(opts = {}) {
     }
   };
   handler.repo = repo;
+  handler.preview = previewHandler;
   handler.publisher = publisher;
   handler.sessions = sessions;
   handler.close = () => { clearInterval(timer); if (ownRepo) repo.close(); };

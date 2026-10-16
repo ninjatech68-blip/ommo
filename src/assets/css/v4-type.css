@@ -11,21 +11,8 @@
      --fs-5  26 / 31 / 34   h2, figures, offer group titles
      --fs-6  30 / 36     h1, large figures
      --fs-7  38 / 56 / 68   display: home statement (also capped by viewport height), feature numbers
-   One heading family: Outfit (the hero's light 300 exists only in Outfit), so Nunito Sans is no longer
-   downloaded. The --font-display token below is the single switch to bring it back. */
-:root {
-  --fs-1: .8125rem;
-  --fs-2: .9375rem;
-  --fs-3: 1rem;
-  --fs-4: clamp(1.0625rem, 1rem + .15vw, 1.125rem);
-  --fs-5: clamp(1.625rem, 1.1rem + 1vw, 2.125rem);
-  --fs-6: clamp(1.875rem, 1.4rem + 1vw, 2.25rem);
-  --fs-7: clamp(2.4rem, 1rem + 3.4vw, 4.25rem);
-  /* Older role tokens are aliases of the steps. */
-  --fs-small: var(--fs-2); --fs-kicker: var(--fs-2); --fs-body: var(--fs-3); --fs-lead: var(--fs-4); --fs-h4: var(--fs-4); --fs-h3: var(--fs-4);
-  --fs-h2: var(--fs-5); --fs-stat-m: var(--fs-5); --fs-h1: var(--fs-6); --fs-stat-xl: var(--fs-6); --fs-display: var(--fs-7);
-  --font-display: "Nunito Sans", "Nunito Sans Fallback", "Segoe UI", system-ui, sans-serif;   /* owner decision: Nunito Sans headings, matching indegene.com */
-}
+   Headings h2-h4 are Nunito Sans (owner decision), h1 and body Outfit. */
+/* The type scale tokens (--fs-1 .. --fs-7 and their aliases) moved to tokens.css (final round). */
 
 /* Headings: one weight step lighter, tighter but readable leading. */
 main h2, .home-h2, .band-head h2, .offer h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.18; letter-spacing: -0.012em; }

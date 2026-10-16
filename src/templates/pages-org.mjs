@@ -3,10 +3,10 @@
 // Parent-company facts are labeled Indegene. Page patterns follow docs/product-review/01-product-ia.md §6:
 // the nine stages live once, on /how-we-work/#workflow; engagement-model detail lives
 // on /rfp/#models; governance detail lives on /trust/.
-import { html } from '../lib/html.mjs';
+import { html, raw } from '../lib/html.mjs';
 import { INDUSTRY_LABELS } from '../lib/content.mjs';
 import {
-  gradLast, icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, trustStrip, certLine,
+  gradLast, icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, trustStrip, certLine, contactLink,
 } from './components.mjs';
 import { PARTNER_GROUPS } from './pages-home.mjs';
 import { assembly } from './motion.mjs';
@@ -21,12 +21,9 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const svcHref = (s) => s.href || `/what-we-do/${s.slug}/`;
 const INDUSTRY_ICONS = { pharmaceuticals: 'capsule', 'emerging-biotech': 'dna', 'medtech-diagnostics': 'diagnostic', 'animal-health': 'paw' };
 
-// Contact links carry context. forms.js pre-selects ?topic=; every parameter is
-// recorded with the lead through the sourcePage field.
-const contactHref = (q) => {
-  const p = new URLSearchParams(Object.entries(q).filter(([, v]) => v));
-  return `/contact/${p.toString() ? `?${p}` : ''}`;
-};
+// Contact links: forms.js preselects ?topic=; the rest of the context (src, industry, role) goes in
+// data-contact-* attributes, not the URL (contactLink in components.mjs, re-audit 04 gap 4).
+const contactHref = (q) => contactLink(q).href;
 
 const svc = (c, slug) => {
   const s = c.serviceMap[slug];
@@ -71,7 +68,7 @@ ${hero({
     kicker: 'Who we serve',
     title: 'Pharma, biotech, medtech and animal health teams',
     lede: `We run HCP and patient campaigns and events for ${numWord(c.industries.length)} life sciences industries. Start with your industry, or with your role.`,
-    actions: html`${button({ href: contactHref({ src: 'who-we-serve-hero' }), label: 'Talk to our team', track: 'wws_hero_expert' })}${button({ href: '#roles', label: 'Start with your role', variant: 'secondary', iconName: '', track: 'wws_hero_roles' })}`,
+    actions: html`${button({ ...contactLink({ src: 'who-we-serve-hero' }), label: 'Talk to our team', track: 'wws_hero_expert' })}${button({ href: '#roles', label: 'Start with your role', variant: 'secondary', iconName: '', track: 'wws_hero_roles' })}`,
   })}
 
 <section class="band band--mist" id="segments" aria-labelledby="seg-h">
@@ -97,7 +94,8 @@ ${hero({
     ${bandHead({ kicker: 'By role', id: 'roles-h', title: 'Start from the job you do', lede: 'Where each buyer usually starts, a program to look at and the fastest way to reach us.', split: true })}
     <div class="grid org-roles">${roles.map((r) => {
       const k = r.case ? caseOf(c, r.case) : null;
-      const cta = r.cta || { href: contactHref({ topic: r.topic, role: r.id, src: 'who-we-serve-roles' }), label: 'Talk to our team' };
+      const roleCtx = { role: r.id, src: 'who-we-serve-roles' };
+      const cta = r.cta ? { ...r.cta, attrs: String(r.cta.href || '').startsWith('/contact/') ? contactLink(roleCtx).attrs : '' } : { ...contactLink({ topic: r.topic, ...roleCtx }), label: 'Talk to our team' };
       return html`
       <article class="card org-role" id="role-${r.id}" aria-labelledby="role-${r.id}-h">
         <div class="org-role__head"><span class="icon-tile">${icon(r.icon)}</span><h3 id="role-${r.id}-h">${r.name}</h3></div>
@@ -106,13 +104,13 @@ ${hero({
         ${r.links?.length ? html`<div><p class="h-label">Start with</p><ul class="org-role__links">${r.links.map((l) => (l.external ? html`<li><a href="${l.href}" rel="noopener" data-track="outbound_click">${l.label}<span class="visually-hidden"> (indegene.com)</span></a></li>` : html`<li><a href="${l.href}">${l.label}</a></li>`))}</ul></div>` : ''}
         ${k ? html`<div><p class="h-label">A program to look at</p>${caseLine(k)}</div>` : ''}
         ${r.link ? html`<p class="org-role__more">${linkArrow(r.link.href, r.link.label)}</p>` : ''}
-        <p class="org-role__cta"><a class="link-arrow" href="${cta.href}" data-track="cta_click" data-cta="wws_role_${r.id}">${cta.label}<span class="visually-hidden">: ${r.name}</span>${icon('arrow')}</a></p>
+        <p class="org-role__cta"><a class="link-arrow" href="${cta.href}"${raw(cta.attrs || '')} data-track="cta_click" data-cta="wws_role_${r.id}">${cta.label}<span class="visually-hidden">: ${r.name}</span>${icon('arrow')}</a></p>
       </article>`;
     })}</div>
   </div>
 </section>
 
-${ctaBand({ title: 'Tell us about your brands and teams.', text: 'A 30-minute conversation with a practice lead about your industry, brands and channels.', primary: { href: contactHref({ src: 'who-we-serve-cta' }), label: 'Talk to our team', track: 'wws_cta_expert' }, secondary: { href: '/case-studies/', label: 'Browse case studies', track: 'wws_cta_cases' } })}`,
+${ctaBand({ title: 'Tell us about your brands and teams.', text: 'A 30-minute conversation with a practice lead about your industry, brands and channels.', primary: { ...contactLink({ src: 'who-we-serve-cta' }), label: 'Talk to our team', track: 'wws_cta_expert' }, secondary: { href: '/case-studies/', label: 'Browse case studies', track: 'wws_cta_cases' } })}`,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Who we serve', mainEntity: { '@type': 'ItemList', itemListElement: c.industries.map((i, n) => ({ '@type': 'ListItem', position: n + 1, url: `${c.site.baseUrl}/who-we-serve/${i.slug}/`, name: i.name })) } }],
   };
 }
@@ -132,7 +130,7 @@ export function industryPage(c, i) {
   const libraryHref = i.caseFilter ? `/case-studies/?stage=${encodeURIComponent(i.caseFilter.stage[0])}` : `/case-studies/?industry=${encodeURIComponent(i.industryKey)}`;
   const gridN = (n) => (n >= 4 ? 'grid--4' : n === 3 ? 'grid--3' : 'grid--2');
   const crumbs = [{ label: 'Home', href: '/' }, { label: 'Who we serve', href: '/who-we-serve/' }, { label: i.name }];
-  const contact = (src) => contactHref({ industry: i.industryKey, src });
+  const contact = (src) => contactLink({ industry: i.industryKey, src });
   return {
     title: i.name,
     seoTitle: i.seo?.title || `Campaign operations for ${team}`,
@@ -145,7 +143,7 @@ ${hero({
     kicker: 'Who we serve',
     title: i.h1 || i.name,
     lede: i.intro,
-    actions: html`${button({ href: contact(`industry-${i.slug}-hero`), label: 'Talk to our team', track: `industry_hero_${i.slug}` })}${cases.length ? html`<span class="phero__aside">${linkArrow('#proof', 'See relevant programs', `industry_hero_proof_${i.slug}`)}</span>` : ''}`,
+    actions: html`${button({ ...contact(`industry-${i.slug}-hero`), label: 'Talk to our team', track: `industry_hero_${i.slug}` })}${cases.length ? html`<span class="phero__aside">${linkArrow('#proof', 'See relevant programs', `industry_hero_proof_${i.slug}`)}</span>` : ''}`,
   })}
 
 ${(i.overview || []).length ? html`<section class="band" id="overview" aria-labelledby="ov-h">
@@ -194,7 +192,7 @@ ${faqs.length ? html`<section class="band" id="faq" aria-labelledby="ifaq-h">
   </div>
 </section>` : ''}
 
-${ctaBand({ title: `Talk to a practice lead about ${team}.`, text: 'Bring a brand, a launch or an event calendar. We will show where we would start.', primary: { href: contact(`industry-${i.slug}-cta`), label: 'Talk to our team', track: `industry_cta_${i.slug}` }, secondary: { href: '/who-we-serve/', label: 'All industries', track: `industry_cta_all_${i.slug}` } })}`,
+${ctaBand({ title: `Talk to a practice lead about ${team}.`, text: 'Bring a brand, a launch or an event calendar. We will show where we would start.', primary: { ...contact(`industry-${i.slug}-cta`), label: 'Talk to our team', track: `industry_cta_${i.slug}` }, secondary: { href: '/who-we-serve/', label: 'All industries', track: `industry_cta_all_${i.slug}` } })}`,
     jsonLd: [
       { '@context': 'https://schema.org', '@type': 'WebPage', name: i.h1 || i.name, url: `${c.site.baseUrl}/who-we-serve/${i.slug}/`, about: INDUSTRY_LABELS[i.industryKey] || i.name },
       ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
@@ -254,7 +252,6 @@ export function howWeWork(c) {
   return {
     title: 'How we work',
     seoTitle: 'How we work: campaign operating model',
-    motion: true,
     description: `${cap(numWord(stages.length))} lifecycle stages, the team that runs your program, ${numWord(models.length)} ways to work with us, and governance on your platforms, with people approving each release.`,
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'How we work', href: '/how-we-work/' }],
     section: '/how-we-work/',
@@ -264,7 +261,7 @@ ${hero({
     kicker: 'How we work',
     title: 'One operating model, from brief to measured result',
     lede: `${cap(numWord(stages.length))} stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.`,
-    actions: html`${button({ href: contactHref({ src: 'how-we-work-hero' }), label: 'Talk to our team', track: 'how_hero_expert' })}${button({ href: '#workflow', label: 'See the lifecycle', variant: 'secondary', iconName: '', track: 'how_hero_workflow' })}`,
+    actions: html`${button({ ...contactLink({ src: 'how-we-work-hero' }), label: 'Talk to our team', track: 'how_hero_expert' })}${button({ href: '#workflow', label: 'See the lifecycle', variant: 'secondary', iconName: '', track: 'how_hero_workflow' })}`,
   })}
 
 <section class="xp" id="workflow" aria-labelledby="xp-h" data-xp>
@@ -309,7 +306,7 @@ ${teamSection(c)}
   </div>
 </section>
 
-${ctaBand({ title: 'Show us where your operation slows down.', text: 'We will map it to the lifecycle and tell you which stages we would take on first.', primary: { href: contactHref({ src: 'how-we-work-cta' }), label: 'Talk to our team', track: 'how_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'how_cta_rfp' } })}`,
+${ctaBand({ title: 'Show us where your operation slows down.', text: 'We will map it to the lifecycle and tell you which stages we would take on first.', primary: { ...contactLink({ src: 'how-we-work-cta' }), label: 'Talk to our team', track: 'how_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'how_cta_rfp' } })}`,
   };
 }
 
@@ -330,7 +327,7 @@ ${hero({
     kicker: 'About us',
     title: 'A practice of Indegene',
     lede: 'Omnichannel Marketing & Media Operations is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
-    actions: html`${button({ href: contactHref({ src: 'about-hero' }), label: 'Talk to our team', track: 'about_hero_expert' })}`,
+    actions: html`${button({ ...contactLink({ src: 'about-hero' }), label: 'Talk to our team', track: 'about_hero_expert' })}`,
     aside: html`<div class="phero__panel org-tree">
       <div class="org-tree__node org-tree__node--parent">
         <p class="kicker">Parent company</p><p class="org-tree__name">Indegene</p>
@@ -382,7 +379,7 @@ ${ratingsBlock(c, 'Source: Indegene’s recognition page.')}
   </div>
 </section>
 
-${ctaBand({ title: 'Work with the practice.', text: 'A 30-minute conversation with a practice lead about your brands, channels and events.', primary: { href: contactHref({ src: 'about-cta' }), label: 'Talk to our team', track: 'about_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'about_cta_rfp' } })}`,
+${ctaBand({ title: 'Work with the practice.', text: 'A 30-minute conversation with a practice lead about your brands, channels and events.', primary: { ...contactLink({ src: 'about-cta' }), label: 'Talk to our team', track: 'about_cta_expert' }, secondary: { href: '/rfp/', label: 'Planning an RFP?', track: 'about_cta_rfp' } })}`,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Omnichannel Marketing & Media Operations', url: `${c.site.baseUrl}/about/`, mainEntity: { '@id': `${c.site.baseUrl}/#practice` } }],
   };
 }

@@ -349,8 +349,11 @@ onReady(function () {
       var vw = window.innerWidth, vh = window.innerHeight;
       top = Math.round(hdrH + 16);
       trackEl.style.setProperty('--offer-top', top + 'px');
-      step = Math.max(240, Math.round(vh * 0.8));
-      trackEl.style.height = (frameOH + items.length * step) + 'px';
+      // UX R-P1-2: about 40% less scroll than before (4 steps of 80% of the screen): each step is 56% of the
+      // screen and the last group holds for HOLD of a step, then the page moves on.
+      step = Math.max(240, Math.round(vh * 0.56));
+      trackEl.style.height = (frameOH + Math.round((items.length - 1 + HOLD) * step)) + 'px';
+      trackEl.style.setProperty('--offer-step', step + 'px');   // read by the tests (track geometry)
       // Content width of an open panel, from the same rules as v4-offer.css: pills are
       // clamp(72px, 5.6vw, 84px), gaps 16px, open padding clamp(22px, 2.2vw, 32px).
       var pill = Math.min(84, Math.max(72, 0.056 * vw)), pad = Math.min(32, Math.max(22, 0.022 * vw));
@@ -440,10 +443,13 @@ onReady(function () {
         // clip-path cut is paint-only (no layout).
         var s = it._s || (it._s = { head: it.querySelector('.offer__h') });
         if (geo) {
-          var vis = geo.pill + w * geo.free;
-          var tf = 'translate3d(' + x.toFixed(1) + 'px,0,0)', cp = 'inset(0 ' + Math.max(0, full - vis).toFixed(1) + 'px 0 0 round 12px)';
+          // Perf (final round): the group (an overflow clip with rounded corners) moves so its right edge sits at
+          // the visible width, and its body moves back by the same amount, so the content stays put and is cut by
+          // the moving edge. Both are transforms on their own layers: no repaint per frame (clip-path repainted).
+          var vis = geo.pill + w * geo.free, cut = Math.max(0, full - vis);
+          var tf = 'translate3d(' + (x - cut).toFixed(1) + 'px,0,0)', bf = 'translate3d(' + cut.toFixed(1) + 'px,0,0)';
           if (s.tf !== tf) { s.tf = tf; it.style.transform = tf; }
-          if (s.cp !== cp) { s.cp = cp; it.style.clipPath = cp; }
+          if (s.bf !== bf && it._body) { s.bf = bf; it._body.style.transform = bf; }
           x += vis + geo.gap;
         }
         // A group that has slid in past SHOW is drawn as a panel, so a slide reads as one panel
@@ -469,7 +475,28 @@ onReady(function () {
     // Pill overlays (scroll mode): the blue pill is drawn over each panel and fades as it opens,
     // so the panel underneath never switches layout. Decorative; the real control is the title button.
     var pills = [];
+    // Scroll mode only: each group's content moves into one body element (the counter-translated layer).
+    function wrapBodies() {
+      items.forEach(function (it) {
+        if (it._body) return;
+        var had = it.contains(document.activeElement) ? document.activeElement : null;
+        var b = document.createElement('div'); b.className = 'offer__body';
+        while (it.firstChild) b.appendChild(it.firstChild);
+        it.appendChild(b); it._body = b;
+        if (had) had.focus({ preventScroll: true });
+      });
+    }
+    function unwrapBodies() {
+      items.forEach(function (it) {
+        var b = it._body; if (!b) return;
+        var had = b.contains(document.activeElement) ? document.activeElement : null;
+        while (b.firstChild) it.insertBefore(b.firstChild, b);
+        it.removeChild(b); it._body = null;
+        if (had) had.focus({ preventScroll: true });
+      });
+    }
     function addPills() {
+      wrapBodies();
       resetScrubCache();
       pills = items.map(function (it, k) {
         var d = document.createElement('div');
@@ -481,7 +508,7 @@ onReady(function () {
         // (tabindex -1 for the skip link) and the browser would scroll to it, fighting the glide.
         d.addEventListener('mousedown', function (e) { e.preventDefault(); });
         d.addEventListener('click', function () { if (k !== current) { if (evt && OMMO.track) OMMO.track(evt, { group: groups[k], position: k + 1, method: 'click' }); goTo(k, !reduce.matches); } });
-        it.appendChild(d);
+        (it._body || it).appendChild(d);
         return d;
       });
     }
@@ -490,6 +517,7 @@ onReady(function () {
       lastP = -1; resetScrubCache();
       items.forEach(function (it, k) {
         it.style.removeProperty('flex-grow'); it.style.removeProperty('transform'); it.style.removeProperty('clip-path');
+        if (it._body) it._body.style.removeProperty('transform');
         var head = it.querySelector('.offer__h'); if (head) head.style.removeProperty('opacity');
         panels[k].style.removeProperty('opacity');
         panels[k].removeAttribute('aria-hidden'); panels[k].inert = false;
@@ -533,7 +561,7 @@ onReady(function () {
       var m = pickMode();
       if (m === mode) { if (m === 'scroll') { measure(); onScroll(); } return; }
       var keep = current;
-      if (mode === 'scroll') { clearScrub(); removePills(); }
+      if (mode === 'scroll') { clearScrub(); removePills(); unwrapBodies(); }
       mode = m;
       root.setAttribute('data-offer-mode', m);
       if (trackEl) {
@@ -623,23 +651,32 @@ onReady(function () {
   window.addEventListener('hashchange', resolve);
 });
 
-// ---- motion scripts (perf R3): GSAP, ScrollTrigger and the exploded drawing are listed in
-// <meta name="ommo-motion"> (src/build.mjs) instead of static <script> tags, and are fetched only when the
-// animation can run: wide, tall enough, motion allowed. Phones and reduced motion download none of them
-// and keep the finished drawing. async=false keeps the three in order; inserted before 'load', they
-// still run before the load event.
+// ---- How we work drawing (final round): CSS scroll-driven (v3.css), no GSAP and no layout reads here.
+// At most two CSSOM writes: where typed attr() is unsupported, each part's assembly offset (data-dx / data-dy)
+// as a custom property; and the sticky header's height, when it is not the 69px default, read by a
+// ResizeObserver (which reports after layout, so it forces none). Without this script the drawing still
+// assembles in browsers with typed attr(), and only loses the slide elsewhere.
 (function () {
-  var meta = document.querySelector('meta[name="ommo-motion"]');
-  if (!meta || !window.matchMedia) return;
+  var xp = document.querySelector('[data-xp]');
+  if (!xp || !window.matchMedia || !window.CSS || !CSS.supports('animation-timeline: view()')) return;
+  // Written only while the animation can run (the same query as v3.css), so the static drawing carries no inline styles.
   var mq = window.matchMedia('(min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference)');
-  var done = false;
-  function load() {
-    if (done || !mq.matches) return;
-    done = true;
-    meta.getAttribute('content').split(/\s+/).filter(Boolean).forEach(function (src) {
-      var s = document.createElement('script'); s.src = src; s.async = false; document.head.appendChild(s);
-    });
+  var set = false;
+  function offsets() {
+    // Browsers with typed attr() read data-dx/data-dy in the stylesheet (v3.css): no writes, so no restyle.
+    if (set || !mq.matches || CSS.supports('width', 'attr(data-dx px, 0px)')) return;
+    set = true;
+    Array.prototype.forEach.call(xp.querySelectorAll('[data-dx]'), function (el) { el.style.setProperty('--dx', (parseFloat(el.getAttribute('data-dx')) || 0) + 'px'); });
+    Array.prototype.forEach.call(xp.querySelectorAll('[data-dy]'), function (el) { el.style.setProperty('--dy', (parseFloat(el.getAttribute('data-dy')) || 0) + 'px'); });
   }
-  load();
-  if (!done && mq.addEventListener) mq.addEventListener('change', load);
+  offsets();
+  if (mq.addEventListener) mq.addEventListener('change', offsets);
+  var hdr = document.querySelector('.hdr');
+  if (hdr && window.ResizeObserver) new ResizeObserver(function (en) {
+    var b = en[0].borderBoxSize && en[0].borderBoxSize[0];
+    var h = Math.round(b ? b.blockSize : en[0].contentRect.height);
+    // 69px is the stylesheet default; write only a different height (zoom, wrapped header), as a
+    // custom-property change restyles the whole drawing.
+    if (h > 0 && Math.abs(h - (parseFloat(xp.style.getPropertyValue('--hdr-h')) || 69)) > 0.5) xp.style.setProperty('--hdr-h', h + 'px');
+  }).observe(hdr);
 })();

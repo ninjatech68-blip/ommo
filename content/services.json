@@ -5,6 +5,7 @@
     "short": "Campaign Ops",
     "icon": "release",
     "menuDesc": "Build, QA and release across channels",
+    "h1": "Campaign build, QA and release operations",
     "seo": {
       "title": "HCP campaign build, QA and release operations",
       "description": "We build, QA and release HCP and patient campaigns for pharma brands inside your platforms, with the same release gates and service levels every time."
@@ -915,6 +916,7 @@
     "short": "AI search",
     "icon": "aisearch",
     "menuDesc": "With Indegene's AI search specialists",
+    "h1": "AI search monitoring and operations",
     "seo": {
       "title": "Pharma AI search visibility and monitoring",
       "description": "With Indegene’s AI search (GEO) specialists, we baseline how AI assistants answer HCP and patient questions and improve the approved content behind them."

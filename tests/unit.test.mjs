@@ -11,7 +11,7 @@ import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createHandler, clientIp, crossSiteBlocked, sanitizeEvents, parseBody, findRedirect, redirectLocation } from '../server/server.mjs';
 import { mockVerifier } from '../server/leads.mjs';
-import { pageTitle, metaDescription, menus, offerings, contactHref } from '../src/templates/layout.mjs';
+import { pageTitle, metaDescription, menus, offerings, contactHref, contactContext } from '../src/templates/layout.mjs';
 import { readFileSync } from 'node:fs';
 import { loadContent } from '../src/lib/content.mjs';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -72,11 +72,11 @@ test('qualification and routing', () => {
 const RETIRED = ['audience-journey-strategy', 'measurement-analytics', 'content-mlr-operations', 'field-virtual-engagement', 'platform-integration-automation'];
 const OFFERINGS = ['campaign-operations', 'event-operations', 'omnichannel-strategy-orchestration', 'omnichannel-activation', 'media-planning-operations', 'marketing-operations', 'lifecycle-optimization', 'ai-search-optimization'];
 
-test('form options are the eight offerings plus AI (and other for topics); no retired value is offered', () => {
+test('form options are the eight offerings plus AI (and rfp and other for topics); no retired value is offered', () => {
   const topics = FORMS.expert.fields.topic.options.map((o) => o[0]);
   const scope = FORMS.rfp.fields.scope.options.map((o) => o[0]);
   assert.deepEqual(SOLUTION_OPTIONS.map((o) => o[0]), [...OFFERINGS, 'ai-cortex']);
-  assert.deepEqual(topics, [...OFFERINGS, 'ai-cortex', 'other']);
+  assert.deepEqual(topics, [...OFFERINGS, 'ai-cortex', 'rfp', 'other']);
   assert.deepEqual(scope, [...OFFERINGS, 'ai-cortex']);
   for (const r of RETIRED) { assert.ok(!topics.includes(r)); assert.ok(!scope.includes(r)); }
   for (const [, label] of [...FORMS.expert.fields.topic.options, ...SOLUTION_OPTIONS]) assert.ok(!/\b(OCO|OSO|OA|Tandem)\b|virtual|MLR/i.test(label), label);
@@ -341,7 +341,7 @@ test('body parsing ignores prototype keys', () => {
 
 // ---- server routing, on an ephemeral port against a throwaway site folder
 const call = (port, path, { method = 'GET', headers = {}, body } = {}) => new Promise((resolve, reject) => {
-  const req = request({ host: '127.0.0.1', port, path, method, headers }, (res) => { let data = ''; res.on('data', (c) => { data += c; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data })); });
+  const req = request({ host: '127.0.0.1', port, path, method, headers, agent: false }, (res) => { let data = ''; res.on('data', (c) => { data += c; }); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data })); });
   req.on('error', reject);
   if (body) req.write(body);
   req.end();
@@ -418,16 +418,19 @@ test('redirects: /retired/index.html resolves in one hop and case is ignored (QA
   assert.equal(findRedirect(map, '/CONSTRUCTOR'), null);
 });
 
-test('sticky and drawer CTAs carry the page context (QA D3)', () => {
-  assert.equal(contactHref({ path: '/what-we-do/lifecycle-optimization/' }), '/contact/?topic=lifecycle-optimization&src=what-we-do-lifecycle-optimization');
-  assert.equal(contactHref({ path: '/eventops/' }), '/contact/?topic=event-operations&src=eventops');
-  assert.equal(contactHref({ path: '/ai/' }), '/contact/?topic=ai-cortex&src=ai');
-  assert.equal(contactHref({ path: '/' }), '/contact/?src=home');
-  assert.equal(contactHref({ path: '/what-we-do/' }), '/contact/?src=what-we-do');
-  assert.equal(contactHref({ path: '/case-studies/x-y/' }), '/contact/?case=x-y&src=case-studies-x-y');
+test('sticky and drawer CTAs carry the page context (QA D3): topic in the URL, the rest in data attributes', () => {
+  // Final round (re-audit 04 gap 4): the URL carries only the topic to preselect; src and case are data-contact-* attributes.
+  assert.equal(contactHref({ path: '/what-we-do/lifecycle-optimization/' }), '/contact/?topic=lifecycle-optimization');
+  assert.equal(contactHref({ path: '/eventops/' }), '/contact/?topic=event-operations');
+  assert.equal(contactHref({ path: '/ai/' }), '/contact/?topic=ai-cortex');
+  assert.equal(contactHref({ path: '/rfp/' }), '/contact/?topic=rfp');
+  assert.equal(contactHref({ path: '/' }), '/contact/');
+  assert.equal(contactHref({ path: '/what-we-do/' }), '/contact/');
+  assert.equal(contactHref({ path: '/case-studies/x-y/' }), '/contact/');
   assert.equal(contactHref({ path: '/contact/' }), '/contact/');
+  assert.deepEqual(contactContext({ path: '/case-studies/x-y/' }), { topic: '', case: 'x-y', src: 'case-studies-x-y' });
   const src = new RegExp(FORMS.expert.fields.src.pattern);
-  for (const p of ['/', '/who-we-serve/animal-health/', '/what-we-do/campaign-operations/']) assert.ok(src.test(new URLSearchParams(contactHref({ path: p }).split('?')[1]).get('src')), p);
+  for (const p of ['/', '/who-we-serve/animal-health/', '/what-we-do/campaign-operations/']) assert.ok(src.test(contactContext({ path: p }).src), p);
 });
 
 test('Who we serve menu: the two industry columns have different titles (UX P2-8)', () => {

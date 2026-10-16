@@ -36,6 +36,11 @@ export function mockAdapter(dataDir) {
       };
       await appendFile(notes, JSON.stringify(note) + '\n');
     },
+    // Legacy file store: no mailer, so the email gate only records that a link was due (never the link).
+    async sendDownloadLink(record, dl) {
+      await mkdir(dataDir, { recursive: true });
+      await appendFile(notes, JSON.stringify({ at: new Date().toISOString(), kind: 'download_link', reference: record.reference, asset: dl.id, status: 'not_configured' }) + '\n');
+    },
   };
 }
 
@@ -49,7 +54,8 @@ const ROUTE_OWNERS = {
   nurture: 'marketing automation nurture, opted-in records only (placeholder owner: Marketing)',
   newsletter: 'newsletter list (placeholder owner: Marketing)',
   // Free text that looks like an adverse event or health data (server/privacy.mjs screening): reviewed first.
-  pv: 'review queue: possible adverse event or health data (placeholder owner: pharmacovigilance / medical review)',
+  // No named owner: the alert goes to the "Safety review address" setting when set, else the lead alert address.
+  pv: 'review queue: possible adverse event or health data (safety review address, Admin > Settings)',
 };
 
 // Practice leads by offer group (server/leads.mjs PRACTICE_GROUPS). Placeholders until sales operations names the queues.

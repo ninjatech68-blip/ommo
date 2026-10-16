@@ -95,6 +95,8 @@ export function nginxSiteConf({
       ...loc('~ ^/admin/cases/[a-z0-9-]+/image$', proxied(['client_max_body_size 9m;', 'proxy_request_buffering off;'])),
       ...loc('~ ^/admin/(publish|rollback|preview)', proxied(['proxy_read_timeout 300s;'])),
     ])),
+    '  # Draft preview, isolated from the admin cookie path (token in the URL, sandboxed: server/admin.mjs).',
+    ...ind(loc('^~ /preview/', proxied())),
     ...ind(loc('= /admin/login', proxied(['limit_req zone=ommo_login burst=5 nodelay;']))),
     ...ind(loc('= /partner', proxied())),
     ...ind(loc('^~ /partner/', proxied())),

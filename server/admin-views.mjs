@@ -385,12 +385,12 @@ ${summary.length ? html`<ul class="changes">${summary.map((s) => html`<li><stron
 ${issues.length ? html`<div class="notice notice--error" role="alert"><p><strong>Publishing is blocked until these are fixed</strong></p><ul>${issues.map((i) => html`<li>${i.href ? html`<a href="${i.href}">${i.message}</a>` : i.message}</li>`)}</ul></div>` : ''}
 </section>
 <section class="group" aria-labelledby="p-preview"><h2 id="p-preview">Preview</h2>
-  <p>Builds the drafts into a private preview (review mode, verify flags visible). Usually under 10 seconds.</p>
-  ${preview ? html`<p>Last preview: ${fmtTime(preview.at)} · ${preview.ok ? html`<a href="/admin/preview/">Open preview</a>` : 'failed'}</p>` : ''}
+  <p>Builds the drafts into a private preview (review mode, verify flags visible). Usually under a minute; it can take longer when the server is busy.</p>
+  ${preview ? html`<p>Last preview: ${fmtTime(preview.at)}${preview.ms ? ` (took ${Math.max(1, Math.round(preview.ms / 1000))} seconds)` : ''} · ${preview.ok ? html`<a href="/admin/preview/">Open preview</a>` : 'failed'}</p>` : ''}
   <form method="post" action="/admin/publish/preview" data-progress="Building the preview" data-steps="${PREVIEW_STEPS}"><input type="hidden" name="_csrf" value="${csrf}"><button class="btn btn--quiet" type="submit" data-busy="Building preview…">Build preview</button></form>
 </section>
 <section class="group" aria-labelledby="p-publish"><h2 id="p-publish">Publish to the live site</h2>
-  <p>Builds the site from the drafts, usually in under 10 seconds. If the build fails nothing goes live; if it passes, the new build replaces the live site and the previous one is kept for rollback.</p>
+  <p>Builds the site from the drafts. This usually takes under a minute and can take longer when the server is busy; the steps and the elapsed time are shown while it runs. If the build fails nothing goes live; if it passes, the new build replaces the live site and the previous one is kept for rollback.</p>
   <form method="post" action="/admin/publish" class="form form--narrow" data-progress="Publishing" data-steps="${PUBLISH_STEPS}">
     <input type="hidden" name="_csrf" value="${csrf}">
     <div class="field"><label for="note">Note <span class="muted">(optional)</span></label><input id="note" name="note" maxlength="300"></div>

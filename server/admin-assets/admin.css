@@ -33,7 +33,8 @@ a:hover { color: var(--blue-dark); }
 .top__user form { margin: 0; }
 
 .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - 60px); }
-.menu-btn { display: none; }
+/* .btn.menu-btn: .btn (display: inline-flex) comes later in this file and used to win, so "Menu" showed on desktop. */
+.btn.menu-btn { display: none; }
 body.bare .shell { grid-template-columns: minmax(0, 1fr); }
 .side { background: var(--white); border-right: 1px solid var(--line); padding: 24px 12px; }
 .side ul { list-style: none; margin: 0 0 24px; padding: 0; }
@@ -137,7 +138,7 @@ body.bare .auth { margin-top: 4vh; }
   .shell { grid-template-columns: minmax(0, 1fr); }
   .top { padding: 10px 16px; gap: 8px; }
   .top__user { gap: 8px; flex-wrap: wrap; }
-  .js .menu-btn { display: inline-flex; margin-left: auto; }
+  .js .btn.menu-btn { display: inline-flex; margin-left: auto; }
   .js .side:not(.is-open) { display: none; }
   .side { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px; }
   .side ul { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
@@ -209,3 +210,7 @@ dialog.idle h2 { margin-top: 0; }
 dialog.idle h2:focus { outline: none; }
 dialog.idle form { margin: 0; }
 .filter-box { margin: 0 0 12px; max-width: 360px; }
+
+/* MFA set-up QR code (server/qr.mjs): white quiet zone kept, scales down on narrow screens (reflow). */
+.qr-box { margin: 12px 0 16px; }
+.qr-box .qr { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }

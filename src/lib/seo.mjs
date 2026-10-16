@@ -15,6 +15,7 @@ import { existsSync, statSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveDbFile } from './db-file.mjs';
+import { imageSize } from './image-size.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BUILD_TIME = new Date();
@@ -90,7 +91,7 @@ const DOCS_BY_KEY = {
   how: ['lifecycle', 'company', 'services'],
   about: ['company', 'credentials'],
   proof: ['case-studies'],
-  case: ['case-studies', 'industries'],
+  case: ['case-studies'],   // fallback only: case pages carry per-case dates (caseDates)
   rfp: ['resources', 'company', 'credentials'],
   trust: ['trust', 'credentials'],
   contact: ['site'],
@@ -100,8 +101,35 @@ const DOCS_BY_KEY = {
 const iso = (ms) => new Date(ms).toISOString();
 const day = (ms) => iso(ms).slice(0, 10);
 
+// A stored case date: an ISO timestamp, or a date alone (YYYY-MM-DD) when only the day is known.
+// A day stays a day (no invented time of day). Returns null for anything unparseable.
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+function normDate(v) {
+  if (typeof v !== 'string' || !v) return null;
+  if (DAY_RE.test(v)) return Number.isNaN(Date.parse(`${v}T00:00:00Z`)) ? null : v;
+  const t = Date.parse(v);
+  return Number.isNaN(t) ? null : iso(t);
+}
+
+// Case pages are dated per case (re-audit 04 gap 2, 08 4b): addedAt is when the case entered this
+// site's library, updatedAt the last change to the case itself (stamped by server/case-schema.mjs
+// parseCaseForm when an admin save changes the case). Editing one case never moves another case's
+// dates, and changes to other documents (industries, menus) are not changes to the case.
+// A case without its own dates falls back to the case-studies document dates.
+export function caseDates(k = {}) {
+  const own = { published: normDate(k.addedAt), modified: normDate(k.updatedAt) };
+  const doc = own.published && own.modified ? null : contentDates()['case-studies'];   // read only when needed
+  const published = own.published || (doc && iso(doc.published));
+  let modified = own.modified || (doc && iso(doc.modified));
+  if (!published || !modified) return null;
+  if (Date.parse(modified) < Date.parse(published)) modified = published;
+  return { published, modified, lastmod: modified.slice(0, 10) };
+}
+
 // { published, modified } ISO strings for a page, or null when the page type has no mapping.
+// A page object may carry its own dates (page.dates, for example a case page from caseDates()).
 export function pageDates(page) {
+  if (page.dates) return page.dates;
   const keys = DOCS_BY_KEY[page.key];
   if (!keys) return null;
   const d = contentDates();
@@ -133,10 +161,24 @@ export function entityIds(site) {
   };
 }
 
+const logoSizes = new Map();
+function logoSize(path) {
+  if (!logoSizes.has(path)) {
+    let size = null;
+    try { size = imageSize(readFileSync(join(ROOT, 'src', path.replace(/^\//, '')))); } catch { /* missing file: no size */ }
+    logoSizes.set(path, size);
+  }
+  return logoSizes.get(path);
+}
+
 export function organizationLd(site) {
   const ids = entityIds(site);
   const base = site.baseUrl.replace(/\/$/, '');
-  const logo = { '@type': 'ImageObject', url: `${base}${site.logo || '/assets/img/logo.webp'}`, width: 440, height: 106 };
+  // Google wants an Organization logo of at least 112x112: the square lockup (tools/logo-image.mjs --square).
+  // Width and height are read from the file itself, so the markup always matches the real image.
+  const logoPath = site.logoSquare || '/assets/img/logo-square.png';
+  const size = logoSize(logoPath);
+  const logo = { '@type': 'ImageObject', url: `${base}${logoPath}`, ...(size ? { width: size.width, height: size.height } : {}) };
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',

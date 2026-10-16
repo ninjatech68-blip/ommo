@@ -1,5 +1,5 @@
 // The exploded campaign assembly on /how-we-work/ (#workflow), in coloured blueprint,
-// animated by assets/js/explode.js. The markup is the finished drawing, so it is
+// animated in CSS (v3.css, scroll-driven; no GSAP). The markup is the finished drawing, so it is
 // complete without JavaScript or with reduced motion. The drawing carries labels
 // only: the nine stages are written out once, in the stage list that follows it
 // (pages-org.mjs), which is the drawing's text equivalent.
@@ -90,7 +90,7 @@ export function assembly(c) {
   const n = st.length;
   const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   const steps = ['One campaign', `${words[n][0].toUpperCase()}${words[n].slice(1)} stages, three phases`, 'AI inside the work', 'On your platforms', 'Results feed the next brief'];
-  // Must sit inside an element carrying data-xp (explode.js looks for it).
+  // Must sit inside an element carrying data-xp (ui.js and v3.css key on it).
   return html`
   <div class="xp__pin" id="assembly">
     <div class="container xp__inner">

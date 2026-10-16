@@ -12,7 +12,7 @@ import { html, raw } from '../src/lib/html.mjs';
 import { one } from './admin-http.mjs';
 import { detectImage, MEDIA_TYPES, allowedList } from './file-types.mjs';
 import { privateDir } from './db.mjs';
-import { isVisible, statusOf, diffObjects } from './case-schema.mjs';
+import { isVisible, statusOf, diffObjects, stampCaseDates } from './case-schema.mjs';
 
 export const MEDIA_MAX_BYTES = 8 * 1024 * 1024;
 export const ALT_MAX = 200;
@@ -72,7 +72,7 @@ export function mediaRoutes({ repo, backend, send, redirect, notFound }) {
       } else if (k.image) next = { ...k, image: { ...k.image, alt } };
       else return back(null, 'nofile');
     }
-    const updated = list.slice(); updated[idx] = next;
+    const updated = list.slice(); updated[idx] = stampCaseDates(k, next);
     repo.tx(() => {
       repo.content.saveDraft('case-studies', updated, user.id);
       repo.audit.add({ userId: user.id, action: action === 'remove' ? 'case.image_remove' : 'case.image', entityType: 'case-studies', entityId: k.slug, diff: diffObjects({ image: k.image }, { image: next.image }) });

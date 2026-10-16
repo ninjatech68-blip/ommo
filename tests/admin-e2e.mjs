@@ -19,10 +19,9 @@ import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { totp, base32Decode } from '../server/mfa.mjs';
 import { run as cli } from '../server/admin-cli.mjs';
+import { startServer, solvePow } from './helpers/serve.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = Number(process.env.E2E_PORT) || 4192;
-const BASE = `http://127.0.0.1:${PORT}`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const OUT_NAME = (process.env.E2E_OUT || 'admin-e2e').replace(/[^a-z0-9-]/gi, '');   // E2E_OUT=name: a separate build folder (parallel runs)
 const SITE = `.out-${OUT_NAME}`;
@@ -52,10 +51,10 @@ await cli(['create-admin', '--email', 'e2e-admin@ommo.local', '--name', 'E2E Adm
 check(otp.length === 20, 'create-admin prints a 20-character one-time password');
 
 // 3. Server on its own port with the throwaway data dir.
-const server = spawn(process.execPath, ['server/server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), SITE_DIR: SITE, DATA_DIR: DATA, NODE_ENV: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
-let serverLog = '';
-server.stdout.on('data', (d) => { serverLog += d; }); server.stderr.on('data', (d) => { serverLog += d; });
-for (let i = 0; i < 50; i++) { try { if ((await fetch(`${BASE}/healthz`)).ok) break; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 200)); }
+// E2E_PORT is a preference: on a clash the helper moves to a free port; it waits for /healthz (no fixed sleeps).
+const srv = await startServer({ port: Number(process.env.E2E_PORT) || 0, env: { SITE_DIR: SITE, DATA_DIR: DATA } });
+const server = srv.child;
+const BASE = srv.base;
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const context = await browser.newContext();
@@ -108,6 +107,9 @@ try {
   await page.click('form[action="/admin/account/mfa"] button[type=submit]');
   const mfaKey = (await page.textContent('p.mono.secret')).replace(/\s+/g, '');
   check(/^[A-Z2-7]{32}$/.test(mfaKey) && /otpauth:\/\/totp\//.test(await page.textContent('main')), 'two-step setup shows the key and otpauth link');
+  const qr = await page.locator('svg#mfa-qr');
+  check(await qr.isVisible() && /QR code/.test(await page.textContent('#mfa-qr-title')) && (await qr.boundingBox()).width >= 150, 'two-step setup shows a named QR code next to the manual key');
+  check(await page.isHidden('.menu-btn'), 'desktop: the Menu button is hidden (the side navigation is shown)');
   await page.fill('#f_code', '000000'); await page.click('form[action="/admin/account/mfa"] button[type=submit]');
   check(/not correct/.test(await page.textContent('main')), 'a wrong setup code is refused');
   await page.fill('#f_code', totp(base32Decode(mfaKey))); await page.click('form[action="/admin/account/mfa"] button[type=submit]');
@@ -164,7 +166,7 @@ try {
   // Preview build.
   await page.goto(`${BASE}/admin/publish`);
   check(/Case studies/.test(await page.textContent('.changes')) && !/case-studies/.test(await page.textContent('.changes')), 'publish page lists the draft change (plain names)');
-  await page.click('form[action="/admin/publish/preview"] button');
+  await page.click('form[action="/admin/publish/preview"] button', { noWaitAfter: true });
   await page.waitForURL(/flash=preview/, { timeout: 120000 });
   await page.goto(`${BASE}/admin/preview/case-studies/${SLUG}/`);
   check((await page.content()).includes(MARK), 'preview shows the draft figure');
@@ -175,7 +177,7 @@ try {
   // Publish.
   await page.goto(`${BASE}/admin/publish`);
   await page.fill('#note', 'e2e publish');
-  await page.click('form[action="/admin/publish"] button[type=submit]');
+  await page.click('form[action="/admin/publish"] button[type=submit]', { noWaitAfter: true });
   await page.waitForURL(/flash=published/, { timeout: 120000 });
   const live = await publicText(`/case-studies/${SLUG}/`);
   check(live.status === 200 && live.text.includes(MARK), 'published change is on the public page');
@@ -184,8 +186,8 @@ try {
   // Rollback to the baseline (the site before the first admin publish).
   const baselineBtn = page.locator('tr', { hasText: 'Site before the first publish' }).locator('button');
   check(await baselineBtn.count() === 1, 'baseline release offered for rollback');
-  await baselineBtn.click(); await baselineBtn.click();   // second click confirms
-  await page.waitForURL(/flash=rolledback/, { timeout: 60000 });
+  await baselineBtn.click(); await baselineBtn.click({ noWaitAfter: true });   // second click confirms
+  await page.waitForURL(/flash=rolledback/, { timeout: 120000 });
   const after = await publicText(`/case-studies/${SLUG}/`);
   check(after.status === 200 && !after.text.includes(MARK), 'rollback restored the previous public page');
   await page.goto(`${BASE}/admin/cases/${SLUG}`);
@@ -198,7 +200,7 @@ try {
   // The public form's bot check: fetch a challenge and solve it (the browser does this in forms.js).
   const ch = await (await fetch(`${BASE}/api/pow`)).json();
   const lz = (b) => { let n = 0; for (const x of b) { if (x === 0) { n += 8; continue; } return n + Math.clz32(x) - 24; } return n; };
-  let nonce = 0; while (lz(createHash('sha256').update(`${ch.challenge}:${nonce}`).digest()) < ch.difficulty) nonce++;
+  const nonce = (await solvePow(ch.challenge, ch.difficulty)).split(':').pop();   // non-blocking (helpers/serve.mjs)
   r = await fetch(`${BASE}/api/leads`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ formType: 'expert', fullName: 'E2E Buyer', email: 'e2e.buyer@examplepharma.com', company: 'E2E Pharma', role: 'director', topic: 'campaign-operations', message: 'Need help with releases', privacy: true, privacyVersion: consentV, fillMs: 9000, pow: `${ch.challenge}:${nonce}` }) });
   const leadRef = (await r.json()).reference;
   check(r.status === 200 && /^IND-\d{6}-[0-9A-F]{6}$/.test(leadRef || ''), 'public lead accepted with a reference', leadRef);
@@ -226,7 +228,7 @@ try {
     const contact = await publicText('/contact/');
     check(/class="form__notice"/.test(contact.text) && /Kept for \d+ days, then deleted/.test(contact.text) && /href="\/cookies\/"/.test(contact.text), 'public form shows the layered notice (retention, cookies link)');
     const ch2 = await (await fetch(`${BASE}/api/pow`)).json();
-    let n2 = 0; while (lz(createHash('sha256').update(`${ch2.challenge}:${n2}`).digest()) < ch2.difficulty) n2++;
+    const n2 = (await solvePow(ch2.challenge, ch2.difficulty)).split(':').pop();   // non-blocking (helpers/serve.mjs)
     const pvMsg = 'Patient Jane Roe had a severe rash after the second dose';
     r = await fetch(`${BASE}/api/leads`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ formType: 'expert', fullName: 'E2E Subject', email: 'e2e.subject@examplepharma.com', company: 'Subject Pharma', role: 'manager', topic: 'campaign-operations', message: pvMsg, privacy: true, privacyVersion: consentV, marketing: true, marketingVersion: consentV, fillMs: 9000, pow: `${ch2.challenge}:${n2}` }) });
     const pv = await r.json();
@@ -401,13 +403,13 @@ try {
   check(/Draft saved/.test(await page.textContent('main')), 'FAQ text saved as a draft');
   await page.goto(`${BASE}/admin/publish`);
   check(/Offering pages/.test(await page.textContent('.changes')), 'publish page lists the offering pages change');
-  await page.click('form[action="/admin/publish/preview"] button');
+  await page.click('form[action="/admin/publish/preview"] button', { noWaitAfter: true });
   await page.waitForURL(/flash=preview/, { timeout: 120000 });
   await page.goto(`${BASE}/admin/preview/what-we-do/campaign-operations/`);
   check((await page.content()).includes(FAQ_MARK), 'preview shows the edited FAQ');
   check(!(await publicText('/what-we-do/campaign-operations/')).text.includes(FAQ_MARK), 'FAQ edit not live before publishing');
   await page.goto(`${BASE}/admin/publish`);
-  await page.click('form[action="/admin/publish"] button[type=submit]');
+  await page.click('form[action="/admin/publish"] button[type=submit]', { noWaitAfter: true });
   await page.waitForURL(/flash=published/, { timeout: 120000 });
   check((await publicText('/what-we-do/campaign-operations/')).text.includes(FAQ_MARK), 'published FAQ edit is on the public page');
   const casePage = (await publicText(`/case-studies/${SLUG}/`)).text;
@@ -442,11 +444,10 @@ try {
 } catch (e) {
   failures++;
   console.error('E2E error:', e);
-  console.error(serverLog.slice(-3000));
+  console.error(srv.log().slice(-3000));
 } finally {
   await browser.close();
-  server.kill();
-  await new Promise((r) => setTimeout(r, 300));
+  await srv.stop();
   if (!process.env.E2E_KEEP) rmSync(DATA, { recursive: true, force: true });
   else console.log(`Data kept in ${DATA}`);
 }

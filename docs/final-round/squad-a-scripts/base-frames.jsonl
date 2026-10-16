@@ -1,0 +1,3 @@
+{"path":"/","sel":"[data-offer-track]","p95":66.9,"p50":16.7,"over33":31,"over50":14,"frames":176,"sectionPx":3520,"runsP95":[83.4,66.9,50.2],"machineCpu":[85,85,86]}
+{"path":"/what-we-do/","sel":"[data-offer-track]","p95":97.3,"p50":16.7,"over33":27,"over50":15,"frames":137,"sectionPx":3520,"runsP95":[116.7,97.3,83.3],"machineCpu":[83,84,71]}
+{"path":"/how-we-work/","sel":"#assembly","p95":133.4,"p50":33.2,"over33":15,"over50":9,"frames":37,"sectionPx":831,"runsP95":[133.4,133.1,183.3],"machineCpu":[85,86,84]}

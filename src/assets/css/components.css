@@ -10,7 +10,7 @@ html:not(.show-flags) .vf { display: none; }
 
 /* ============ header ============ */
 
-.hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-header); background: rgba(255,255,255,.97); color: var(--ink); border-bottom: 1px solid var(--line); }
+.hdr { position: sticky; top: env(safe-area-inset-top, 0px); z-index: var(--z-header); background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); }   /* solid: at 97% white hero buttons showed through */
 .hdr__inner { display: flex; align-items: center; gap: var(--sp-5); min-height: 68px; }
 .nav { display: none; }
 .nav__list { list-style: none; display: flex; gap: 2px; }
@@ -131,7 +131,7 @@ html:not(.show-flags) .vf { display: none; }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .status--good { color: var(--success); background: var(--success-bg); }
 .status--warn { color: var(--warning); background: var(--warning-bg); }
-.status--bad { color: var(--error); background: var(--error-bg); }
+
 .status--muted { color: var(--muted); background: var(--bg-cloud); }
 
 /* Placeholders (review builds): a quiet dashed outline and a small label, so missing content reads as intentional, not broken. */
@@ -341,7 +341,7 @@ html:not(.show-flags) .vf { display: none; }
 .alert { display: flex; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-md); border: 1px solid; align-items: flex-start; color: var(--ink); }
 .alert .icon { margin-top: .2em; width: 1.3em; height: 1.3em; }
 .alert__title { font-weight: 800; }
-.alert--info { background: #EEF4FC; border-color: #C9DAF2; }
+
 .alert--success { background: var(--success-bg); border-color: #B5DFC7; }
 .alert--error { background: var(--error-bg); border-color: #F5B5AE; }
 
