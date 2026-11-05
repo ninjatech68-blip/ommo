@@ -1,3 +1,5 @@
+> **Summarized in docs/handbook/13-deployment-and-operations.md §8.**
+
 # Capacity baseline (one server process)
 
 Measured on 16 Oct 2026 with `scripts/loadtest.mjs` (zero dependencies). This closes the "Capacity planning" item in the re-audit (07). Re-run it after a change to the server, the build or the host:

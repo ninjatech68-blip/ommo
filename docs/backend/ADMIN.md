@@ -1,3 +1,5 @@
+> **Superseded by the handbook: docs/handbook/07-admin-cms.md. Kept as a record; parts are out of date (for example, lead export is Admin-only).**
+
 # Admin backend: run, sign in, edit, publish, leads, partners
 
 The admin lives inside the existing Node service (`server/server.mjs`) at `/admin`; the partner portal at `/partner/`. There are no third-party dependencies: Node 24's built-in `node:sqlite`, `node:crypto`, `node:http`, `node:net` and `node:tls`.

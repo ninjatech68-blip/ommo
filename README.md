@@ -2,6 +2,8 @@
 
 A working build of the redesigned Omnichannel Marketing & Media Operations website: a static site generator, a Node server with the lead API, an admin (content, publishing, leads) and a partner portal, all on Node built-ins (zero runtime dependencies).
 
+**Documentation.** Start with the platform handbook, [docs/handbook/00-README.md](docs/handbook/00-README.md). It covers the platform end to end: what it does, the architecture, setup, content model, admin, API, security, privacy, testing, deployment, configuration and the go-live checklist.
+
 **Isolation.** This folder is its own **local git repository** (no remote; never push). It is separate from the source site at `..\Indegene_website`, which is used only as a read-only reference and is never committed to. Forms and analytics write to the local database only.
 
 ## Run it

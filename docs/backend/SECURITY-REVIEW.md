@@ -1,3 +1,5 @@
+> **Pre-launch review, kept as a record. Several findings are since fixed (preview isolation, production refuses to start without session secrets). Current state: docs/handbook/10-security.md.**
+
 # Security review: admin backend and partner portal (pre-launch)
 
 Date: 12 Oct 2026. Scope: `server/*` (server, db, auth, admin and its section modules, admin views, CLI, publish, case/content schemas, leads, lead store, CRM adapter, mailer, multipart, file types, partner portal, security headers), `server/admin-assets/*`, `server/partner-assets/*`, `src/build.mjs` (CONTENT_DIR, database export, uploaded images), `src/lib/content-source.mjs`, `src/lib/form-schema.mjs`, `src/templates/pages-evaluate.mjs` (partner sign-in page). Standard: OWASP ASVS 4.0 Level 2, applied to code review plus dynamic tests.

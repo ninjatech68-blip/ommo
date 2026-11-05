@@ -1,3 +1,5 @@
+> **Historical record (October 2026). Current documentation: docs/handbook/.**
+
 # Wave 2 log: leads, partner portal, content editor (12 Oct 2026)
 
 Same rules as wave 1: no npm dependencies (node:sqlite, node:crypto, node:http, node:net, node:tls, node:fs), strict CSP with no inline script or style, CSRF on every POST (multipart included), audit log for every change, server-rendered accessible admin. How to run and operate: `docs/backend/ADMIN.md`.

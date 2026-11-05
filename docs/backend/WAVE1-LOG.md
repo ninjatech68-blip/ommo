@@ -1,3 +1,5 @@
+> **Historical record (October 2026). Current documentation: docs/handbook/.**
+
 # Wave 1 log: admin backend (12 Oct 2026)
 
 ## Built

@@ -1,3 +1,5 @@
+> **The full, maintained operations guide is docs/handbook/13-deployment-and-operations.md. This runbook stays because server messages link to it; keep the two in step.**
+
 # OMMO site: operations runbook
 
 For whoever runs the site in production. Admin features (accounts, publishing, leads, partners) are in `ADMIN.md`; the security model is in `SECURITY-REVIEW.md`. Every command below runs from the code folder (`/app` in the container). In Docker, prefix it with `docker compose exec ommo` (or `docker compose exec -T ommo` from cron).

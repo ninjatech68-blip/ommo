@@ -1,3 +1,5 @@
+> **Historical record (October 2026). Current documentation: docs/handbook/.**
+
 # Backend phase 1: admin, case studies, leads, partner portal
 
 Status: agreed scope, 12 Oct 2026. The site is independent of indegene.com: its own service, database and admin.

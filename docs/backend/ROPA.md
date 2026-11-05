@@ -1,3 +1,5 @@
+> **Compliance record. Summary and context: docs/handbook/11-privacy-and-compliance.md.**
+
 # Records of processing activities (RoPA)
 
 **Owner:** Omnichannel Marketing & Media Operations, a practice of Indegene (the controller for this site, its admin and its partner portal).

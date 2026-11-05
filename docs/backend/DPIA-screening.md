@@ -1,3 +1,5 @@
+> **Compliance record. Summary and context: docs/handbook/11-privacy-and-compliance.md.**
+
 # DPIA screening
 
 **Owner:** Omnichannel Marketing & Media Operations, a practice of Indegene. This is the practice's own screening record, kept with the code.
