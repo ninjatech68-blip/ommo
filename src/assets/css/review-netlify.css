@@ -1,0 +1,6 @@
+/* Static review copy only (src/build.mjs --netlify-review appends this file; production CSS never includes it). */
+.review-bar--copy { background: #EAF1FF; border-color: #B9CCF2; color: #0B2A63; }
+.form__off-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form__off-fields input, .form__off-fields select, .form__off-fields textarea { cursor: not-allowed; }
+.form__off-note { display: flex; align-items: center; gap: var(--sp-2); margin: 0; padding: 10px 14px; background: #EAF1FF; border: 1px solid #B9CCF2; border-radius: var(--r-sm); color: #0B2A63; font-weight: 700; }
+.form__off-note svg { flex: none; width: 20px; height: 20px; }

@@ -4,12 +4,15 @@
 import { html, raw } from '../lib/html.mjs';
 import { FORMS, FREE_TEXT_NOTICE } from '../lib/form-schema.mjs';
 import { leadRetentionDays, SENSITIVE_NOTICE } from '../lib/privacy-notice.mjs';
-import { icon, uid } from './components.mjs';
+import { icon, uid, isStaticReview } from './components.mjs';
+
+export const FORMS_OFF_NOTE = 'Forms are switched off in this review copy.';
 
 export function leadForm(type, site, { idPrefix, hidden = {}, compact = false } = {}) {
   const form = FORMS[type];
   const p = idPrefix || type;
   const fields = Object.entries(form.fields).map(([key, f]) => field(p, key, f, site));
+  if (isStaticReview()) return offForm(type, site, form, p, fields, compact);
   const statusId = `${p}-status`;
   const hasMarketing = Object.values(form.fields).some((f) => f.type === 'consent' && f.consent === 'marketing');
   const remembers = Object.values(form.fields).some((f) => f.known);
@@ -33,6 +36,23 @@ export function leadForm(type, site, { idPrefix, hidden = {}, compact = false } 
     <div class="form__status" id="${statusId}" role="status" aria-live="polite"></div>
     <div class="form__success" hidden tabindex="-1" role="group" aria-labelledby="${p}-success-t"><span class="form__success-icon">${icon('check')}</span><h3 class="form__success-title" id="${p}-success-t">Thank you. We have your request.</h3><p>${form.success}</p><p class="form__ref" hidden>Reference <span data-ref></span></p><p class="form__review" hidden data-review-notice>${SENSITIVE_NOTICE}</p></div>
   </form>`;
+}
+
+// Static review copy: the same fields, shown but disabled, inside a <div> rather than a <form>, so nothing can be
+// sent and forms.js (which binds [data-lead-form]) never fetches /api/pow or posts to /api/leads. The submit
+// button is replaced by a note; there is no success state.
+function offForm(type, site, form, p, fields, compact) {
+  const hasMarketing = Object.values(form.fields).some((f) => f.type === 'consent' && f.consent === 'marketing');
+  const consentLinks = Object.values(form.fields).some((f) => f.type === 'consent' && f.consent === 'privacy');
+  const privacyUrl = (site.policies && site.policies.privacy) || 'https://www.indegene.com/policies/privacy-policy';
+  return html`
+  <div class="form form--off${compact ? ' form--compact' : ''}" data-form-off="${type}" role="group" aria-label="${form.submit} form (switched off)" aria-describedby="${p}-off">
+    <fieldset class="form__off-fields" disabled><legend class="visually-hidden">${form.submit} form fields</legend>
+    <div class="form__grid">${fields}</div>
+    </fieldset>
+    <div class="form__actions"><p class="form__off-note" id="${p}-off" role="note">${icon('info')}<span>${FORMS_OFF_NOTE}</span></p></div>
+    ${collectionNotice(site, { hasMarketing, privacyLink: consentLinks ? null : privacyUrl, id: `${p}-notice` })}
+  </div>`;
 }
 
 // Layered notice at collection (privacy audit P1-4): who receives the data, why, lead grading, how long it

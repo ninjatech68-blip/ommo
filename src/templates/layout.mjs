@@ -1,5 +1,5 @@
 import { html, raw, jsonLd, escape } from '../lib/html.mjs';
-import { icon, isReview, isPreview, button, contactLink } from './components.mjs';
+import { icon, isReview, isPreview, isStaticReview, button, contactLink } from './components.mjs';
 import { downloadDialog } from './forms.mjs';
 import { SOLUTION_OPTIONS } from '../lib/form-schema.mjs';
 import { organizationLd, entityIds, pageDates, expandAbbreviations } from '../lib/seo.mjs';
@@ -65,7 +65,7 @@ export function layout(c, assets, page) {
   const description = metaDescription(sourceDescription);
   if (!page.noindex && sourceDescription.length > DESCRIPTION_MAX) warn(page.path, `description is ${sourceDescription.length} chars (aim for ${DESCRIPTION_MAX} or fewer)${description.length > DESCRIPTION_MAX ? '; first sentence alone is too long' : '; trimmed to whole sentences'}`);
   const canonical = abs(site, page.path);
-  const robots = isReview() || isPreview() || page.noindex ? 'noindex, nofollow' : 'index, follow';
+  const robots = isReview() || isPreview() || isStaticReview() || page.noindex ? 'noindex, nofollow' : 'index, follow';
 
   // Structured data (Sprint 4): Indegene is the Organization, with an @id on indegene.com that the parent
   // site can reuse. The practice is its department (@id ${baseUrl}/#practice); WebSite, Service, Article
@@ -121,19 +121,19 @@ ${preloadFonts(assets, page).map((f) => html`<link rel="preload" href="${f}" as=
 ${page.motion ? assets.motion.map((m) => html`<script src="${m}" defer></script>`) : ''}
 ${ld.map((o) => html`<script type="application/ld+json">${jsonLd(o)}</script>`)}
 </head>
-<body data-page="${page.key}" data-collector="${site.analytics.collector}" data-consent-version="${site.analytics.consentVersion}">
+<body data-page="${page.key}" data-collector="${isStaticReview() ? '' : site.analytics.collector}" data-consent-version="${site.analytics.consentVersion}">
 <a class="skip" href="#main">Skip to content</a>
 <noscript><a class="skip" href="#site-footer">Skip to site links</a></noscript>
 ${consentBanner()}
 ${isReview() ? html`<aside class="review-bar" aria-label="Review build notice"><strong>DRAFT review build.</strong> <span>Figures, recognitions and client details are unverified.</span><button type="button" data-flags-toggle aria-pressed="true">Hide verify flags</button><a href="/__review/">Content status</a></aside>` : ''}
-${isPreview() ? html`<aside class="review-bar review-bar--preview" aria-label="Preview build notice"><strong>PREVIEW, NOT FOR DISTRIBUTION.</strong> <span>Unverified figures are shown without flags.</span></aside>` : ''}
+${isPreview() ? html`<aside class="review-bar review-bar--preview" aria-label="Preview build notice"><strong>PREVIEW, NOT FOR DISTRIBUTION.</strong> <span>Unverified figures are shown without flags.</span></aside>` : ''}${isStaticReview() ? html`<aside class="review-bar review-bar--copy" aria-label="Review copy notice"><strong>Review copy, not the live site.</strong> <span>Forms are switched off and nothing you type is sent.</span></aside>` : ''}
 ${header(c, page)}
 <main id="main" tabindex="-1">
 ${body}
 </main>
 ${footer(c, page)}
 ${drawer(c, page)}
-${String(page.body).includes('data-download-gate') ? downloadDialog(site) : ''}
+${!isStaticReview() && String(page.body).includes('data-download-gate') ? downloadDialog(site) : ''}
 ${page.stickyCta === false ? '' : html`<aside class="sticky-cta" data-sticky-cta aria-label="Quick contact"><a class="btn btn--primary btn--block" href="${contactHref(page)}"${contactAttrs(page)} data-track="cta_click" data-cta="sticky_expert">Talk to our team</a></aside>`}
 </body>
 </html>`;

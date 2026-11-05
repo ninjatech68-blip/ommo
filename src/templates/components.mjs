@@ -9,6 +9,10 @@ export const setMode = (mode) => { ctx.mode = mode; };
 export const isReview = () => ctx.mode === 'review';
 export const setPreview = (on) => { ctx.preview = !!on; };
 export const isPreview = () => !!ctx.preview;
+// Static review copy (src/build.mjs --netlify-review): production markup for a static host with no Node server.
+// Every page is noindex and carries a review banner; lead forms and the partner sign-in are switched off; no analytics.
+export const setStaticReview = (on) => { ctx.staticReview = !!on; };
+export const isStaticReview = () => !!ctx.staticReview;
 export const resetIds = () => { ctx.idCounter = 0; };
 export const uid = (p = 'id') => `${p}-${++ctx.idCounter}`;
 

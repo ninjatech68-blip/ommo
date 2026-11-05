@@ -1,7 +1,7 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, tag, alert, stageChip as chip,
-  faqList, serviceCard, aiServiceCard, term, insightCard, stageChip, isReview, certLine, contactLink,
+  faqList, serviceCard, aiServiceCard, term, insightCard, stageChip, isReview, isStaticReview, certLine, contactLink,
 } from './components.mjs';
 import { leadForm } from './forms.mjs';
 import { phero } from './pages-proof.mjs';
@@ -249,6 +249,15 @@ export function legalPage(c, kind) {
 }
 
 export function partnerAccessPage(c) {
+  // Static review copy: there is no partner portal service, so the page says so instead of showing a sign-in form.
+  if (isStaticReview()) return {
+    title: 'Partner portal', description: 'The partner portal is not part of this review copy.', noindex: true, stickyCta: false,
+    body: html`${phero([{ label: 'Home', href: '/' }, { label: 'Partner portal' }], '', 'Partner portal', 'Private program resources for clients and partners with an Indegene account.')}
+    <section class="band" aria-labelledby="pa-off-h"><div class="container container--text stack">
+      <h2 id="pa-off-h">Not part of this review copy</h2>
+      <p>The partner portal runs on the live site only. Sign-in is not available in this review copy.</p>
+      <div class="actions">${button({ href: '/', label: 'Back to the home page', variant: 'secondary', iconName: '' })}</div></div></section>`,
+  };
   return {
     title: 'Partner portal', description: 'Sign-in for clients and partners with access to private program resources.', noindex: true, stickyCta: false,
     // Plain HTML form: works without JavaScript and is not a lead form (forms.js ignores it).

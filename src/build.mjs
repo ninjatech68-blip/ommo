@@ -2,6 +2,9 @@
 //   node src/build.mjs                      review build (placeholders + verify flags visible, noindex)
 //   node src/build.mjs --production         production build; fails if placeholders or verify flags remain
 //   node src/build.mjs --production --allow-placeholders   production rendering for preview only
+//   node src/build.mjs --production --netlify-review       static review copy in review-netlify/ (Netlify Drop):
+//       production content, but every page noindex with a review banner, forms and the partner sign-in switched off,
+//       no analytics or CSP reporting, no sitemap, no .br/.gz copies. dist/ is not touched.
 // Generated reports (CONTENT-STATUS.md, nginx-site.conf) go to reports/ (git-ignored), or OMMO_REPORTS_DIR.
 // A build into the live site folder (dist/, or SITE_DIR when it names this output) takes
 // DATA_DIR/publish.lock first, the same lock the admin publish uses, and exits with code 5 while it is held.
@@ -19,7 +22,7 @@ import { imageSize } from './lib/image-size.mjs';
 import { html, escape } from './lib/html.mjs';
 import { makePdf } from './lib/pdf.mjs';
 import { FORMS, SOLUTION_OPTIONS, LEGACY_TOPIC_ALIASES } from './lib/form-schema.mjs';
-import { setMode, setPreview, isPreview, isReview, getVerifyFlags, resetIds } from './templates/components.mjs';
+import { setMode, setPreview, setStaticReview, isPreview, isReview, getVerifyFlags, resetIds } from './templates/components.mjs';
 import { layout, seoWarnings } from './templates/layout.mjs';
 import * as H from './templates/pages-home.mjs';
 import * as S from './templates/pages-services.mjs';
@@ -37,8 +40,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // otherwise the PUBLISHED content in DATA_DIR/ommo.db when the admin database exists, so a hand-run build never
 // overwrites admin edits; otherwise content/*.json (the seed). CONTENT_SOURCE=files forces content/, =db requires the database.
 // MEDIA_DIR: uploaded case images (default DATA_DIR/uploads/media), copied into assets/uploads/ with hashed names.
-const OUT_DIR = process.env.OMMO_OUT_DIR ? resolve(process.env.OMMO_OUT_DIR) : null;
-const OUT = OUT_DIR ? basename(OUT_DIR) : process.env.OMMO_OUT ? `.out-${process.env.OMMO_OUT.replace(/[^a-z0-9-]/gi, '')}` : 'dist';
+// --netlify-review always builds into review-netlify/ (OMMO_OUT and OMMO_OUT_DIR are ignored), never into dist/.
+const NETLIFY_REVIEW = process.argv.includes('--netlify-review');
+if (NETLIFY_REVIEW && !process.argv.includes('--production')) { console.error('--netlify-review needs --production (it renders the production site).'); process.exit(1); }
+const OUT_DIR = !NETLIFY_REVIEW && process.env.OMMO_OUT_DIR ? resolve(process.env.OMMO_OUT_DIR) : null;
+const OUT = NETLIFY_REVIEW ? 'review-netlify' : OUT_DIR ? basename(OUT_DIR) : process.env.OMMO_OUT ? `.out-${process.env.OMMO_OUT.replace(/[^a-z0-9-]/gi, '')}` : 'dist';
 const ISOLATED = !!OUT_DIR || OUT !== 'dist';
 const FINAL = OUT_DIR || join(ROOT, OUT);
 const DIST = `${FINAL}.tmp`;           // built here, swapped in only on success
@@ -63,6 +69,8 @@ const production = args.has('--production');
 const allowPlaceholders = args.has('--allow-placeholders');
 setMode(production ? 'production' : 'review');
 setPreview(production && allowPlaceholders);
+setStaticReview(NETLIFY_REVIEW);
+if (NETLIFY_REVIEW) console.log('  netlify-review: static review copy -> review-netlify/');
 
 const t0 = Date.now();
 const c = loadContent(CONTENT_DIR);
@@ -87,6 +95,7 @@ mkdirSync(join(assetsDir, 'img', 'partners'), { recursive: true });
 mkdirSync(join(assetsDir, 'fonts'), { recursive: true });
 
 const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'pages-services.css', 'pages-org.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-services.css', 'v4-org.css', 'v4-proof.css', 'v4-platform.css', 'v4-viewport.css', 'v4-type.css'];
+if (NETLIFY_REVIEW) cssOrder.push('review-netlify.css');   // banner and switched-off form styles, review copy only
 const css = cssOrder.map((f) => readFileSync(join(ROOT, 'src/assets/css', f), 'utf8')).join('\n');
 // The minifier below removes spaces before ":", which would turn a descendant
 // selector such as ".a :focus" into ".a:focus". Warn so it can be written ".a *:focus".
@@ -383,8 +392,10 @@ for (const [path, markup] of rendered) {
 // sitemap + robots
 const indexable = pages.filter((p) => !p.noindex && !['/404.html', '/design-system/', '/thanks/'].includes(p.path));
 // <lastmod>: layout() sets p.lastmod (YYYY-MM-DD) from the content's publish dates (src/lib/seo.mjs), never the build date.
-writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${c.site.baseUrl}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(DIST, 'robots.txt'), isReview() || isPreview()
+// The static review copy has no sitemap and a robots.txt that disallows everything.
+if (!NETLIFY_REVIEW) writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${c.site.baseUrl}${p.path}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(DIST, 'robots.txt'), NETLIFY_REVIEW ? 'User-agent: *\nDisallow: /\n# Review copy: not for indexing.\n'
+  : isReview() || isPreview()
   ? 'User-agent: *\nDisallow: /\n# Review build: not for indexing.\n'
   : `User-agent: *\nDisallow: /api/\nDisallow: /thanks/\nSitemap: ${c.site.baseUrl}/sitemap.xml\n`);
 
@@ -399,6 +410,13 @@ writeFileSync(join(DIST, '_redirects'), Object.entries(redirects).map(([a, b]) =
 // security headers for static hosts (mirrors server/security-headers.mjs)
 const { SECURITY_HEADERS: SH, HTTPS_ONLY_HEADERS, REPORTING_ENDPOINTS } = await import('../server/security-headers.mjs');
 const SECURITY_HEADERS = { ...SH, ...HTTPS_ONLY_HEADERS };
+if (NETLIFY_REVIEW) {
+  // No /api on a static host: drop CSP reporting (report-uri, report-to) and the report-only policy, which exists
+  // only to report; tell crawlers not to index anything.
+  SECURITY_HEADERS['Content-Security-Policy'] = SECURITY_HEADERS['Content-Security-Policy'].split(/;\s*/).filter((d) => !/^report-(uri|to)\b/.test(d)).join('; ');
+  delete SECURITY_HEADERS['Content-Security-Policy-Report-Only'];
+  SECURITY_HEADERS['X-Robots-Tag'] = 'noindex, nofollow';
+}
 writeFileSync(join(DIST, '_headers'), `/*\n${Object.entries(SECURITY_HEADERS).map(([k, v]) => `  ${k}: ${v}`).join('\n')}\n/assets/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/media/*\n  Cache-Control: public, max-age=31536000, immutable\n${Object.values(imgUrls).map((u) => `${u}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}${motion.map((m) => `${m}\n  Cache-Control: public, max-age=31536000, immutable\n`).join('')}`);
 // Full nginx site config (TLS, HTTP/2, static + proxied routes, body limits, redirects). Reference copy: deploy/nginx.conf.
 if (REPORTS) writeFileSync(join(REPORTS, 'nginx-site.conf'), nginxSiteConf({ headers: SECURITY_HEADERS, reportingEndpoints: REPORTING_ENDPOINTS, redirects, serverName: new URL(c.site.baseUrl).host }));
@@ -450,7 +468,7 @@ const buildHash = createHash('sha256');
     const buf = readFileSync(p);
     const sha = createHash('sha256').update(buf).digest('hex');
     buildHash.update(`${p.slice(DIST.length + 1).replace(/\\/g, '/')}\0${sha}\n`);
-    if (!TEXT.test(f) || size < 1024) continue;
+    if (NETLIFY_REVIEW || !TEXT.test(f) || size < 1024) continue;   // Netlify compresses on its own
     const quality = !f.endsWith('.html') && p.startsWith(ASSETS) ? 11 : 9;
     jobs.push(async () => {
       const [b1, g1] = await Promise.all([
