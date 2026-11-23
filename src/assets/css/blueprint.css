@@ -41,10 +41,11 @@
 .bp__src { flex-basis: 100%; }
 .bp--dark .bp__cap, .xp .bp__cap { color: var(--on-dark-3); border-color: var(--line-dark); }
 .bp--dark .bp__title, .xp .bp__title { color: #fff; }
-/* Drawing below 64em is replaced by its text equivalent. */
-@media (max-width: 63.99em) { .bp__draw { display: none; } }
+/* Legacy blueprint figures (the How we work assembly): below 64em the drawing is replaced by its text equivalent.
+   Kit v2 figures (.bp--kit) keep a designed phone drawing instead; see v5-kit.css. */
+@media (max-width: 63.99em) { .bp:not(.bp--kit) .bp__draw { display: none; } }
 @media (min-width: 64em) {
-  .bp__text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bp:not(.bp--kit) .bp__text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* ---- strokes ---- */

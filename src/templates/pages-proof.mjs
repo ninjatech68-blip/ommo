@@ -2,8 +2,9 @@ import { html, raw } from '../lib/html.mjs';
 import { STAGES, INDUSTRY_LABELS } from '../lib/content.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, snapshot, verify, tag,
-  stageChip, stagesLabel, isReview, contactLink,
+  stageChip, stagesLabel, isReview, contactLink, proofCard,
 } from './components.mjs';
+import { caseChart, resultsOverview } from './charts.mjs';
 import { caseDates, entityIds } from '../lib/seo.mjs';
 
 // Uploaded case image (admin). The build sets src, width and height; alt text is required.
@@ -68,6 +69,7 @@ function outcomesBand(c) {
       ${stat({ value: String(t.therapyAreas.length), label: 'therapy areas with published programs' }, { src: 'Published programs' })}
       ${stat({ value: `$${t.incrementalUsdM.toFixed(1)}M`, label: `incremental revenue and sales reported across ${t.incrementalPrograms} programs` }, { src: 'Published programs' })}
     </div>
+    <div class="proof-outcomes__chart">${resultsOverview(c)}</div>
     <p class="proof-outcomes__caveat">Total of figures reported by ${n} programs. Measurement methods differ by program (see the table); the figures are not directly comparable.</p>
     <details class="proof-outcomes__table">
       <summary>${icon('info')}<span>Figures by program, with period and method</span></summary>
@@ -139,6 +141,16 @@ ${ctaBand({ title: 'Want every case study in one document?', text: 'The compendi
   };
 }
 
+// Headline results as the proof module (style frame §05), with a real-data chart beside it where
+// the case's own figures are comparable (charts.mjs; cases without one are listed in CASE_CHART_SKIPS).
+const caseResults = (k) => {
+  const chart = caseChart(k, { headingLevel: 3 });
+  return html`<section class="case-proof${chart ? ' case-proof--chart' : ''}" aria-labelledby="case-proof-h"><div class="container">
+    <h2 id="case-proof-h" class="visually-hidden">Headline results</h2>
+    <div class="case-proof__grid">${proofCard(k, { title: 'Reported results for this program', link: false, headingLevel: 3, figures: k.headline.slice(0, 4) })}${chart}</div>
+  </div></section>`;
+};
+
 // Industry pages that list this case (matchedCases) or serve its industry: linked back from the case.
 const industriesFor = (c, k) => c.industries.filter((i) => (i.matchedCases || []).includes(k.slug) || i.industryKey === k.industry || (i.caseFilter?.stage || []).includes(k.stage));
 
@@ -168,7 +180,7 @@ export function casePage(c, k) {
       <h1>${k.title}${flag(k, 'title')}</h1><p class="lead">${k.summary}</p>
       <div class="actions phero__actions">${button({ ...heroCta, label: 'Discuss a similar challenge', track: `case_hero_${k.slug}`, iconName: '' })}</div></div>
   </div></section>
-  <section class="case-results on-dark" aria-label="Headline results"><div class="container"><div class="stats stats--${Math.min(k.headline.length, 4)}">${k.headline.map((m) => stat(m, { src: 'Reported result' }))}</div></div></section>
+  ${caseResults(k)}
   <div class="container case__layout">
     <aside class="case__aside">
       <p class="h-label">Program snapshot</p>

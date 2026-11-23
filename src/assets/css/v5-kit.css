@@ -1,1 +1,64 @@
-/* Diagram kit v2 (visual direction, Nov 2026): node types, gates, checkpoints, connectors, mobile drawings, draw-on. Owned by the diagram squad. */
+/* Diagram kit v2 (visual direction, Nov 2026): node types, gates, checkpoints, connectors, mobile drawings, draw-on. Owned by the diagram squad.
+   Markup comes from src/templates/bp.mjs (ksvg, kfigure) and drawings.mjs. Colour meanings: cyan = flow, gradient = release gates,
+   magenta = human checkpoint or approval only, blue = systems and platforms. */
+
+/* ---- frame: the drawing sits on a white card with soft depth ---- */
+.k-fig { gap: var(--sp-4); }
+.k-frame { background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl, 24px); padding: clamp(1.25rem, .5rem + 2vw, 2.5rem); box-shadow: 0 1px 2px rgba(11,22,48,.05), 0 8px 24px -8px rgba(11,22,48,.10); }
+.bp__draw.k-frame .k-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bp__draw.k-frame .k-svg--m { display: none; }
+/* Text equivalent: read by screen readers at every width; the drawings are aria-hidden. */
+.bp--kit .bp__text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.bp--kit .bp__cap { max-width: 80ch; }
+
+/* Phones and tablets get the designed vertical drawing (no numbered-list fallback). */
+@media (max-width: 63.99em) {
+  .bp__draw.k-frame .k-svg--d { display: none; }
+  .bp__draw.k-frame .k-svg--m { display: block; max-width: 26rem; margin-inline: auto; }
+  .k-frame { padding: 1.25rem .75rem; border-radius: var(--r-lg, 16px); }
+}
+@media (max-width: 22.5em) { .k-frame { padding: 1rem .375rem; } }
+
+/* ---- type roles inside kit drawings ---- */
+.k-svg text { font-family: var(--font-body); }
+.k-svg .k-t { font-family: var(--font-display); font-weight: 700; font-size: 16px; fill: var(--ink); }
+.k-svg .k-t--on { fill: #fff; }
+.k-svg .k-t--lg { font-size: 18px; }
+.k-svg .k-s { font-size: 13.5px; fill: #5D6A7E; }
+.k-svg .k-s--ink { fill: var(--slate); }
+.k-svg .k-s--on { fill: #C3CDE0; }
+.k-svg .k-c { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.k-svg .k-c--b { font-family: var(--font-display); font-weight: 700; font-size: 15.5px; }
+.k-svg .k-c--sm { font-size: 13px; }
+.k-svg .k-n { font-size: 12px; font-weight: 700; fill: #5D6A7E; font-variant-numeric: tabular-nums; }
+.k-svg .k-n--ink { fill: var(--slate); }
+.k-svg .k-n--on { fill: #fff; }
+.k-svg .k-cp { font-family: var(--font-display); font-weight: 800; font-size: 15px; fill: var(--magenta-text, #C5007C); }
+.k-svg .k-cp--sm { font-size: 13.5px; }
+.k-svg .k-gate { font-family: var(--font-display); font-weight: 800; font-size: 17px; fill: #fff; }
+.k-svg .k-gate--sm { font-size: 13px; }
+.k-svg .k-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; fill: var(--slate); }
+.k-svg .k-k--g { letter-spacing: .02em; font-size: 13px; }
+.k-svg .k-ai { font-size: 12.5px; font-weight: 700; fill: #fff; }
+.k-svg .k-ax { font-size: 12.5px; fill: #5D6A7E; }
+/* Icon strokes stay 1.5 px at every size. */
+.k-svg .k-ic * { vector-effect: non-scaling-stroke; }
+
+/* ---- draw-on: armed by kit.js only when motion is allowed; without JS every drawing shows complete ---- */
+.k-armed .k-in { opacity: 0; transform: translateY(8px); transform-box: fill-box; }
+.k-armed .k-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.k-armed.is-in .k-in { opacity: 1; transform: none; transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+.k-armed.is-in .k-draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.6,0,.3,1); }
+.k-armed.is-in .kd-1 { transition-delay: .07s; } .k-armed.is-in .kd-2 { transition-delay: .14s; } .k-armed.is-in .kd-3 { transition-delay: .21s; }
+.k-armed.is-in .kd-4 { transition-delay: .28s; } .k-armed.is-in .kd-5 { transition-delay: .35s; } .k-armed.is-in .kd-6 { transition-delay: .42s; }
+.k-armed.is-in .kd-7 { transition-delay: .49s; } .k-armed.is-in .kd-8 { transition-delay: .56s; } .k-armed.is-in .kd-9 { transition-delay: .63s; }
+.k-armed.is-in .kd-10 { transition-delay: .7s; } .k-armed.is-in .kd-11 { transition-delay: .77s; } .k-armed.is-in .kd-12 { transition-delay: .84s; }
+.k-armed.is-in .kd-13 { transition-delay: .91s; } .k-armed.is-in .kd-14 { transition-delay: .98s; } .k-armed.is-in .kd-15 { transition-delay: 1.05s; }
+.k-armed.is-in .kd-16 { transition-delay: 1.12s; } .k-armed.is-in .kd-17 { transition-delay: 1.19s; } .k-armed.is-in .kd-18 { transition-delay: 1.26s; }
+.k-armed.is-in .kd-19 { transition-delay: 1.33s; } .k-armed.is-in .kd-20 { transition-delay: 1.4s; } .k-armed.is-in .kd-21 { transition-delay: 1.47s; }
+.k-armed.is-in .kd-22 { transition-delay: 1.54s; } .k-armed.is-in .kd-23 { transition-delay: 1.61s; } .k-armed.is-in .kd-24 { transition-delay: 1.68s; }
+.k-armed.is-in .kd-25 { transition-delay: 1.75s; } .k-armed.is-in .kd-26 { transition-delay: 1.82s; } .k-armed.is-in .kd-27 { transition-delay: 1.89s; }
+.k-armed.is-in .kd-28 { transition-delay: 1.96s; } .k-armed.is-in .kd-29 { transition-delay: 2.03s; } .k-armed.is-in .kd-30 { transition-delay: 2.1s; }
+@media (prefers-reduced-motion: reduce) {
+  .k-armed .k-in, .k-armed .k-draw { opacity: 1; transform: none; stroke-dashoffset: 0; transition: none; }
+}
