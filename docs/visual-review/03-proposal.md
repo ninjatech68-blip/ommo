@@ -1,6 +1,6 @@
 # Visual review 03: gap analysis, proposition and plan
 
-**Status:** D1–D5 approved by the owner (23 Nov 2026). Phase 1 style frame in progress (`style-frame/`). No live pages changed.
+**Status:** D1, D3, D4, D5 approved (23 Nov 2026). Style frame v1 approved except the hero: **keep the current heroes (home video and navy page heroes) unchanged**, so D2 (signature hero motif, retire the video) is withdrawn. Approved for rollout: diagram kit v2, colour meanings, redrawn diagrams with mobile versions, proof module, data visuals, icon set v2, craft layer.
 **Inputs:**
 - [01-our-site.md](01-our-site.md): our site, 92 screenshots, page-by-page scores
 - [02-indegene.md](02-indegene.md): indegene.com's visual system, about 120 screenshots

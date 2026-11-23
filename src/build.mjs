@@ -94,7 +94,7 @@ const assetsDir = join(DIST, 'assets');
 mkdirSync(join(assetsDir, 'img', 'partners'), { recursive: true });
 mkdirSync(join(assetsDir, 'fonts'), { recursive: true });
 
-const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'pages-services.css', 'pages-org.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-services.css', 'v4-org.css', 'v4-proof.css', 'v4-platform.css', 'v4-viewport.css', 'v4-type.css'];
+const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'pages-services.css', 'pages-org.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-services.css', 'v4-org.css', 'v4-proof.css', 'v4-platform.css', 'v4-viewport.css', 'v4-type.css', 'v5-kit.css', 'v5-proof.css'];
 if (NETLIFY_REVIEW) cssOrder.push('review-netlify.css');   // banner and switched-off form styles, review copy only
 const css = cssOrder.map((f) => readFileSync(join(ROOT, 'src/assets/css', f), 'utf8')).join('\n');
 // The minifier below removes spaces before ":", which would turn a descendant
@@ -104,7 +104,7 @@ const css = cssOrder.map((f) => readFileSync(join(ROOT, 'src/assets/css', f), 'u
   if (risky) console.warn(`  CSS warning: descendant pseudo-class selectors the minifier would merge: ${[...new Set(risky)].slice(0, 5).join(' | ')}`);
 }
 const cssMin = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
-const jsOrder = ['core.js', 'analytics.js', 'nav.js', 'ui.js', 'filter.js', 'forms.js'];
+const jsOrder = ['core.js', 'analytics.js', 'nav.js', 'ui.js', 'filter.js', 'forms.js', 'kit.js'];
 const js = `(function(){'use strict';\n${jsOrder.map((f) => `// ${f}\n${readFileSync(join(ROOT, 'src/assets/js', f), 'utf8')}`).join('\n')}\n})();`;
 // Fail the build on a script syntax error rather than shipping a page with no behavior.
 try { new Function(js); } catch (e) { console.error('JS syntax error in the site bundle: ' + e.message); process.exit(1); }
