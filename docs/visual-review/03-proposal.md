@@ -1,6 +1,6 @@
 # Visual review 03: gap analysis, proposition and plan
 
-**Status:** proposal for owner review. Nothing has been built.
+**Status:** D1–D5 approved by the owner (23 Nov 2026). Phase 1 style frame in progress (`style-frame/`). No live pages changed.
 **Inputs:**
 - [01-our-site.md](01-our-site.md): our site, 92 screenshots, page-by-page scores
 - [02-indegene.md](02-indegene.md): indegene.com's visual system, about 120 screenshots
