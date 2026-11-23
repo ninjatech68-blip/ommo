@@ -1,0 +1,191 @@
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+        - text: /
+      - listitem: How we work
+  - paragraph: How we work
+  - heading "One operating model, from brief to measured result" [level=1]
+  - paragraph: Nine stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.
+  - link "Talk to our team":
+    - /url: /contact/
+  - link "See the lifecycle":
+    - /url: "#workflow"
+  - region "Nine stages. Use one, or all of them.":
+    - paragraph: The lifecycle
+    - heading "Nine stages. Use one, or all of them." [level=2]
+    - paragraph: Every program runs through the same nine stages, on your platforms, with AI inside the work and people approving each release. Results feed the next brief, so engagement stays always-on between campaign waves.
+    - heading "The nine stages" [level=3]
+    - paragraph: Plan 01–03
+    - list:
+      - listitem:
+        - 'heading "Stage 01: Brief & diagnosis" [level=4]'
+        - paragraph: Frame the commercial problem, constraints and success model. Set KPI logic and the measurement plan, including any control group, before work starts.
+        - paragraph:
+          - link "Omnichannel Strategy & Orchestration":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+          - text: · People-led ·
+          - link "Neurology program (case study)":
+            - /url: /case-studies/multiple-sclerosis-launch-whitespace/
+      - listitem:
+        - 'heading "Stage 02: Audience & segmentation" [level=4]'
+        - paragraph: Find whitespace healthcare professionals (HCPs) and segment by Rx potential, digital affinity and payer access.
+        - paragraph:
+          - link "Omnichannel Strategy & Orchestration":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+          - text: "· AI: Smart Profile · Invisage ·"
+          - link "Urology program (case study)":
+            - /url: /case-studies/urology-whitespace-primary-care/
+      - listitem:
+        - 'heading "Stage 03: Journey & channel mix" [level=4]'
+        - paragraph: Design HCP and patient journeys, channel orchestration, cadence, call plans and the media plan.
+        - paragraph:
+          - link "Omnichannel Strategy & Orchestration":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+          - text: ","
+          - link "Media Planning & Operations":
+            - /url: /what-we-do/media-planning-operations/
+          - text: "· AI: NEXT ·"
+          - link "Diabetes program (case study)":
+            - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+    - paragraph: Build & release 04–06
+    - list:
+      - listitem:
+        - 'heading "Stage 04: Platform readiness & integration" [level=4]'
+        - paragraph: Integrate CRM and marketing automation, set up data capture and consent-aware audience feeds, and connect HCP data into the view your campaigns run on. Set up once per program and checked before each build.
+        - paragraph:
+          - link "Marketing Operations":
+            - /url: /what-we-do/marketing-operations/
+          - text: "· AI: Agentic ·"
+          - link "Oncology program (case study)":
+            - /url: /case-studies/oncology-co-commercialized-launch/
+      - listitem:
+        - 'heading "Stage 05: Content adaptation & review routing" [level=4]'
+        - paragraph: With Indegene’s Content team
+        - paragraph: Adapt approved content for each channel and segment and route it through your review system. New content comes from Indegene’s Content team.
+        - paragraph:
+          - link "Campaign Operations":
+            - /url: /what-we-do/campaign-operations/
+          - text: "· AI: GenAI ·"
+          - link "Diabetes program (case study)":
+            - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+      - listitem:
+        - 'heading "Stage 06: Build, QA & release" [level=4]'
+        - paragraph: Build campaigns, event assets and media setups, proof them against the approved version, then test and release with controls.
+        - paragraph:
+          - link "Campaign Operations":
+            - /url: /what-we-do/campaign-operations/
+          - text: ","
+          - link "Media Planning & Operations":
+            - /url: /what-we-do/media-planning-operations/
+          - text: "· AI: Execution support ·"
+          - link "Multiple therapy areas program (case study)":
+            - /url: /case-studies/mid-year-vendor-transition/
+    - paragraph: Run & measure 07–09
+    - list:
+      - listitem:
+        - 'heading "Stage 07: Go live: campaigns, media & events" [level=4]'
+        - paragraph: Take email, rep-triggered email, web, portals, social and mobile live. Run paid media. Run webinars, virtual and hybrid events, congress support and speaker programs.
+        - paragraph:
+          - link "Omnichannel Activation":
+            - /url: /what-we-do/omnichannel-activation/
+          - text: ","
+          - link "Media Planning & Operations":
+            - /url: /what-we-do/media-planning-operations/
+          - text: ","
+          - link "EventOps":
+            - /url: /eventops/
+          - text: "· AI: Prompt Library ·"
+          - link "Pain and inflammation program (case study)":
+            - /url: /case-studies/pain-relief-portfolio-market-share/
+      - listitem:
+        - 'heading "Stage 08: Field handoff & follow-up" [level=4]'
+        - paragraph: Your field team, coordinated by us
+        - paragraph: Coordinate with your field team through rep-triggered email, suggestions and alerts, and hand off HCPs who engaged with a campaign or event. Runs alongside go-live.
+        - paragraph:
+          - link "Omnichannel Activation":
+            - /url: /what-we-do/omnichannel-activation/
+          - text: ","
+          - link "EventOps":
+            - /url: /eventops/
+          - text: "· AI: Next best action ·"
+          - link "Cardiovascular program (case study)":
+            - /url: /case-studies/segment-led-hcp-journeys/
+      - listitem:
+        - 'heading "Stage 09: Measure & optimize" [level=4]'
+        - paragraph: "Read results against the plan set at the brief: test versus control, Digital Rep Equivalence and channel effectiveness. Feed learning into the next brief and segmentation."
+        - paragraph:
+          - link "Omnichannel Strategy & Orchestration":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+          - text: ","
+          - link "Omnichannel Activation":
+            - /url: /what-we-do/omnichannel-activation/
+          - text: "· AI: DRE ·"
+          - link "Cardiovascular program (case study)":
+            - /url: /case-studies/cardiovascular-digital-first-transition/
+    - paragraph: Indegene Cortex supports the stages marked AI. It helps draft and route the work. People approve each release. Results feed the next brief and segmentation.
+  - region "Who runs your program":
+    - paragraph: Your team
+    - heading "Who runs your program" [level=2]
+    - paragraph: One accountable team on your account, working with your brand, market and agency teams.
+    - article "Engagement managers":
+      - heading "Engagement managers" [level=3]
+      - paragraph: The accountable lead for your program.
+      - list:
+        - listitem: Own delivery, governance and escalation across every service on your account
+        - listitem: Set and report KPIs and service levels
+        - listitem: Run program reviews with your brand and omnichannel leads
+    - article "Omnichannel orchestrators":
+      - heading "Omnichannel orchestrators" [level=3]
+      - paragraph: Plan and run your omnichannel program day to day.
+      - list:
+        - listitem: Run the plan across field, digital and traditional channels
+        - listitem: Set tactic KPIs and recommend changes from the data
+        - listitem: Coordinate your stakeholders, agencies and Indegene teams
+    - article "Liaisons":
+      - heading "Liaisons" [level=3]
+      - paragraph: Your single point of contact between brand teams, agencies and Indegene delivery.
+      - list:
+        - listitem: Turn brand goals into briefs and tasks
+        - listitem: Coordinate brand, agency and technical teams in each market
+        - listitem: Keep assets moving through your review process on time
+    - paragraph: Supported by build, QA, marketing technology, media, analytics and event specialists, and by Indegene’s Content team for content.
+  - region "Five ways to work with us":
+    - paragraph: Engagement models
+    - heading "Five ways to work with us" [level=2]
+    - list:
+      - listitem: Pilot with control group A time-boxed program on selected brands or segments, measured against a holdout, with an agreed decision point for scale-up.
+      - listitem: Program delivery A defined omnichannel program for a brand or launch, run with your brand and field teams. Your medical, legal and regulatory reviewers approve the content.
+      - listitem: Managed brand operations Our team plans and runs the omnichannel marketing program for selected brands, alongside the field support you keep.
+      - listitem: Embedded specialists Life sciences specialists placed inside your teams for campaign, media or marketing operations capacity.
+      - listitem: Gain-share Fees linked to incremental results over an agreed period.
+    - link "Contract detail and evidence for each model":
+      - /url: /rfp/#models
+  - region "Governed, on your platforms.":
+    - paragraph: Governance and platforms
+    - heading "Governed, on your platforms." [level=2]
+    - article:
+      - heading "Your approvals" [level=3]
+      - paragraph: Indegene Cortex helps draft and route the work. Your teams approve every release, in your review system.
+      - paragraph: Indegene is certified to ISO/IEC 27001:2022 and ISO/IEC 27701:2019 by BSI, as its Technical and Organizational Measures state (indegene.com policies). The same document lists SOC 2 among its security audits. CMMI Level 5 is on Indegene's recognition page.
+      - link "Security, privacy and AI governance in the Trust Center":
+        - /url: /trust/
+    - article:
+      - heading "Your platforms" [level=3]
+      - paragraph: CRM, marketing automation, consent and data stay yours. We build and run inside them.
+      - list:
+        - listitem: CRM, marketing automation & workflow Salesforce · Adobe · Microsoft · Jira
+        - listitem: Messaging Infobip
+        - listitem: Events Cvent · Zoom · Microsoft Teams · ON24 · SpotMe
+      - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+      - link "Marketing Operations":
+        - /url: /what-we-do/marketing-operations/
+  - region "Show us where your operation slows down.":
+    - heading "Show us where your operation slows down." [level=2]
+    - paragraph: We will map it to the lifecycle and tell you which stages we would take on first.
+    - link "Talk to our team":
+      - /url: /contact/
+    - link "Planning an RFP?":
+      - /url: /rfp/

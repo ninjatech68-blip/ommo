@@ -1,0 +1,156 @@
+- main:
+  - region "Omnichannel Activation":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: Omnichannel Activation
+    - paragraph: 02 · Omnichannel Strategy & Activation
+    - heading "Omnichannel Activation" [level=1]
+    - paragraph: We take your pharma brand's omnichannel plan live across owned channels, change the sequence as HCPs respond and keep your field team in step.
+    - link "Talk to our team":
+      - /url: /contact/?topic=omnichannel-activation
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: The plan is approved, but each channel goes live on its own calendar, and your field team hears about engaged healthcare professionals (HCPs) too late.
+    - group:
+      - text: Channels go live out of step
+      - paragraph: Email, web, portals and events launch on separate calendars.
+      - paragraph: What changes One team sequences the channels against the plan, segment by segment.
+    - group: Sequences don't react
+    - group: Interest goes unanswered
+  - region "Each response decides the next touch":
+    - paragraph: How it runs
+    - heading "Each response decides the next touch" [level=2]
+    - paragraph: Responses come back from each channel. Either the next digital touch changes, or your field team gets an alert.
+    - paragraph:
+      - text: Runs at stages 07–08 Go live → Field handoff & follow-up
+      - link "See the full lifecycle":
+        - /url: /how-we-work/#workflow
+    - figure "Each response decides the next touch Runs at stages 07 and 08. Your field team decides what to do with each alert. Medical requests and safety reports leave the commercial flow from any channel.":
+      - list:
+        - listitem: Channel response Email engagement, web or portal visits and event attendance.
+        - listitem: Response read Against rules and guardrails your brand team approved.
+        - listitem: Next digital touch The sequence changes in your platforms.
+        - listitem: Or an alert to your field team A CRM suggestion or alert. Your rep decides whether to send rep-triggered email or call, and the outcome is logged in your CRM.
+        - listitem: "Response feeds the plan Stage 09: results go back into the plan."
+        - listitem: Medical requests and safety reports From any channel, to your medical team or pharmacovigilance process, per your SOP.
+      - text: Each response decides the next touch Runs at stages 07 and 08. Your field team decides what to do with each alert. Medical requests and safety reports leave the commercial flow from any channel.
+    - paragraph: Channels
+    - paragraph: Email · Rep-triggered email · Web and microsites · HCP portals such as Doximity · Social · Mobile, SMS and WhatsApp, subject to your consent records · Webinars, virtual and hybrid events through EventOps · Paid media through Media Planning & Operations
+    - paragraph: Platforms and IP
+    - paragraph: Salesforce · Adobe · Infobip
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - paragraph: Where AI helps
+    - list:
+      - listitem: Next best action recommendations support your field team. The rep decides.
+    - paragraph:
+      - link "How AI is governed":
+        - /url: /trust/#ai
+    - paragraph:
+      - text: Who runs it Omnichannel orchestrators run the sequence with channel and activation specialists. An engagement manager owns delivery and KPIs.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "Coordinated with your field team":
+    - paragraph: Field coordination
+    - heading "Coordinated with your field team" [level=2]
+    - paragraph: Field coverage stays with your team. We set up rep-triggered email, CRM suggestions and alerts, and hand off HCPs who engaged with a campaign or event. Calls and outcomes are logged in your CRM, so field and digital teams see the same history.
+  - region "What this service delivers.":
+    - paragraph: What you get
+    - heading "What this service delivers." [level=2]
+    - list:
+      - listitem:
+        - strong: Channel activation
+        - text: Email, web and microsites, HCP portals, social and mobile, live against the plan.
+      - listitem:
+        - strong: Rep-triggered email
+        - text: Approved emails your field team sends from your CRM, with responses tracked.
+      - listitem:
+        - strong: Field suggestions and alerts
+        - text: CRM suggestions and alerts when an HCP engages with a campaign or event.
+      - listitem:
+        - strong: Engaged-HCP handoff
+        - text: HCPs who engaged, passed to your field team with their history.
+      - listitem:
+        - strong: In-flight sequencing
+        - text: Next touches changed by response, inside guardrails your brand team approved.
+      - listitem:
+        - strong: Patient awareness campaigns
+        - text: Awareness campaigns for patients and caregivers, where the brand runs them.
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "Urology brand expands into primary care":
+      - paragraph: Result on record
+      - paragraph: 1.9x incremental ROI
+      - heading "Urology brand expands into primary care" [level=3]:
+        - link "Urology brand expands into primary care":
+          - /url: /case-studies/urology-whitespace-primary-care/
+      - paragraph: We activated a four-channel journey across email, programmatic, social and EHR for a urology brand moving into primary care. Messaging stayed unified across channels. 3,767 new writers were activated, at 1.9x incremental ROI.
+      - text: Urology In-market
+      - term: new writers activated
+      - definition: 3,767
+      - term: reach across targeted HCPs
+      - definition: 99%
+      - paragraph: "From the case study · Measurement: ROI and total prescriptions (TRx) per Digital Rep Equivalent"
+    - article:
+      - text: $7M incremental revenue in 12 months
+      - heading "Pediatric rare-disease therapy builds awareness" [level=3]:
+        - link "Pediatric rare-disease therapy builds awareness":
+          - /url: /case-studies/pediatric-rare-disease-awareness/
+      - paragraph: Rare disease
+    - article:
+      - text: 28% open rate
+      - heading "Segment-led HCP journeys in four waves" [level=3]:
+        - link "Segment-led HCP journeys in four waves":
+          - /url: /case-studies/segment-led-hcp-journeys/
+      - paragraph: Cardiovascular
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: How is this different from Campaign Operations?
+    - group: Do you provide field reps?
+    - group: Can you run SMS and WhatsApp?
+    - group: Do you run paid media too?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+      - listitem:
+        - link "Emerging biotech":
+          - /url: /who-we-serve/emerging-biotech/
+      - listitem:
+        - link "Medical devices & diagnostics":
+          - /url: /who-we-serve/medtech-diagnostics/
+  - navigation "Also in Omnichannel Strategy & Activation, and next to it":
+    - paragraph: Also in Omnichannel Strategy & Activation, and next to it
+    - list:
+      - listitem:
+        - link "Omnichannel Strategy & Orchestration":
+          - /url: /what-we-do/omnichannel-strategy-orchestration/
+      - listitem:
+        - link "Campaign Operations":
+          - /url: /what-we-do/campaign-operations/
+      - listitem:
+        - link "Media Planning & Operations":
+          - /url: /what-we-do/media-planning-operations/
+      - listitem:
+        - link "All services":
+          - /url: /what-we-do/
+  - region "Tell us what needs to go live.":
+    - heading "Tell us what needs to go live." [level=2]
+    - paragraph: We will show how your channels and your field team would run as one sequence.
+    - link "Talk to our team":
+      - /url: /contact/?topic=omnichannel-activation

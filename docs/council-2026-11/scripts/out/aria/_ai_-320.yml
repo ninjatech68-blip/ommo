@@ -1,0 +1,135 @@
+- main:
+  - region "AI inside marketing and media operations, powered by Indegene Cortex":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem: AI & Cortex
+    - paragraph: Powered by Indegene Cortex
+    - heading "AI inside marketing and media operations, powered by Indegene Cortex" [level=1]
+    - paragraph: AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team decides. GenAI adapts approved content and speeds up operations tasks. Agentic workflows route the work, with human checkpoints before anything reaches an HCP or patient.
+    - link "Talk to our team":
+      - /url: /contact/?topic=ai-cortex
+  - region "One context layer, three jobs in the workflow":
+    - paragraph: Indegene Cortex
+    - heading "One context layer, three jobs in the workflow" [level=2]
+    - blockquote: “Indegene Cortex is the context layer that powers how modern life sciences operations run.” Indegene, Cortex platform page
+    - paragraph: Each layer touches only the stages where it applies. People approve at every checkpoint.
+    - figure "Where AI works, and where people decide Three AI layers, each touching only the stages where it applies. Magenta squares mark human checkpoints. Stage 01 is people-led.":
+      - paragraph: "Decide: AI/ML targeting and measurement"
+      - list:
+        - listitem: Stage 02 · Audience & segmentation AI/ML micro-segmentation; Prompt Library segmentation prompts
+        - listitem: Stage 03 · Journey & channel mix NEXT healthcare professional (HCP) Journey Optimization and next best action
+        - listitem: Stage 08 · Field handoff & follow-up Next best action recommendations
+        - listitem: Stage 09 · Measure & optimize DRE machine-learning model; analytics and reporting prompts
+      - paragraph: "Create: GenAI for content adaptation and operations"
+      - list:
+        - listitem: Stage 05 · Content adaptation & review routing GenAI adaptation of approved modules
+        - listitem: "Stage 07 · Go live: campaigns, media & events Prompt Library for deployment tasks"
+      - paragraph: "Orchestrate: agentic workflows"
+      - list:
+        - listitem: Stage 04 · Platform readiness & integration Agentic workflows with role-based checkpoints
+        - listitem: "Stage 06 · Build, QA & release Execution support: summaries, content lineage, exception visibility"
+      - paragraph: People approve
+      - list:
+        - listitem: Approved sources only GenAI works from approved material.
+        - listitem: Brand approves Stage 03 · Journey & channel mix
+        - listitem: Approved before use Stage 05 · Content adaptation & review routing
+        - listitem: Release approval Stage 06 · Build, QA & release
+        - listitem: Rep decides Stage 08 · Field handoff & follow-up
+        - listitem: Report reviewed Stage 09 · Measure & optimize
+        - listitem: Exceptions escalate to a named role
+        - listitem: Nothing reaches an HCP or patient without MLR approval and release approval
+      - text: Where AI works, and where people decide Three AI layers, each touching only the stages where it applies. Magenta squares mark human checkpoints. Stage 01 is people-led.
+  - region "What each layer uses":
+    - paragraph: Tools by layer
+    - heading "What each layer uses" [level=2]
+    - paragraph: Each tool links to a published program where it was used alongside other levers.
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - tablist "AI layers":
+      - tab "Decide AI/ML targeting and measurement" [selected]
+      - tab "Create GenAI for adaptation and operations"
+      - tab "Orchestrate Agentic workflows"
+    - tabpanel "Decide AI/ML targeting and measurement":
+      - 'heading "Decide: AI/ML targeting and measurement" [level=3]'
+      - paragraph: Proprietary models that find the right HCPs, suggest the next best action and value each interaction.
+      - list:
+        - listitem:
+          - strong: NEXT HCP Journey Optimization
+          - text: Channel mix and next best action recommendations from AI models.
+          - 'link "Used alongside other levers in: Mature neurology brand reverses Rx decline"':
+            - /url: /case-studies/restless-legs-syndrome-mature-brand/
+        - listitem:
+          - strong: HCP Smart Profile
+          - text: HCP profiles, built with AI, that shape channel and content mix.
+          - 'link "Used alongside other levers in: Pediatric rare-disease therapy builds awareness"':
+            - /url: /case-studies/pediatric-rare-disease-awareness/
+        - listitem:
+          - strong: Invisage™ HCP Insights
+          - text: Whitespace HCP identification and insight.
+          - 'link "Used alongside other levers in: Mature PPI brand in a declining market"':
+            - /url: /case-studies/ppi-mature-brand-revitalization/
+        - listitem:
+          - strong: Digital Rep Equivalence
+          - text: A model that values each digital touch in rep-call terms.
+          - 'link "Used alongside other levers in: Cardiovascular brand moves to digital-first"':
+            - /url: /case-studies/cardiovascular-digital-first-transition/
+        - listitem:
+          - strong: Customer Scoring
+          - text: Channel-affinity scoring for HCPs in scope.
+          - 'link "Used alongside other levers in: EU channel-mix optimization across three brands"':
+            - /url: /case-studies/eu-channel-mix-optimization/
+  - region "How the tools fit together, step by step":
+    - paragraph: AI at work
+    - heading "How the tools fit together, step by step" [level=2]
+    - paragraph: Illustrative workflows showing how the tools fit together. Not client results.
+    - article "Create 12 audience variants of an approved email":
+      - paragraph: Scenario 01 · Illustrative
+      - heading "Create 12 audience variants of an approved email" [level=3]
+      - list:
+        - listitem: "Prompt Library: approved variant prompt selected"
+        - listitem: Grounded generation from the approved module
+        - listitem: An agentic workflow routes the variants to your review system
+        - listitem: Human checkpoint Your reviewers approve the variants in your review system
+        - listitem: Approved variants released to the journey
+    - article "Find whitespace HCPs for a mature brand":
+      - paragraph: Scenario 02 · Illustrative
+      - heading "Find whitespace HCPs for a mature brand" [level=3]
+      - list:
+        - listitem: Invisage™ and Smart Profile surface whitespace HCPs
+        - listitem: Customer Scoring ranks channel affinity
+        - listitem: NEXT proposes journeys and next best actions
+        - listitem: Human checkpoint Brand team reviews and approves the plan
+    - article "Report incremental impact to finance":
+      - paragraph: Scenario 03 · Illustrative
+      - heading "Report incremental impact to finance" [level=3]
+      - list:
+        - listitem: Control group defined before launch
+        - listitem: DRE values each digital touch in rep-call terms
+        - listitem: Channel effectiveness model attributes lift
+        - listitem: Reporting prompts draft the executive summary
+        - listitem: Human checkpoint Analyst reviews the summary before it goes to finance
+  - region "Three rules for every AI workflow":
+    - paragraph: Governance
+    - heading "Three rules for every AI workflow" [level=2]
+    - link "Read our AI governance in the Trust Center":
+      - /url: /trust/#ai
+    - list:
+      - listitem:
+        - strong: Grounded.
+        - text: Grounded in approved source material and structured knowledge assets, with human review of outputs.
+      - listitem:
+        - strong: Human-governed.
+        - text: Brand, medical and market teams keep authority over release decisions.
+      - listitem:
+        - strong: Production-ready.
+        - text: Runs inside your review process, campaign calendars and delivery platforms.
+  - region "See how AI would work in your operation":
+    - heading "See how AI would work in your operation" [level=2]
+    - paragraph: Talk to us about the AI tools, workflows and checkpoints that fit your brands.
+    - link "Talk to our team":
+      - /url: /contact/?topic=ai-cortex
+    - link "Read our AI governance":
+      - /url: /trust/#ai

@@ -1,0 +1,3566 @@
+[
+ {
+  "p": "/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 24,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 24,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 24,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 7600
+ },
+ {
+  "p": "/how-we-work/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "bp-svg xp-svg",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1088,
+    "minFs": 11.1,
+    "minCls": "xp-sub \"with IndegeneContent team\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--dark xp__sheet",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 11497
+ },
+ {
+  "p": "/what-we-do/campaign-operations/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-k \"STAGE 06 · BUILD, QA AND RELEA\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8690
+ },
+ {
+  "p": "/what-we-do/marketing-operations/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-k \"INDEGENE\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig k-fig--sc",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8176
+ },
+ {
+  "p": "/what-we-do/omnichannel-strategy-orchestration/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1d-t lift-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 620,
+    "minFs": 11.2,
+    "minCls": "c-ax \"Baseline\""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1m-t lift-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-n k-n--ink \"Illustrative\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   },
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 9658
+ },
+ {
+  "p": "/what-we-do/omnichannel-activation/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-k \"DIGITAL\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8506
+ },
+ {
+  "p": "/what-we-do/media-planning-operations/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-k \"STAGE 03 · JOURNEYS\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3d-t fl-3d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 620,
+    "minFs": 11.2,
+    "minCls": "c-ax \"Pre-launch\""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3m-t fl-3m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   }
+  ],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   },
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8270
+ },
+ {
+  "p": "/what-we-do/lifecycle-optimization/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1d-t lc-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 620,
+    "minFs": 11.2,
+    "minCls": "c-ax \"Launch\""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1m-t lc-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 1,
+  "ariaLen": 8007
+ },
+ {
+  "p": "/ai/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-n \"01\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8469
+ },
+ {
+  "p": "/eventops/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1012,
+    "minFs": 9.6,
+    "minCls": "k-k \"EVENT DAY\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8291
+ },
+ {
+  "p": "/case-studies/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart of incremental revenue and sales reported by each program: Multiple sclerosis launch in whitespace segments, $87M; Pain-relief portfolio on a gain-share model, $45M; Type 2 diabetes brand activates whitespace, $23M; Acquired oncology brand grows prescribers, $14.2M; Pediatric rare-disease therapy builds awareness, $7M."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card chart-card--overview",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 13383
+ },
+ {
+  "p": "/case-studies/urology-whitespace-primary-care/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 7280
+ },
+ {
+  "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars bars--div",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Market share change by segment: Whitespace segment, +25%; Greyspace segment, +15%; Segments not engaged, −14%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6654
+ },
+ {
+  "p": "/who-we-serve/pharmaceuticals/",
+  "w": 1440,
+  "sw": 1440,
+  "cw": 1440,
+  "items": [],
+  "imgs": [],
+  "figs": [],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6968
+ },
+ {
+  "p": "/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 24,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 24,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 24,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 7600
+ },
+ {
+  "p": "/how-we-work/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "bp-svg xp-svg",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 1003,
+    "minFs": 10.3,
+    "minCls": "xp-sub \"with IndegeneContent team\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--dark xp__sheet",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 11497
+ },
+ {
+  "p": "/what-we-do/campaign-operations/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-k \"STAGE 06 · BUILD, QA AND RELEA\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8690
+ },
+ {
+  "p": "/what-we-do/marketing-operations/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-k \"INDEGENE\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig k-fig--sc",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8176
+ },
+ {
+  "p": "/what-we-do/omnichannel-strategy-orchestration/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1d-t lift-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 570,
+    "minFs": 10.3,
+    "minCls": "c-ax \"Baseline\""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1m-t lift-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-n k-n--ink \"Illustrative\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   },
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 9658
+ },
+ {
+  "p": "/what-we-do/omnichannel-activation/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-k \"DIGITAL\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8506
+ },
+ {
+  "p": "/what-we-do/media-planning-operations/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-k \"STAGE 03 · JOURNEYS\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3d-t fl-3d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 570,
+    "minFs": 10.3,
+    "minCls": "c-ax \"Pre-launch\""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3m-t fl-3m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   }
+  ],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   },
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8270
+ },
+ {
+  "p": "/what-we-do/lifecycle-optimization/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1d-t lc-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 570,
+    "minFs": 10.3,
+    "minCls": "c-ax \"Launch\""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1m-t lc-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 1,
+  "ariaLen": 8007
+ },
+ {
+  "p": "/ai/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-n \"01\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8469
+ },
+ {
+  "p": "/eventops/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 941,
+    "minFs": 9,
+    "minCls": "k-k \"EVENT DAY\""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8291
+ },
+ {
+  "p": "/case-studies/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart of incremental revenue and sales reported by each program: Multiple sclerosis launch in whitespace segments, $87M; Pain-relief portfolio on a gain-share model, $45M; Type 2 diabetes brand activates whitespace, $23M; Acquired oncology brand grows prescribers, $14.2M; Pediatric rare-disease therapy builds awareness, $7M."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card chart-card--overview",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 13383
+ },
+ {
+  "p": "/case-studies/urology-whitespace-primary-care/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 7280
+ },
+ {
+  "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars bars--div",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Market share change by segment: Whitespace segment, +25%; Greyspace segment, +15%; Segments not engaged, −14%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6654
+ },
+ {
+  "p": "/who-we-serve/pharmaceuticals/",
+  "w": 1100,
+  "sw": 1100,
+  "cw": 1100,
+  "items": [],
+  "imgs": [],
+  "figs": [],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6968
+ },
+ {
+  "p": "/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 9358
+ },
+ {
+  "p": "/how-we-work/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "bp-svg xp-svg",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--dark xp__sheet",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 11093
+ },
+ {
+  "p": "/what-we-do/campaign-operations/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-k \"STAGE 06 · RELEASE GATES\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8690
+ },
+ {
+  "p": "/what-we-do/marketing-operations/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-k \"INDEGENE\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig k-fig--sc",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8176
+ },
+ {
+  "p": "/what-we-do/omnichannel-strategy-orchestration/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1d-t lift-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1m-t lift-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 316,
+    "minFs": 12.1,
+    "minCls": "c-ax \"Baseline\""
+   },
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-n k-n--ink \"Illustrative\""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   },
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 9658
+ },
+ {
+  "p": "/what-we-do/omnichannel-activation/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-k \"DIGITAL\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8506
+ },
+ {
+  "p": "/what-we-do/media-planning-operations/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-k \"STAGE 03 · JOURNEYS\""
+   },
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3d-t fl-3d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3m-t fl-3m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 316,
+    "minFs": 10.7,
+    "minCls": "c-ax c-ax--sm \"Pre-launch\""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   }
+  ],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   },
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8270
+ },
+ {
+  "p": "/what-we-do/lifecycle-optimization/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1d-t lc-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1m-t lc-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 316,
+    "minFs": 12.1,
+    "minCls": "c-ax \"Launch\""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 1,
+  "ariaLen": 8007
+ },
+ {
+  "p": "/ai/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-n \"01\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8469
+ },
+ {
+  "p": "/eventops/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 332,
+    "minFs": 11.7,
+    "minCls": "k-k \"BEFORE THE EVENT · PLAN\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8291
+ },
+ {
+  "p": "/case-studies/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart of incremental revenue and sales reported by each program: Multiple sclerosis launch in whitespace segments, $87M; Pain-relief portfolio on a gain-share model, $45M; Type 2 diabetes brand activates whitespace, $23M; Acquired oncology brand grows prescribers, $14.2M; Pediatric rare-disease therapy builds awareness, $7M."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card chart-card--overview",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 10175
+ },
+ {
+  "p": "/case-studies/urology-whitespace-primary-care/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6814
+ },
+ {
+  "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars bars--div",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Market share change by segment: Whitespace segment, +25%; Greyspace segment, +15%; Segments not engaged, −14%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6203
+ },
+ {
+  "p": "/who-we-serve/pharmaceuticals/",
+  "w": 390,
+  "sw": 390,
+  "cw": 390,
+  "items": [],
+  "imgs": [],
+  "figs": [],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6677
+ },
+ {
+  "p": "/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer__plus",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "offer-card__arrow",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 16,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 9358
+ },
+ {
+  "p": "/how-we-work/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "bp-svg xp-svg",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--dark xp__sheet",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 11093
+ },
+ {
+  "p": "/what-we-do/campaign-operations/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-k \"STAGE 06 · RELEASE GATES\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8690
+ },
+ {
+  "p": "/what-we-do/marketing-operations/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-k \"INDEGENE\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig k-fig--sc",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8176
+ },
+ {
+  "p": "/what-we-do/omnichannel-strategy-orchestration/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1d-t lift-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lift-1m-t lift-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 246,
+    "minFs": 9.4,
+    "minCls": "c-ax \"Baseline\""
+   },
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-n k-n--ink \"Illustrative\""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative lift chart: test group against control | Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   },
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 9658
+ },
+ {
+  "p": "/what-we-do/omnichannel-activation/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-k \"DIGITAL\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8506
+ },
+ {
+  "p": "/what-we-do/media-planning-operations/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-k \"STAGE 03 · JOURNEYS\""
+   },
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3d-t fl-3d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "fl-3m-t fl-3m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 246,
+    "minFs": 8.3,
+    "minCls": "c-ax c-ax--sm \"Pre-launch\""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative media flight and pacing plan | Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No number"
+   }
+  ],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   },
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8270
+ },
+ {
+  "p": "/what-we-do/lifecycle-optimization/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "chart chart--d",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1d-t lc-1d-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "chart chart--m",
+    "role": "img",
+    "ariaHidden": null,
+    "labelledby": "lc-1m-t lc-1m-d",
+    "hasTitle": true,
+    "hasDesc": true,
+    "visible": true,
+    "exposed": true,
+    "w": 246,
+    "minFs": 9.4,
+    "minCls": "c-ax \"Launch\""
+   }
+  ],
+  "imgs": [
+   {
+    "tag": "svg",
+    "cls": "chart chart--d",
+    "vis": false,
+    "exposed": false,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   },
+   {
+    "tag": "svg",
+    "cls": "chart chart--m",
+    "vis": true,
+    "exposed": true,
+    "name": "Illustrative brand lifecycle curve | Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 1,
+  "ariaLen": 8007
+ },
+ {
+  "p": "/ai/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-n \"01\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8469
+ },
+ {
+  "p": "/eventops/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [
+   {
+    "cls": "k-svg k-svg--d ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": false,
+    "exposed": false,
+    "w": 0,
+    "minFs": null,
+    "minCls": ""
+   },
+   {
+    "cls": "k-svg k-svg--m ",
+    "role": null,
+    "ariaHidden": "true",
+    "labelledby": null,
+    "hasTitle": false,
+    "hasDesc": false,
+    "visible": true,
+    "exposed": false,
+    "w": 274,
+    "minFs": 9.7,
+    "minCls": "k-k \"BEFORE THE EVENT · PLAN\""
+   }
+  ],
+  "imgs": [],
+  "figs": [
+   {
+    "cls": "bp bp--kit k-fig",
+    "cap": true,
+    "text": true,
+    "textVisible": false
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 8291
+ },
+ {
+  "p": "/case-studies/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart of incremental revenue and sales reported by each program: Multiple sclerosis launch in whitespace segments, $87M; Pain-relief portfolio on a gain-share model, $45M; Type 2 diabetes brand activates whitespace, $23M; Acquired oncology brand grows prescribers, $14.2M; Pediatric rare-disease therapy builds awareness, $7M."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card chart-card--overview",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 10175
+ },
+ {
+  "p": "/case-studies/urology-whitespace-primary-care/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6814
+ },
+ {
+  "p": "/case-studies/restless-legs-syndrome-mature-brand/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [],
+  "imgs": [
+   {
+    "tag": "DIV",
+    "cls": "bars bars--div",
+    "vis": true,
+    "exposed": true,
+    "name": "Bar chart from the case study. Market share change by segment: Whitespace segment, +25%; Greyspace segment, +15%; Segments not engaged, −14%."
+   }
+  ],
+  "figs": [
+   {
+    "cls": "chart-card",
+    "cap": true,
+    "text": false,
+    "textVisible": null
+   }
+  ],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6203
+ },
+ {
+  "p": "/who-we-serve/pharmaceuticals/",
+  "w": 320,
+  "sw": 320,
+  "cw": 320,
+  "items": [],
+  "imgs": [],
+  "figs": [],
+  "exposedHiddenVisual": 0,
+  "ariaImg": 0,
+  "ariaLen": 6677
+ }
+]

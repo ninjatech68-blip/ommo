@@ -1,0 +1,154 @@
+- main:
+  - region "Lifecycle Optimization":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: Lifecycle Optimization
+    - paragraph: 04 · Growth & Visibility
+    - heading "Lifecycle Optimization" [level=1]
+    - paragraph: "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control."
+    - link "Talk to our team":
+      - /url: /contact/?topic=lifecycle-optimization
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: Your field team moves to new launches, and a mature brand that still has room to grow loses its support.
+    - group:
+      - text: The field moves on
+      - paragraph: Reps move to pipeline launches, and mature brands lose support.
+      - paragraph: What changes Coordinated digital coverage keeps healthcare professional (HCP) contact going, valued in rep-call terms.
+    - group: Loyal writers lapse
+    - group: Spend is hard to defend
+  - region "Target, run, measure, repeat":
+    - paragraph: How it runs
+    - heading "Target, run, measure, repeat" [level=2]
+    - paragraph:
+      - text: Runs at stages 01–03 and 07–09 Brief → Audiences → Journeys → Go live → Field → Measure
+      - link "See the full lifecycle":
+        - /url: /how-we-work/#workflow
+    - list:
+      - listitem:
+        - strong: Target
+        - text: Rank lapsed writers and whitespace HCPs by potential and channel affinity.
+      - listitem:
+        - strong: Run
+        - text: Email, rep-triggered email, media and events, coordinated with the field support that remains.
+      - listitem:
+        - strong: Measure
+        - text: Read lift against a matched control and feed it into the next cycle.
+    - paragraph: Platforms and IP
+    - paragraph: Invisage™ HCP Insights · NEXT HCP Journey Optimization · Digital Rep Equivalence · Customer Scoring
+    - paragraph: Invisage, NEXT and other named tools are Indegene products.
+    - paragraph: Where AI helps
+    - list:
+      - listitem: NEXT HCP Journey Optimization proposes the channel mix and next best action. Your brand team approves.
+    - paragraph:
+      - link "How AI is governed":
+        - /url: /trust/#ai
+    - paragraph:
+      - text: Who runs it Omnichannel orchestrators run the program with activation and campaign teams. An engagement manager owns the account and the commercial model.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "The second curve":
+    - paragraph: The idea
+    - heading "The second curve" [level=2]
+    - paragraph: A brand loses momentum late in maturity and after loss of exclusivity. The program starts before the decline and slows it.
+    - figure "Illustrative shape, not data. No numbers on either axis.":
+      - heading "Where a program bends the decline" [level=3]
+      - text: Illustrative
+      - img "Illustrative brand lifecycle curve Illustrative only, no data. Brand sales rise through launch and growth, plateau at maturity and fall after loss of exclusivity. A second line, starting late in maturity, shows a program bending the decline so sales fall more slowly. The axes carry no numbers.": Launch Growth Maturity Loss of exclusivity Brand sales Time Program starts With the program Without Decline bent
+      - text: Illustrative shape, not data. No numbers on either axis.
+  - region "What this service delivers.":
+    - paragraph: What you get
+    - heading "What this service delivers." [level=2]
+    - list:
+      - listitem:
+        - strong: Lapsed-writer reactivation
+        - text: Dormant and inactive prescribers found, prioritized and reached again.
+      - listitem:
+        - strong: Whitespace growth
+        - text: HCPs with potential outside the current target list, reached through digital channels.
+      - listitem:
+        - strong: Coverage in rep equivalents
+        - text: Digital and non-personal coverage measured with Digital Rep Equivalence (DRE).
+      - listitem:
+        - strong: Retention journeys
+        - text: Approved, educational follow-up for HCPs already treating with the brand.
+      - listitem:
+        - strong: Closed-loop measurement
+        - text: Lift read against matched controls and fed into the next targeting cycle.
+      - listitem:
+        - strong: LOE defense
+        - text: Always-on engagement that keeps HCPs reached as field coverage falls before loss of exclusivity, measured against a holdout control.
+      - listitem:
+        - strong: Managed brand operations
+        - text: Where it fits, we run a mature brand's omnichannel marketing program, including on gain-share terms.
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "Mature neurology brand reverses Rx decline":
+      - paragraph: Result on record
+      - paragraph: 32% average monthly Rx growth
+      - heading "Mature neurology brand reverses Rx decline" [level=3]:
+        - link "Mature neurology brand reverses Rx decline":
+          - /url: /case-studies/restless-legs-syndrome-mature-brand/
+      - paragraph: With its sales force moved to new launches, a mature neurology brand needed its prescription decline reversed. We identified 1,065 whitespace HCPs and orchestrated digital channels, measured with Digital Rep Equivalence. Prescriptions stabilized, then rose 32%.
+      - text: Neurology Mature
+      - term: incremental Rx
+      - definition: 8,300
+      - paragraph: "From the case study · Measurement: Engaged vs non-engaged segments"
+    - article:
+      - text: 4.7–7:1 return on investment, against a holdout control
+      - heading "Respiratory brand defends share before LOE" [level=3]:
+        - link "Respiratory brand defends share before LOE":
+          - /url: /case-studies/white-space-npp-mature-respiratory/
+      - paragraph: Respiratory
+    - article:
+      - text: 1,715 new prescribers activated
+      - heading "Mature PPI brand in a declining market" [level=3]:
+        - link "Mature PPI brand in a declining market":
+          - /url: /case-studies/ppi-mature-brand-revitalization/
+      - paragraph: Gastroenterology
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: When does a brand need this?
+    - group: How do you compare digital and field coverage?
+    - group: How do you show the result?
+    - group: Can you run the whole marketing program for a mature brand?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+  - navigation "Also in Growth & Visibility, and next to it":
+    - paragraph: Also in Growth & Visibility, and next to it
+    - list:
+      - listitem:
+        - link "AI Search Optimization":
+          - /url: /what-we-do/ai-search-optimization/
+      - listitem:
+        - link "Omnichannel Strategy & Orchestration":
+          - /url: /what-we-do/omnichannel-strategy-orchestration/
+      - listitem:
+        - link "Omnichannel Activation":
+          - /url: /what-we-do/omnichannel-activation/
+      - listitem:
+        - link "All services":
+          - /url: /what-we-do/
+  - region "Tell us about your mature brands.":
+    - heading "Tell us about your mature brands." [level=2]
+    - paragraph: We will show where lapsed writers and whitespace sit, and how we would measure the result.
+    - link "Talk to our team":
+      - /url: /contact/?topic=lifecycle-optimization

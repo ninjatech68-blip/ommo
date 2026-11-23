@@ -1,0 +1,143 @@
+- main:
+  - region "Media Planning & Operations":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: Media Planning & Operations
+    - paragraph: 03 · Marketing & Media Operations
+    - heading "Media Planning & Operations" [level=1]
+    - paragraph: We plan, buy, traffic and optimize HCP media for pharma and biotech brands, in full or alongside your media agency.
+    - link "Talk to our team":
+      - /url: /contact/?topic=media-planning-operations
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: Media is planned in one place, bought in another and trafficked by a third, so spend keeps running after the response has changed.
+    - group:
+      - text: Media sits outside the plan
+      - paragraph: Paid media is planned apart from email, field and events.
+      - paragraph: What changes The media plan is built from the same segments and journeys as the rest of the program.
+    - group: Spend runs on a fixed plan
+    - group: Too many hands on one campaign
+  - region "Four steps, one team":
+    - paragraph: How it runs
+    - heading "Four steps, one team" [level=2]
+    - paragraph:
+      - text: Runs at stages 03 and 06–07 Journey & channel mix → Build → Go live
+      - link "See the full lifecycle":
+        - /url: /how-we-work/#workflow
+    - figure "Media planning and operations One team plans, buys, traffics and optimizes, in full or alongside your media agency. Creative runs only after approval in your review system. Flighting and pacing shapes are illustrative.":
+      - list:
+        - listitem: Plan Audiences, channels, budget and flighting, taken from the omnichannel plan.
+        - listitem: Buy Inventory bought across programmatic, EHR, search, social and endemic healthcare professional (HCP) platforms.
+        - listitem: Traffic Approved creative trafficked, tagged and checked before launch.
+        - listitem: Optimize Pacing, bids and budgets adjusted while campaigns run.
+      - text: Media planning and operations One team plans, buys, traffics and optimizes, in full or alongside your media agency. Creative runs only after approval in your review system. Flighting and pacing shapes are illustrative.
+    - paragraph: Creative comes from your agency or Indegene's Content team and runs only after approval in your review system.
+    - paragraph: Channels
+    - paragraph: Programmatic display · EHR messaging · Paid search · Paid social · Endemic HCP platforms and portals such as Doximity
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - paragraph: Where AI helps
+    - list:
+      - listitem: The promotional mix optimizer and channel effectiveness model inform budget splits. Your brand team approves the plan.
+    - paragraph:
+      - link "How AI is governed":
+        - /url: /trust/#ai
+    - paragraph:
+      - text: Who runs it Media planning and operations specialists run the media with an omnichannel orchestrator. An engagement manager owns delivery and reporting.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "Flights planned, pacing watched":
+    - paragraph: The idea
+    - heading "Flights planned, pacing watched" [level=2]
+    - paragraph: Each channel runs in flights across the plan. Delivery is checked against plan as it runs, and budget moves when pacing slips.
+    - figure "Illustrative plan, not data. No numbers on any axis. Darker bars are heavier flights.":
+      - heading "A flight plan, and pacing against it" [level=3]
+      - text: Illustrative
+      - 'img "Illustrative media flight and pacing plan Illustrative only, no data. A media flight plan with four channel rows across four phases: pre-launch, launch, sustain and optimize. Each channel runs in flights, with heavier weight at launch. Below, a pacing line compares planned delivery with actual delivery; where actual falls behind plan, budget is re-weighted and delivery returns to plan. No numbers on any axis."': Pre-launch Launch Sustain Optimize Programmatic Paid social Paid search EHR messaging Pacing Delivery Budget re-weighted Time Planned Delivered
+      - text: Illustrative plan, not data. No numbers on any axis. Darker bars are heavier flights.
+  - region "What this service delivers.":
+    - paragraph: What you get
+    - heading "What this service delivers." [level=2]
+    - list:
+      - listitem:
+        - strong: Media strategy and plan
+        - text: Channel mix, budget and flighting by segment, tied to the omnichannel plan.
+      - listitem:
+        - strong: Media buying
+        - text: Programmatic, EHR, paid search, paid social and endemic HCP media.
+      - listitem:
+        - strong: Trafficking and setup
+        - text: Approved creative versions trafficked, tagged and quality-checked before launch.
+      - listitem:
+        - strong: Pacing and optimization
+        - text: Spend paced and reallocated while campaigns run.
+      - listitem:
+        - strong: Agency coordination
+        - text: We work alongside your media agency of record where you have one.
+      - listitem:
+        - strong: Media reporting
+        - text: Delivery and response reported against the measurement plan.
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "NPI-level media for an eye care launch":
+      - paragraph: Result on record
+      - paragraph: 8 data providers negotiated, one selected
+      - heading "NPI-level media for an eye care launch" [level=3]:
+        - link "NPI-level media for an eye care launch":
+          - /url: /case-studies/npi-level-media-eye-care-launch/
+      - paragraph: A leading pharma company launched several eye care brands to 62,000 US HCPs. We planned the media, negotiated data CPMs with 8 data providers and selected one on match rate and CPM. Campaigns ran on programmatic and social, targeted at National Provider Identifier (NPI) level.
+      - text: Ophthalmology Launch
+      - term: US HCPs in the target universe
+      - definition: 62,000
+      - paragraph: "From the case study · Measurement: Media planning and data selection as reported by the program"
+    - article:
+      - text: 2.1K HCP consents (form fills) in 2 months
+      - heading "HCP consents from a paid social program" [level=3]:
+        - link "HCP consents from a paid social program":
+          - /url: /case-studies/hcp-consents-paid-social/
+      - paragraph: Neurology
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: Do you buy media, or only run it?
+    - group: Can you work with our media agency?
+    - group: Who approves the creative?
+    - group: How do you report results?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+  - navigation "Also in Marketing & Media Operations, and next to it":
+    - paragraph: Also in Marketing & Media Operations, and next to it
+    - list:
+      - listitem:
+        - link "Marketing Operations":
+          - /url: /what-we-do/marketing-operations/
+      - listitem:
+        - link "Omnichannel Activation":
+          - /url: /what-we-do/omnichannel-activation/
+      - listitem:
+        - link "Omnichannel Strategy & Orchestration":
+          - /url: /what-we-do/omnichannel-strategy-orchestration/
+      - listitem:
+        - link "All services":
+          - /url: /what-we-do/
+  - region "Bring us your media plan.":
+    - heading "Bring us your media plan." [level=2]
+    - paragraph: We will show how planning, buying and operations would run with the rest of your program.
+    - link "Talk to our team":
+      - /url: /contact/?topic=media-planning-operations

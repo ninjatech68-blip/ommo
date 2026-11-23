@@ -1,0 +1,197 @@
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+        - text: /
+      - listitem: Case studies
+  - paragraph: Insights & proof
+  - heading "19 programs, each with a reported result" [level=1]
+  - paragraph: Programs we ran across launch, whitespace and mature brands. Find one like yours by the service it used, the therapy area or the lifecycle stage.
+  - link "Totals, periods and methods":
+    - /url: "#outcomes"
+  - region "Case-study library":
+    - heading "Case-study library" [level=2]
+    - search "Filter case studies":
+      - text: Service used
+      - combobox "Service used":
+        - option "All services" [selected]
+        - option "Campaign Operations"
+        - option "EventOps"
+        - option "Omnichannel Strategy & Orchestration"
+        - option "Omnichannel Activation"
+        - option "Media Planning & Operations"
+        - option "Marketing Operations"
+        - option "Lifecycle Optimization"
+      - text: Therapy area
+      - combobox "Therapy area":
+        - option "All therapy areas" [selected]
+        - option "Cardiovascular"
+        - option "Diabetes"
+        - option "Gastroenterology"
+        - option "Multiple therapy areas"
+        - option "Neurology"
+        - option "Not stated"
+        - option "Oncology"
+        - option "Ophthalmology"
+        - option "Pain and inflammation"
+        - option "Rare disease"
+        - option "Respiratory"
+        - option "Urology"
+      - text: Lifecycle stage
+      - combobox "Lifecycle stage":
+        - option "All stages" [selected]
+        - option "Launch"
+        - option "Growth"
+        - option "In-market"
+        - option "Mature"
+        - option "Pre-LOE"
+      - button "Clear filters"
+    - status: Showing all 19 case studies
+    - article:
+      - text: 35% larger prescribing base
+      - heading "Cardiovascular brand moves to digital-first" [level=3]:
+        - link "Cardiovascular brand moves to digital-first":
+          - /url: /case-studies/cardiovascular-digital-first-transition/
+      - text: Cardiovascular Growth
+    - article:
+      - text: 1.9x incremental ROI
+      - heading "Urology brand expands into primary care" [level=3]:
+        - link "Urology brand expands into primary care":
+          - /url: /case-studies/urology-whitespace-primary-care/
+      - text: Urology In-market
+    - article:
+      - text: $23M incremental revenue in 10 months
+      - heading "Type 2 diabetes brand activates whitespace" [level=3]:
+        - link "Type 2 diabetes brand activates whitespace":
+          - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+      - text: Diabetes In-market
+    - article:
+      - text: 12% incremental Rx growth vs control in the 6-month pilot
+      - heading "Multiple sclerosis launch in whitespace segments" [level=3]:
+        - link "Multiple sclerosis launch in whitespace segments":
+          - /url: /case-studies/multiple-sclerosis-launch-whitespace/
+      - text: Neurology Launch
+    - article:
+      - text: $45M incremental sales over 2 years
+      - heading "Pain-relief portfolio on a gain-share model" [level=3]:
+        - link "Pain-relief portfolio on a gain-share model":
+          - /url: /case-studies/pain-relief-portfolio-market-share/
+      - text: Pain and inflammation Mature
+    - article:
+      - text: $7M incremental revenue in 12 months
+      - heading "Pediatric rare-disease therapy builds awareness" [level=3]:
+        - link "Pediatric rare-disease therapy builds awareness":
+          - /url: /case-studies/pediatric-rare-disease-awareness/
+      - text: Rare disease Launch
+    - article:
+      - text: $14.2M incremental sales in one year
+      - heading "Acquired oncology brand grows prescribers" [level=3]:
+        - link "Acquired oncology brand grows prescribers":
+          - /url: /case-studies/metastatic-breast-cancer-reactivation/
+      - text: Oncology Mature
+    - article:
+      - text: 32% average monthly Rx growth
+      - heading "Mature neurology brand reverses Rx decline" [level=3]:
+        - link "Mature neurology brand reverses Rx decline":
+          - /url: /case-studies/restless-legs-syndrome-mature-brand/
+      - text: Neurology Mature
+    - article:
+      - text: 1,715 new prescribers activated
+      - heading "Mature PPI brand in a declining market" [level=3]:
+        - link "Mature PPI brand in a declining market":
+          - /url: /case-studies/ppi-mature-brand-revitalization/
+      - text: Gastroenterology Mature
+    - article:
+      - text: ~20% lower marketing spend
+      - heading "EU channel-mix optimization across three brands" [level=3]:
+        - link "EU channel-mix optimization across three brands":
+          - /url: /case-studies/eu-channel-mix-optimization/
+      - text: Multiple therapy areas In-market
+    - article:
+      - text: 75K customer profiles unified
+      - heading "Co-commercialized oncology launch unifies data" [level=3]:
+        - link "Co-commercialized oncology launch unifies data":
+          - /url: /case-studies/oncology-co-commercialized-launch/
+      - text: Oncology Launch
+    - article:
+      - text: 25+ markets supported
+      - heading "Campaign operations hub across European markets" [level=3]:
+        - link "Campaign operations hub across European markets":
+          - /url: /case-studies/campaign-operations-hub-european-markets/
+      - text: Multiple therapy areas In-market
+    - article:
+      - text: 65% improvement in lead intake quality
+      - heading "Mid-year switch from the prior vendor" [level=3]:
+        - link "Mid-year switch from the prior vendor":
+          - /url: /case-studies/mid-year-vendor-transition/
+      - text: Multiple therapy areas In-market
+    - article:
+      - text: 75+ campaign projects
+      - heading "Launch-ready marketing operations" [level=3]:
+        - link "Launch-ready marketing operations":
+          - /url: /case-studies/launch-ready-marketing-operations/
+      - text: Multiple therapy areas Launch
+    - article:
+      - text: 60K send-outs across four waves
+      - heading "Segment-led HCP journeys in four waves" [level=3]:
+        - link "Segment-led HCP journeys in four waves":
+          - /url: /case-studies/segment-led-hcp-journeys/
+      - text: Cardiovascular In-market
+    - article:
+      - text: 8 data providers negotiated, one selected
+      - heading "NPI-level media for an eye care launch" [level=3]:
+        - link "NPI-level media for an eye care launch":
+          - /url: /case-studies/npi-level-media-eye-care-launch/
+      - text: Ophthalmology Launch
+    - article:
+      - text: 2.1K HCP consents (form fills) in 2 months
+      - heading "HCP consents from a paid social program" [level=3]:
+        - link "HCP consents from a paid social program":
+          - /url: /case-studies/hcp-consents-paid-social/
+      - text: Neurology In-market
+    - article:
+      - text: 44% HCP email engagement
+      - heading "Integrated omnichannel event framework" [level=3]:
+        - link "Integrated omnichannel event framework":
+          - /url: /case-studies/integrated-hcp-event-framework/
+      - text: Not stated In-market
+    - article:
+      - text: 4.7–7:1 return on investment, against a holdout control
+      - heading "Respiratory brand defends share before LOE" [level=3]:
+        - link "Respiratory brand defends share before LOE":
+          - /url: /case-studies/white-space-npp-mature-respiratory/
+      - text: Respiratory Pre-LOE
+  - region "What the published programs report":
+    - paragraph: Outcomes at a glance
+    - heading "What the published programs report" [level=2]
+    - paragraph: "19"
+    - paragraph: published programs, each with a reported result
+    - paragraph: Published programs
+    - paragraph: "10"
+    - paragraph: therapy areas with published programs
+    - paragraph: Published programs
+    - paragraph: $176.2M
+    - paragraph: incremental revenue and sales reported across 5 programs
+    - paragraph: Published programs
+    - 'figure "From the case studies: 5 programs that report incremental revenue or sales in US dollars, $176.2M in total. Measurement methods differ by program, so the bars are not directly comparable. Periods and methods are in the table below."':
+      - heading "Incremental revenue and sales, by program" [level=3]
+      - text: Case data
+      - 'img "Bar chart of incremental revenue and sales reported by each program: Multiple sclerosis launch in whitespace segments, $87M; Pain-relief portfolio on a gain-share model, $45M; Type 2 diabetes brand activates whitespace, $23M; Acquired oncology brand grows prescribers, $14.2M; Pediatric rare-disease therapy builds awareness, $7M."'
+      - text: "From the case studies: 5 programs that report incremental revenue or sales in US dollars, $176.2M in total. Measurement methods differ by program, so the bars are not directly comparable. Periods and methods are in the table below."
+    - paragraph: Total of figures reported by five programs. Measurement methods differ by program (see the table); the figures are not directly comparable.
+    - group: Figures by program, with period and method
+    - heading "How we report outcomes" [level=3]
+    - list:
+      - listitem: Figures are as reported in each published case study. Where a headline adds two figures from the same case study, the parts are shown. Clients are not named for confidentiality.
+      - listitem: Where a program used a control or holdout group, the lift against control is stated in the case study. Other figures are as reported, against forecast or against a program target, as each case says.
+      - listitem: The total includes only programs that report incremental revenue or sales in US dollars.
+      - listitem: A saving described in more than one case study is counted once.
+  - region "Want every case study in one document?":
+    - heading "Want every case study in one document?" [level=2]
+    - paragraph: The compendium collects all programs with context, approach and results, for evaluation committees.
+    - link "Get the compendium":
+      - /url: /contact/?topic=other
+    - link "Discuss a similar challenge":
+      - /url: /contact/

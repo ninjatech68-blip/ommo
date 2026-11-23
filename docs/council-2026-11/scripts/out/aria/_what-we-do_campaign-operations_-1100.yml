@@ -1,0 +1,162 @@
+- main:
+  - region "Campaign build, QA and release operations":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: Campaign Operations
+    - paragraph: 01 · Campaign & Event Operations
+    - heading "Campaign build, QA and release operations" [level=1]
+    - paragraph: We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.
+    - link "Talk to our team":
+      - /url: /contact/?topic=campaign-operations
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: Briefs arrive incomplete, each channel needs its own build, and one wrong version can reach a healthcare professional (HCP) or patient.
+    - group:
+      - text: Briefs arrive incomplete
+      - paragraph: Requests come in without audiences, assets or approvals, and builds stall.
+      - paragraph: What changes We check each request at intake, so a build starts with what it needs.
+    - group: Errors reach the audience
+    - group: Lists go stale
+  - region "Each release passes the same gates":
+    - paragraph: How it runs
+    - heading "Each release passes the same gates" [level=2]
+    - paragraph: Intake, build, proof, QA, consent check and release approval, in that order, inside your platforms.
+    - paragraph:
+      - text: Runs at stages 05–06 Content adaptation & review routing → Build, QA & release
+      - link "See the full lifecycle":
+        - /url: /how-we-work/#workflow
+    - figure "Release gates Every campaign passes the same gates before release. Gates shown are a typical set; the checklist follows each client’s QA and release SOP.":
+      - list:
+        - listitem: Intake The request is checked for brief, audience and approved assets before a build starts.
+        - listitem: Build In your marketing automation platform or CRM.
+        - listitem: "Gate 1: proof against the approved version"
+        - listitem: "Gate 2: render and function QA"
+        - listitem: "Gate 3: consent and suppression check on the audience"
+        - listitem: Release approval A named person on your side approves release.
+        - listitem: Go live Email and rep-triggered email; Web, microsites and HCP portals; Mobile, SMS and WhatsApp; Paid media setups.
+        - listitem: Optimize in flight List pruning, content refresh and geo-targeting. Changes go back through build and the same gates.
+      - text: Release gates Every campaign passes the same gates before release. Gates shown are a typical set; the checklist follows each client’s QA and release SOP.
+    - paragraph: Platforms and IP
+    - paragraph: Salesforce · Veeva · Adobe · Infobip · Jira · your marketing automation platform
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - paragraph: Where AI helps
+    - list:
+      - listitem: Pre-validated prompts from the Prompt Library support build, QA and deployment tasks.
+      - listitem: Execution support gives teams summaries, content lineage and exception visibility. People make the release call.
+    - paragraph:
+      - link "How AI is governed":
+        - /url: /trust/#ai
+    - paragraph:
+      - text: Who runs it A client-facing liaison turns your brand goals into briefs. Build, QA and marketing automation specialists do the work. An engagement manager owns delivery and service levels.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "Content adaptation and review":
+    - paragraph: With Indegene's Content team
+    - heading "Content adaptation and review" [level=2]
+    - paragraph: We adapt approved content for each channel and segment and assemble approved modules into builds. Then we route each asset through your review system, to your approvers. New content, medical writing and creative come from Indegene's Content team.
+    - list:
+      - listitem: Channel and segment versions of approved assets
+      - listitem: Review packs prepared and routed to your review system
+      - listitem: Each review round tracked to approval
+  - region "What this service delivers.":
+    - paragraph: What you get
+    - heading "What this service delivers." [level=2]
+    - list:
+      - listitem:
+        - strong: Intake and brief qualification
+        - text: Requests checked for audiences, assets and approvals before a build starts.
+      - listitem:
+        - strong: Campaign build
+        - text: Email, web, portal and mobile builds in your marketing automation platform or CRM.
+      - listitem:
+        - strong: Proofing and QA
+        - text: Each build proofed against the approved version and tested before release.
+      - listitem:
+        - strong: Consent and release control
+        - text: Suppression and consent checks, then sign-off by a named approver on your side.
+      - listitem:
+        - strong: In-flight optimization
+        - text: List pruning, content refresh and geo-targeting while campaigns are live.
+      - listitem:
+        - strong: Service-level reporting
+        - text: Turnaround and quality tracked against service levels agreed with you.
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "Mid-year switch from the prior vendor":
+      - paragraph: Result on record
+      - paragraph: 65% improvement in lead intake quality
+      - heading "Mid-year switch from the prior vendor" [level=3]:
+        - link "Mid-year switch from the prior vendor":
+          - /url: /case-studies/mid-year-vendor-transition/
+      - paragraph: A top-10 global pharma company switched campaign vendors mid-year without moving its campaign schedule. Indegene optimized the existing journeys and automated Veeva suggestions from HCP actions. Lead intake quality improved 65% and time to market 40%.
+      - text: Multiple therapy areas In-market
+      - term: faster time to market
+      - definition: 40%
+      - paragraph: "From the case study · Measurement: As reported in the published case; baselines are not stated"
+    - article:
+      - text: 60K send-outs across four waves
+      - heading "Segment-led HCP journeys in four waves" [level=3]:
+        - link "Segment-led HCP journeys in four waves":
+          - /url: /case-studies/segment-led-hcp-journeys/
+      - paragraph: Cardiovascular
+    - article:
+      - text: $23M incremental revenue in 10 months
+      - heading "Type 2 diabetes brand activates whitespace" [level=3]:
+        - link "Type 2 diabetes brand activates whitespace":
+          - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+      - paragraph: Diabetes
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: Can we use only this service?
+    - group: Which platforms do you build in?
+    - group: Do you create or approve content?
+    - group: Who approves a release?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+      - listitem:
+        - link "Emerging biotech":
+          - /url: /who-we-serve/emerging-biotech/
+      - listitem:
+        - link "Medical devices & diagnostics":
+          - /url: /who-we-serve/medtech-diagnostics/
+      - listitem:
+        - link "Animal health":
+          - /url: /who-we-serve/animal-health/
+  - navigation "Also in Campaign & Event Operations, and next to it":
+    - paragraph: Also in Campaign & Event Operations, and next to it
+    - list:
+      - listitem:
+        - link "EventOps":
+          - /url: /eventops/
+      - listitem:
+        - link "Omnichannel Activation":
+          - /url: /what-we-do/omnichannel-activation/
+      - listitem:
+        - link "Media Planning & Operations":
+          - /url: /what-we-do/media-planning-operations/
+      - listitem:
+        - link "All services":
+          - /url: /what-we-do/
+  - region "Tell us what you need to release.":
+    - heading "Tell us what you need to release." [level=2]
+    - paragraph: Bring a recent campaign. We will walk through how it would run with us.
+    - link "Talk to our team":
+      - /url: /contact/?topic=campaign-operations

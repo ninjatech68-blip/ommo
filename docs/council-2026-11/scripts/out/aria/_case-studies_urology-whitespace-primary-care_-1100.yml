@@ -1,0 +1,142 @@
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "Case studies":
+            - /url: /case-studies/
+          - text: /
+        - listitem: Urology brand expands into primary care
+    - text: Urology In-market Pharmaceuticals
+    - heading "1.9x incremental ROI and 3,767 new writers for a urology brand moving into primary care" [level=1]
+    - paragraph: A urology brand reached mainly through its sales force expanded into a broader primary-care audience with a four-channel journey.
+    - link "Discuss a similar challenge":
+      - /url: /contact/
+    - region "Headline results":
+      - heading "Headline results" [level=2]
+      - article "Reported results for this program":
+        - paragraph: Result on record
+        - paragraph: 1.9x incremental ROI
+        - heading "Reported results for this program" [level=3]
+        - term: new writers activated
+        - definition: 3,767
+        - term: reach across targeted HCPs
+        - definition: 99%
+        - term: cumulative ROI
+        - definition: 20.5x
+        - paragraph: "From the case study · Measurement: ROI and total prescriptions (TRx) per Digital Rep Equivalent"
+      - 'figure "From the case study. Bars on a 0 to 100% scale. Measurement: ROI and TRx per Digital Rep Equivalent."':
+        - heading "Reach and engagement across targeted HCPs" [level=3]
+        - text: Case data
+        - 'img "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."'
+        - text: "From the case study. Bars on a 0 to 100% scale. Measurement: ROI and TRx per Digital Rep Equivalent."
+    - complementary:
+      - paragraph: Program snapshot
+      - term: Client
+      - definition: Not described in the published case (a major urology brand)
+      - term: Therapy area
+      - definition: Urology
+      - term: Lifecycle stage
+      - definition: In-market
+      - term: Measurement
+      - definition: ROI and TRx per Digital Rep Equivalent
+      - term: Channels
+      - definition:
+        - list:
+          - listitem: Email
+          - listitem: Programmatic
+          - listitem: Social
+          - listitem: EHR
+      - paragraph: Services used
+      - list:
+        - listitem:
+          - link "Omnichannel Strategy & Orchestration":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+        - listitem:
+          - link "Omnichannel Activation":
+            - /url: /what-we-do/omnichannel-activation/
+        - listitem:
+          - link "Media Planning & Operations":
+            - /url: /what-we-do/media-planning-operations/
+      - paragraph: Lifecycle stages
+      - paragraph:
+        - link "Stages 01 · 02 · 03 · 06 · 07 · 08 · 09":
+          - /url: /how-we-work/#workflow
+      - paragraph: Proprietary IP
+      - list:
+        - listitem: Invisage™ HCP insights
+        - listitem: Digital Rep Equivalence
+      - paragraph: Industries
+      - list:
+        - listitem:
+          - link "Pharmaceuticals":
+            - /url: /who-we-serve/pharmaceuticals/
+      - link "Discuss a similar challenge":
+        - /url: /contact/
+    - region "Context":
+      - heading "Context" [level=2]
+      - paragraph: A major urology brand reached a small target list, mostly through its sales force. It wanted more awareness and share of voice beyond that list. Growth depended on use by a wider primary-care audience.
+    - region "The challenge":
+      - heading "The challenge" [level=2]
+      - list:
+        - listitem: Grow awareness and use of the brand at a sensible cost.
+        - listitem: Stand out on key benefits and ease of use, against a standard treatment that works in a similar way.
+    - region "Our approach":
+      - heading "Our approach" [level=2]
+      - list:
+        - listitem: Identified about 21,000 whitespace healthcare professionals (HCPs) based on writing potential, Invisage™ insights and payer coverage.
+        - listitem: Created customer journeys and a channel orchestration plan for key HCP personas.
+        - listitem: Activated the journey through email, programmatic, social media and EHR channels.
+        - listitem: Kept messaging unified across every channel.
+    - region "Impact":
+      - heading "Impact" [level=2]
+      - list:
+        - listitem: 99% reach and 94% engagement across targeted HCPs.
+        - listitem: 3,767 new writers activated.
+        - listitem: 1.2 TRx generated per Digital Rep Equivalent.
+        - listitem: "Incremental ROI: 1.9x (the title metric on indegene.com). Cumulative ROI: ~20.5x. New writers ROI: ~3x."
+        - listitem: "Prescriber digital engagement per TRx among new writers: 4.4."
+      - paragraph:
+        - text: "Results as reported for this program. Period: not reported in the source case study. Measurement: ROI and TRx per Digital Rep Equivalent. Clients are not named for confidentiality."
+        - link "How we report outcomes":
+          - /url: /case-studies/#method
+        - text: .
+      - paragraph:
+        - 'link "Source: Indegene case study (opens indegene.com)"':
+          - /url: https://www.indegene.com/insights/case-studies/how-indegenes-omnichannel-strategy-transformed-a-urology-brands-market-reach-and-revenue-growth
+        - text: Figures and labels as published on indegene.com.
+  - region "Programs that used the same services":
+    - paragraph: Related programs
+    - heading "Programs that used the same services" [level=2]
+    - article:
+      - text: 35% larger prescribing base
+      - heading "Cardiovascular brand moves to digital-first" [level=3]:
+        - link "Cardiovascular brand moves to digital-first":
+          - /url: /case-studies/cardiovascular-digital-first-transition/
+      - paragraph: A cardiovascular brand facing two new competitors moved most of its field promotion to data-driven digital engagement, and kept growing.
+      - text: Cardiovascular Growth
+    - article:
+      - text: $23M incremental revenue in 10 months
+      - heading "Type 2 diabetes brand activates whitespace" [level=3]:
+        - link "Type 2 diabetes brand activates whitespace":
+          - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+      - paragraph: A GLP-1 RA brand in type 2 diabetes faced an unsegmented, unengaged universe of 150,000 potential HCPs in its whitespace area.
+      - text: Diabetes In-market
+    - article:
+      - text: 12% incremental Rx growth vs control in the 6-month pilot
+      - heading "Multiple sclerosis launch in whitespace segments" [level=3]:
+        - link "Multiple sclerosis launch in whitespace segments":
+          - /url: /case-studies/multiple-sclerosis-launch-whitespace/
+      - paragraph: A new relapsing MS therapy amplified its launch in three underperforming segments and cut sales and marketing cost from 28% to 10.7% of revenue.
+      - text: Neurology Launch
+  - region "Have a brand in a similar position?":
+    - heading "Have a brand in a similar position?" [level=2]
+    - paragraph: Talk to our team about programs like this one.
+    - link "Talk to our team":
+      - /url: /contact/
+    - link "Get the compendium":
+      - /url: /contact/?topic=other

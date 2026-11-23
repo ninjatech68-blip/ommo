@@ -1,0 +1,155 @@
+- main:
+  - region "Marketing Operations":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: Marketing Operations
+    - paragraph: 03 · Marketing & Media Operations
+    - heading "Marketing Operations" [level=1]
+    - paragraph: "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license."
+    - link "Talk to our team":
+      - /url: /contact/?topic=marketing-operations
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: Platforms don't talk to each other, healthcare professional (HCP) data sits in silos, and requests reach the team through email threads.
+    - group:
+      - text: HCP data sits in silos
+      - paragraph: CRM, automation and partner data each hold part of the picture.
+      - paragraph: What changes We connect HCP data from CRM, automation and partner sources into the view your campaigns run on, with Indegene's data teams where a warehouse is needed.
+    - group: Calls and campaigns don't connect
+    - group: Work arrives in pieces
+  - region "We work in your systems":
+    - paragraph: How it runs
+    - heading "We work in your systems" [level=2]
+    - paragraph: Your CRM, marketing automation, consent and data stay yours. We connect channels, events and media back to them.
+    - paragraph:
+      - text: Runs at stage 04 Platform readiness & integration
+      - link "See the full lifecycle":
+        - /url: /how-we-work/#workflow
+    - 'figure "System context: who owns what We work in your systems. Vendor names are examples of platforms we work with; your stack may differ. Consent and data residency follow your policies."':
+      - paragraph: Client-owned
+      - list:
+        - listitem: CRM For example Salesforce.
+        - listitem: Marketing automation For example Salesforce or Adobe. Sends through messaging and places media.
+        - listitem: Consent and preferences Checked before every audience build.
+        - listitem: Client review system MLR approval.
+        - listitem: Data warehouse or CDP Including licensed Rx data; receives engagement data.
+      - paragraph: Indegene
+      - list:
+        - listitem: Practice team Operates in your systems.
+        - listitem: Agentforce workflows Routing and checkpoints.
+        - listitem: Indegene Cortex Audiences and next best action.
+        - listitem: Review packs and tracking Submissions to your review system, tracked in Jira.
+        - listitem: NEXT Commercial Data Warehouse A connected HCP view, with your data warehouse.
+      - paragraph: Channels and event platforms
+      - list:
+        - listitem: "Event platforms Cvent, Zoom, Microsoft Teams, ON24 and SpotMe: registration and attendance into CRM."
+        - listitem: Messaging Infobip.
+        - listitem: Media and HCP portals Programmatic, EHR, search, social.
+      - text: "System context: who owns what We work in your systems. Vendor names are examples of platforms we work with; your stack may differ. Consent and data residency follow your policies."
+    - paragraph: Platforms and IP
+    - paragraph: Salesforce · Adobe · Microsoft · Infobip · Jira · NEXT Commercial Data Warehouse
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - paragraph: Where AI helps
+    - list:
+      - listitem: Agentic workflows route tasks and stop at role-based checkpoints.
+    - paragraph:
+      - link "How AI is governed":
+        - /url: /trust/#ai
+    - paragraph:
+      - text: Who runs it Marketing technology and automation specialists do the work. A liaison coordinates your brand, market and technical teams. An engagement manager owns service levels and escalation.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "What this service delivers.":
+    - paragraph: What you get
+    - heading "What this service delivers." [level=2]
+    - list:
+      - listitem:
+        - strong: CRM and automation integration
+        - text: CRM connected to marketing automation for call follow-up and automated campaigns.
+      - listitem:
+        - strong: Consent and preference setup
+        - text: Your consent system stays the source of record, and audiences are checked against it before each build.
+      - listitem:
+        - strong: Data capture
+        - text: Capture that feeds live campaign optimization.
+      - listitem:
+        - strong: Connected HCP view
+        - text: HCP data from CRM, automation and partner sources connected into the view your campaigns run on.
+      - listitem:
+        - strong: Intake and workflow
+        - text: One request path, with tasks routed and tracked in your workflow tools.
+      - listitem:
+        - strong: Operations hub and SLAs
+        - text: Defined roles, a campaign journey and service levels reported to you.
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "Campaign operations hub across European markets":
+      - paragraph: Result on record
+      - paragraph: 25+ markets supported
+      - heading "Campaign operations hub across European markets" [level=3]:
+        - link "Campaign operations hub across European markets":
+          - /url: /case-studies/campaign-operations-hub-european-markets/
+      - paragraph: A global pharma company ran content, campaign and data services in silos across Europe. We set up one hub with tool-driven intake, one data taxonomy and a consent desk. It supports 25+ markets from one hub.
+      - text: Multiple therapy areas In-market
+      - paragraph: "From the case study · Measurement: Markets and scope as reported by the program"
+    - article:
+      - text: 75+ campaign projects
+      - heading "Launch-ready marketing operations" [level=3]:
+        - link "Launch-ready marketing operations":
+          - /url: /case-studies/launch-ready-marketing-operations/
+      - paragraph: Multiple therapy areas
+    - article:
+      - text: 12% incremental Rx growth vs control in the 6-month pilot
+      - heading "Multiple sclerosis launch in whitespace segments" [level=3]:
+        - link "Multiple sclerosis launch in whitespace segments":
+          - /url: /case-studies/multiple-sclerosis-launch-whitespace/
+      - paragraph: Neurology
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: Can we use only this service?
+    - group: Do you replace our platforms?
+    - group: How do you handle consent?
+    - group: What does the operations hub include?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+      - listitem:
+        - link "Emerging biotech":
+          - /url: /who-we-serve/emerging-biotech/
+  - navigation "Also in Marketing & Media Operations, and next to it":
+    - paragraph: Also in Marketing & Media Operations, and next to it
+    - list:
+      - listitem:
+        - link "Media Planning & Operations":
+          - /url: /what-we-do/media-planning-operations/
+      - listitem:
+        - link "Campaign Operations":
+          - /url: /what-we-do/campaign-operations/
+      - listitem:
+        - link "Omnichannel Activation":
+          - /url: /what-we-do/omnichannel-activation/
+      - listitem:
+        - link "All services":
+          - /url: /what-we-do/
+  - region "Show us your stack.":
+    - heading "Show us your stack." [level=2]
+    - paragraph: We will map where data, consent and requests break down, and what we would connect first.
+    - link "Talk to our team":
+      - /url: /contact/?topic=marketing-operations

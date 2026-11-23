@@ -1,0 +1,170 @@
+- main:
+  - region "Every campaign, every event, run well.":
+    - paragraph: Omnichannel Marketing & Media Operations
+    - heading "Every campaign, every event, run well." [level=1]:
+      - text: Every campaign, every event,
+      - strong: run well.
+    - paragraph: For life sciences brands, we plan, run and measure omnichannel campaigns, events and media, with results measured in prescriptions and ROI.
+    - link "Talk to our team":
+      - /url: /contact/
+    - link "See how we work":
+      - /url: /how-we-work/
+  - region "The shifts shaping marketing and media operations.":
+    - paragraph: What’s changing
+    - heading "The shifts shaping marketing and media operations." [level=2]
+    - group:
+      - text: 01 Always-on replaces the campaign wave
+      - paragraph: "Engagement now happens between waves: after a webinar, between rep visits, in a patient’s first weeks on therapy."
+      - paragraph: We run campaigns and events as one continuous operation.
+    - group: 02 Patients matter as much as HCPs
+    - group: 03 AI does more of the work. People still decide.
+    - group: 04 Compliance moves into the workflow
+  - region "One team runs the whole operation.":
+    - paragraph: What we do
+    - heading "One team runs the whole operation." [level=2]
+    - paragraph: Omnichannel Marketing & Media Operations (OMMO) is Indegene’s practice for planning, running and measuring the campaigns, events and media behind life sciences brands, inside the platforms they already use.
+    - heading "Campaign & Event Operations" [level=3]
+    - region "Campaign & Event Operations":
+      - list:
+        - listitem:
+          - link "Campaign Operations Every release built and checked":
+            - /url: /what-we-do/campaign-operations/
+        - listitem:
+          - link "EventOps Events, run and followed up":
+            - /url: /eventops/
+        - listitem:
+          - link "Case study · Vendor switch Mid-year switch, 65% better lead intake quality":
+            - /url: /case-studies/mid-year-vendor-transition/
+        - listitem:
+          - link "With Indegene's Content team Content adaptation and review":
+            - /url: /what-we-do/campaign-operations/#content-review
+    - heading "Omnichannel Strategy & Activation" [level=3]
+    - region "Omnichannel Strategy & Activation":
+      - list:
+        - listitem:
+          - link "Omnichannel Strategy & Orchestration One plan across every channel":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+        - listitem:
+          - link "Omnichannel Activation Channels live with your field team":
+            - /url: /what-we-do/omnichannel-activation/
+        - listitem:
+          - link "Case study · Urology 1.9x incremental ROI in urology":
+            - /url: /case-studies/urology-whitespace-primary-care/
+        - listitem:
+          - link "How we work Who runs your program":
+            - /url: /how-we-work/#team
+    - heading "Marketing & Media Operations" [level=3]
+    - region "Marketing & Media Operations":
+      - list:
+        - listitem:
+          - link "Media Planning & Operations Media planned, bought and run":
+            - /url: /what-we-do/media-planning-operations/
+        - listitem:
+          - link "Marketing Operations Platforms, data and workflows":
+            - /url: /what-we-do/marketing-operations/
+        - listitem:
+          - link "Case study · Operations hub One operations hub across 25+ markets":
+            - /url: /case-studies/campaign-operations-hub-european-markets/
+        - listitem:
+          - link "Built on AI & Indegene Cortex":
+            - /url: /ai/
+    - heading "Growth & Visibility" [level=3]
+    - region "Growth & Visibility":
+      - list:
+        - listitem:
+          - link "Lifecycle Optimization New growth for mature brands":
+            - /url: /what-we-do/lifecycle-optimization/
+        - listitem:
+          - link "AI Search Optimization How AI answers about your brand, checked":
+            - /url: /what-we-do/ai-search-optimization/
+        - listitem:
+          - link "Case study · Mature brand 32% more Rx for a mature brand":
+            - /url: /case-studies/restless-legs-syndrome-mature-brand/
+        - listitem:
+          - link "How we work Nine stages. Use one, or all of them.":
+            - /url: /how-we-work/#workflow
+    - link "Explore what we do":
+      - /url: /what-we-do/
+  - region "Four differences, each shown in a published case.":
+    - paragraph: Why teams choose us
+    - heading "Four differences, each shown in a published case." [level=2]
+    - article:
+      - heading "Measured against a control group" [level=3]
+      - paragraph: We set a holdout or control group before launch. The result is the difference between the test group and the control.
+      - paragraph:
+        - link "3,335 incremental scripts (NBRx), measured against a holdout control":
+          - /url: /case-studies/white-space-npp-mature-respiratory/
+    - article:
+      - heading "Growth outside the field target list" [level=3]
+      - paragraph: We find HCPs with prescribing potential that the field target list does not cover, and reach them through digital channels.
+      - paragraph:
+        - link "More than 101,160 new writers activated and $23M incremental revenue in 10 months":
+          - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+    - article:
+      - heading "Run inside your platforms" [level=3]
+      - paragraph: We work in the marketing automation, CRM and review systems you license. Your data, consent records and configuration stay yours.
+      - paragraph:
+        - link "25% increase in MAP utilization after a mid-year vendor transition":
+          - /url: /case-studies/mid-year-vendor-transition/
+    - article:
+      - heading "One accountable team" [level=3]
+      - paragraph: One team owns the plan, the build, the release and the result, with one intake process and one set of standards.
+      - paragraph:
+        - link "25+ markets supported from one operations hub":
+          - /url: /case-studies/campaign-operations-hub-european-markets/
+  - region "Always on, with every release approved.":
+    - paragraph: How it runs
+    - heading "Always on, with every release approved." [level=2]
+    - list:
+      - listitem: Every release goes through the same defined checks.
+      - listitem: People approve content and journeys before they reach an HCP or patient.
+      - listitem: Indegene Cortex helps draft and route the work. Your teams decide.
+    - paragraph: "Platforms we work in: Salesforce · Adobe · Microsoft · Infobip · Cvent · Zoom · Microsoft Teams · ON24 · SpotMe"
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - link "See how we work":
+      - /url: /how-we-work/
+    - link "Your engagement manager, orchestrators and liaisons":
+      - /url: /how-we-work/#team
+  - region "Events that keep working after the session ends.":
+    - paragraph: EventOps
+    - heading "Events that keep working after the session ends." [level=2]
+    - paragraph: Webinars, virtual and hybrid events, congress support and speaker programs, with the follow-up that turns attendance into engagement.
+    - link "Explore EventOps":
+      - /url: /eventops/
+  - region "A featured result":
+    - paragraph: Proof
+    - heading "A featured result" [level=2]
+    - article "A urology brand moves beyond its sales-force list into primary care":
+      - paragraph: Result on record
+      - paragraph: 1.9x incremental ROI
+      - heading "A urology brand moves beyond its sales-force list into primary care" [level=3]:
+        - link "A urology brand moves beyond its sales-force list into primary care":
+          - /url: /case-studies/urology-whitespace-primary-care/
+      - paragraph: A urology brand reached mainly through its sales force needed a broader primary-care audience. We activated one journey across email, programmatic, social and EHR, with messaging kept unified across every channel.
+      - list "Channels used":
+        - listitem: Email
+        - listitem: Programmatic
+        - listitem: Social
+        - listitem: EHR
+      - term: new writers activated
+      - definition: 3,767
+      - term: reach across targeted HCPs
+      - definition: 99%
+      - term: cumulative ROI
+      - definition: 20.5x
+      - paragraph: "From the case study · Measurement: ROI and total prescriptions (TRx) per Digital Rep Equivalent"
+    - 'figure "From the case study. Bars on a 0 to 100% scale. Measurement: ROI and TRx per Digital Rep Equivalent."':
+      - heading "Reach and engagement across targeted HCPs" [level=3]
+      - text: Case data
+      - 'img "Bar chart from the case study. Reach and engagement across targeted HCPs: Reach across targeted HCPs, 99%; Engagement across targeted HCPs, 94%."'
+      - text: "From the case study. Bars on a 0 to 100% scale. Measurement: ROI and TRx per Digital Rep Equivalent."
+    - link "Read the case":
+      - /url: /case-studies/urology-whitespace-primary-care/
+    - link "All case studies":
+      - /url: /case-studies/
+  - region "Tell us what you need to run.":
+    - heading "Tell us what you need to run." [level=2]
+    - link "Talk to our team":
+      - /url: /contact/
+    - link "Planning an RFP?":
+      - /url: /rfp/

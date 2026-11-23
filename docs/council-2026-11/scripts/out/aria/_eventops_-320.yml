@@ -1,0 +1,148 @@
+- main:
+  - region "HCP event operations, from registration to follow-up":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: EventOps
+    - paragraph: 01 · Campaign & Event Operations
+    - heading "HCP event operations, from registration to follow-up" [level=1]
+    - paragraph: We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each event connects to the campaigns around it, and engaged HCPs go to your field team.
+    - link "Talk to our team":
+      - /url: /contact/?topic=event-operations
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: healthcare professionals (HCPs) attend a session, then hear nothing until the next invitation.
+    - group:
+      - text: Engagement stops at the session
+      - paragraph: Attendance is recorded, then nothing happens.
+      - paragraph: What changes Follow-up campaigns and on-demand content start when the session ends.
+    - group: Events run apart from campaigns
+    - group: Interested HCPs go cold
+  - region "Four event formats, one operations team":
+    - paragraph: Formats
+    - heading "Four event formats, one operations team" [level=2]
+    - paragraph: Each format runs on the same audience data, review process and follow-up campaigns as the rest of your omnichannel program.
+    - article "Webinars, virtual & hybrid events":
+      - heading "Webinars, virtual & hybrid events" [level=3]
+      - paragraph: Platform setup, production support, audience invitations and attendee journeys for live, on-demand and hybrid HCP education.
+    - article "Congress & conference support":
+      - heading "Congress & conference support" [level=3]
+      - paragraph: Pre-, during- and post-congress campaigns and digital presence around medical congresses.
+    - article "Speaker programs":
+      - heading "Speaker programs" [level=3]
+      - paragraph: Speaker-led HCP education, run as virtual or hybrid sessions on our event platforms, with speaker materials routed through your review.
+    - article "Registration, event apps & follow-up":
+      - heading "Registration, event apps & follow-up" [level=3]
+      - paragraph: Registration, event engagement apps and post-event campaigns that keep the conversation going.
+    - paragraph: Every event also includes
+    - list:
+      - listitem:
+        - strong: Field handoff
+        - text: Engaged HCPs passed to your field team, with their event history.
+      - listitem:
+        - strong: Attendance and engagement reporting
+        - text: Reported after each event and fed into the next plan.
+    - paragraph: Event platforms we run on Cvent, Zoom, Microsoft Teams, ON24 and SpotMe
+    - paragraph: Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.
+    - paragraph: Field events, rep-hosted local events and in-person field meetings are not run by EventOps. They stay with your field team.
+  - region "Every event runs as one connected workflow":
+    - paragraph: How it runs
+    - heading "Every event runs as one connected workflow" [level=2]
+    - paragraph: Registration, the live session and follow-up are planned together. Each event feeds the next.
+    - 'figure "Event operations: before, during, after Webinars, virtual and hybrid events, congress support and speaker programs run inside the campaign. Speaker materials are reviewed and approved before the event. Engaged HCPs go to your field team."':
+      - paragraph: Before the event · Plan
+      - list:
+        - listitem: Audience and invitation lists from HCP segmentation
+        - listitem: Registration setup and confirmation journeys
+        - listitem: Speaker materials routed through your review
+        - listitem: Platform configuration and testing
+      - paragraph: During the event · Run
+      - list:
+        - listitem: Live-session support for virtual and hybrid events
+        - listitem: Attendee engagement in event apps
+        - listitem: Attendance and engagement tracking
+        - listitem: Issue handling and escalation
+      - paragraph: After the event · Measure
+      - list:
+        - listitem: Post-event follow-up campaigns and on-demand content
+        - listitem: Handoff of engaged HCPs to your field team
+        - listitem: Attendance, engagement and follow-up reporting
+        - listitem: Learning fed into the next event and campaign
+      - paragraph: The follow-up loop
+      - list:
+        - listitem: Event
+        - listitem: On-demand content
+        - listitem: Follow-up campaign
+        - listitem: Field team follow-up
+        - listitem: Next event
+      - text: "Event operations: before, during, after Webinars, virtual and hybrid events, congress support and speaker programs run inside the campaign. Speaker materials are reviewed and approved before the event. Engaged HCPs go to your field team."
+    - paragraph:
+      - text: Who runs it An event operations team runs each event. A liaison coordinates your brand, compliance and agency teams. An engagement manager owns delivery.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "Integrated omnichannel event framework":
+      - paragraph: Result on record
+      - paragraph: 44% HCP email engagement
+      - heading "Integrated omnichannel event framework" [level=3]:
+        - link "Integrated omnichannel event framework":
+          - /url: /case-studies/integrated-hcp-event-framework/
+      - paragraph: "A global pharma company moved hybrid HCP events from vendor handoffs and paper forms to one framework: 2-click registration, consent capture, digital event passports and automated follow-up. Enrollment fell from five minutes to 30 seconds, and the approach went to two more country affiliates."
+      - text: Not stated In-market
+      - term: reduction in asset creation time and cost
+      - definition: 25%
+      - paragraph: "From the case study · Measurement: As reported in the published case"
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: Which event formats do you support?
+    - group: Which event platforms do you work with?
+    - group: Do you run field events or rep-hosted meetings?
+    - group: What happens after an event ends?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+      - listitem:
+        - link "Emerging biotech":
+          - /url: /who-we-serve/emerging-biotech/
+      - listitem:
+        - link "Medical devices & diagnostics":
+          - /url: /who-we-serve/medtech-diagnostics/
+      - listitem:
+        - link "Animal health":
+          - /url: /who-we-serve/animal-health/
+  - navigation "Services connected to every event":
+    - paragraph: Services connected to every event
+    - list:
+      - listitem:
+        - 'link "Omnichannel Strategy & Orchestration: invitation lists from HCP segmentation, results read against the plan"':
+          - /url: /what-we-do/omnichannel-strategy-orchestration/
+      - listitem:
+        - 'link "Campaign Operations: speaker materials routed through your review"':
+          - /url: /what-we-do/campaign-operations/
+      - listitem:
+        - 'link "Omnichannel Activation: follow-up with your field team"':
+          - /url: /what-we-do/omnichannel-activation/
+  - region "Tell us about your next event.":
+    - heading "Tell us about your next event." [level=2]
+    - paragraph: We will show how it connects to your campaigns and your field team.
+    - link "Talk to our team":
+      - /url: /contact/?topic=event-operations
+    - link "See formats":
+      - /url: "#formats"

@@ -1,0 +1,113 @@
+- main:
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+        - text: /
+      - listitem:
+        - link "Who we serve":
+          - /url: /who-we-serve/
+        - text: /
+      - listitem: Pharmaceuticals
+  - paragraph: Who we serve
+  - heading "Omnichannel marketing and media operations for pharmaceutical brands" [level=1]
+  - paragraph: For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.
+  - link "Talk to our team":
+    - /url: /contact/
+  - link "See relevant programs":
+    - /url: "#proof"
+  - region "How we work with pharma teams":
+    - paragraph: Overview
+    - heading "How we work with pharma teams" [level=2]
+    - paragraph: "Pharma brands run many programs at once: launches, in-market brands and mature brands, across many markets. Field, marketing and digital teams often plan apart. We bring them onto one plan, one workflow and one set of release checks."
+    - paragraph: We find healthcare professionals (HCPs) with prescribing potential outside the field target list, plan the journeys that reach them and measure the result against a control group set before launch. For mature brands, we keep support in place when reps move to new launches.
+    - paragraph: We work inside the platforms you license. Approved content goes through your medical, legal and regulatory review before release. One accountable team runs the work, from the plan to the measured result.
+  - region "What pharma teams tell us":
+    - paragraph: What we hear
+    - heading "What pharma teams tell us" [level=2]
+    - article:
+      - heading "Field reprioritization" [level=3]
+      - paragraph: Reps move to pipeline launches and mature brands lose support.
+    - article:
+      - heading "Whitespace left unreached" [level=3]
+      - paragraph: Target lists are sized for the field, not for prescribing potential.
+    - article:
+      - heading "MLR and localization drag" [level=3]
+      - paragraph: Content reaches markets late after review and adaptation. We adapt approved content for each market and route it through your review, with Indegene's Content team.
+    - article:
+      - heading "Omnichannel spend under scrutiny" [level=3]
+      - paragraph: Budgets are hard to defend without incremental measures.
+  - region "Where we start with pharma teams":
+    - paragraph: Where we start
+    - heading "Where we start with pharma teams" [level=2]
+    - paragraph: Use one service, or run several on the same workflow, platforms and measurement.
+    - article:
+      - heading "Omnichannel Strategy & Orchestration" [level=3]:
+        - link "Omnichannel Strategy & Orchestration":
+          - /url: /what-we-do/omnichannel-strategy-orchestration/
+      - paragraph: Find whitespace HCPs beyond the field target list, plan the journeys that reach them, and measure the result against a control group.
+    - article:
+      - heading "Lifecycle Optimization" [level=3]:
+        - link "Lifecycle Optimization":
+          - /url: /what-we-do/lifecycle-optimization/
+      - paragraph: Keep mature brands supported when reps move to pipeline launches.
+    - article:
+      - heading "Omnichannel Activation" [level=3]:
+        - link "Omnichannel Activation":
+          - /url: /what-we-do/omnichannel-activation/
+      - paragraph: Take the plan live across email, rep-triggered email, web and events, coordinated with your field team.
+    - link "See all services":
+      - /url: /what-we-do/
+  - region "Programs relevant to this industry":
+    - paragraph: Proof
+    - heading "Programs relevant to this industry" [level=2]
+    - paragraph: 19 published programs with measured outcomes. Clients are not named for confidentiality.
+    - article "Cardiovascular brand moves to digital-first":
+      - paragraph: Result on record
+      - paragraph: 35% larger prescribing base
+      - heading "Cardiovascular brand moves to digital-first" [level=3]:
+        - link "Cardiovascular brand moves to digital-first":
+          - /url: /case-studies/cardiovascular-digital-first-transition/
+      - paragraph: A cardiovascular brand facing two new competitors moved most of its field promotion to data-driven digital engagement, and kept growing.
+      - term: TRx growth year on year
+      - definition: 9%
+      - term: saved by moving to a digital-first model
+      - definition: $100M
+      - paragraph: "From the case study · Measurement: Year-on-year total prescriptions (TRx) comparison"
+    - article:
+      - text: 4.7–7:1 return on investment, against a holdout control
+      - heading "Respiratory brand defends share before LOE" [level=3]:
+        - link "Respiratory brand defends share before LOE":
+          - /url: /case-studies/white-space-npp-mature-respiratory/
+      - text: Respiratory Pre-LOE
+    - article:
+      - text: $45M incremental sales over 2 years
+      - heading "Pain-relief portfolio on a gain-share model" [level=3]:
+        - link "Pain-relief portfolio on a gain-share model":
+          - /url: /case-studies/pain-relief-portfolio-market-share/
+      - text: Pain and inflammation Mature
+    - link "See all 19 relevant case studies":
+      - /url: /case-studies/?industry=pharma
+  - region "Questions pharma teams ask":
+    - paragraph: FAQ
+    - heading "Questions pharma teams ask" [level=2]
+    - group:
+      - text: Do you replace our field team?
+      - paragraph: No. We coordinate with your field team through rep-triggered email, CRM suggestions, alerts and handoffs. How much field coverage to keep is your decision.
+    - group:
+      - text: How do you show that a program worked?
+      - paragraph: Against a matched control group, set at the brief before launch. Each published result states its method, so you can see how it was measured.
+    - group:
+      - text: Can you support a brand before loss of exclusivity?
+      - paragraph: Yes. Lifecycle Optimization helps mature brands keep growing, including in the years before loss of exclusivity, with precise targeting and coordinated digital coverage.
+    - group:
+      - text: Which platforms do you work in?
+      - paragraph: Yours. We build in your marketing automation platform or CRM, such as Salesforce Marketing Cloud, Veeva or Adobe. Your data and consent records stay yours.
+  - region "Talk to a practice lead about pharma.":
+    - heading "Talk to a practice lead about pharma." [level=2]
+    - paragraph: Bring a brand, a launch or an event calendar. We will show where we would start.
+    - link "Talk to our team":
+      - /url: /contact/
+    - link "All industries":
+      - /url: /who-we-serve/

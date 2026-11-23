@@ -1,0 +1,134 @@
+- main:
+  - article:
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "Case studies":
+            - /url: /case-studies/
+          - text: /
+        - listitem: Mature neurology brand reverses Rx decline
+    - text: Neurology Mature Pharmaceuticals
+    - heading "32% Rx growth for a mature neurology brand" [level=1]
+    - paragraph: With its sales force moved to new launches, a mature neurology brand needed its prescription decline reversed.
+    - link "Discuss a similar challenge":
+      - /url: /contact/
+    - region "Headline results":
+      - heading "Headline results" [level=2]
+      - article "Reported results for this program":
+        - paragraph: Result on record
+        - paragraph: 32% average monthly Rx growth
+        - heading "Reported results for this program" [level=3]
+        - term: incremental Rx
+        - definition: 8,300
+        - term: share growth in the whitespace segment
+        - definition: 25%
+        - paragraph: "From the case study · Measurement: Engaged vs non-engaged segments"
+      - 'figure "From the case study. Bars drawn to scale from zero. Measurement: Engaged vs non-engaged segments."':
+        - heading "Market share change by segment" [level=3]
+        - text: Case data
+        - 'img "Bar chart from the case study. Market share change by segment: Whitespace segment, +25%; Greyspace segment, +15%; Segments not engaged, −14%."'
+        - text: "From the case study. Bars drawn to scale from zero. Measurement: Engaged vs non-engaged segments."
+    - complementary:
+      - paragraph: Program snapshot
+      - term: Client
+      - definition: Global pharmaceutical company
+      - term: Therapy area
+      - definition: Neurology
+      - term: Lifecycle stage
+      - definition: Mature
+      - term: Measurement
+      - definition: Engaged vs non-engaged segments
+      - term: Channels
+      - definition:
+        - list:
+          - listitem: Digital channels (Digital Rep Equivalence model)
+      - paragraph: Services used
+      - list:
+        - listitem:
+          - link "Omnichannel Strategy & Orchestration":
+            - /url: /what-we-do/omnichannel-strategy-orchestration/
+        - listitem:
+          - link "Omnichannel Activation":
+            - /url: /what-we-do/omnichannel-activation/
+        - listitem:
+          - link "Lifecycle Optimization":
+            - /url: /what-we-do/lifecycle-optimization/
+      - paragraph: Lifecycle stages
+      - paragraph:
+        - link "Stages 01 · 02 · 03 · 07 · 08 · 09":
+          - /url: /how-we-work/#workflow
+      - paragraph: Proprietary IP
+      - list:
+        - listitem: Rep Equivalence Model
+        - listitem: NEXT HCP Journey Optimization
+      - paragraph: Industries
+      - list:
+        - listitem:
+          - link "Pharmaceuticals":
+            - /url: /who-we-serve/pharmaceuticals/
+      - link "Discuss a similar challenge":
+        - /url: /contact/
+    - region "Context":
+      - heading "Context" [level=2]
+      - paragraph: Prescriptions of a mature neurology drug were falling after the client moved its sales force to new launches. The client needed to turn this around.
+    - region "The challenge":
+      - heading "The challenge" [level=2]
+      - list:
+        - listitem: The field team moved its focus to new launches.
+        - listitem: Stop the fall in revenue and win back market share.
+    - region "Our approach":
+      - heading "Our approach" [level=2]
+      - list:
+        - listitem: Found 1,065 whitespace healthcare professional (HCP) targets by Rx potential and digital habits.
+        - listitem: Ran a Rep Equivalence Model across a joined-up set of digital and virtual channels.
+        - listitem: Indegene medical writers and marketers made campaigns for each HCP segment.
+        - listitem: Kept improving the program with next best action advice from NEXT HCP Journey Optimization.
+    - region "Impact":
+      - heading "Impact" [level=2]
+      - list:
+        - listitem: Prescription decline stabilized, followed by a 32% increase in Rx.
+        - listitem: Market share up 25% in the whitespace segment and 15% in the greyspace segment, against a 14% decrease among segments Indegene did not engage.
+      - paragraph:
+        - text: "Results as reported for this program. Period: not reported in the source case study. Measurement: Engaged vs non-engaged segments. Clients are not named for confidentiality."
+        - link "How we report outcomes":
+          - /url: /case-studies/#method
+        - text: .
+      - paragraph:
+        - 'link "Source: Indegene case study (opens indegene.com)"':
+          - /url: https://www.indegene.com/insights/case-studies/indegene-revitalizes-sales-for-a-mature-rls-drug
+        - text: Figures and labels as published on indegene.com.
+  - region "Programs that used the same services":
+    - paragraph: Related programs
+    - heading "Programs that used the same services" [level=2]
+    - article:
+      - text: 35% larger prescribing base
+      - heading "Cardiovascular brand moves to digital-first" [level=3]:
+        - link "Cardiovascular brand moves to digital-first":
+          - /url: /case-studies/cardiovascular-digital-first-transition/
+      - paragraph: A cardiovascular brand facing two new competitors moved most of its field promotion to data-driven digital engagement, and kept growing.
+      - text: Cardiovascular Growth
+    - article:
+      - text: 1.9x incremental ROI
+      - heading "Urology brand expands into primary care" [level=3]:
+        - link "Urology brand expands into primary care":
+          - /url: /case-studies/urology-whitespace-primary-care/
+      - paragraph: A urology brand reached mainly through its sales force expanded into a broader primary-care audience with a four-channel journey.
+      - text: Urology In-market
+    - article:
+      - text: $23M incremental revenue in 10 months
+      - heading "Type 2 diabetes brand activates whitespace" [level=3]:
+        - link "Type 2 diabetes brand activates whitespace":
+          - /url: /case-studies/type-2-diabetes-nbrx-whitespace/
+      - paragraph: A GLP-1 RA brand in type 2 diabetes faced an unsegmented, unengaged universe of 150,000 potential HCPs in its whitespace area.
+      - text: Diabetes In-market
+  - region "Have a brand in a similar position?":
+    - heading "Have a brand in a similar position?" [level=2]
+    - paragraph: Talk to our team about programs like this one.
+    - link "Talk to our team":
+      - /url: /contact/
+    - link "Get the compendium":
+      - /url: /contact/?topic=other

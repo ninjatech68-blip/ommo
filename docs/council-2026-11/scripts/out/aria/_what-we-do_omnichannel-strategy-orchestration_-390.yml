@@ -1,0 +1,176 @@
+- main:
+  - region "Omnichannel Strategy & Orchestration":
+    - navigation "Breadcrumb":
+      - list:
+        - listitem:
+          - link "Home":
+            - /url: /
+          - text: /
+        - listitem:
+          - link "What we do":
+            - /url: /what-we-do/
+          - text: /
+        - listitem: Omnichannel Strategy & Orchestration
+    - paragraph: 02 · Omnichannel Strategy & Activation
+    - heading "Omnichannel Strategy & Orchestration" [level=1]
+    - paragraph: "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built."
+    - link "Talk to our team":
+      - /url: /contact/?topic=omnichannel-strategy-orchestration
+  - region "Why teams bring us in":
+    - paragraph: The problem
+    - heading "Why teams bring us in" [level=2]
+    - paragraph: Target lists are sized for the field, channel teams plan in silos, and nobody can say what each channel added.
+    - group:
+      - text: Whitespace goes unreached
+      - paragraph: Target lists are sized for field capacity, so healthcare professionals (HCPs) with potential outside the call plan hear nothing.
+      - paragraph: What changes We rank HCPs outside the call plan by prescribing potential, digital affinity and access.
+    - group: Channels plan in silos
+    - group: Spend is hard to defend
+  - region "Plan first, then measure against it":
+    - paragraph: How it runs
+    - heading "Plan first, then measure against it" [level=2]
+    - paragraph:
+      - text: Runs at stages 01–03 and 09 Plan → Measure & optimize
+      - link "See the full lifecycle":
+        - /url: /how-we-work/#workflow
+    - list:
+      - listitem:
+        - strong: Brief and diagnosis
+        - text: Objectives, constraints and the success model, with the control group set.
+      - listitem:
+        - strong: Segment and size
+        - text: HCP segments and whitespace, ranked by potential and affinity.
+      - listitem:
+        - strong: Design journeys and rules
+        - text: Journeys, channel roles, cadence, call plans and next best action rules for each segment.
+    - paragraph: Platforms and IP
+    - paragraph: Invisage™ HCP Insights · HCP Smart Profile · Customer Scoring · NEXT HCP Journey Optimization · Digital Rep Equivalence · Channel Effectiveness model · Promotional mix optimizer
+    - paragraph: Invisage, NEXT and other named tools are Indegene products.
+    - paragraph: Where AI helps
+    - list:
+      - listitem: AI/ML micro-segmentation and HCP Smart Profile insights shape the segments.
+      - listitem: NEXT HCP Journey Optimization proposes channel mix and next best action. Your brand team approves the plan.
+    - paragraph:
+      - link "How AI is governed":
+        - /url: /trust/#ai
+    - paragraph:
+      - text: Who runs it An omnichannel orchestrator leads, with strategists and analysts. An engagement manager owns governance and KPIs.
+      - link "Who runs your program":
+        - /url: /how-we-work/#team
+  - region "Lift, measured against control":
+    - paragraph: The idea
+    - heading "Lift, measured against control" [level=2]
+    - paragraph: The result is the gap between a test group and its control.
+    - figure "Illustrative shape, not data. No numbers on either axis.":
+      - heading "Test group against control" [level=3]
+      - text: Illustrative
+      - 'img "Illustrative lift chart: test group against control Illustrative only, no data. Two lines track prescriptions over time for a test group and a matched control group. They move together until the program starts; after that the test group rises above the control, and the shaded gap between them is the lift. The axes carry no numbers."': Baseline Program running Prescriptions Time Program starts Test group Control Lift
+      - text: Illustrative shape, not data. No numbers on either axis.
+  - region "How we measure":
+    - paragraph: Measurement
+    - heading "How we measure" [level=2]
+    - paragraph: Three instruments, kept separate.
+    - list:
+      - listitem:
+        - strong: Test versus control.
+        - text: Incremental Rx and revenue against a matched holdout group.
+      - listitem:
+        - strong: Digital Rep Equivalence (DRE).
+        - text: A model that values each digital touch in rep-call terms.
+      - listitem:
+        - strong: Channel effectiveness.
+        - text: Each channel's contribution, with scenarios for where to reallocate.
+    - 'figure "Three ways we measure Different instruments, kept separate: an experiment, a valuation model and a contribution model. Program results are reported in each case study with its method."':
+      - list:
+        - listitem: Test versus control (experiment) Groups are matched before launch. Lift is the difference between test and control, measured per program.
+        - listitem: Digital Rep Equivalence (modeled) Values each digital touch in rep-call terms, so field and digital share a planning unit.
+        - listitem: Channel effectiveness (modeled) Each channel’s modeled contribution to incremental sales, with scenario analysis.
+      - text: "Three ways we measure Different instruments, kept separate: an experiment, a valuation model and a contribution model. Program results are reported in each case study with its method."
+    - paragraph: Results are reported in new writers, new-to-brand prescriptions (NBRx), total prescriptions (TRx), revenue and ROI. Each result states its method.
+  - region "What this service delivers.":
+    - paragraph: What you get
+    - heading "What this service delivers." [level=2]
+    - list:
+      - listitem:
+        - strong: HCP segmentation
+        - text: Segments built on Rx potential, digital affinity, specialty and payer access.
+      - listitem:
+        - strong: Whitespace identification
+        - text: HCPs with prescribing potential outside your current target list.
+      - listitem:
+        - strong: Journeys and channel mix
+        - text: HCP journeys, channel roles, cadence and call plans for each segment, and patient journeys where the brand runs them.
+      - listitem:
+        - strong: Next best action rules
+        - text: Rules and guardrails for what each HCP receives next, approved by your brand team.
+      - listitem:
+        - strong: Measurement plan
+        - text: KPIs and a matched control group, set at the brief.
+      - listitem:
+        - strong: Results and reads
+        - text: Test-versus-control, DRE and channel effectiveness reads that feed the next plan.
+  - region "A program that shows it":
+    - paragraph: Proof
+    - heading "A program that shows it" [level=2]
+    - paragraph: Clients are not named for confidentiality.
+    - article "EU channel-mix optimization across three brands":
+      - paragraph: Result on record
+      - paragraph: ~20% lower marketing spend
+      - heading "EU channel-mix optimization across three brands" [level=3]:
+        - link "EU channel-mix optimization across three brands":
+          - /url: /case-studies/eu-channel-mix-optimization/
+      - paragraph: We scored HCP channel affinity, modeled each channel's contribution and reallocated spend through scenario analysis across EU markets. Marketing spend fell about 20% and brand sales rose about 10% across three brands.
+      - text: Multiple therapy areas In-market
+      - term: higher brand sales
+      - definition: ~10%
+      - paragraph: "From the case study · Measurement: Channel effectiveness model and scenario analysis"
+    - article:
+      - text: 9% TRx growth year on year
+      - heading "Cardiovascular brand moves to digital-first" [level=3]:
+        - link "Cardiovascular brand moves to digital-first":
+          - /url: /case-studies/cardiovascular-digital-first-transition/
+      - paragraph: Cardiovascular
+    - article:
+      - text: 20% increase in next best action adoption
+      - heading "Co-commercialized oncology launch unifies data" [level=3]:
+        - link "Co-commercialized oncology launch unifies data":
+          - /url: /case-studies/oncology-co-commercialized-launch/
+      - paragraph: Oncology
+    - link "Browse all case studies":
+      - /url: /case-studies/
+  - region "Questions buyers ask":
+    - paragraph: FAQ
+    - heading "Questions buyers ask" [level=2]
+    - group: Can we use only this service?
+    - group: What data do you use for segmentation?
+    - group: What is Digital Rep Equivalence?
+    - group: When is the control group set?
+  - navigation "Industries we run this for":
+    - paragraph: Industries we run this for
+    - list:
+      - listitem:
+        - link "Pharmaceuticals":
+          - /url: /who-we-serve/pharmaceuticals/
+      - listitem:
+        - link "Emerging biotech":
+          - /url: /who-we-serve/emerging-biotech/
+  - navigation "Also in Omnichannel Strategy & Activation, and next to it":
+    - paragraph: Also in Omnichannel Strategy & Activation, and next to it
+    - list:
+      - listitem:
+        - link "Omnichannel Activation":
+          - /url: /what-we-do/omnichannel-activation/
+      - listitem:
+        - link "Media Planning & Operations":
+          - /url: /what-we-do/media-planning-operations/
+      - listitem:
+        - link "Lifecycle Optimization":
+          - /url: /what-we-do/lifecycle-optimization/
+      - listitem:
+        - link "All services":
+          - /url: /what-we-do/
+  - region "Bring us your brief.":
+    - heading "Bring us your brief." [level=2]
+    - paragraph: We will show where whitespace sits and how we would measure the result.
+    - link "Talk to our team":
+      - /url: /contact/?topic=omnichannel-strategy-orchestration
