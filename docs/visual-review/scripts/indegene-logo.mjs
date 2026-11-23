@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+import path from 'node:path';
+const src = 'file:///' + path.resolve('../indegene/detail-blogs-listing.png').split(path.sep).join('/');
+const b = await chromium.launch({ executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe', headless:true });
+const p = await b.newPage({ viewport:{width:900,height:240} });
+await p.goto(src);
+await p.evaluate(() => { const i=document.images[0]; document.body.style.margin=0; document.body.style.background='#000'; i.style.cssText='position:absolute;width:8640px;height:5400px;max-width:none;max-height:none;left:-3860px;top:-20px;margin:0'; });
+await p.waitForTimeout(800);
+await p.screenshot({ path:'../indegene/detail-logo.png' });
+await b.close();

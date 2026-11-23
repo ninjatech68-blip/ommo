@@ -1,0 +1,462 @@
+{
+ "slug": "about",
+ "url": "https://www.indegene.com/about/our-story",
+ "d_status": 200,
+ "d_cookie": null,
+ "sections": [
+  {
+   "top": 0,
+   "h": 1600
+  },
+  {
+   "top": 900,
+   "h": 254
+  },
+  {
+   "top": 1600,
+   "h": 786
+  },
+  {
+   "top": 2387,
+   "h": 617
+  },
+  {
+   "top": 2516,
+   "h": 432
+  },
+  {
+   "top": 3926,
+   "h": 509
+  },
+  {
+   "top": 4435,
+   "h": 409
+  },
+  {
+   "top": 4844,
+   "h": 301
+  },
+  {
+   "top": 5145,
+   "h": 700
+  },
+  {
+   "top": 5845,
+   "h": 319
+  },
+  {
+   "top": 6164,
+   "h": 450
+  }
+ ],
+ "design": {
+  "type": [
+   {
+    "sel": "h1",
+    "text": "Our story",
+    "font": "\"Nunito Sans\", sans-serif",
+    "size": "32px",
+    "weight": "900",
+    "lh": "normal",
+    "color": "rgba(0, 0, 0, 0)",
+    "ls": "normal",
+    "tt": "none"
+   },
+   {
+    "sel": "h2",
+    "text": "We don’t just support operations. We run them.",
+    "font": "Outfit, -apple-system, sans-serif",
+    "size": "18px",
+    "weight": "400",
+    "lh": "28.8px",
+    "color": "rgba(255, 255, 255, 0.75)",
+    "ls": "normal",
+    "tt": "none"
+   },
+   {
+    "sel": "h3",
+    "text": "Deep Domain Specialization",
+    "font": "\"Nunito Sans\", sans-serif",
+    "size": "24px",
+    "weight": "700",
+    "lh": "28.8px",
+    "color": "rgb(15, 23, 42)",
+    "ls": "-0.48px",
+    "tt": "none"
+   },
+   {
+    "sel": "h4",
+    "text": "Strictly Necessary Cookies",
+    "font": "\"Nunito Sans\", sans-serif",
+    "size": "20px",
+    "weight": "700",
+    "lh": "30px",
+    "color": "rgb(105, 105, 105)",
+    "ls": "normal",
+    "tt": "none"
+   },
+   {
+    "sel": "p",
+    "text": "We are the strategic operating partner for the life sciences industry, bringing ",
+    "font": "Outfit, -apple-system, sans-serif",
+    "size": "18px",
+    "weight": "400",
+    "lh": "27px",
+    "color": "rgb(15, 23, 42)",
+    "ls": "normal",
+    "tt": "none"
+   },
+   {
+    "sel": "a.btn, button, [class*=btn]",
+    "text": "",
+    "font": "Outfit, -apple-system, sans-serif",
+    "size": "13.3333px",
+    "weight": "400",
+    "lh": "normal",
+    "color": "rgb(7, 9, 29)",
+    "ls": "normal",
+    "tt": "none"
+   },
+   {
+    "sel": "nav a",
+    "text": "Home",
+    "font": "Outfit, -apple-system, sans-serif",
+    "size": "15px",
+    "weight": "600",
+    "lh": "normal",
+    "color": "rgb(7, 9, 29)",
+    "ls": "0.15px",
+    "tt": "none"
+   },
+   {
+    "sel": "[class*=eyebrow],[class*=tag],[class*=label]",
+    "text": "Home / Our Story\nOur story\nOur story\nWe don’t just support operations. We run th",
+    "font": "Outfit, -apple-system, sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "lh": "normal",
+    "color": "rgb(15, 23, 42)",
+    "ls": "normal",
+    "tt": "none"
+   }
+  ],
+  "colors": [
+   [
+    "rgb(15, 23, 42)",
+    319
+   ],
+   [
+    "rgb(7, 9, 29)",
+    152
+   ],
+   [
+    "rgb(255, 255, 255)",
+    58
+   ],
+   [
+    "rgb(100, 116, 139)",
+    52
+   ],
+   [
+    "rgb(0, 62, 161)",
+    25
+   ],
+   [
+    "rgba(7, 9, 29, 0.52)",
+    22
+   ],
+   [
+    "rgba(0, 0, 0, 0)",
+    21
+   ],
+   [
+    "rgb(10, 17, 40)",
+    11
+   ],
+   [
+    "rgb(0, 0, 0)",
+    10
+   ],
+   [
+    "rgba(255, 255, 255, 0.7)",
+    8
+   ],
+   [
+    "rgba(255, 255, 255, 0.55)",
+    4
+   ],
+   [
+    "rgba(255, 255, 255, 0.45)",
+    3
+   ],
+   [
+    "rgba(15, 23, 42, 0.92)",
+    3
+   ],
+   [
+    "rgb(26, 26, 46)",
+    2
+   ]
+  ],
+  "bgs": [
+   [
+    "rgb(255, 255, 255)",
+    20576
+   ],
+   [
+    "rgb(0, 0, 0)",
+    6808
+   ],
+   [
+    "rgb(248, 248, 248)",
+    5498
+   ],
+   [
+    "rgba(7, 9, 29, 0.28)",
+    1296
+   ],
+   [
+    "rgb(232, 229, 224)",
+    1296
+   ],
+   [
+    "rgba(248, 248, 248, 0.86)",
+    324
+   ],
+   [
+    "rgb(241, 245, 249)",
+    276
+   ],
+   [
+    "rgba(10, 15, 30, 0.18)",
+    139
+   ],
+   [
+    "rgb(0, 62, 161)",
+    12
+   ],
+   [
+    "rgb(0, 71, 171)",
+    9
+   ],
+   [
+    "rgba(15, 23, 42, 0.18)",
+    1
+   ],
+   [
+    "rgba(255, 255, 255, 0.2)",
+    0
+   ]
+  ],
+  "grads": [
+   "linear-gradient(135deg, rgb(0, 192, 243) 0%, rgb(237, 6, 119) 100%)",
+   "conic-gradient(rgba(0, 0, 0, 0) 0%, rgb(0, 192, 243) 18%, rgb(237, 6, 119) 42%, rgba(0, 0, 0, 0) 58%, rgb(3, 78, 162) 78%, rgba(0, 0, 0, 0) 100%)",
+   "linear-gradient(115deg, rgba(0, 0, 0, 0) 38%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.12) 52%, rgba(0, 0, 0, 0) 62%)",
+   "linear-gradient(90deg, rgb(0, 59, 113) 0%, rgb(0, 86, 184) 35%, rgb(139, 42, 143) 70%, rgb(197, 0, 124) 100%)",
+   "linear-gradient(135deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 40%, rgb(29, 50, 182) 75%, rgb(38, 141, 255) 100%)"
+  ],
+  "radii": [
+   [
+    "10px",
+    50
+   ],
+   [
+    "50%",
+    12
+   ],
+   [
+    "999px",
+    10
+   ],
+   [
+    "14px",
+    6
+   ],
+   [
+    "2px",
+    4
+   ],
+   [
+    "16px",
+    3
+   ],
+   [
+    "24px",
+    1
+   ],
+   [
+    "18px",
+    1
+   ],
+   [
+    "12px",
+    1
+   ]
+  ],
+  "shadows": [
+   [
+    "rgba(0, 0, 0, 0.06) 0px 2px 8px -2px, rgba(0, 0, 0, 0.04) 0px 1px 3px 0px",
+    3
+   ],
+   [
+    "rgba(255, 255, 255, 0.7) 0px 2px 3px 0px inset, color(srgb 0.0117647 0.305882 0.635294 / 0.14) 0px -10px 14px 0px inset, color(srgb 0 0.752941 0.952941 / 0.18) 0px 0px 12px 0px inset",
+    2
+   ],
+   [
+    "rgba(7, 9, 29, 0.08) 8px 0px 32px 0px",
+    1
+   ],
+   [
+    "rgba(0, 0, 0, 0.22) 2px 0px 28px 0px",
+    1
+   ],
+   [
+    "rgba(0, 0, 0, 0.25) 0px 4px 16px 0px",
+    1
+   ],
+   [
+    "rgba(255, 255, 255, 0.04) 0px 1px 0px 0px",
+    1
+   ]
+  ],
+  "imgs": [
+   {
+    "src": "indegene-logo.svg",
+    "w": 98,
+    "h": 20,
+    "alt": "Indegene",
+    "fit": "fill",
+    "radius": "0px"
+   },
+   {
+    "src": "executive-meeting.webp",
+    "w": 557,
+    "h": 496,
+    "alt": "Leadership team discussing the company's life sciences trans",
+    "fit": "cover",
+    "radius": "0px"
+   },
+   {
+    "src": "doctor-using-smartphone.webp",
+    "w": 721,
+    "h": 922,
+    "alt": "Embedding AI into critical workflows at enterprise scale vis",
+    "fit": "cover",
+    "radius": "0px"
+   },
+   {
+    "src": "open-office-standup.webp",
+    "w": 576,
+    "h": 700,
+    "alt": "",
+    "fit": "cover",
+    "radius": "0px"
+   }
+  ],
+  "videos": [
+   {
+    "tag": "IFRAME",
+    "src": "",
+    "w": 0
+   }
+  ],
+  "svgSummary": [
+   [
+    "16x16 fill=none stroke=rgba(7, 9, 29, 0.52) sw=1.75px",
+    11
+   ],
+   [
+    "20x20 fill=none stroke=rgb(7, 9, 29) sw=1.5px",
+    6
+   ],
+   [
+    "22x22 fill=none stroke=rgb(255, 255, 255) sw=1.5px",
+    6
+   ],
+   [
+    "32x32 fill=none stroke=rgb(255, 255, 255) sw=1.5px",
+    4
+   ],
+   [
+    "26x26 fill=none stroke=rgba(255, 255, 255, 0.7) sw=1.5px",
+    3
+   ],
+   [
+    "28x28 fill=none stroke=rgb(255, 255, 255) sw=1.5px",
+    3
+   ],
+   [
+    "18x18 fill=none stroke=rgb(100, 116, 139) sw=2px",
+    3
+   ],
+   [
+    "14x14 fill=none stroke=rgb(255, 255, 255) sw=2px",
+    2
+   ],
+   [
+    "28x28 fill=none stroke=rgb(0, 62, 161) sw=1.5px",
+    2
+   ],
+   [
+    "32x32 fill=rgb(0, 62, 161) stroke=none sw=1px",
+    2
+   ],
+   [
+    "32x32 fill=none stroke=rgb(0, 62, 161) sw=1.5px",
+    2
+   ],
+   [
+    "16x16 fill=none stroke=rgb(10, 17, 40) sw=2px",
+    2
+   ],
+   [
+    "18x18 fill=none stroke=rgb(7, 9, 29) sw=1.75px",
+    1
+   ],
+   [
+    "14x14 fill=url(\"#gene-chat-mark-_r_0_\") stroke=none sw=1px",
+    1
+   ],
+   [
+    "24x24 fill=url(\"#gene-chat-mark-_r_1_\") stroke=none sw=1px",
+    1
+   ],
+   [
+    "28x28 fill=rgb(0, 62, 161) stroke=none sw=1px",
+    1
+   ],
+   [
+    "28x28 fill=rgb(255, 255, 255) stroke=none sw=1px",
+    1
+   ]
+  ],
+  "anim": {
+   "lottie": 0,
+   "canvas": 2,
+   "aos": 0,
+   "swiper": 5,
+   "scripts": []
+  },
+  "fonts": [
+   "Nunito Sans 400",
+   "Nunito Sans 900",
+   "Nunito Sans Fallback normal",
+   "Outfit 100",
+   "Outfit 200",
+   "Outfit 300",
+   "Outfit 400",
+   "Outfit Fallback normal",
+   "Space Mono 400",
+   "Space Mono Fallback normal",
+   "Raleway 200",
+   "Raleway 300",
+   "Raleway 400",
+   "Raleway 600",
+   "Raleway Fallback normal"
+  ],
+  "height": 6614
+ },
+ "m_status": 200,
+ "m_cookie": null,
+ "m_height": 6801
+}

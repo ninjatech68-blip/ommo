@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const ctx = await b.newContext({ viewport:{width:1440,height:900}, userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
+const p = await ctx.newPage();
+const r = await p.goto('https://www.indegene.com/', { waitUntil:'domcontentloaded', timeout:60000 });
+console.log('status', r.status(), await p.title());
+await p.waitForTimeout(4000);
+const links = await p.$$eval('a[href]', as => [...new Set(as.map(a=>a.href))].filter(h=>h.includes('indegene.com')));
+console.log(links.join('\n'));
+await b.close();
