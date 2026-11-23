@@ -7,8 +7,9 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, tag,
-  ctaBand, faqList, verify, offerPanels, contactLink, proofCard,
+  ctaBand, faqList, verify, contactLink, proofCard,
 } from './components.mjs';
+import { offerPanels } from './offer.mjs';
 import { lifecycleChart, liftChart, flightChart } from './charts.mjs';
 import { activation, systemContext, measurement, fieldHandoff, mediaFlow, aiLayers, eventOps } from './drawings.mjs';
 

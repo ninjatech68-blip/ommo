@@ -1,5 +1,6 @@
 import { html, raw } from '../lib/html.mjs';
-import { icon, button, linkArrow, verify, tag, stageChip, offerPanels, proofCard } from './components.mjs';
+import { icon, button, linkArrow, verify, tag, stageChip, proofCard } from './components.mjs';
+import { offerPanels } from './offer.mjs';
 import { caseChart } from './charts.mjs';
 import { leadForm } from './forms.mjs';
 
