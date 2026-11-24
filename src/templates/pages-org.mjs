@@ -246,13 +246,19 @@ const teamSection = (c) => {
 };
 
 export function howWeWork(c) {
-  const cr = c.credentials;
   const stages = c.lifecycle.stages;
   const models = c.resources.engagementModels;
+  const team = c.company.team;
+  const n = numWord(stages.length);
+  // Declutter round (24 Nov 2026, docs/visual-rollout/hww-log.md): one light lifecycle band (heading,
+  // the kit assembly, the nine stages as name + one line), the team as three quiet columns, and one
+  // closing band for approvals, platforms and engagement models. Service links, AI tool names, case
+  // links, legends, the beat strip, team checklists and card chrome were cut; detail lives on the
+  // service pages, /ai/, /trust/ and /rfp/#models. Anchors kept: #workflow, #stages, #stage-NN, #team.
   return {
     title: 'How we work',
     seoTitle: 'How we work: campaign operating model',
-    description: `${cap(numWord(stages.length))} lifecycle stages, the team that runs your program, ${numWord(models.length)} ways to work with us, and governance on your platforms, with people approving each release.`,
+    description: `${cap(n)} lifecycle stages, the team that runs your program, ${numWord(models.length)} ways to work with us, and governance on your platforms, with people approving each release.`,
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'How we work', href: '/how-we-work/' }],
     section: '/how-we-work/',
     body: html`
@@ -260,49 +266,46 @@ ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'How we work' }],
     kicker: 'How we work',
     title: 'One operating model, from brief to measured result',
-    lede: `${cap(numWord(stages.length))} stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.`,
+    lede: `${cap(n)} stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.`,
     actions: html`${button({ ...contactLink({ src: 'how-we-work-hero' }), label: 'Talk to our team', track: 'how_hero_expert' })}${button({ href: '#workflow', label: 'See the lifecycle', variant: 'secondary', iconName: '', track: 'how_hero_workflow' })}`,
   })}
 
-<section class="xp hww" id="workflow" aria-labelledby="xp-h" data-xp>
-  <div class="container xp__head">
-    <div class="xp__title"><p class="kicker">The lifecycle</p><h2 id="xp-h">${cap(numWord(stages.length))} stages. Use one, or all of them.</h2></div>
-    <p class="xp__lede">Every program runs through the same ${numWord(stages.length)} stages, on your platforms, with AI inside the work and people approving each release. Results feed the next brief, so engagement stays always-on between campaign waves.</p>
+<section class="band band--mist hww" id="workflow" aria-labelledby="xp-h" data-xp>
+  <div class="container">
+    ${bandHead({ kicker: 'The lifecycle', id: 'xp-h', title: `${cap(n)} stages. Use one, or all of them.`, lede: `One campaign runs through the same ${n} stages on your platforms. AI works inside them, people approve each release, and results feed the next brief.`, split: true })}
   </div>
   ${assembly(c)}
-  ${stageList(c)}
-</section>
-
-${teamSection(c)}
-
-<section class="band" id="models" aria-labelledby="models-h">
-  <div class="container lite">
-    <div class="lite__head"><p class="kicker">Engagement models</p><h2 id="models-h">${gradLast(`${cap(numWord(models.length))} ways to work with us`)}</h2></div>
-    <ul class="lite__rows">${models.map((m) => html`<li><span class="lite__t">${m.name}</span><span class="lite__d">${m.text}</span></li>`)}</ul>
-    <div>${linkArrow('/rfp/#models', 'Contract detail and evidence for each model', 'how_models_rfp')}</div>
+  <div class="container hww-stages" id="stages">
+    <h3 class="visually-hidden">The ${n} stages</h3>
+    <div class="hww-stages__grid">${c.phases.map((p) => html`
+      <div class="hww-phase hww-phase--${p.id}">
+        <p class="hww-phase__h">${p.name} <span>${pad(p.from)}–${pad(p.to)}</span></p>
+        <ol class="hww-phase__list">${stages.slice(p.from - 1, p.to).map((s) => html`
+          <li class="hww-stage" id="stage-${pad(s.n)}">
+            <h4 class="hww-stage__name"><span class="hww-stage__n" aria-hidden="true">${pad(s.n)}</span><span class="visually-hidden">Stage ${pad(s.n)}: </span>${s.name}</h4>
+            <p class="hww-stage__role">${s.role}</p>
+          </li>`)}</ol>
+      </div>`)}</div>
   </div>
 </section>
+${team ? html`
+<section class="band hww-team" id="team" aria-labelledby="team-h">
+  <div class="container">
+    ${bandHead({ kicker: 'Your team', id: 'team-h', title: team.title, lede: team.lede, split: true })}
+    <ul class="hww-team__roles">${team.roles.map((r) => html`
+      <li class="hww-team__role" id="team-${r.id}"><h3>${r.name}</h3><p>${r.role}</p></li>`)}</ul>
+    <p class="hww-team__note">${team.note}</p>
+  </div>
+</section>` : ''}
 
 <section class="band band--mist" id="governance" aria-labelledby="gov-h">
-  <div class="container">
-    ${bandHead({ kicker: 'Governance and platforms', id: 'gov-h', title: 'Governed, on your platforms.', split: true })}
-    <div class="grid grid--2 org-gov">
-      <article class="card org-gov__card">
-        <span class="icon-tile">${icon('shield')}</span>
-        <h3>Your approvals</h3>
-        <p>Indegene Cortex helps draft and route the work. Your teams approve every release, in your review system.</p>
-        <p class="small muted">${certLine(c)}</p>
-        ${linkArrow('/trust/', 'Security, privacy and AI governance in the Trust Center', 'how_gov_trust')}
-      </article>
-      <article class="card org-gov__card" id="platforms">
-        <span class="icon-tile">${icon('plug')}</span>
-        <h3>Your platforms</h3>
-        <p>CRM, marketing automation, consent and data stay yours. We build and run inside them.</p>
-        <ul class="org-plat">${PARTNER_GROUPS.map((g) => html`<li><span class="h-label">${g.label}</span><span>${g.names.join(' · ')}</span></li>`)}</ul>
-        <p class="small muted">Product names are trademarks of their respective owners. Their use does not imply endorsement by, or partnership with, those companies unless stated.</p>
-        ${linkArrow('/what-we-do/marketing-operations/', 'Marketing Operations', 'how_platforms_service')}
-      </article>
-    </div>
+  <div class="container lite">
+    <div class="lite__head"><p class="kicker">Governance and platforms</p><h2 id="gov-h">${gradLast('Governed, on your platforms.')}</h2></div>
+    <ul class="lite__rows hww-gov">
+      <li><span class="lite__t">Your approvals</span><span class="lite__d">Indegene Cortex helps draft and route the work. Your teams approve every release, in your review system. ${linkArrow('/trust/', 'Trust Center', 'how_gov_trust')}</span></li>
+      <li id="platforms"><span class="lite__t">Your platforms</span><span class="lite__d">CRM, marketing automation, consent and data stay yours. We build and run inside them. ${linkArrow('/what-we-do/marketing-operations/', 'Marketing Operations', 'how_platforms_service')}</span></li>
+      <li id="models"><span class="lite__t">${cap(numWord(models.length))} ways to work with us</span><span class="lite__d">${models.map((m) => m.name).join(' · ')}. ${linkArrow('/rfp/#models', 'Engagement models', 'how_models_rfp')}</span></li>
+    </ul>
   </div>
 </section>
 

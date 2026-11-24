@@ -190,28 +190,50 @@
 .proof-feature__big > .vf { display: inline-block; vertical-align: middle; margin-left: var(--sp-2); font-size: var(--fs-3); line-height: 1.2; letter-spacing: 0; }
 
 /* ==========================================================================
-   How we work: the campaign assembly on diagram kit v2 (fix round, 24 Nov 2026). Markup: motion.mjs.
-   The kit figure (white card on the midnight band) with a designed phone drawing and "Show as list"
-   like every service page. Motion: the owner-approved CSS scroll-driven assembly, kept: only where
-   scroll timelines exist, on wide screens with motion allowed, the frame sticks below the header and
-   the parts assemble over the track (plan slides in from the left, run from the right, then the
-   approvals and release gates, Indegene Cortex and the platform plate rise in, and the return path).
-   Elsewhere the kit draw-on applies; reduced motion, no JS and print show the finished drawing.
+   How we work: the campaign assembly on diagram kit v2. Markup: motion.mjs + howWeWork (pages-org.mjs).
+   Declutter round (docs/visual-rollout/hww-log.md): a light band (mist ground, the white kit frame),
+   no beat strip, the nine stages as name + one line in three phase columns, the team as three quiet
+   columns. Motion: the owner-approved CSS scroll-driven assembly, kept: only where scroll timelines
+   exist, on wide screens with motion allowed, the frame sticks below the header and the parts assemble
+   over the track (plan slides in from the left, run from the right, then the approvals and release
+   gates, Indegene Cortex and the platform plate rise in, and the return path). Elsewhere the kit
+   draw-on applies; reduced motion, no JS and print show the finished drawing.
    ========================================================================== */
-.hww .hw-pin { padding-block: var(--sp-6); }
+.hww .hw-pin { padding-block: 0 var(--sp-6); }
 .hw-inner { display: grid; gap: var(--sp-4); }
-.hw-beats { display: none; }
-.hww .k-listbtn:not([hidden]) { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
-/* The stage list's run phase is violet, as in the kit (magenta stays for approvals). */
-.hww .org-stages__phase--run .org-stages__ph { border-color: #B79BE6; }
+.hww .hw-fig .bp__cap { border-top: 0; padding-top: 0; font-size: var(--fs-1); }
+/* The nine stages: three phase columns, name + one line, generous air. Phase colours as in the kit
+   (plan blue, build cyan, run violet); magenta stays for approvals. */
+.hww-stages { padding-top: var(--sp-7); }
+.hww-stages__grid { display: grid; gap: var(--sp-7); }
+@media (min-width: 64em) { .hww-stages__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-7); } }
+.hww-phase__h { font-size: var(--fs-1); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); padding-top: var(--sp-3); border-top: 2px solid #003EA1; }
+.hww-phase__h span { font-weight: 600; color: var(--slate); margin-left: var(--sp-2); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.hww-phase--build .hww-phase__h { border-color: #007FA3; }
+.hww-phase--run .hww-phase__h { border-color: #6B3FB0; }
+.hww-phase__list { list-style: none; display: grid; gap: var(--sp-5); margin-top: var(--sp-5); }
+.hww-stage { display: grid; gap: var(--sp-2); scroll-margin-top: 96px; }
+.hww-stage__name { font-family: var(--font-display); font-size: var(--fs-3); font-weight: 700; line-height: 1.3; color: var(--ink); display: flex; gap: var(--sp-3); align-items: baseline; }
+.hww-stage__n { flex: none; min-width: 1.6em; font-size: var(--fs-2); font-weight: 600; color: var(--slate); font-variant-numeric: tabular-nums; }
+.hww-stage__role { color: var(--slate); font-size: var(--fs-2); line-height: 1.6; padding-left: calc(1.6em + var(--sp-3)); max-width: 46ch; }
+.hww-stage:target .hww-stage__name { color: #003EA1; }
+/* Who runs your program: three columns with a hairline, no cards, icons or checklists. */
+.hww-team { scroll-margin-top: 80px; }
+.hww-team__roles { list-style: none; display: grid; gap: var(--sp-6); }
+@media (min-width: 52em) { .hww-team__roles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-7); } }
+.hww-team__role { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.hww-team__role h3 { font-size: var(--fs-4); font-weight: 700; }
+.hww-team__role p { color: var(--slate); max-width: 36ch; }
+.hww-team__note { margin-top: var(--sp-7); max-width: 72ch; font-size: var(--fs-2); color: var(--slate); }
+/* Governance band: the link sits on its own line under each row's sentence. */
+.hww-gov .lite__d .link-arrow { display: flex; width: max-content; margin-top: var(--sp-2); }
 @supports (animation-timeline: view()) {
   @media (min-width: 64em) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-    .hww .hw-pin { height: calc(300svh - var(--hdr-h, 69px)); padding-block: 0; view-timeline: --hw block; view-timeline-inset: var(--hdr-h, 69px) 0px; }
-    .hww .hw-inner { position: sticky; top: var(--hdr-h, 69px); height: calc(100svh - var(--hdr-h, 69px)); box-sizing: border-box; padding-block: clamp(10px, 2svh, 24px); display: flex; flex-direction: column; gap: clamp(6px, 1.2svh, 14px); min-height: 0; }
+    .hww .hw-pin { height: calc(260svh - var(--hdr-h, 69px)); padding-block: 0; view-timeline: --hw block; view-timeline-inset: var(--hdr-h, 69px) 0px; }
+    .hww .hw-inner { position: sticky; top: var(--hdr-h, 69px); height: calc(100svh - var(--hdr-h, 69px)); box-sizing: border-box; padding-block: clamp(16px, 4svh, 48px); display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, 1.2svh, 14px); min-height: 0; }
     .hww .hw-fig { gap: clamp(8px, 1.4svh, 16px); }
     .hww .hw-fig .k-frame { overflow: hidden; }
-    .hww .hw-fig .k-svg--d { max-height: calc(100svh - var(--hdr-h, 69px) - 15rem); }
-    .hww .hw-fig .bp__cap { font-size: var(--fs-1); }
+    .hww .hw-fig .k-svg--d { max-height: calc(100svh - var(--hdr-h, 69px) - 10rem); }
     /* the scroll timeline drives the desktop drawing, so the kit draw-on stands down there */
     .hww .k-armed .hw-svg .k-in { opacity: 1; transition: none; }
     .hww .k-armed .hw-svg .k-draw { stroke-dashoffset: 0; transition: none; }
@@ -226,17 +248,6 @@
     .hw-svg .hw-ties { animation-range: contain 60% contain 66%; }
     .hw-svg .hw-plate--plat { animation-name: hw-up; animation-range: contain 66% contain 76%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
     .hw-svg .hw-loop { animation-range: contain 84% contain 92%; }
-    /* the beat list: the current beat is lit */
-    .hww .hw-beats { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); list-style: none; font-size: var(--fs-1); color: #8D99B3; min-height: 1.5em; }
-    .hww .hw-beat { display: flex; gap: var(--sp-2); align-items: baseline; }
-    .hww .hw-beat span { font-weight: 700; }
-    .hww .hw-beat, .hww .hw-beat span { animation: hw-on linear none; animation-timeline: --hw; }
-    .hww .hw-beat span { animation-name: hw-on-num; }
-    .hww .hw-beat:nth-child(1), .hww .hw-beat:nth-child(1) span { animation-range: contain 0% contain 14%; animation-fill-mode: backwards; }
-    .hww .hw-beat:nth-child(2), .hww .hw-beat:nth-child(2) span { animation-range: contain 14% contain 32%; }
-    .hww .hw-beat:nth-child(3), .hww .hw-beat:nth-child(3) span { animation-range: contain 32% contain 50%; }
-    .hww .hw-beat:nth-child(4), .hww .hw-beat:nth-child(4) span { animation-range: contain 50% contain 80%; }
-    .hww .hw-beat:nth-child(5), .hww .hw-beat:nth-child(5) span { animation-range: contain 80% contain 100%; animation-fill-mode: forwards; }
   }
 }
 @keyframes hw-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
@@ -244,6 +255,5 @@
 @keyframes hw-right { from { opacity: 0; transform: translateX(120px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes hw-drop { from { opacity: 0; visibility: hidden; transform: translateY(-24px); } to { opacity: 1; visibility: visible; transform: none; } }
 @keyframes hw-up { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
-@keyframes hw-on { from, to { color: #fff; } }
-@keyframes hw-on-num { from, to { color: var(--cyan-300); } }
-@media print { .hww .hw-pin { height: auto !important; } .hww .hw-inner { position: static !important; height: auto !important; } }
+@media print { .hww .hw-pin { height: auto !important; } .hww .hw-inner { position: static !important; height: auto !important; } .hww-stage { break-inside: avoid; } }
+@media (forced-colors: active) { .hww-phase__h, .hww-team__role { border-color: CanvasText; } }

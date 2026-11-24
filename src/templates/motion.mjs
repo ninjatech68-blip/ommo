@@ -7,10 +7,13 @@
 // track. Elsewhere the kit draw-on (kit.js) applies, and with reduced motion, no JS or in print
 // the finished drawing shows. Phones get a designed vertical drawing. The stage list that follows
 // (pages-org.mjs) describes every stage; the figure's own list covers what the drawing adds.
+// Declutter round (hww-log.md): labels only on the canvas (no card sub-lines, no vendor list, no
+// beat strip, a one-line caption); the detail that left the canvas is in the text equivalent.
 import { html } from '../lib/html.mjs';
 import { ksvg, kfigure, KC, pad, wrap } from './bp.mjs';
 
-const HOLDS = { journey: 'Brand approves the plan', build: 'Release approval' };
+const HOLDS = { journey: 'Plan approval', build: 'Release approval' };
+const SHORT = { G1: 'Proof', G2: 'Render and function QA', G3: 'Consent check' };
 const GATES = [['G1', 'Proof against the approved version'], ['G2', 'Render and function QA'], ['G3', 'Consent and suppression check']];
 const PLATFORMS = 'Salesforce · Adobe · Microsoft · Infobip · Cvent · ON24 · SpotMe';
 const ICON = { brief: 'brief', audience: 'audience', journey: 'route', content: 'doc', build: 'build', deploy: 'play', field: 'person', measure: 'analytics' };
@@ -41,7 +44,7 @@ export function assembly(c) {
 
   // ---- desktop (1260 wide) ----
   const CW = 112, CG = 10, ZP = 14, ZY = 46, ZH = 196, CY = 92, CH = 128, MID = CY + CH / 2;
-  const CORTEX_Y = 284, PLAT_Y = 368, H = 456;
+  const CORTEX_Y = 284, PLAT_Y = 366, H = 436;
   const desktop = ksvg(1260, H, (K) => {
     const out = [];
     const spans = []; const tieX = [];
@@ -63,8 +66,7 @@ export function assembly(c) {
           if (o.s.ai) tieX.push(cx0 + CW / 2 - 22);
           if (o.lane2.ai) tieX.push(cx0 + CW / 2 + 22);
         } else {
-          const sub = o.s.supporting ? wrap(String(o.s.supportingLabel || 'With Indegene’s Content team'), 13) : [];
-          part.push(K.step(cx0, CY, CW, CH, wrap(title(o.s), 9), sub, { n: pad(o.s.n), phase: p.id, icon: ICON[o.s.id], dashed: !!o.s.supporting }));
+          part.push(K.step(cx0, CY, CW, CH, wrap(title(o.s), 9), [], { n: pad(o.s.n), phase: p.id, icon: ICON[o.s.id], dashed: !!o.s.supporting }));
           if (o.s.ai) tieX.push(cx0 + CW / 2);
         }
         lastCx = cx0 + CW - 26;
@@ -83,7 +85,7 @@ export function assembly(c) {
         flowSegs.push([x, rx]);
         const g = [K.zone(rx, ZY, rw, ZH, { kind: 'gate', pad: 16, ly: 28 }), K.group(K.kk(rx + 16, ZY + 28, 'Release gates', { g: true }))];
         GATES.forEach(([code], i) => g.push(K.gate(rx + 34 + i * 48, MID, code, { r: 16 })));
-        g.push(K.group(K.text(rx + 82, MID + 50, ['Proof, QA,', 'consent'], 'k-s k-s--ink', { anchor: 'middle' })));
+        g.push(K.group(K.text(rx + 82, MID + 50, 'Proof · QA · consent', 'k-s k-s--ink', { anchor: 'middle' })));
         g.push(K.check(rx + 184, MID, 36, { label: ['Release', 'approval'], small: true, ty: MID + 50 }));
         spans.push(`<g class="hw-gates">${K.active(`M${x} ${MID}H${rx + rw + 16}`, K.grad('rel', x, 0, rx + rw, 0))}${g.join('')}</g>`);
         x = rx + rw + 16;
@@ -94,8 +96,8 @@ export function assembly(c) {
     out.push(...spans);
     // AI ties up from the stages Indegene Cortex supports to the Cortex plate
     out.push(`<g class="hw-ties">${K.group(tieX.map((tx) => `<path d="M${tx} ${CY + CH}V${CORTEX_Y - 4}" stroke="${KC.flow}" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${tx}" cy="${CORTEX_Y - 4}" r="3.5" fill="${KC.flow}"/>`).join(''))}</g>`);
-    out.push(`<g class="hw-plate hw-plate--ai">${K.system(0, CORTEX_Y, x - 6, 58, 'Indegene Cortex', 'AI drafts and orchestrates inside the stages it is tied to. People approve each release.', { icon: 'spark' })}</g>`);
-    out.push(`<g class="hw-plate hw-plate--plat">${K.system(0, PLAT_Y, x - 6, 66, `${pad(foundation.n)} · ${foundation.name}`, `Set up once, checked before each build. Your platforms: ${PLATFORMS}`, { icon: 'stack' })}</g>`);
+    out.push(`<g class="hw-plate hw-plate--ai">${K.system(0, CORTEX_Y, x - 6, 58, 'Indegene Cortex', 'AI inside the stages it is tied to', { icon: 'spark' })}</g>`);
+    out.push(`<g class="hw-plate hw-plate--plat">${K.system(0, PLAT_Y, x - 6, 58, `${pad(foundation.n)} · ${foundation.name}`, 'Set up once on your platforms, checked before each build', { icon: 'stack' })}</g>`);
     // the return path: results feed the next brief
     out.push(`<g class="hw-loop">${K.ret(`M${lastCx} ${CY}V34H${firstCx}V${CY - 2}`)}${K.group(K.text((firstCx + lastCx) / 2, 24, c.lifecycle.loop.label, 'k-s k-s--ink', { anchor: 'middle' }))}</g>`);
     return out.join('');
@@ -120,9 +122,8 @@ export function assembly(c) {
       y += 40;
       const before = out.length;
       p.cols.forEach((o) => {
-        const sub = o.s.supporting ? wrap(o.s.supportingLabel || 'With Indegene’s Content team', 30) : [];
-        lastY = card(o.s, p.id, !!o.s.supporting, sub);
-        if (o.lane2) lastY = card(o.lane2, p.id, true, o.lane2.fieldTeam ? wrap(String(o.lane2.fieldTeam), 30) : []);
+        lastY = card(o.s, p.id, !!o.s.supporting);
+        if (o.lane2) lastY = card(o.lane2, p.id, true);
       });
       zparts.push(...out.splice(before));
       out.push(K.zone(20, top, 320, y - top + 6, { kind: p.id, label: `${p.name} · ${pad(p.from)}–${pad(p.to)}`, pad: 14, ly: 26 }), ...zparts);
@@ -136,8 +137,8 @@ export function assembly(c) {
         const top2 = y + 16;
         out.push(K.zone(20, top2, 320, 286, { kind: 'gate', vertical: true, pad: 14, ly: 26 }), K.group(K.kk(34, top2 + 26, 'Release gates', { g: true })));
         spine.push([top2, top2 + 286]);
-        GATES.forEach(([code, lab], i) => out.push(K.gate(SX, top2 + 70 + i * 58, code, { r: 16, label: wrap(lab, 24), pos: 'right' })));
-        out.push(K.check(SX, top2 + 70 + 3 * 58 + 6, 32, { pos: 'right', label: 'Release approval', sub: 'Named person on your side', small: true }));
+        GATES.forEach(([code, lab], i) => out.push(K.gate(SX, top2 + 70 + i * 58, code, { r: 16, label: wrap(SHORT[code], 24), pos: 'right' })));
+        out.push(K.check(SX, top2 + 70 + 3 * 58 + 6, 32, { pos: 'right', label: 'Release approval', small: true }));
         y = top2 + 286 + 16;
       } else y += 10;
     });
@@ -146,30 +147,27 @@ export function assembly(c) {
     const [g0, g1] = spine[0] || [0, 0];
     out.unshift(K.flow(`M${SX} ${firstY}V${g0}`, { arrow: false }), K.active(`M${SX} ${g0 - 16}V${g1 + 16}`, K.grad('relm', 0, g0, 0, g1, [['0', '#007FA3'], ['1', '#C5007C']])), K.flow(`M${SX} ${g1 + 16}V${lastY}`, { arrow: false }));
     y = endY + 4;
-    out.push(K.system(20, y, 314, 74, 'Indegene Cortex', ['AI inside the stages marked', 'with a spark. People approve.'], { icon: 'spark' }));
+    out.push(K.system(20, y, 314, 74, 'Indegene Cortex', ['AI inside the stages marked', 'with a spark'], { icon: 'spark' }));
     y += 92;
-    out.push(K.system(20, y, 314, 106, wrap(`${pad(foundation.n)} · ${foundation.name}`, 24), ['Set up once, checked before', 'each build, on your platforms', '(Salesforce, Adobe and more)'], { icon: 'stack', tileTop: true }));
-    y += 126;
+    out.push(K.system(20, y, 314, 90, wrap(`${pad(foundation.n)} · ${foundation.name}`, 24), ['Set up once on your platforms'], { icon: 'stack', tileTop: true }));
+    y += 110;
     out.push(K.ret(`M34 ${lastY}H8V${firstY}H32`));
     out.push(K.group(K.text(20, y, wrap(c.lifecycle.loop.label, 40), 'k-s k-s--ink')));
     mH = Math.ceil(y + 24);
     return out.join('');
   }).replace('viewBox="0 0 340 9999"', () => `viewBox="0 0 340 ${mH}"`);
 
-  const n = st.length;
-  const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-  const beats = ['One campaign', `${words[n][0].toUpperCase()}${words[n].slice(1)} stages, three phases`, 'People approve, gates release', 'AI inside the work, on your platforms', 'Results feed the next brief'];
   const fig = kfigure({
     id: 'assembly-fig',
     title: 'The campaign assembly',
-    scope: 'Schematic, not to scale; no stage duration is implied. Magenta squares are human approvals, gradient diamonds are release gates, dashed cards are work done with a team (Indegene’s Content team, your field team), dotted ties mark where Indegene Cortex supports a stage, and the dashed line is the return path. Every stage is described in the list below.',
+    scope: 'Schematic, not to scale.',
     desktop, mobile, cls: 'hw-fig',
     textEq: html`<ol class="bp-list">
-      ${phases.map((p) => html`<li><span class="bp-list__n" aria-hidden="true">${p.from}</span><span class="bp-list__t">${p.name}: stages ${pad(p.from)} to ${pad(p.to)}</span><span class="bp-list__s">${p.cols.flatMap((o) => [o.s, o.lane2].filter(Boolean)).map((s) => `${pad(s.n)} ${s.name}`).join('; ')}.</span></li>`)}
+      ${phases.map((p) => html`<li><span class="bp-list__n" aria-hidden="true">${p.from}</span><span class="bp-list__t">${p.name}: stages ${pad(p.from)} to ${pad(p.to)}</span><span class="bp-list__s">${p.cols.flatMap((o) => [o.s, o.lane2].filter(Boolean)).map((s) => `${pad(s.n)} ${s.name}${s.supporting ? ` (${s.supportingLabel.replace(/^With /, 'with ')})` : ''}${s.fieldTeam ? ` (${s.fieldTeam.toLowerCase()})` : ''}`).join('; ')}.</span></li>`)}
       <li><span class="bp-list__n" aria-hidden="true">✓</span><span class="bp-list__t">Human approvals</span><span class="bp-list__s">Brand approves the plan before build. A named person on your side gives release approval after the gates.</span></li>
       <li><span class="bp-list__n" aria-hidden="true">◆</span><span class="bp-list__t">Release gates at stage ${pad(build.n)}</span><span class="bp-list__s">${GATES.map(([g, l]) => `${g}: ${l.toLowerCase()}`).join('; ')}.</span></li>
-      <li><span class="bp-list__n" aria-hidden="true">A</span><span class="bp-list__t">Indegene Cortex</span><span class="bp-list__s">Supports the stages marked AI in the list below. People approve each release.</span></li>
-      <li><span class="bp-list__n" aria-hidden="true">${pad(foundation.n)}</span><span class="bp-list__t">${foundation.name}</span><span class="bp-list__s">Set up once on your platforms and checked before each build.</span></li>
+      <li><span class="bp-list__n" aria-hidden="true">A</span><span class="bp-list__t">Indegene Cortex</span><span class="bp-list__s">AI drafts and orchestrates inside stages ${st.filter((s) => s.ai).map((s) => pad(s.n)).join(', ')}. People approve each release.</span></li>
+      <li><span class="bp-list__n" aria-hidden="true">${pad(foundation.n)}</span><span class="bp-list__t">${foundation.name}</span><span class="bp-list__s">Set up once on your platforms (${PLATFORMS}) and checked before each build.</span></li>
       <li><span class="bp-list__n" aria-hidden="true">↺</span><span class="bp-list__t">Return path</span><span class="bp-list__s">${c.lifecycle.loop.label}</span></li>
     </ol>`,
   });
@@ -177,7 +175,6 @@ export function assembly(c) {
   return html`
   <div class="hw-pin" id="assembly">
     <div class="container hw-inner">
-      <ol class="hw-beats" aria-hidden="true">${beats.map((s, i) => html`<li class="hw-beat"><span>${pad(i + 1)}</span>${s}</li>`)}</ol>
       ${fig}
     </div>
   </div>`;
