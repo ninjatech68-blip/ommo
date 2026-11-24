@@ -38,19 +38,14 @@ main p, main li, main dd { line-height: 1.6; }
 .shift__t { font-size: var(--fs-4); font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
 .shift summary { padding-block: clamp(14px, 1.6vw, 18px); }
 
-/* ---- Page heroes (What we do offerings, EventOps, AI, Who we serve industries): premium and light.
+/* ---- Page heroes: spacing only. Colours, the ledger and the light ground are in v5-hero.css (Option A, "Light ledger").
    One headline, one line of copy, one action. Breadcrumb and label recede; the image slot calms down. */
 .phero .phero__inner { padding-block: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
 .phero .crumbs { font-size: var(--fs-1); margin-bottom: clamp(1.25rem, .8rem + 1.2vw, 2rem); }
-.phero .crumbs a { color: #A9B6CF; text-decoration: none; }
-.phero .crumbs a:hover, .phero .crumbs a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.phero .crumbs [aria-current="page"] { color: #DCE3EF; font-weight: 500; }
 .phero .kicker { font-size: var(--fs-1); letter-spacing: .04em; margin-bottom: .5rem; }
 .phero h1 { margin-bottom: 0; max-width: 20ch; }
-.phero .lead { margin-top: clamp(.875rem, .6rem + .6vw, 1.25rem); max-width: 50ch; color: #C3CDE0; font-size: var(--fs-lead); }
+.phero .lead { margin-top: clamp(.875rem, .6rem + .6vw, 1.25rem); max-width: 50ch; font-size: var(--fs-lead); }
 .phero__actions { margin-top: clamp(1.5rem, 1rem + 1.2vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-.phero__aside .link-arrow { color: #A9DFF5; font-weight: 600; font-size: var(--fs-2); }
-.phero__aside .link-arrow:hover { color: #fff; }
 .phero .phero__media .img-slot { max-width: 30rem; margin-inline-start: auto; aspect-ratio: 4 / 3; border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.03); }
 .phero .phero__media .img-slot__label { font-size: var(--fs-2); }
 .phero .phero__media .img-slot__note { font-size: var(--fs-1); }
@@ -60,13 +55,7 @@ main p, main li, main dd { line-height: 1.6; }
 #how .stage-strip { margin-block: 0 clamp(1.25rem, 1rem + 1vw, 2rem); font-size: var(--fs-2); }
 /* Refinements: muted breadcrumb (beats the earlier link colour), two-line industry headlines,
    and no image slot in the hero on small screens (the copy and action lead there). */
-.phero nav.crumbs a:not(:hover):not(:focus-visible), .phero .crumbs li a:not(:hover):not(:focus-visible) { color: #A9B6CF; text-decoration: none; }
 .org-hero h1 { max-width: 26ch; }
-@media (max-width: 47.99em) { .phero .phero__media { display: none; } }
-/* base.css colours every link on dark grounds through a long :not() chain (high specificity);
-   the breadcrumb is the one place that should recede, so it is scoped and pinned here. */
-.phero .crumbs a { color: #A9B6CF !important; text-decoration: none !important; }
-.phero .crumbs a:hover, .phero .crumbs a:focus-visible { color: #fff !important; text-decoration: underline !important; }
 
 /* One heading family (Outfit): its 600 matches the weight of the former Nunito Sans 700 headings, so the
    lighter look is kept. h1 stays Outfit 300 (strong words 700). */

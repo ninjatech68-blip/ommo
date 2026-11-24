@@ -17,39 +17,13 @@
 .hero .lead { max-width: 56ch; color: var(--on-dark-2); font-size: var(--fs-4); }
 .hero .actions { margin-top: 0; }
 
-/* ============ page hero ============ (single definition; was light in v3.css and dark again in blueprint.css) */
-.phero, .phero--deep { position: relative; background: var(--grad-hero); color: #fff; overflow: hidden; isolation: isolate; border-bottom: 0; --focus: #7FDCFF; }
+/* ============ page hero ============ (structure only; the light "ledger" banner is in v5-hero.css) */
+.phero { position: relative; isolation: isolate; }
 .phero__inner { display: grid; gap: var(--sp-6); align-items: center; padding-block: var(--sp-7); }
 @media (min-width: 64em) { .phero__inner { grid-template-columns: 7fr 5fr; } }
 .phero h1 { max-width: 22ch; }
-.phero .lead { margin-top: var(--sp-4); color: var(--on-dark-2); }
+.phero .lead { margin-top: var(--sp-4); }
 .phero__meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
-.phero__media .render { box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); }
-.phero__panel { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: var(--r-xl); padding: var(--sp-6); box-shadow: none; display: grid; gap: var(--sp-4); color: var(--on-dark); }
-.phero .tag { background: transparent; border: 1px solid rgba(255,255,255,.3); color: #fff; }
-.phero .stage-chip { background: transparent; border-color: rgba(255,255,255,.35); color: #fff; }
-
-/* Image slots in heroes: calm frame on the dark ground; shorter on phones so it does not push content down. */
-.phero .img-slot { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.26); color: var(--on-dark-2); }
-.phero .img-slot__label { color: #fff; } .phero .img-slot__id { color: var(--cyan-300); } .phero .img-slot__note { color: var(--on-dark-3); }
-@media (max-width: 63.99em) { .phero .img-slot { aspect-ratio: 21 / 9; } }
-/* Inner heroes with no aside (offerings, cases, AI, EventOps, industries, hubs) left the right ~45%
-   empty at desktop (UX R-P2-1). Their own copy now splits into two balanced columns: the title on the
-   left, the lede and actions beside it on the right. Existing content only, nothing added. */
-@media (min-width: 64em) {
-  .phero__inner:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
-  .phero__inner > :only-child:has(> h1 + .lead) {
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2.5rem, 1rem + 4vw, 5rem);
-    grid-template-areas: "crumbs crumbs" "kicker kicker" "title lead" "title actions" "title more"; grid-template-rows: auto auto auto auto 1fr; align-items: start;
-  }
-  .phero__inner > :only-child:has(> h1 + .lead) > .crumbs { grid-area: crumbs; }
-  .phero__inner > :only-child:has(> h1 + .lead) > .crumbs ol { margin-bottom: 0; }   /* a grid item does not collapse it into the crumbs margin */
-  .phero__inner > :only-child:has(> h1 + .lead) > :is(.kicker, .tags) { grid-area: kicker; }
-  .phero__inner > :only-child:has(> h1 + .lead) > h1 { grid-area: title; max-width: 18ch; }
-  .phero__inner > :only-child:has(> h1 + .lead) > .lead { grid-area: lead; margin-top: .35rem; max-width: 46ch; }
-  .phero__inner > :only-child:has(> h1 + .lead) > :is(.phero__actions, .phero__meta) { grid-area: actions; }
-  .phero__inner > :only-child:has(> h1 + .lead) > :not(.crumbs, .kicker, .tags, h1, .lead, .phero__actions, .phero__meta) { grid-column: 2; }
-}
 
 /* ============ AI band ============ */
 

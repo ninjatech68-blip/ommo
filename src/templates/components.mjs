@@ -164,6 +164,29 @@ export const breadcrumbs = (items) => html`
     ${items.map((it, i) => (i === items.length - 1 ? html`<li><span aria-current="page">${it.label}</span></li>` : html`<li><a href="${it.href}">${it.label}</a></li>`))}
   </ol></nav>`;
 
+// "At a glance" ledger for inner page banners (Option A, docs/visual-review/hero-options/README.md §3).
+// rows: [label, value] pairs. A value can be text, SafeHtml or an array (one line per item). Rows with an
+// empty value are dropped, and with no rows left the ledger is left out rather than padded.
+// A <dl> in a labelled group (not an <aside>: a complementary landmark inside <main> is not top level).
+export const heroLedger = (rows, { label = 'At a glance', variant = '' } = {}) => {
+  const empty = (v) => v == null || v === '' || (Array.isArray(v) && !v.filter(Boolean).length);
+  const keep = rows.filter((r) => r && !empty(r[1]));
+  if (!keep.length) return '';
+  const val = (v) => (Array.isArray(v) ? v.filter(Boolean).map((x) => html`<span class="ledger__line">${x}</span>`) : v);
+  return html`<div class="ledger${variant ? ` ledger--${variant}` : ''}" role="group" aria-labelledby="ledger-k">
+    <p class="ledger__k" id="ledger-k">${label}</p>
+    <dl>${keep.map(([dt, dd]) => html`<div><dt>${dt}</dt><dd>${val(dd)}</dd></div>`)}</dl>
+  </div>`;
+};
+
+// Banner standard (docs/visual-rollout/banner-copy-log.md): a ledger value stays within two lines.
+// fitList keeps items in their order while the joined text fits in max characters (always at least one).
+export const fitList = (items, max = 48, sep = ', ') => {
+  const out = [];
+  for (const x of items.filter(Boolean)) { if (out.length && [...out, x].join(sep).length > max) break; out.push(x); }
+  return out.join(sep);
+};
+
 export const stat = (m, { size = '', src = '' } = {}) => html`
   <div class="stat${size ? ` stat--${size}` : ''}">
     <p class="stat__value">${m.value}</p>

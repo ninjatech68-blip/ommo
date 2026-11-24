@@ -1,0 +1,2639 @@
+{
+ "/404.html": {
+  "390": {
+   "height": 249,
+   "kicker": "404",
+   "title": "We could not find that page",
+   "titleLines": 2,
+   "lede": "This page may have moved. Start with one of these.",
+   "ledeLines": 2,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "1440": {
+   "height": 260,
+   "kicker": "404",
+   "title": "We could not find that page",
+   "titleLines": 1,
+   "lede": "This page may have moved. Start with one of these.",
+   "ledeLines": 1,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "page": "404"
+ },
+ "/about/": {
+  "390": {
+   "height": 556,
+   "kicker": "",
+   "title": "A practice of Indegene",
+   "titleLines": 1,
+   "lede": "Omnichannel Marketing & Media Operations (OMMO) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.",
+   "ledeLines": 5,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Parent company",
+     "dd": "Indegene20 of 20 trusted by top 20 global pharma companies · 27+ years of life sciences expertise (indegene.com)",
+     "ddLines": 4,
+     "shown": true
+    },
+    {
+     "dt": "Practice",
+     "dd": "Omnichannel Marketing & Media Operations",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "What it runs",
+     "dd": "Eight services · nine lifecycle stages · three phases",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 365,
+   "kicker": "",
+   "title": "A practice of Indegene",
+   "titleLines": 1,
+   "lede": "Omnichannel Marketing & Media Operations (OMMO) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Parent company",
+     "dd": "Indegene20 of 20 trusted by top 20 global pharma companies · 27+ years of life sciences expertise (indegene.com)",
+     "ddLines": 4,
+     "shown": true
+    },
+    {
+     "dt": "Practice",
+     "dd": "Omnichannel Marketing & Media Operations",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "What it runs",
+     "dd": "Eight services · nine lifecycle stages · three phases",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "about"
+ },
+ "/ai/": {
+  "390": {
+   "height": 661,
+   "kicker": "Powered by Indegene Cortex",
+   "title": "AI inside marketing and media operations, powered by Indegene Cortex",
+   "titleLines": 4,
+   "lede": "AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team decides. GenAI adapts approved content and speeds up operations tasks. Agentic workflows route the work, with human checkpoints before anything reaches an HCP or patient.",
+   "ledeLines": 7,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "AI layers",
+     "dd": "Decide · Create · Orchestrate",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Where it works",
+     "dd": "Stages 02–09",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Who decides",
+     "dd": "Brand, medical and market teams keep authority over release decisions.",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 517,
+   "kicker": "Powered by Indegene Cortex",
+   "title": "AI inside marketing and media operations, powered by Indegene Cortex",
+   "titleLines": 3,
+   "lede": "AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team decides. GenAI adapts approved content and speeds up operations tasks. Agentic workflows route the work, with human checkpoints before anything reaches an HCP or patient.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "AI layers",
+     "dd": "Decide · Create · Orchestrate",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Where it works",
+     "dd": "Stages 02–09",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Who decides",
+     "dd": "Brand, medical and market teams keep authority over release decisions.",
+     "ddLines": 3,
+     "shown": true
+    }
+   ]
+  },
+  "page": "ai"
+ },
+ "/case-studies/": {
+  "390": {
+   "height": 533,
+   "kicker": "Insights & proof",
+   "title": "19 programs, each with a reported result",
+   "titleLines": 2,
+   "lede": "Programs we ran across launch, whitespace and mature brands. Find one like yours by the service it used, the therapy area or the lifecycle stage.",
+   "ledeLines": 4,
+   "buttons": [],
+   "links": [
+    "Totals, periods and methods"
+   ],
+   "rows": [
+    {
+     "dt": "Therapy areas",
+     "dd": "10 therapy areas",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Brand stages",
+     "dd": "Launch · Growth · In-market · Mature · Pre-loss of exclusivity (LOE)",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Services used",
+     "dd": "7 of our 8 services",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 385,
+   "kicker": "Insights & proof",
+   "title": "19 programs, each with a reported result",
+   "titleLines": 2,
+   "lede": "Programs we ran across launch, whitespace and mature brands. Find one like yours by the service it used, the therapy area or the lifecycle stage.",
+   "ledeLines": 2,
+   "buttons": [],
+   "links": [
+    "Totals, periods and methods"
+   ],
+   "rows": [
+    {
+     "dt": "Therapy areas",
+     "dd": "10 therapy areas",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Brand stages",
+     "dd": "Launch · Growth · In-market · Mature · Pre-loss of exclusivity (LOE)",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Services used",
+     "dd": "7 of our 8 services",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies"
+ },
+ "/case-studies/campaign-operations-hub-european-markets/": {
+  "390": {
+   "height": 577,
+   "kicker": "",
+   "title": "One campaign operations hub for 25+ markets",
+   "titleLines": 2,
+   "lede": "A global pharma company ran content, campaign and data services in separate silos. We set up one operations hub for campaigns, data and consent across its European markets.",
+   "ledeLines": 4,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "Europe",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Personalized campaigns, Web, Web analytics and campaign tracking",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 448,
+   "kicker": "",
+   "title": "One campaign operations hub for 25+ markets",
+   "titleLines": 2,
+   "lede": "A global pharma company ran content, campaign and data services in separate silos. We set up one operations hub for campaigns, data and consent across its European markets.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "Europe",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Personalized campaigns, Web, Web analytics and campaign tracking",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--campaign-operations-hub-european-markets"
+ },
+ "/case-studies/cardiovascular-digital-first-transition/": {
+  "390": {
+   "height": 577,
+   "kicker": "",
+   "title": "Cardiovascular brand moves to digital-first and grows TRx 9%",
+   "titleLines": 3,
+   "lede": "A cardiovascular brand facing two new competitors moved most of its field promotion to data-driven digital engagement, and kept growing.",
+   "ledeLines": 4,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email, Social, Digital platforms, Field (resized)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Cardiovascular",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 420,
+   "kicker": "",
+   "title": "Cardiovascular brand moves to digital-first and grows TRx 9%",
+   "titleLines": 2,
+   "lede": "A cardiovascular brand facing two new competitors moved most of its field promotion to data-driven digital engagement, and kept growing.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email, Social, Digital platforms, Field (resized)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Cardiovascular",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--cardiovascular-digital-first-transition"
+ },
+ "/case-studies/eu-channel-mix-optimization/": {
+  "390": {
+   "height": 599,
+   "kicker": "",
+   "title": "About 20% lower marketing spend and 10% higher brand sales from channel-mix optimization",
+   "titleLines": 4,
+   "lede": "A global pharma company wanted HCPs in EU markets to convert faster, but could not see which channels worked.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "European Union",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Omnichannel promotion",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 523,
+   "kicker": "",
+   "title": "About 20% lower marketing spend and 10% higher brand sales from channel-mix optimization",
+   "titleLines": 4,
+   "lede": "A global pharma company wanted HCPs in EU markets to convert faster, but could not see which channels worked.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "European Union",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Omnichannel promotion",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--eu-channel-mix-optimization"
+ },
+ "/case-studies/hcp-consents-paid-social/": {
+  "390": {
+   "height": 522,
+   "kicker": "",
+   "title": "Paid social brings 2.1K HCP consents in 2 months",
+   "titleLines": 2,
+   "lede": "A non-branded neuroscience education platform needed more HCPs to find it. A 2-month LinkedIn program in 7 countries brought 2.1K consented HCPs to its educational content.",
+   "ledeLines": 4,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "2 months (2023)",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "LinkedIn",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Neurology",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 448,
+   "kicker": "",
+   "title": "Paid social brings 2.1K HCP consents in 2 months",
+   "titleLines": 2,
+   "lede": "A non-branded neuroscience education platform needed more HCPs to find it. A 2-month LinkedIn program in 7 countries brought 2.1K consented HCPs to its educational content.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "2 months (2023)",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "LinkedIn",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Neurology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--hcp-consents-paid-social"
+ },
+ "/case-studies/integrated-hcp-event-framework/": {
+  "390": {
+   "height": 640,
+   "kicker": "",
+   "title": "44% of HCPs opened an email from an integrated omnichannel event framework",
+   "titleLines": 4,
+   "lede": "A global pharma company ran HCP events through several vendors, with paper registration and follow-up up to a week late. Indegene connected registration, consent, the event day and follow-up in one framework.",
+   "ledeLines": 5,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email (Salesforce Marketing Cloud), Event registration and digital event passports, Hybrid events (in-person and virtual)",
+     "ddLines": 4,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 499,
+   "kicker": "",
+   "title": "44% of HCPs opened an email from an integrated omnichannel event framework",
+   "titleLines": 3,
+   "lede": "A global pharma company ran HCP events through several vendors, with paper registration and follow-up up to a week late. Indegene connected registration, consent, the event day and follow-up in one framework.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email (Salesforce Marketing Cloud), Event registration and digital event passports, Hybrid events (in-person and virtual)",
+     "ddLines": 4,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--integrated-hcp-event-framework"
+ },
+ "/case-studies/launch-ready-marketing-operations/": {
+  "390": {
+   "height": 638,
+   "kicker": "",
+   "title": "Launch-ready marketing operations for a mid-size biopharma",
+   "titleLines": 3,
+   "lede": "A mid-size biopharma company needed marketing operations ready for its oncology and immunology launches. We set up the platforms, an offshore hub and delivery liaisons, then scaled over 12 months.",
+   "ledeLines": 5,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "12 months",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email journeys, Web, Veeva, Salesforce Marketing Cloud (SFMC)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 499,
+   "kicker": "",
+   "title": "Launch-ready marketing operations for a mid-size biopharma",
+   "titleLines": 3,
+   "lede": "A mid-size biopharma company needed marketing operations ready for its oncology and immunology launches. We set up the platforms, an offshore hub and delivery liaisons, then scaled over 12 months.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "12 months",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email journeys, Web, Veeva, Salesforce Marketing Cloud (SFMC)",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--launch-ready-marketing-operations"
+ },
+ "/case-studies/metastatic-breast-cancer-reactivation/": {
+  "390": {
+   "height": 586,
+   "kicker": "",
+   "title": "$14.2M incremental sales and 936 new prescribers for an acquired oncology brand",
+   "titleLines": 4,
+   "lede": "After acquiring a metastatic breast cancer brand, a pharma company needed growth across the entire HCP universe.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "1 year",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Webinars, Email, SEO, Programmatic",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Oncology",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "$14.2M incremental sales and 936 new prescribers for an acquired oncology brand",
+   "titleLines": 3,
+   "lede": "After acquiring a metastatic breast cancer brand, a pharma company needed growth across the entire HCP universe.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "1 year",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Webinars, Email, SEO, Programmatic",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Oncology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--metastatic-breast-cancer-reactivation"
+ },
+ "/case-studies/mid-year-vendor-transition/": {
+  "390": {
+   "height": 664,
+   "kicker": "",
+   "title": "Mid-year vendor switch, 65% better lead intake quality",
+   "titleLines": 3,
+   "lede": "A top-10 global pharma company had gaps in its campaign intake and was not getting full use from its marketing automation platform. Indegene took over mid-year without moving the campaign schedule, then improved intake and journeys.",
+   "ledeLines": 6,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email journeys, Marketing automation platform (MAP), Veeva",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 448,
+   "kicker": "",
+   "title": "Mid-year vendor switch, 65% better lead intake quality",
+   "titleLines": 2,
+   "lede": "A top-10 global pharma company had gaps in its campaign intake and was not getting full use from its marketing automation platform. Indegene took over mid-year without moving the campaign schedule, then improved intake and journeys.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email journeys, Marketing automation platform (MAP), Veeva",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Multiple therapy areas",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--mid-year-vendor-transition"
+ },
+ "/case-studies/multiple-sclerosis-launch-whitespace/": {
+  "390": {
+   "height": 557,
+   "kicker": "",
+   "title": "12% Rx lift against control for a multiple sclerosis launch",
+   "titleLines": 3,
+   "lede": "A new relapsing MS therapy amplified its launch in three underperforming segments and cut sales and marketing cost from 28% to 10.7% of revenue.",
+   "ledeLines": 4,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "24 months, after a 6-month pilot",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email, Brand microsites, Social",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Neurology",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 420,
+   "kicker": "",
+   "title": "12% Rx lift against control for a multiple sclerosis launch",
+   "titleLines": 2,
+   "lede": "A new relapsing MS therapy amplified its launch in three underperforming segments and cut sales and marketing cost from 28% to 10.7% of revenue.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "24 months, after a 6-month pilot",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email, Brand microsites, Social",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Neurology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--multiple-sclerosis-launch-whitespace"
+ },
+ "/case-studies/npi-level-media-eye-care-launch/": {
+  "390": {
+   "height": 583,
+   "kicker": "",
+   "title": "NPI-level media for a multi-brand eye care launch",
+   "titleLines": 3,
+   "lede": "A leading pharma company was launching several eye care brands to 62,000 US HCPs. We planned the media, negotiated the audience data and ran NPI-level programmatic and social campaigns.",
+   "ledeLines": 5,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "United States",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Programmatic, Social",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Ophthalmology",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 448,
+   "kicker": "",
+   "title": "NPI-level media for a multi-brand eye care launch",
+   "titleLines": 2,
+   "lede": "A leading pharma company was launching several eye care brands to 62,000 US HCPs. We planned the media, negotiated the audience data and ran NPI-level programmatic and social campaigns.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "United States",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Programmatic, Social",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Ophthalmology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--npi-level-media-eye-care-launch"
+ },
+ "/case-studies/oncology-co-commercialized-launch/": {
+  "390": {
+   "height": 586,
+   "kicker": "",
+   "title": "75,000 customer profiles unified for a co-commercialized oncology launch",
+   "titleLines": 4,
+   "lede": "Partners launching an oncology therapy together had no HCP personas, no content plan and channel partners working apart.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "United States and international",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Field, Third-party channels, Personalized journeys",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Oncology",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "75,000 customer profiles unified for a co-commercialized oncology launch",
+   "titleLines": 3,
+   "lede": "Partners launching an oncology therapy together had no HCP personas, no content plan and channel partners working apart.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Region",
+     "dd": "United States and international",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Field, Third-party channels, Personalized journeys",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Oncology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--oncology-co-commercialized-launch"
+ },
+ "/case-studies/pain-relief-portfolio-market-share/": {
+  "390": {
+   "height": 585,
+   "kicker": "",
+   "title": "$45M incremental sales over 2 years for a mature pain-relief portfolio",
+   "titleLines": 3,
+   "lede": "A gain-share program stabilized share for three anti-inflammatory brands, then grew them.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "2 years",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email, Brand microsites, Social, Live meetings",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Pain and inflammation",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "$45M incremental sales over 2 years for a mature pain-relief portfolio",
+   "titleLines": 3,
+   "lede": "A gain-share program stabilized share for three anti-inflammatory brands, then grew them.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "2 years",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email, Brand microsites, Social, Live meetings",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Pain and inflammation",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--pain-relief-portfolio-market-share"
+ },
+ "/case-studies/pediatric-rare-disease-awareness/": {
+  "390": {
+   "height": 573,
+   "kicker": "",
+   "title": "$7M incremental revenue in 12 months for a pediatric rare-disease therapy",
+   "titleLines": 3,
+   "lede": "A pharma company launching a therapy for a rare disease in children faced low awareness that slowed diagnosis.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "12 months",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Omnichannel healthcare professional (HCP) campaigns, Patient and caregiver journeys",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Rare disease",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "$7M incremental revenue in 12 months for a pediatric rare-disease therapy",
+   "titleLines": 3,
+   "lede": "A pharma company launching a therapy for a rare disease in children faced low awareness that slowed diagnosis.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "12 months",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Omnichannel healthcare professional (HCP) campaigns, Patient and caregiver journeys",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Rare disease",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--pediatric-rare-disease-awareness"
+ },
+ "/case-studies/ppi-mature-brand-revitalization/": {
+  "390": {
+   "height": 551,
+   "kicker": "",
+   "title": "1,715 new prescribers for a mature brand in a declining PPI market",
+   "titleLines": 3,
+   "lede": "A mature proton pump inhibitor brand was losing share to competitors, and many prescribers were not being reached.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email, Programmatic, Paid search, EHR banners",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Gastroenterology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "1,715 new prescribers for a mature brand in a declining PPI market",
+   "titleLines": 3,
+   "lede": "A mature proton pump inhibitor brand was losing share to competitors, and many prescribers were not being reached.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email, Programmatic, Paid search, EHR banners",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Gastroenterology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--ppi-mature-brand-revitalization"
+ },
+ "/case-studies/restless-legs-syndrome-mature-brand/": {
+  "390": {
+   "height": 516,
+   "kicker": "",
+   "title": "32% Rx growth for a mature neurology brand",
+   "titleLines": 2,
+   "lede": "With its sales force moved to new launches, a mature neurology brand needed its prescription decline reversed.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Digital channels (Digital Rep Equivalence model)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Neurology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 420,
+   "kicker": "",
+   "title": "32% Rx growth for a mature neurology brand",
+   "titleLines": 2,
+   "lede": "With its sales force moved to new launches, a mature neurology brand needed its prescription decline reversed.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Digital channels (Digital Rep Equivalence model)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Neurology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--restless-legs-syndrome-mature-brand"
+ },
+ "/case-studies/segment-led-hcp-journeys/": {
+  "390": {
+   "height": 624,
+   "kicker": "",
+   "title": "Segment-led HCP journeys, four waves in 12 months",
+   "titleLines": 3,
+   "lede": "A global biotech company's cardiovascular brand wanted to stay top of mind with HCPs in a major European market. We ran segment-led email journeys in four waves, with the same release checks every wave.",
+   "ledeLines": 5,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "12 months (four waves, October 2021 to October 2022)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email, Webpages, Veeva tasks, Einstein STO",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Cardiovascular",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 448,
+   "kicker": "",
+   "title": "Segment-led HCP journeys, four waves in 12 months",
+   "titleLines": 2,
+   "lede": "A global biotech company's cardiovascular brand wanted to stay top of mind with HCPs in a major European market. We ran segment-led email journeys in four waves, with the same release checks every wave.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "12 months (four waves, October 2021 to October 2022)",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Email, Webpages, Veeva tasks, Einstein STO",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Cardiovascular",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--segment-led-hcp-journeys"
+ },
+ "/case-studies/type-2-diabetes-nbrx-whitespace/": {
+  "390": {
+   "height": 551,
+   "kicker": "",
+   "title": "$23M incremental revenue in 10 months for a type 2 diabetes brand",
+   "titleLines": 3,
+   "lede": "A GLP-1 RA brand in type 2 diabetes faced an unsegmented, unengaged universe of 150,000 potential HCPs in its whitespace area.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "10 months (revenue)",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Programmatic, Rep-triggered email, EHR, Doximity",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Diabetes",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "$23M incremental revenue in 10 months for a type 2 diabetes brand",
+   "titleLines": 3,
+   "lede": "A GLP-1 RA brand in type 2 diabetes faced an unsegmented, unengaged universe of 150,000 potential HCPs in its whitespace area.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Period",
+     "dd": "10 months (revenue)",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Programmatic, Rep-triggered email, EHR, Doximity",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Diabetes",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--type-2-diabetes-nbrx-whitespace"
+ },
+ "/case-studies/urology-whitespace-primary-care/": {
+  "390": {
+   "height": 565,
+   "kicker": "",
+   "title": "1.9x incremental ROI and 3,767 new writers for a urology brand moving into primary care",
+   "titleLines": 4,
+   "lede": "A urology brand reached mainly through its sales force expanded into a broader primary-care audience with a four-channel journey.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email, Programmatic, Social, EHR",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Urology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 471,
+   "kicker": "",
+   "title": "1.9x incremental ROI and 3,767 new writers for a urology brand moving into primary care",
+   "titleLines": 3,
+   "lede": "A urology brand reached mainly through its sales force expanded into a broader primary-care audience with a four-channel journey.",
+   "ledeLines": 2,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Email, Programmatic, Social, EHR",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Urology",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--urology-whitespace-primary-care"
+ },
+ "/case-studies/white-space-npp-mature-respiratory/": {
+  "390": {
+   "height": 677,
+   "kicker": "",
+   "title": "4.7–7:1 ROI against a holdout control for a respiratory brand approaching LOE",
+   "titleLines": 4,
+   "lede": "As a mature respiratory brand neared loss of exclusivity and field coverage fell, a whitespace non-personal promotion program kept HCPs engaged between rep calls.",
+   "ledeLines": 4,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Personalized non-personal promotion journeys, First- and third-party communications, EHR targeting (added when the program was extended)",
+     "ddLines": 5,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Respiratory",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 499,
+   "kicker": "",
+   "title": "4.7–7:1 ROI against a holdout control for a respiratory brand approaching LOE",
+   "titleLines": 3,
+   "lede": "As a mature respiratory brand neared loss of exclusivity and field coverage fell, a whitespace non-personal promotion program kept HCPs engaged between rep calls.",
+   "ledeLines": 3,
+   "buttons": [
+    "Discuss a similar challenge"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Channels",
+     "dd": "Personalized non-personal promotion journeys, First- and third-party communications, EHR targeting (added when the program was extended)",
+     "ddLines": 5,
+     "shown": true
+    },
+    {
+     "dt": "Therapy area",
+     "dd": "Respiratory",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "case-studies--white-space-npp-mature-respiratory"
+ },
+ "/cookies/": {
+  "390": {
+   "height": 123,
+   "kicker": "",
+   "title": "Cookie Policy",
+   "titleLines": 1,
+   "lede": "",
+   "ledeLines": 0,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "1440": {
+   "height": 186,
+   "kicker": "",
+   "title": "Cookie Policy",
+   "titleLines": 1,
+   "lede": "",
+   "ledeLines": 0,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "page": "cookies"
+ },
+ "/eventops/": {
+  "390": {
+   "height": 636,
+   "kicker": "01 · Campaign & Event Operations",
+   "title": "HCP event operations, from registration to follow-up",
+   "titleLines": 3,
+   "lede": "We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each event connects to the campaigns around it, and engaged HCPs go to your field team.",
+   "ledeLines": 5,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "07 Go live: campaigns, media & events08 Field handoff & follow-up",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Cvent, Zoom, Microsoft Teams, ON24, SpotMe",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Plan (before) · Run (during) · Measure (after)",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 438,
+   "kicker": "01 · Campaign & Event Operations",
+   "title": "HCP event operations, from registration to follow-up",
+   "titleLines": 2,
+   "lede": "We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each event connects to the campaigns around it, and engaged HCPs go to your field team.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "07 Go live: campaigns, media & events08 Field handoff & follow-up",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Cvent, Zoom, Microsoft Teams, ON24, SpotMe",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Plan (before) · Run (during) · Measure (after)",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "eventops"
+ },
+ "/how-we-work/": {
+  "390": {
+   "height": 615,
+   "kicker": "",
+   "title": "One operating model, from brief to measured result",
+   "titleLines": 3,
+   "lede": "Nine stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team",
+    "See the lifecycle"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Stages",
+     "dd": "Nine, from Brief & diagnosis to Measure & optimize",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Phases",
+     "dd": "Plan 01–03Build & release 04–06Run & measure 07–09",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Your team",
+     "dd": "Engagement managersOmnichannel orchestratorsLiaisons",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 380,
+   "kicker": "",
+   "title": "One operating model, from brief to measured result",
+   "titleLines": 2,
+   "lede": "Nine stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team",
+    "See the lifecycle"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Stages",
+     "dd": "Nine, from Brief & diagnosis to Measure & optimize",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Phases",
+     "dd": "Plan 01–03Build & release 04–06Run & measure 07–09",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Your team",
+     "dd": "Engagement managersOmnichannel orchestratorsLiaisons",
+     "ddLines": 3,
+     "shown": true
+    }
+   ]
+  },
+  "page": "how-we-work"
+ },
+ "/partner-access/": {
+  "390": {
+   "height": 188,
+   "kicker": "",
+   "title": "Partner portal",
+   "titleLines": 1,
+   "lede": "Private program resources for clients and partners with an Indegene account.",
+   "ledeLines": 2,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "1440": {
+   "height": 230,
+   "kicker": "",
+   "title": "Partner portal",
+   "titleLines": 1,
+   "lede": "Private program resources for clients and partners with an Indegene account.",
+   "ledeLines": 1,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "page": "partner-access"
+ },
+ "/rfp/": {
+  "390": {
+   "height": 501,
+   "kicker": "For sourcing and evaluation teams",
+   "title": "What evaluators need, in one place",
+   "titleLines": 2,
+   "lede": "Offerings, evidence, engagement models, governance and security, in one place.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Programs",
+     "dd": "19 published, each with measured outcomes",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Reported results",
+     "dd": "$176.2M incremental revenue and sales across 5 programs*",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Engagement models",
+     "dd": "5, including gain-share",
+     "ddLines": 0,
+     "shown": false
+    },
+    {
+     "dt": "Parent company",
+     "dd": "20 of 20 trusted by top 20 global pharma companies",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 382,
+   "kicker": "For sourcing and evaluation teams",
+   "title": "What evaluators need, in one place",
+   "titleLines": 2,
+   "lede": "Offerings, evidence, engagement models, governance and security, in one place.",
+   "ledeLines": 1,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Programs",
+     "dd": "19 published, each with measured outcomes",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Reported results",
+     "dd": "$176.2M incremental revenue and sales across 5 programs*",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Engagement models",
+     "dd": "5, including gain-share",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Parent company",
+     "dd": "20 of 20 trusted by top 20 global pharma companies",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "rfp"
+ },
+ "/thanks/": {
+  "390": {
+   "height": 123,
+   "kicker": "",
+   "title": "Thank you",
+   "titleLines": 1,
+   "lede": "",
+   "ledeLines": 0,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "1440": {
+   "height": 186,
+   "kicker": "",
+   "title": "Thank you",
+   "titleLines": 1,
+   "lede": "",
+   "ledeLines": 0,
+   "buttons": [],
+   "links": [],
+   "rows": []
+  },
+  "page": "thanks"
+ },
+ "/trust/": {
+  "390": {
+   "height": 557,
+   "kicker": "",
+   "title": "Security, privacy, compliance and responsible AI",
+   "titleLines": 3,
+   "lede": "How we protect data and route content through your review. How we govern AI, and how we keep this website accessible.",
+   "ledeLines": 3,
+   "buttons": [
+    "Ask a security or compliance question"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Certifications",
+     "dd": "ISO/IEC 27001:2022 and ISO/IEC 27701:2019 (BSI)CMMI Level 5",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Responsible AI",
+     "dd": "Brand, medical and market teams decide what is released.",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Accessibility",
+     "dd": "Partially conformant with WCAG 2.2 level AA",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 380,
+   "kicker": "",
+   "title": "Security, privacy, compliance and responsible AI",
+   "titleLines": 2,
+   "lede": "How we protect data and route content through your review. How we govern AI, and how we keep this website accessible.",
+   "ledeLines": 2,
+   "buttons": [
+    "Ask a security or compliance question"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Certifications",
+     "dd": "ISO/IEC 27001:2022 and ISO/IEC 27701:2019 (BSI)CMMI Level 5",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Responsible AI",
+     "dd": "Brand, medical and market teams decide what is released.",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Accessibility",
+     "dd": "Partially conformant with WCAG 2.2 level AA",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "trust"
+ },
+ "/what-we-do/": {
+  "390": {
+   "height": 535,
+   "kicker": "Omnichannel Marketing & Media Operations",
+   "title": "What we do",
+   "titleLines": 1,
+   "lede": "Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "01",
+     "dd": "Campaign & Event Operations",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "02",
+     "dd": "Omnichannel Strategy & Activation",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "03",
+     "dd": "Marketing & Media Operations",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "04",
+     "dd": "Growth & Visibility",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 358,
+   "kicker": "Omnichannel Marketing & Media Operations",
+   "title": "What we do",
+   "titleLines": 1,
+   "lede": "Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "01",
+     "dd": "Campaign & Event Operations",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "02",
+     "dd": "Omnichannel Strategy & Activation",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "03",
+     "dd": "Marketing & Media Operations",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "04",
+     "dd": "Growth & Visibility",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do"
+ },
+ "/what-we-do/ai-search-optimization/": {
+  "390": {
+   "height": 539,
+   "kicker": "04 · Growth & Visibility",
+   "title": "AI search monitoring and operations",
+   "titleLines": 2,
+   "lede": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
+   "ledeLines": 5,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "Alongside the lifecycle",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Baseline, improve, monitor",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 438,
+   "kicker": "04 · Growth & Visibility",
+   "title": "AI search monitoring and operations",
+   "titleLines": 2,
+   "lede": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "Alongside the lifecycle",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Baseline, improve, monitor",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--ai-search-optimization"
+ },
+ "/what-we-do/campaign-operations/": {
+  "390": {
+   "height": 597,
+   "kicker": "01 · Campaign & Event Operations",
+   "title": "Campaign build, QA and release operations",
+   "titleLines": 2,
+   "lede": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "05 Content adaptation & review routing06 Build, QA & release",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Salesforce, Veeva, Adobe, Infobip, Jira, your marketing automation platform",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Each release passes the same gates",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 438,
+   "kicker": "01 · Campaign & Event Operations",
+   "title": "Campaign build, QA and release operations",
+   "titleLines": 2,
+   "lede": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "05 Content adaptation & review routing06 Build, QA & release",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Salesforce, Veeva, Adobe, Infobip, Jira, your marketing automation platform",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Each release passes the same gates",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--campaign-operations"
+ },
+ "/what-we-do/lifecycle-optimization/": {
+  "390": {
+   "height": 589,
+   "kicker": "04 · Growth & Visibility",
+   "title": "Lifecycle Optimization",
+   "titleLines": 1,
+   "lede": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
+   "ledeLines": 5,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "01 Brief · 02 Audiences · 03 Journeys · 07 Go live · 08 Field · 09 Measure",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Invisage™ healthcare professional (HCP) Insights, NEXT HCP Journey Optimization, Digital Rep Equivalence, Customer Scoring",
+     "ddLines": 4,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Target, run, measure, repeat",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 394,
+   "kicker": "04 · Growth & Visibility",
+   "title": "Lifecycle Optimization",
+   "titleLines": 1,
+   "lede": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "01 Brief · 02 Audiences · 03 Journeys · 07 Go live · 08 Field · 09 Measure",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Invisage™ healthcare professional (HCP) Insights, NEXT HCP Journey Optimization, Digital Rep Equivalence, Customer Scoring",
+     "ddLines": 5,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Target, run, measure, repeat",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--lifecycle-optimization"
+ },
+ "/what-we-do/marketing-operations/": {
+  "390": {
+   "height": 520,
+   "kicker": "03 · Marketing & Media Operations",
+   "title": "Marketing Operations",
+   "titleLines": 1,
+   "lede": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "04 Platform readiness & integration",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Salesforce, Adobe, Microsoft, Infobip, Jira, NEXT Commercial Data Warehouse",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "We work in your systems",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 358,
+   "kicker": "03 · Marketing & Media Operations",
+   "title": "Marketing Operations",
+   "titleLines": 1,
+   "lede": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "04 Platform readiness & integration",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Salesforce, Adobe, Microsoft, Infobip, Jira, NEXT Commercial Data Warehouse",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "We work in your systems",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--marketing-operations"
+ },
+ "/what-we-do/media-planning-operations/": {
+  "390": {
+   "height": 527,
+   "kicker": "03 · Marketing & Media Operations",
+   "title": "Media Planning & Operations",
+   "titleLines": 2,
+   "lede": "We plan, buy, traffic and optimize HCP media for pharma and biotech brands, in full or alongside your media agency.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "03 Journeys · 06 Build & QA · 07 Go live",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Programmatic display, EHR messaging, Paid search, Paid social",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Four steps, one team",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 358,
+   "kicker": "03 · Marketing & Media Operations",
+   "title": "Media Planning & Operations",
+   "titleLines": 1,
+   "lede": "We plan, buy, traffic and optimize HCP media for pharma and biotech brands, in full or alongside your media agency.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "03 Journeys · 06 Build & QA · 07 Go live",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Channels",
+     "dd": "Programmatic display, EHR messaging, Paid search, Paid social",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Four steps, one team",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--media-planning-operations"
+ },
+ "/what-we-do/omnichannel-activation/": {
+  "390": {
+   "height": 520,
+   "kicker": "02 · Omnichannel Strategy & Activation",
+   "title": "Omnichannel Activation",
+   "titleLines": 1,
+   "lede": "We take your pharma brand's omnichannel plan live across owned channels, change the sequence as HCPs respond and keep your field team in step.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "07 Go live: campaigns, media & events08 Field handoff & follow-up",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Salesforce, Adobe, Infobip",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Each response decides the next touch",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 358,
+   "kicker": "02 · Omnichannel Strategy & Activation",
+   "title": "Omnichannel Activation",
+   "titleLines": 1,
+   "lede": "We take your pharma brand's omnichannel plan live across owned channels, change the sequence as HCPs respond and keep your field team in step.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "07 Go live: campaigns, media & events08 Field handoff & follow-up",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Salesforce, Adobe, Infobip",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Each response decides the next touch",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--omnichannel-activation"
+ },
+ "/what-we-do/omnichannel-strategy-orchestration/": {
+  "390": {
+   "height": 667,
+   "kicker": "02 · Omnichannel Strategy & Activation",
+   "title": "Omnichannel Strategy & Orchestration",
+   "titleLines": 2,
+   "lede": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
+   "ledeLines": 5,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "01 Brief · 02 Audiences · 03 Journeys · 09 Measure",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Invisage™ healthcare professional (HCP) Insights, HCP Smart Profile, Customer Scoring, NEXT HCP Journey Optimization, Digital Rep Equivalence, Channel Effectiveness model, Promotional mix optimizer",
+     "ddLines": 6,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Plan first, then measure against it",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 458,
+   "kicker": "02 · Omnichannel Strategy & Activation",
+   "title": "Omnichannel Strategy & Orchestration",
+   "titleLines": 2,
+   "lede": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Lifecycle stages",
+     "dd": "01 Brief · 02 Audiences · 03 Journeys · 09 Measure",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Runs inside",
+     "dd": "Invisage™ healthcare professional (HCP) Insights, HCP Smart Profile, Customer Scoring, NEXT HCP Journey Optimization, Digital Rep Equivalence, Channel Effectiveness model, Promotional mix optimizer",
+     "ddLines": 8,
+     "shown": true
+    },
+    {
+     "dt": "How it runs",
+     "dd": "Plan first, then measure against it",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "what-we-do--omnichannel-strategy-orchestration"
+ },
+ "/who-we-serve/": {
+  "390": {
+   "height": 623,
+   "kicker": "",
+   "title": "Pharma, biotech, medtech and animal health teams",
+   "titleLines": 2,
+   "lede": "We run HCP and patient campaigns and events for four life sciences industries. Start with your industry, or with your role.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team",
+    "Start with your role"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Pharmaceuticals",
+     "dd": "19 relevant case studies",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Emerging biotech",
+     "dd": "5 relevant case studies",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Medical devices & diagnostics",
+     "dd": "No published case study yet",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Animal health",
+     "dd": "No published case study yet",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 380,
+   "kicker": "",
+   "title": "Pharma, biotech, medtech and animal health teams",
+   "titleLines": 2,
+   "lede": "We run HCP and patient campaigns and events for four life sciences industries. Start with your industry, or with your role.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team",
+    "Start with your role"
+   ],
+   "links": [],
+   "rows": [
+    {
+     "dt": "Pharmaceuticals",
+     "dd": "19 relevant case studies",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Emerging biotech",
+     "dd": "5 relevant case studies",
+     "ddLines": 1,
+     "shown": true
+    },
+    {
+     "dt": "Medical devices & diagnostics",
+     "dd": "No published case study yet",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Animal health",
+     "dd": "No published case study yet",
+     "ddLines": 1,
+     "shown": true
+    }
+   ]
+  },
+  "page": "who-we-serve"
+ },
+ "/who-we-serve/animal-health/": {
+  "390": {
+   "height": 601,
+   "kicker": "Animal health",
+   "title": "Omnichannel marketing and media operations for animal health",
+   "titleLines": 3,
+   "lede": "For animal health companies engaging veterinarians and clinic teams across audiences and territories.",
+   "ledeLines": 3,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Where we usually start",
+     "dd": "Campaign OperationsEventOps",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "Several audiences · Territory coverage",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 462,
+   "kicker": "Animal health",
+   "title": "Omnichannel marketing and media operations for animal health",
+   "titleLines": 3,
+   "lede": "For animal health companies engaging veterinarians and clinic teams across audiences and territories.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Where we usually start",
+     "dd": "Campaign OperationsEventOps",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "Several audiences · Territory coverage",
+     "ddLines": 2,
+     "shown": true
+    }
+   ]
+  },
+  "page": "who-we-serve--animal-health"
+ },
+ "/who-we-serve/emerging-biotech/": {
+  "390": {
+   "height": 693,
+   "kicker": "Emerging biotech",
+   "title": "Launch marketing and media operations for emerging biotech",
+   "titleLines": 3,
+   "lede": "For biotechs launching their first or second product without a full commercial infrastructure, where every HCP and every dollar of launch budget counts.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Relevant programs",
+     "dd": "5 case studies, each with a reported result",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Where we usually start",
+     "dd": "Omnichannel ActivationMarketing OperationsOmnichannel Strategy & OrchestrationCampaign Operations",
+     "ddLines": 5,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "No full-footprint field force · Commercial operations built from scratch · Investor-visible launch metrics",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 462,
+   "kicker": "Emerging biotech",
+   "title": "Launch marketing and media operations for emerging biotech",
+   "titleLines": 3,
+   "lede": "For biotechs launching their first or second product without a full commercial infrastructure, where every HCP and every dollar of launch budget counts.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Relevant programs",
+     "dd": "5 case studies, each with a reported result",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Where we usually start",
+     "dd": "Omnichannel ActivationMarketing OperationsOmnichannel Strategy & OrchestrationCampaign Operations",
+     "ddLines": 5,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "No full-footprint field force · Commercial operations built from scratch · Investor-visible launch metrics",
+     "ddLines": 4,
+     "shown": true
+    }
+   ]
+  },
+  "page": "who-we-serve--emerging-biotech"
+ },
+ "/who-we-serve/medtech-diagnostics/": {
+  "390": {
+   "height": 670,
+   "kicker": "Medical devices & diagnostics",
+   "title": "Omnichannel marketing operations for medtech and diagnostics",
+   "titleLines": 3,
+   "lede": "For medtech and diagnostics companies selling into longer, education-led cycles where awareness, reimbursement questions and qualified leads drive growth.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Where we usually start",
+     "dd": "Omnichannel ActivationEventOpsCampaign Operations",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "Low awareness · Perceived reimbursement barriers · Sales teams need qualified leads",
+     "ddLines": 3,
+     "shown": true
+    }
+   ]
+  },
+  "1440": {
+   "height": 462,
+   "kicker": "Medical devices & diagnostics",
+   "title": "Omnichannel marketing operations for medtech and diagnostics",
+   "titleLines": 3,
+   "lede": "For medtech and diagnostics companies selling into longer, education-led cycles where awareness, reimbursement questions and qualified leads drive growth.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Where we usually start",
+     "dd": "Omnichannel ActivationEventOpsCampaign Operations",
+     "ddLines": 3,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "Low awareness · Perceived reimbursement barriers · Sales teams need qualified leads",
+     "ddLines": 3,
+     "shown": true
+    }
+   ]
+  },
+  "page": "who-we-serve--medtech-diagnostics"
+ },
+ "/who-we-serve/pharmaceuticals/": {
+  "390": {
+   "height": 671,
+   "kicker": "Pharmaceuticals",
+   "title": "Omnichannel marketing and media operations for pharmaceutical brands",
+   "titleLines": 3,
+   "lede": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.",
+   "ledeLines": 4,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Relevant programs",
+     "dd": "19 case studies, each with a reported result",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Where we usually start",
+     "dd": "Omnichannel Strategy & OrchestrationLifecycle OptimizationOmnichannel Activation",
+     "ddLines": 4,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "Field reprioritization · Whitespace left unreached · MLR and localization drag · Omnichannel spend under scrutiny",
+     "ddLines": 0,
+     "shown": false
+    }
+   ]
+  },
+  "1440": {
+   "height": 462,
+   "kicker": "Pharmaceuticals",
+   "title": "Omnichannel marketing and media operations for pharmaceutical brands",
+   "titleLines": 3,
+   "lede": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.",
+   "ledeLines": 2,
+   "buttons": [
+    "Talk to our team"
+   ],
+   "links": [
+    "See relevant programs"
+   ],
+   "rows": [
+    {
+     "dt": "Relevant programs",
+     "dd": "19 case studies, each with a reported result",
+     "ddLines": 2,
+     "shown": true
+    },
+    {
+     "dt": "Where we usually start",
+     "dd": "Omnichannel Strategy & OrchestrationLifecycle OptimizationOmnichannel Activation",
+     "ddLines": 4,
+     "shown": true
+    },
+    {
+     "dt": "Pressures we hear",
+     "dd": "Field reprioritization · Whitespace left unreached · MLR and localization drag · Omnichannel spend under scrutiny",
+     "ddLines": 5,
+     "shown": true
+    }
+   ]
+  },
+  "page": "who-we-serve--pharmaceuticals"
+ }
+}

@@ -5,9 +5,9 @@
 .logo-wall--text { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .platforms { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0; margin: var(--sp-2) 0 0; }
 .platforms li { font-weight: 700; font-size: var(--fs-2); padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--bg-white); color: var(--ink); }
-:is(.on-dark,.hero,.phero,.band--midnight,.band--navy,.band--deep,.cta-band) .platforms li { background: rgba(255,255,255,.04); border-color: var(--line-dark); color: #fff; }
+:is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.cta-band) .platforms li { background: rgba(255,255,255,.04); border-color: var(--line-dark); color: #fff; }
 .tm-note { font-size: var(--fs-1); color: var(--muted); margin-top: var(--sp-3); max-width: 70ch; }
-:is(.on-dark,.hero,.phero,.band--midnight,.band--navy,.band--deep,.cta-band) .tm-note { color: var(--on-dark-3); }
+:is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.cta-band) .tm-note { color: var(--on-dark-3); }
 
 /* ---- consent banner (06 P1-4, 02 #2): a slim bar docked to the bottom edge, never over focus ----
    One row on desktop (<= 96px: title and text inline, equal-weight choices on the right), at most

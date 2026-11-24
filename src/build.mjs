@@ -94,7 +94,7 @@ const assetsDir = join(DIST, 'assets');
 mkdirSync(join(assetsDir, 'img', 'partners'), { recursive: true });
 mkdirSync(join(assetsDir, 'fonts'), { recursive: true });
 
-const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'pages-services.css', 'pages-org.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-services.css', 'v4-org.css', 'v4-proof.css', 'v4-platform.css', 'v4-viewport.css', 'v4-type.css', 'v5-kit.css', 'v5-proof.css'];
+const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'pages-services.css', 'pages-org.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-services.css', 'v4-org.css', 'v4-proof.css', 'v4-platform.css', 'v4-viewport.css', 'v4-type.css', 'v5-kit.css', 'v5-proof.css', 'v5-hero.css'];
 if (NETLIFY_REVIEW) cssOrder.push('review-netlify.css');   // banner and switched-off form styles, review copy only
 const css = cssOrder.map((f) => readFileSync(join(ROOT, 'src/assets/css', f), 'utf8')).join('\n');
 // The minifier below removes spaces before ":", which would turn a descendant
@@ -134,8 +134,8 @@ const motion = [['vendor', 'gsap.min.js'], ['vendor', 'ScrollTrigger.min.js'], [
 });
 // Perf R3: no static motion <script> tags (layout.mjs renders none for an empty list). Pages with motion: true get
 // <meta name="ommo-motion">, and ui.js fetches the three only on wide screens with motion allowed.
-// Fonts: one preload (Outfit: body copy and the hero headline); Nunito Sans (h2-h4) loads from the stylesheet.
-const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], fontDisplay: fontUrls.NUNITO, font: fontUrls.OUTFIT };
+// Fonts: one preload (Outfit: body copy, banner titles and all headings since 24 Nov 2026). Nunito Sans is no longer used.
+const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], font: fontUrls.OUTFIT };   // headings are Outfit too (24 Nov 2026), so Nunito Sans is no longer preloaded
 const motionMeta = `<meta name="ommo-motion" content="${motion.join(' ')}">`;
 
 // Images: top-level files plus the partners/ folder. Each is copied under its own name (admin, partner portal,

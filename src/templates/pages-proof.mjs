@@ -2,7 +2,7 @@ import { html, raw } from '../lib/html.mjs';
 import { STAGES, INDUSTRY_LABELS } from '../lib/content.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, snapshot, verify, tag,
-  stageChip, stagesLabel, isReview, contactLink,
+  stageChip, stagesLabel, isReview, contactLink, heroLedger, fitList,
 } from './components.mjs';
 import { caseDates, entityIds } from '../lib/seo.mjs';
 
@@ -10,9 +10,11 @@ import { caseDates, entityIds } from '../lib/seo.mjs';
 const caseImage = (k) => html`<figure class="case-image"><img src="${k.image.src}" alt="${k.image.alt}"${k.image.width ? raw(` width="${Number(k.image.width)}" height="${Number(k.image.height)}"`) : ''} loading="lazy" decoding="async"></figure>`;
 
 // No media column: photograph slots were removed (owner decision, 13 Oct 2026), so the hero is text only.
-export const phero = (crumbs, kicker, title, lede, extra = '') => html`
+// Light "ledger" banner (Option A, v5-hero.css): copy left; an optional heroLedger() on the right.
+export const phero = (crumbs, kicker, title, lede, extra = '', ledger = '') => html`
 <section class="phero"><div class="container phero__inner">
-  <div>${breadcrumbs(crumbs)}${kicker ? html`<p class="kicker">${kicker}</p>` : ''}<h1>${title}</h1>${lede ? html`<p class="lead">${lede}</p>` : ''}${extra}</div>
+  <div class="phero__copy">${breadcrumbs(crumbs)}${kicker ? html`<p class="kicker">${kicker}</p>` : ''}<h1>${title}</h1>${lede ? html`<p class="lead">${lede}</p>` : ''}${extra}</div>
+  ${ledger}
 </div></section>`;
 
 // Content notes attached to one field of a case: "results.3", "approach.0", "ip.1",
@@ -113,7 +115,11 @@ export function proofIndex(c) {
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }],
     section: '/case-studies/',
     body: html`
-${phero([{ label: 'Home', href: '/' }, { label: 'Case studies' }], 'Insights & proof', `${c.cases.length} programs, each with a reported result`, 'Programs we ran across launch, whitespace and mature brands. Find one like yours by the service it used, the therapy area or the lifecycle stage.', html`<div class="phero__meta">${linkArrow('#outcomes', 'Totals, periods and methods')}</div>`)}
+${phero([{ label: 'Home', href: '/' }, { label: 'Case studies' }], 'Insights & proof', `${c.cases.length} programs, each with a reported result`, 'Programs across launch, whitespace and mature brands; find one like yours by service, therapy area or lifecycle stage.', html`<div class="phero__meta">${linkArrow('#outcomes', 'Totals, periods and methods')}</div>`, heroLedger([
+  ['Therapy areas', `${c.totals.therapyAreas.length} therapy areas`],
+  ['Brand stages', `${stages.length} brand stages`],
+  ['Services used', `${c.services.filter((s) => c.cases.some((k) => k.services.includes(s.slug))).length} of our ${c.services.length} services`],
+]))}
 <section class="band" aria-labelledby="lib-h">
   <div class="container">
     <h2 id="lib-h" class="visually-hidden">Case-study library</h2>
@@ -139,6 +145,16 @@ ${ctaBand({ title: 'Want every case study in one document?', text: 'The compendi
   };
 }
 
+// Banner ledger for a case (Option A): the period (or, when it is not stated, the region), the channels, then the
+// therapy area (last, so phones, which show two rows, do not repeat the topic tag). All from the case record;
+// rows with nothing reported are left out.
+const stated = (v) => (v && !/^not (stated|described)/i.test(v) ? v : '');
+const caseLedger = (k) => [
+  stated(k.period) ? ['Period', k.period] : ['Region', k.region || ''],
+  ['Channels', fitList((k.channels || []).slice(0, 4))],
+  ['Therapy area', stated(k.therapyArea)],
+];
+
 // Industry pages that list this case (matchedCases) or serve its industry: linked back from the case.
 const industriesFor = (c, k) => c.industries.filter((i) => (i.matchedCases || []).includes(k.slug) || i.industryKey === k.industry || (i.caseFilter?.stage || []).includes(k.stage));
 
@@ -163,10 +179,11 @@ export function casePage(c, k) {
     body: html`
 <article class="case" data-case-slug="${k.slug}">
   <section class="phero"><div class="container phero__inner">
-    <div>${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }, { label: k.cardTitle }])}
+    <div class="phero__copy">${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Case studies', href: '/case-studies/' }, { label: k.cardTitle }])}
       <div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}${tag(INDUSTRY_LABELS[k.industry], 'muted')}</div>
       <h1>${k.title}${flag(k, 'title')}</h1><p class="lead">${k.summary}</p>
       <div class="actions phero__actions">${button({ ...heroCta, label: 'Discuss a similar challenge', track: `case_hero_${k.slug}`, iconName: '' })}</div></div>
+    ${heroLedger(caseLedger(k))}
   </div></section>
   <section class="case-results on-dark" aria-label="Headline results"><div class="container"><div class="stats stats--${Math.min(k.headline.length, 4)}">${k.headline.map((m) => stat(m, { src: 'Reported result' }))}</div></div></section>
   <div class="container case__layout">

@@ -2,7 +2,7 @@
   {
     "slug": "pharmaceuticals",
     "name": "Pharmaceuticals",
-    "h1": "Omnichannel marketing and media operations for pharmaceutical brands",
+    "h1": "Marketing and media operations for pharma brands",
     "teamLabel": "pharma",
     "menuDesc": "Launches and in-market brands",
     "industryKey": "pharma",
@@ -10,7 +10,7 @@
       "title": "Marketing and media operations for pharma",
       "description": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan."
     },
-    "intro": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need to work from one plan.",
+    "intro": "For pharma companies running launches and in-market brands across many markets, where field, marketing and digital teams need one plan.",
     "pressures": [
       {
         "title": "Field reprioritization",
@@ -95,7 +95,7 @@
   {
     "slug": "emerging-biotech",
     "name": "Emerging biotech",
-    "h1": "Launch marketing and media operations for emerging biotech",
+    "h1": "Launch marketing and media operations for biotech",
     "teamLabel": "biotech",
     "menuDesc": "First and second launches",
     "industryKey": "biotech",
@@ -103,7 +103,7 @@
       "title": "Launch marketing and media operations for emerging biotech",
       "description": "For biotechs launching a first or second product without full commercial infrastructure, where every HCP and every dollar of launch budget counts."
     },
-    "intro": "For biotechs launching their first or second product without a full commercial infrastructure, where every HCP and every dollar of launch budget counts.",
+    "intro": "For biotechs launching their first or second product without a full commercial infrastructure, where every HCP and launch dollar counts.",
     "pressures": [
       {
         "title": "No full-footprint field force",
@@ -193,7 +193,7 @@
   {
     "slug": "medtech-diagnostics",
     "name": "Medical devices & diagnostics",
-    "h1": "Omnichannel marketing operations for medtech and diagnostics",
+    "h1": "Marketing operations for medtech and diagnostics",
     "teamLabel": "medtech and diagnostics",
     "menuDesc": "Education-led adoption",
     "industryKey": "medtech-diagnostics",
@@ -201,7 +201,7 @@
       "title": "Omnichannel marketing for medtech & diagnostics",
       "description": "For medtech and diagnostics companies in longer, education-led sales cycles where awareness, reimbursement questions and qualified leads drive growth."
     },
-    "intro": "For medtech and diagnostics companies selling into longer, education-led cycles where awareness, reimbursement questions and qualified leads drive growth.",
+    "intro": "For medtech and diagnostics teams in longer, education-led cycles, where awareness, reimbursement questions and qualified leads drive growth.",
     "pressures": [
       {
         "title": "Low awareness",
@@ -280,7 +280,7 @@
   {
     "slug": "animal-health",
     "name": "Animal health",
-    "h1": "Omnichannel marketing and media operations for animal health",
+    "h1": "Marketing and media operations for animal health",
     "teamLabel": "animal health",
     "menuDesc": "Vets, clinics and owners",
     "industryKey": "animal-health",

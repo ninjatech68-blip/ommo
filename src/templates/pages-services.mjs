@@ -7,7 +7,7 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, tag,
-  ctaBand, faqList, verify, contactLink,
+  ctaBand, faqList, verify, contactLink, heroLedger, fitList,
 } from './components.mjs';
 import { offerPanels } from './offer.mjs';
 import { activation, systemContext, measurement, fieldHandoff, mediaFlow, aiLayers, eventOps } from './drawings.mjs';
@@ -57,6 +57,24 @@ const groupOf = (c, slug) => {
   return i < 0 ? null : { n: pad(i + 1), ...c.offer.groups[i] };
 };
 const kickerFor = (c, slug) => { const g = groupOf(c, slug); return g ? `${g.n} · ${g.name}` : 'What we do'; };
+
+// Banner ledger rows (Option A, v5-hero.css), from services.json / eventops.json / lifecycle.json only.
+// Stages: see ledgerStages (one full name, two or three short names, four or more as ranges).
+const ledgerStages = (c, ids) => {
+  const st = stageNums(c, ids).map((n) => c.lifecycle.stages[n - 1]);
+  // Banner standard: two lines at most. One stage: its full name. Two or three: short names. Four or more: the ranges.
+  if (st.length === 1) return `${pad(st[0].n)} ${st[0].name}`;
+  return st.length <= 3 ? st.map((s) => `${pad(s.n)} ${s.short || s.name}`).join(' · ') : stageList(c, ids);
+};
+const serviceLedger = (c, s) => {
+  const tools = (s.tools || []).map(toolName).map((x) => x.name);
+  const channels = s.how?.channels || [];
+  return [
+    ['Lifecycle stages', s.stageAll ? 'Alongside the lifecycle' : ledgerStages(c, s.stages || [])],
+    tools.length ? ['Runs inside', fitList(tools, 36)] : ['Channels', fitList(channels.slice(0, 4))],
+    ['How it runs', s.how?.title || ''],
+  ];
+};
 
 const toolName = (t) => (typeof t === 'string' ? { name: t } : t);
 const listNames = (arr) => (arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} and ${arr[arr.length - 1]}`);
@@ -180,19 +198,16 @@ export function servicesIndex(c) {
     body: html`
 <div class="svx svx--v4">
 <section class="phero" aria-labelledby="wwd-h"><div class="container phero__inner">
-  <div>
+  <div class="phero__copy">
     ${breadcrumbs([HOME, { label: 'What we do' }])}
     <p class="kicker">Omnichannel Marketing &amp; Media Operations</p>
     <h1 id="wwd-h">What we do</h1>
     <p class="lead">Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms.</p>
-    <div class="actions">
-      ${button({ ...contactLink({ src: 'what-we-do' }), label: 'Talk to our team', track: 'wwd_hero_expert', size: 'lg' })}
+    <div class="actions phero__actions">
+      ${button({ ...contactLink({ src: 'what-we-do' }), label: 'Talk to our team', track: 'wwd_hero_expert' })}
     </div>
   </div>
-  <div class="phero__panel wwd-jump">
-    <p class="kicker">Four groups</p>
-    <ol class="wwd-jump__list">${groups.map((g) => html`<li><a href="#wwd-${g.id}" data-track="cta_click" data-cta="wwd_jump_${g.id}"><span class="wwd-jump__n" aria-hidden="true">${g.n}</span><span>${g.name}</span></a></li>`)}</ol>
-  </div>
+  ${heroLedger(groups.map((g) => [g.n, html`<a href="#wwd-${g.id}" data-track="cta_click" data-cta="wwd_jump_${g.id}">${g.name}</a>`]), { variant: 'jump' })}
 </div></section>
 
 <section class="offer" id="offer" aria-labelledby="offer-h">
@@ -318,7 +333,7 @@ export function servicePage(c, s) {
     body: html`
 <div class="svx svx--v4${s.lean ? ' svx--lean' : ''}">
 <section class="phero" aria-labelledby="svc-h"><div class="container phero__inner">
-  <div>
+  <div class="phero__copy">
     ${breadcrumbs([HOME, WWD, { label: s.name }])}
     <p class="kicker">${kickerFor(c, s.slug)}</p>
     <h1 id="svc-h">${s.h1 || s.name}</h1>
@@ -327,6 +342,7 @@ export function servicePage(c, s) {
       ${button({ ...contactLink({ topic: s.slug, src: s.slug }), label: 'Talk to our team', track: `svc_hero_${s.slug}` })}
     </div>
   </div>
+  ${heroLedger(serviceLedger(c, s))}
 </div></section>
 
 ${s.problem?.length ? whySection(s.slug, s.problem, bg(), s.problemLine) : ''}
@@ -407,7 +423,7 @@ export function eventopsPage(c) {
     body: html`
 <div class="svx svx--v4">
 <section class="phero" aria-labelledby="ev-h"><div class="container phero__inner">
-  <div>
+  <div class="phero__copy">
     ${breadcrumbs([HOME, WWD, { label: 'EventOps' }])}
     <p class="kicker">${kickerFor(c, 'event-operations')}</p>
     <h1 id="ev-h">${ev.headline}</h1>
@@ -416,6 +432,11 @@ export function eventopsPage(c) {
       ${button({ ...contactLink({ topic: 'event-operations', src: 'eventops' }), label: 'Talk to our team', track: 'eventops_hero' })}
     </div>
   </div>
+  ${heroLedger([
+    ['Lifecycle stages', ledgerStages(c, evStages)],
+    ['Runs inside', fitList(ev.platforms || [])],
+    ['How it runs', (ev.phases || []).map((p) => `${p.name} (${String(p.when || '').toLowerCase()})`).join(' · ')],
+  ])}
 </div></section>
 
 ${ev.problem?.length ? whySection('eventops', ev.problem, '', ev.problemLine) : ''}
@@ -480,8 +501,8 @@ export function aiPage(c) {
     section: '/ai/',
     body: html`
 <div class="svx svx--v4">
-<section class="phero phero--deep ai-hero" aria-labelledby="ai-h"><div class="container phero__inner">
-  <div>
+<section class="phero ai-hero" aria-labelledby="ai-h"><div class="container phero__inner">
+  <div class="phero__copy">
     ${breadcrumbs([HOME, { label: 'AI & Cortex' }])}
     <p class="kicker">Powered by Indegene Cortex</p>
     <h1 id="ai-h">${ai.headline}</h1>
@@ -490,6 +511,12 @@ export function aiPage(c) {
       ${button({ ...contactLink({ topic: 'ai-cortex', src: 'ai' }), label: 'Talk to our team', track: 'ai_hero' })}
     </div>
   </div>
+  ${heroLedger([
+    ['AI layers', ai.layers.map(verb).join(' · ')],
+    ['Where it works', stageList(c, c.lifecycle.stages.filter((st) => st.ai).map((st) => st.id))],
+    // The Trust Center's one-sentence version of the human-governed principle (two lines, not three).
+    ['Who decides', (((c.trust.sections.find((s) => s.id === 'ai') || {}).facts || []).flatMap((x) => String(x).split('. ')).map((s) => s.trim().replace(/[.]?$/, '.')).find((s) => s.includes(' decide '))) || (ai.principles.find((p) => /human/i.test(p.name)) || {}).text || ''],
+  ])}
 </div></section>
 
 <section class="band" id="cortex" aria-labelledby="cx-h">

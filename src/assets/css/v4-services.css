@@ -10,9 +10,6 @@
 .stage-strip__n { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border: 1px solid currentColor; border-radius: var(--r-pill); font-weight: 600; color: var(--blue-600); white-space: nowrap; }
 .stage-strip__t { color: var(--ink); font-weight: 600; }
 .stage-strip a { color: var(--link, var(--blue-600)); text-decoration: underline; text-underline-offset: 3px; }
-.phero .stage-strip { color: #C3CDE0; }
-.phero .stage-strip__n { color: var(--cyan-300); }
-.phero .stage-strip__t { color: #fff; }
 .band .stage-strip { margin: 0 0 var(--sp-6); }
 
 /* ---- why teams bring us in (exclusive accordion) -------------------------- */

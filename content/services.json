@@ -12,7 +12,7 @@
     },
     "oneLiner": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
     "problemLine": "Briefs arrive incomplete, each channel needs its own build, and one wrong version can reach an HCP or patient.",
-    "intro": "We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platforms, with the same quality gates on each release.",
+    "intro": "We brief, build, check and release HCP and patient campaigns inside your platforms, with the same quality gates on each release.",
     "stages": [
       "content",
       "build"
@@ -200,7 +200,7 @@
     },
     "oneLiner": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
     "problemLine": "Target lists are sized for the field, channel teams plan in silos, and nobody can say what each channel added.",
-    "intro": "We set the omnichannel plan for your pharma brand: which HCPs matter, what each should hear next and through which channel, measured against a control group set before anything is built.",
+    "intro": "We set your brand's omnichannel plan: which HCPs matter, what each hears next and on which channel, measured against a control set first.",
     "stages": [
       "brief",
       "audience",
@@ -650,7 +650,7 @@
     },
     "oneLiner": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
     "problemLine": "Platforms don't talk to each other, HCP data sits in silos, and requests reach the team through email threads.",
-    "intro": "We run HCP marketing operations for life sciences brands: the platforms, data and workflows behind your campaigns, inside the systems you license.",
+    "intro": "We run HCP marketing operations: the platforms, data and workflows behind your campaigns, inside the systems you license.",
     "stages": [
       "platform"
     ],
@@ -777,7 +777,7 @@
     },
     "oneLiner": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
     "problemLine": "Your field team moves to new launches, and a mature brand that still has room to grow loses its support.",
-    "intro": "Lifecycle management for mature pharma brands: we help them keep growing, including in the years before loss of exclusivity (LOE), with precise targeting, coordinated digital coverage and results measured against control.",
+    "intro": "We help mature pharma brands keep growing, including before loss of exclusivity, with precise targeting and results measured against control.",
     "stages": [
       "brief",
       "audience",
@@ -923,7 +923,7 @@
     },
     "oneLiner": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
     "problemLine": "HCPs and patients now ask AI assistants about your disease area. You may not know what those answers say about your brand.",
-    "intro": "With Indegene's AI search (generative engine optimization, GEO) specialists, we check how AI assistants answer questions about your pharma brand and improve the approved content they draw on.",
+    "intro": "With Indegene's AI search specialists, we check how AI assistants answer questions about your brand and improve the approved content they use.",
     "stages": [
       "audience",
       "content",

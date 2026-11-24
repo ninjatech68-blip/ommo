@@ -1,0 +1,540 @@
+{
+ "what-we-do@1440": {
+  "status": 200,
+  "height": 358,
+  "top": 69,
+  "h1": "48px",
+  "rows": 4,
+  "visRows": 4,
+  "crumbs": [
+   "Home",
+   "What we do"
+  ],
+  "overflow": false,
+  "next": "offer",
+  "errs": []
+ },
+ "what-we-do@390": {
+  "status": 200,
+  "height": 535,
+  "top": 69,
+  "h1": "32px",
+  "rows": 4,
+  "visRows": 4,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "offer",
+  "errs": []
+ },
+ "service@1440": {
+  "status": 200,
+  "height": 438,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "What we do",
+   "Campaign Operations"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "service@390": {
+  "status": 200,
+  "height": 597,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "What we do"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "service-media@1440": {
+  "status": 200,
+  "height": 358,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "What we do",
+   "Media Planning & Operations"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "service-media@390": {
+  "status": 200,
+  "height": 527,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "What we do"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "service-lifecycle@1440": {
+  "status": 200,
+  "height": 394,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "What we do",
+   "Lifecycle Optimization"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "service-lifecycle@390": {
+  "status": 200,
+  "height": 589,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "What we do"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "eventops@1440": {
+  "status": 200,
+  "height": 438,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "What we do",
+   "EventOps"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "eventops@390": {
+  "status": 200,
+  "height": 636,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "What we do"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "ai@1440": {
+  "status": 200,
+  "height": 517,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "AI & Cortex"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "ai@390": {
+  "status": 200,
+  "height": 661,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "who-we-serve@1440": {
+  "status": 200,
+  "height": 380,
+  "top": 69,
+  "h1": "48px",
+  "rows": 4,
+  "visRows": 4,
+  "crumbs": [
+   "Home",
+   "Who we serve"
+  ],
+  "overflow": false,
+  "next": "band band--mist",
+  "errs": []
+ },
+ "who-we-serve@390": {
+  "status": 200,
+  "height": 623,
+  "top": 69,
+  "h1": "32px",
+  "rows": 4,
+  "visRows": 4,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band band--mist",
+  "errs": []
+ },
+ "industry@1440": {
+  "status": 200,
+  "height": 462,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "Who we serve",
+   "Pharmaceuticals"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "industry@390": {
+  "status": 200,
+  "height": 671,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Who we serve"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "industry-biotech@1440": {
+  "status": 200,
+  "height": 462,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "Who we serve",
+   "Emerging biotech"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "industry-biotech@390": {
+  "status": 200,
+  "height": 693,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Who we serve"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "how-we-work@1440": {
+  "status": 200,
+  "height": 380,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "How we work"
+  ],
+  "overflow": false,
+  "next": "band band--mist hww",
+  "errs": []
+ },
+ "how-we-work@390": {
+  "status": 200,
+  "height": 615,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band band--mist hww",
+  "errs": []
+ },
+ "case-studies@1440": {
+  "status": 200,
+  "height": 385,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "Case studies"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "case-studies@390": {
+  "status": 200,
+  "height": 533,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "case@1440": {
+  "status": 200,
+  "height": 471,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "Case studies",
+   "Co-commercialized oncology launch unifies data"
+  ],
+  "overflow": false,
+  "next": "case-results on-dark",
+  "errs": []
+ },
+ "case@390": {
+  "status": 200,
+  "height": 586,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Case studies"
+  ],
+  "overflow": false,
+  "next": "case-results on-dark",
+  "errs": []
+ },
+ "case-2@1440": {
+  "status": 200,
+  "height": 448,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "Case studies",
+   "Segment-led HCP journeys in four waves"
+  ],
+  "overflow": false,
+  "next": "case-results on-dark",
+  "errs": []
+ },
+ "case-2@390": {
+  "status": 200,
+  "height": 624,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Case studies"
+  ],
+  "overflow": false,
+  "next": "case-results on-dark",
+  "errs": []
+ },
+ "about@1440": {
+  "status": 200,
+  "height": 365,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "About"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "about@390": {
+  "status": 200,
+  "height": 556,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "trust@1440": {
+  "status": 200,
+  "height": 380,
+  "top": 69,
+  "h1": "48px",
+  "rows": 3,
+  "visRows": 3,
+  "crumbs": [
+   "Home",
+   "Trust Center"
+  ],
+  "overflow": false,
+  "next": "trust",
+  "errs": []
+ },
+ "trust@390": {
+  "status": 200,
+  "height": 557,
+  "top": 69,
+  "h1": "32px",
+  "rows": 3,
+  "visRows": 2,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "trust",
+  "errs": []
+ },
+ "rfp@1440": {
+  "status": 200,
+  "height": 382,
+  "top": 69,
+  "h1": "48px",
+  "rows": 4,
+  "visRows": 4,
+  "crumbs": [
+   "Home",
+   "Planning an RFP?"
+  ],
+  "overflow": false,
+  "next": "container phero-notes",
+  "errs": []
+ },
+ "rfp@390": {
+  "status": 200,
+  "height": 501,
+  "top": 69,
+  "h1": "32px",
+  "rows": 4,
+  "visRows": 2,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "container phero-notes",
+  "errs": []
+ },
+ "contact@1440": {
+  "status": 200,
+  "errs": []
+ },
+ "contact@390": {
+  "status": 200,
+  "errs": []
+ },
+ "cookies@1440": {
+  "status": 200,
+  "height": 186,
+  "top": 69,
+  "h1": "48px",
+  "rows": 0,
+  "visRows": 0,
+  "crumbs": [
+   "Home",
+   "Cookie Policy"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "cookies@390": {
+  "status": 200,
+  "height": 123,
+  "top": 69,
+  "h1": "32px",
+  "rows": 0,
+  "visRows": 0,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "thanks@1440": {
+  "status": 200,
+  "height": 186,
+  "top": 69,
+  "h1": "48px",
+  "rows": 0,
+  "visRows": 0,
+  "crumbs": [
+   "Home",
+   "Thank you"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ },
+ "thanks@390": {
+  "status": 200,
+  "height": 123,
+  "top": 69,
+  "h1": "32px",
+  "rows": 0,
+  "visRows": 0,
+  "crumbs": [
+   "Home"
+  ],
+  "overflow": false,
+  "next": "band",
+  "errs": []
+ }
+}

@@ -1,0 +1,122 @@
+/* Inner page banners: Option A, "Light ledger" (owner approval; spec in docs/visual-review/hero-options/README.md §3 and §4).
+   White ground with a barely-there cool wash, ink title one step up, slate lede, blue pill button, all in the left column.
+   The right column is an "At a glance" ledger: label/value rows on hairlines under a thin ink rule (a <dl>, built by
+   heroLedger() in components.mjs). A 1 px hairline closes the banner, with a 96 px gradient segment at the content edge.
+   No panel, no box, no texture, no animation. The home video hero (.hero) is not touched.
+   Contrast on white / the wash (#F5F8FC): ink 17:1, slate 10:1, muted #5D6A7E 5.5:1, blue-600 9.5:1, white on #0047AB 8.4:1. */
+
+.phero {
+  --focus: #004E9D;                       /* the light-ground focus ring (tokens.css), not the cyan one used on dark */
+  background: linear-gradient(180deg, #F5F8FC 0%, #FFFFFF 100%);
+  color: var(--ink);
+  overflow: visible;
+  border-bottom: 0;
+}
+/* Closing hairline across the page, and the 96 px gradient segment at the content edge.
+   Both are pseudo-elements with no content, so they are decorative and never reach assistive tech. */
+.phero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); pointer-events: none; }
+.phero::before {
+  content: ""; position: absolute; bottom: 0; z-index: 1; width: 96px; height: 2px; pointer-events: none;
+  left: calc((100% - min(100%, var(--container))) / 2 + var(--gutter-x));
+  background: var(--grad-signature);
+}
+.ai-hero::before { inset: auto; bottom: 0; left: calc((100% - min(100%, var(--container))) / 2 + var(--gutter-x)); background: var(--grad-signature); z-index: 1; }
+@media (forced-colors: active) { .phero::before { background: CanvasText; } }
+
+/* Layout: copy left, ledger right; one column when there is no ledger. */
+.phero .phero__inner {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.75rem, 1rem + 4vw, 6rem);
+  padding-block: clamp(1.75rem, 1.25rem + 1.4vw, 2.5rem) clamp(2.25rem, 1.5rem + 1.6vw, 3rem);
+}
+@media (min-width: 56em) {
+  .phero .phero__inner:has(> .ledger) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+}
+
+/* Breadcrumb: muted links, ink current page. */
+.phero .crumbs { font-size: var(--fs-1); margin-bottom: clamp(1rem, .75rem + 1vw, 1.75rem); }
+.phero .crumbs ol { margin-bottom: 0; gap: .2rem .5rem; }
+.phero .crumbs a { color: var(--muted); text-decoration: none; }
+.phero .crumbs a:hover, .phero .crumbs a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.phero .crumbs li:not(:last-child)::after { color: var(--line-strong); margin-left: .5rem; }
+.phero .crumbs [aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+/* Kicker (group or industry, never the breadcrumb again) and case topic tags. */
+.phero .kicker { color: var(--blue-600); font-size: var(--fs-1); font-weight: 700; letter-spacing: .01em; margin-bottom: .75rem; }
+.phero .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+.phero .tag, .phero .tag--muted { background: transparent; color: var(--slate); border: 1px solid var(--line-strong); font-weight: 600; }
+
+/* Title one step larger on inner banners only: 32 px on phones, 48 px from about 1400 px.
+   (Specific enough to beat the v4-type.css "main > section:first-child h1" rule.) */
+.phero .phero__inner h1:not(.hero__statement) { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); line-height: 1.08; letter-spacing: -0.025em; color: var(--ink); max-width: 24ch; margin: 0; }
+.phero .lead { color: var(--slate); margin-top: 1rem; max-width: 62ch; font-size: var(--fs-4); line-height: 1.55; }
+.phero .actions, .phero .phero__actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.phero .phero__meta { margin-top: 1.25rem; }
+.phero .link-arrow, .phero__aside .link-arrow { color: var(--blue-600); font-weight: 600; font-size: var(--fs-2); }
+.phero .link-arrow:hover { color: var(--blue-650); }
+
+/* ---- The ledger ---- */
+.ledger { border-top: 1px solid var(--ink); padding-top: .9rem; color: var(--ink); min-width: 0; }
+.ledger__k { font-size: var(--fs-1); font-weight: 700; color: var(--ink); margin: 0 0 .25rem; }
+.ledger dl { margin: 0; }
+.ledger dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.ledger dt { font-size: var(--fs-1); color: var(--muted); padding-top: .1rem; font-weight: 400; }
+.ledger dd { margin: 0; font-size: var(--fs-2); color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
+.ledger__line { display: block; }
+.ledger__n { font-variant-numeric: tabular-nums; }
+.ledger dt a { color: var(--slate); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.ledger dt a:hover { color: var(--blue-600); text-decoration-color: currentColor; }
+.ledger dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.ledger dd a:hover { color: var(--blue-600); text-decoration-color: currentColor; }
+.ledger__fig { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ledger__src { display: block; margin-top: .15rem; font-size: var(--fs-1); color: var(--muted); }
+/* What we do: the four groups as numbered rows, each a jump link. */
+.ledger--jump dl > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
+.ledger--jump dt { font-variant-numeric: tabular-nums; }
+
+/* Footnotes that used to sit inside a banner panel (RFP) now sit just below it. */
+.phero-notes { padding-block: 1rem 0; font-size: var(--fs-1); color: var(--muted); line-height: 1.5; }
+.phero-notes p { max-width: 90ch; }
+
+@media (max-width: 75em) and (min-width: 56em) {
+  .ledger dl > div { grid-template-columns: 7.5rem minmax(0, 1fr); }
+}
+@media (max-width: 55.99em) {
+  .phero .phero__inner { align-items: start; gap: 1.75rem; }
+  .ledger dl > div { grid-template-columns: 7.5rem minmax(0, 1fr); }
+}
+@media (max-width: 30em) {
+  .phero .phero__inner { padding-block: 1.5rem 1.75rem; gap: 1.5rem; }
+  .phero .crumbs { margin-bottom: 1rem; }
+  .phero .kicker, .phero .tags { margin-bottom: .5rem; }
+  .phero .lead { margin-top: .75rem; }
+  .phero .actions, .phero .phero__actions { margin-top: 1.25rem; }
+  .ledger { padding-top: .75rem; }
+  .ledger dl > div { grid-template-columns: 6.75rem minmax(0, 1fr); gap: .75rem; padding: .55rem 0; }
+  .ledger--jump dl > div { grid-template-columns: 2.25rem minmax(0, 1fr); gap: .5rem; }
+  /* Phones: two ledger rows, so the first section stays near the fold (About keeps parent and practice). */
+  .ledger dl > div:nth-child(n+3) { display: none; }
+  /* ...except a complete list (the What we do groups, the Who we serve industries): a partial list would mislead. */
+  .ledger:is(.ledger--jump, .ledger--list) dl > div:nth-child(n+3) { display: grid; }
+  /* Phones: the breadcrumb collapses to its parent link. The full trail stays in the BreadcrumbList JSON-LD. */
+  .phero .crumbs li { display: none; }
+  .phero .crumbs li:nth-last-child(2) { display: block; }
+  .phero .crumbs li:nth-last-child(2)::after { content: none; }
+  .phero .crumbs li:nth-last-child(2) a::before { content: "\2190" / ""; margin-right: .4rem; }
+  .phero .actions .btn, .phero .phero__actions .btn { white-space: normal; }
+}
+.ledger sup { line-height: 0; font-size: .75em; }
+
+/* ---- One type family, set like the light banners (owner, 24 Nov 2026) ----
+   Headings use Outfit, as the banner titles do, in lighter weights with tight tracking for an open,
+   readable page. Replaces the earlier Nunito Sans 700/800 headings. Loaded last so it wins. */
+:root { --font-display: var(--font-hero); }
+h2, main h2, .home-h2, .band-head h2, .offer h2 { font-weight: 400; letter-spacing: -0.022em; }
+h3, h4, main h3, main h4, .mega__feature-title { font-weight: 500; letter-spacing: -0.01em; }
+.svp__body > h3, .case-tile__body > h2, .case-tile__body > h3, .svp-also > h3 { font-weight: 500; }
+.offer__label, .offer__row:not([data-offer-ready]) .offer__label { font-weight: 500; }
+h1 strong, h1 b, h2 strong, h2 b { font-weight: 600; }
+.shift__t, .lite__t, .org-stages__ph, .org-stage__name, .nf-links a { font-weight: 500; }
+.org-case__metric { font-weight: 600; }
+.k-svg .k-cp, .k-svg .k-gate { font-weight: 700; }   /* small labels inside the diagrams stay legible */

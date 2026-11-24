@@ -1,7 +1,7 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, tag, alert, stageChip as chip,
-  faqList, serviceCard, aiServiceCard, term, insightCard, stageChip, isReview, isStaticReview, certLine, contactLink,
+  faqList, serviceCard, aiServiceCard, term, insightCard, stageChip, isReview, isStaticReview, certLine, contactLink, heroLedger,
 } from './components.mjs';
 import { leadForm } from './forms.mjs';
 import { phero } from './pages-proof.mjs';
@@ -65,17 +65,19 @@ export function rfpPage(c) {
     key: 'rfp',
     body: html`
 <section class="phero"><div class="container phero__inner">
-  <div>${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Planning an RFP?' }])}
+  <div class="phero__copy">${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Planning an RFP?' }])}
     <p class="kicker">For sourcing and evaluation teams</p>
     <h1>What evaluators need, in one place</h1>
     <p class="lead">Offerings, evidence, engagement models, governance and security, in one place.</p>
-    <div class="actions">${button({ ...talk, label: 'Talk to our team', track: 'rfp_hero_contact' })}</div>
+    <div class="actions phero__actions">${button({ ...talk, label: 'Talk to our team', track: 'rfp_hero_contact' })}</div>
   </div>
-  <div class="phero__panel">
-    <p class="kicker">At a glance</p>
-    <div class="stats">${stat({ value: String(c.cases.length), label: 'published programs with measured outcomes' }, { src: 'Published programs' })}${stat({ value: `$${c.totals.incrementalUsdM.toFixed(1)}M`, label: `incremental revenue and sales across ${c.totals.incrementalPrograms} programs` }, { src: `Total of figures reported by ${WORDS[c.totals.incrementalPrograms] || c.totals.incrementalPrograms} programs. Measurement methods differ by program; the figures are not directly comparable.` })}${stat({ value: c.credentials.stats[0].value, label: c.credentials.stats[0].label }, { src: html`Indegene (parent company) · indegene.com` })}${stat({ value: String(r.engagementModels.length), label: 'engagement models, including gain-share' }, { src: 'Engagement models (this page)' })}</div>
-  </div>
+  ${heroLedger([
+    ['Programs', html`<span class="ledger__fig">${c.cases.length}</span> published, each with measured outcomes`],
+    ['Reported results', html`<span class="ledger__fig">$${c.totals.incrementalUsdM.toFixed(1)}M</span> incremental revenue and sales across ${c.totals.incrementalPrograms} programs<sup aria-hidden="true">*</sup>`],
+    ['Engagement models', html`<span class="ledger__fig">${r.engagementModels.length}</span>, including gain-share`],
+  ])}
 </div></section>
+<div class="container phero-notes"><p><span aria-hidden="true">* </span>Total of figures reported by ${WORDS[c.totals.incrementalPrograms] || c.totals.incrementalPrograms} programs. Measurement methods differ by program; the figures are not directly comparable. Programs: published case studies. Engagement models: listed on this page.</p></div>
 ${ratingsBlock(c, 'Source: indegene.com')}
 <nav class="jump" aria-label="On this page"><div class="container"><ul>
   <li><a href="#checklist">Evaluator checklist</a></li><li><a href="#scope">What we can support</a></li><li><a href="#models">Engagement models</a></li><li><a href="#security">Security</a></li>
@@ -140,6 +142,22 @@ export const ratingsBlock = (c, sourceLine) => {
 };
 
 // ============================================================ TRUST
+// Banner ledger (Option A): certifications from credentials.json, the release rule and the WCAG status from trust.json.
+const trustLedger = (c) => {
+  const cert = c.credentials.badges.find((b) => b.title === 'Certified');
+  const cmmi = c.credentials.badges.find((b) => /^CMMI/.test(b.title));
+  const facts = (id) => (c.trust.sections.find((s) => s.id === id) || {}).facts || [];
+  const sentences = (id) => facts(id).flatMap((x) => String(x).split('. ')).map((s) => s.trim().replace(/[.]?$/, '.'));
+  const decide = sentences('ai').find((s) => s.includes(' decide '));
+  const wcagFact = facts('accessibility').find((x) => String(x).includes('Conformance status: '));
+  const wcag =wcagFact ? String(wcagFact).split('Conformance status: ')[1].split('. ')[0].replace(/[.]$/, '') : '';
+  return [
+    // Standard names only (two lines at most); years and the certifying body are in the band below.
+    ['Certifications', [...(cert ? cert.detail.split(';')[0].replace(/\s*\([^)]*\)/g, '').replace(/:\d{4}/g, '').split(' and ') : []), cmmi ? cmmi.title : ''].filter(Boolean).join(', ')],
+    ['Responsible AI', decide ? decide.trim() : ''],
+    ['Accessibility', wcag ? wcag[0].toUpperCase() + wcag.slice(1) : ''],
+  ];
+};
 export function trustPage(c) {
   return {
     title: 'Trust Center',
@@ -148,7 +166,7 @@ export function trustPage(c) {
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Trust Center', href: '/trust/' }],
     section: '/trust/',
     body: html`
-${phero([{ label: 'Home', href: '/' }, { label: 'Trust Center' }], 'Trust Center', 'Security, privacy, compliance and responsible AI', 'How we protect data and route content through your review. How we govern AI, and how we keep this website accessible.', html`<div class="actions phero__actions">${button({ ...contactLink({ topic: 'other', src: 'trust-hero' }), label: 'Ask a security or compliance question', track: 'trust_hero_question', iconName: '' })}</div>`)}
+${phero([{ label: 'Home', href: '/' }, { label: 'Trust Center' }], '', 'Security, privacy, compliance and responsible AI', 'How we protect data, route content through your review, govern AI and keep this website accessible.', html`<div class="actions phero__actions">${button({ ...contactLink({ topic: 'other', src: 'trust-hero' }), label: 'Ask a security or compliance question', track: 'trust_hero_question', iconName: '' })}</div>`, heroLedger(trustLedger(c)))}
 <section class="trust" aria-label="Indegene certifications"><div class="container"><div class="badges-wrap" tabindex="0" role="region" aria-label="Indegene certifications (scrollable)"><ul class="badges">${c.credentials.badges.filter((b) => b.title === 'Certified' || b.title.startsWith('CMMI')).map((b) => html`<li class="badge">${b.citation ? html`<span class="visually-hidden">${b.citation}. </span>` : ''}<span class="badge__title"${b.citation ? raw(' aria-hidden="true"') : ''}>${icon('shield')}${b.title}</span><span class="badge__detail"${b.citation ? raw(' aria-hidden="true"') : ''}>${b.detail}</span><span class="badge__year">Indegene · Source: ${sourceName(b.source)}</span></li>`)}</ul></div></div></section>
 ${ratingsBlock(c, 'Source: Indegene’s recognition page.')}
 <nav class="jump" aria-label="On this page"><div class="container"><ul>${c.trust.sections.map((s) => html`<li><a href="#${s.id}">${s.title}</a></li>`)}</ul></div></nav>

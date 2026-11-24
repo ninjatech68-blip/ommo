@@ -6,7 +6,7 @@
 import { html, raw } from '../lib/html.mjs';
 import { INDUSTRY_LABELS } from '../lib/content.mjs';
 import {
-  gradLast, icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, trustStrip, certLine, contactLink,
+  gradLast, icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, trustStrip, certLine, contactLink, heroLedger, fitList,
 } from './components.mjs';
 import { PARTNER_GROUPS } from './pages-home.mjs';
 import { assembly } from './motion.mjs';
@@ -36,11 +36,13 @@ const caseOf = (c, slug) => {
   return k;
 };
 
-const hero = ({ crumbs, kicker, title, lede, actions = '', aside = '' }) => html`
-<section class="phero org-hero${aside ? '' : ' org-hero--solo'}">
+// Light "ledger" banner (Option A, v5-hero.css): copy left, an optional heroLedger() right.
+// The kicker never repeats the breadcrumb (README §4 fix 1).
+const hero = ({ crumbs, kicker, title, lede, actions = '', ledger = '' }) => html`
+<section class="phero org-hero${ledger ? '' : ' org-hero--solo'}">
   <div class="container phero__inner">
-    <div>${breadcrumbs(crumbs)}${kicker ? html`<p class="kicker">${kicker}</p>` : ''}<h1>${title}</h1>${lede ? html`<p class="lead">${lede}</p>` : ''}${actions ? html`<div class="actions phero__actions org-hero__actions">${actions}</div>` : ''}</div>
-    ${aside ? html`<div class="phero__media">${aside}</div>` : ''}
+    <div class="phero__copy">${breadcrumbs(crumbs)}${kicker ? html`<p class="kicker">${kicker}</p>` : ''}<h1>${title}</h1>${lede ? html`<p class="lead">${lede}</p>` : ''}${actions ? html`<div class="actions phero__actions org-hero__actions">${actions}</div>` : ''}</div>
+    ${ledger}
   </div>
 </section>`;
 
@@ -65,10 +67,10 @@ export function whoWeServe(c) {
     body: html`
 ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Who we serve' }],
-    kicker: 'Who we serve',
     title: 'Pharma, biotech, medtech and animal health teams',
-    lede: `We run HCP and patient campaigns and events for ${numWord(c.industries.length)} life sciences industries. Start with your industry, or with your role.`,
+    lede: `We run HCP and patient campaigns and events for ${numWord(c.industries.length)} life sciences industries; start with your industry, or with your role.`,
     actions: html`${button({ ...contactLink({ src: 'who-we-serve-hero' }), label: 'Talk to our team', track: 'wws_hero_expert' })}${button({ href: '#roles', label: 'Start with your role', variant: 'secondary', iconName: '', track: 'wws_hero_roles' })}`,
+    ledger: heroLedger(c.industries.map((i) => { const n = caseCount(c, i); return [html`<a href="/who-we-serve/${i.slug}/">${i.name}</a>`, n ? plural(n, 'relevant case study', 'relevant case studies') : 'No published case study yet']; }), { variant: 'list' }),
   })}
 
 <section class="band band--mist" id="segments" aria-labelledby="seg-h">
@@ -140,10 +142,17 @@ export function industryPage(c, i) {
     body: html`
 ${hero({
     crumbs,
-    kicker: 'Who we serve',
+    kicker: i.h1 && i.h1 !== i.name ? i.name : '',
     title: i.h1 || i.name,
     lede: i.intro,
     actions: html`${button({ ...contact(`industry-${i.slug}-hero`), label: 'Talk to our team', track: `industry_hero_${i.slug}` })}${cases.length ? html`<span class="phero__aside">${linkArrow('#proof', 'See relevant programs', `industry_hero_proof_${i.slug}`)}</span>` : ''}`,
+    ledger: heroLedger([
+      ['Relevant programs', own.length ? plural(own.length, 'case study, with a reported result', 'case studies, each with a reported result') : ''],
+      // Banner standard: two lines at most. Up to two services by name, three or more by short name.
+      ['Where we usually start', start.length <= 2 ? start.map((x) => x.s.name) : start.map((x) => x.s.short || x.s.name).join(' · ')],
+      // Only when the whole list fits two lines (never truncated); otherwise it is the "What we hear" band below.
+      ['Pressures we hear', fitList(i.pressures.map((p) => p.title), 48, ' · ') === i.pressures.map((p) => p.title).join(' · ') ? i.pressures.map((p) => p.title).join(' · ') : ''],
+    ]),
   })}
 
 ${(i.overview || []).length ? html`<section class="band" id="overview" aria-labelledby="ov-h">
@@ -264,10 +273,14 @@ export function howWeWork(c) {
     body: html`
 ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'How we work' }],
-    kicker: 'How we work',
     title: 'One operating model, from brief to measured result',
-    lede: `${cap(n)} stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop.`,
+    lede: `${cap(n)} stages run by one accountable team: bring us in at one stage, or hand us the whole loop.`,
     actions: html`${button({ ...contactLink({ src: 'how-we-work-hero' }), label: 'Talk to our team', track: 'how_hero_expert' })}${button({ href: '#workflow', label: 'See the lifecycle', variant: 'secondary', iconName: '', track: 'how_hero_workflow' })}`,
+    ledger: heroLedger([
+      ['Stages', `${cap(n)}, from ${stages[0].name} to ${stages[stages.length - 1].name}`],
+      ['Phases', c.phases.map((p) => p.name).join(' · ')],
+      ['Your team', team ? team.roles.map((r) => r.name) : ''],
+    ]),
   })}
 
 <section class="band band--mist hww" id="workflow" aria-labelledby="xp-h" data-xp>
@@ -327,24 +340,16 @@ export function aboutPage(c) {
     body: html`
 ${hero({
     crumbs: [{ label: 'Home', href: '/' }, { label: 'About' }],
-    kicker: 'About us',
     title: 'A practice of Indegene',
-    lede: 'Omnichannel Marketing & Media Operations (OMMO) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured result, in the platforms you already use.',
+    lede: 'Omnichannel Marketing & Media Operations runs the campaigns, events and media behind life sciences brands, in the platforms you already use.',
     actions: html`${button({ ...contactLink({ src: 'about-hero' }), label: 'Talk to our team', track: 'about_hero_expert' })}`,
-    aside: html`<div class="phero__panel org-tree">
-      <div class="org-tree__node org-tree__node--parent">
-        <p class="kicker">Parent company</p><p class="org-tree__name">Indegene</p>
-        <ul class="org-tree__facts">${cr.stats.slice(0, 2).map((s) => html`<li><strong>${s.value}</strong> ${s.label}</li>`)}</ul>
-        <p class="org-tree__src">Source: indegene.com</p>
-      </div>
-      <div class="org-tree__link" aria-hidden="true"></div>
-      <div class="org-tree__node org-tree__node--self">
-        <p class="kicker">Practice</p><p class="org-tree__name">Omnichannel Marketing &amp; Media Operations</p>
-        ${(cr.ommoStats || []).length ? html`<ul class="org-tree__facts">${cr.ommoStats.slice(0, 2).map((s) => html`<li><strong>${s.value}</strong> ${s.label}</li>`)}</ul>
-        <p class="org-tree__src">Practice figures</p>` : ''}
-      </div>
-      <ul class="org-tree__kids" aria-label="What the practice runs"><li>${cap(numWord(c.services.length))} services</li><li>${cap(numWord(c.lifecycle.stages.length))} lifecycle stages</li><li>${cap(numWord(c.phases.length))} phases</li></ul>
-    </div>`,
+    // The parent/practice relationship as ledger rows (was a boxed tree hidden on phones; README §4 fix 5).
+    ledger: heroLedger([
+      // Indegene's figures are in the credentials band below; the banner names the parent only (two lines at most).
+      ['Parent company', 'Indegene'],
+      ['Practice', 'Omnichannel Marketing & Media Operations'],
+      ['What it runs', `${cap(numWord(c.services.length))} services · ${numWord(c.lifecycle.stages.length)} lifecycle stages · ${numWord(c.phases.length)} phases`],
+    ]),
   })}
 
 <section class="band" id="who" aria-labelledby="who-h">
