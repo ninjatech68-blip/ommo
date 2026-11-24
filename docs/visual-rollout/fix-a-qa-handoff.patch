@@ -1,0 +1,43 @@
+--- a/tests/qa.mjs
++++ b/tests/qa.mjs
+@@ -337,7 +337,7 @@
+     const dp = await dc.newPage();
+     for (const hash of ['#workflow', '#team']) {
+       await dp.goto(BASE + '/how-we-work/' + hash, { waitUntil: 'load' }); await dp.waitForTimeout(1200);
+-      const r = await dp.evaluate((hs) => { const t = document.getElementById(hs.slice(1)).getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); const h2 = document.querySelector('#workflow h2').getBoundingClientRect(); const pin = document.querySelector('.xp__pin').getBoundingClientRect(); return { top: Math.round(t.top), hdr: Math.round(hd.bottom), covered: h2.bottom > hd.bottom && h2.top < innerHeight && pin.top < h2.bottom - 2 && pin.bottom > h2.top }; }, hash);
++      const r = await dp.evaluate((hs) => { const t = document.getElementById(hs.slice(1)).getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); const h2 = document.querySelector('#workflow h2').getBoundingClientRect(); const pin = document.querySelector('.hw-pin').getBoundingClientRect(); return { top: Math.round(t.top), hdr: Math.round(hd.bottom), covered: h2.bottom > hd.bottom && h2.top < innerHeight && pin.top < h2.bottom - 2 && pin.bottom > h2.top }; }, hash);
+       check(`Deep link /how-we-work/${hash} lands on its target with the drawing clear of the heading (late fonts)`, !r.covered && r.top >= r.hdr - 2 && r.top <= r.hdr + 140, JSON.stringify(r));
+     }
+     await dc.close();
+@@ -353,9 +353,9 @@
+     const hz = await zp.evaluate(() => { const he = document.querySelector('.hero').getBoundingClientRect(); return { bottom: Math.round(he.bottom), vh: innerHeight }; });
+     check(`Short screen ${zw}x${zh}: hero fits the first screen`, hz.bottom <= hz.vh + 1, `hero ends ${hz.bottom}/${hz.vh}`);
+     await zp.goto(BASE + '/how-we-work/'); await zp.waitForTimeout(600);
+-    const top = await zp.evaluate(() => document.querySelector('.xp__pin').getBoundingClientRect().top + scrollY);
++    const top = await zp.evaluate(() => document.querySelector('.hw-pin').getBoundingClientRect().top + scrollY);
+     await zp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(top + 400)); await zp.waitForTimeout(800);
+-    const xz = await zp.evaluate(() => { const pin = document.querySelector('.xp__inner').getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); return { animated: getComputedStyle(document.querySelector('.xp-slab')).animationName === 'xp-slide', top: Math.round(pin.top), bottom: Math.round(pin.bottom), hdr: Math.round(hd.bottom), vh: innerHeight }; });
++    const xz = await zp.evaluate(() => { const pin = document.querySelector('.hw-inner').getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); return { animated: getComputedStyle(document.querySelector('.hw-part--plan')).animationName === 'hw-left', top: Math.round(pin.top), bottom: Math.round(pin.bottom), hdr: Math.round(hd.bottom), vh: innerHeight }; });
+     check(`Short screen ${zw}x${zh}: How we work drawing animates (CSS scroll-driven) and its sticky frame fits below the header`, xz.animated && xz.top >= xz.hdr - 1 && xz.bottom <= xz.vh + 1, JSON.stringify(xz));
+     await zc.close();
+   }
+@@ -400,7 +400,7 @@
+   // Exploded lifecycle lives on How we work: animates on desktop, every stage linked
+   await page.goto(BASE + '/how-we-work/');
+   check('How we work lists every stage once, each with an anchor', (await page.$$('#workflow [id^="stage-"]')).length === JSON.parse(readFileSync(join(ROOT, 'content/lifecycle.json'), 'utf8')).stages.length);
+-  check('Exploded lifecycle animates on desktop (CSS scroll-driven, no GSAP)', await page.evaluate(() => !window.gsap && !document.querySelector('script[src*="gsap"]') && getComputedStyle(document.querySelector('[data-xp] .xp-slab')).animationName === 'xp-slide'));
++  check('Exploded lifecycle animates on desktop (CSS scroll-driven, no GSAP)', await page.evaluate(() => !window.gsap && !document.querySelector('script[src*="gsap"]') && getComputedStyle(document.querySelector('[data-xp] .hw-part--plan')).animationName === 'hw-left'));
+   // Verify flags: every flag was resolved (13 Oct 2026), so /about/ shows none. If one is added again,
+   // it must show by default in review builds and the review toggle must hide it.
+   await page.goto(BASE + '/about/');
+@@ -736,8 +736,8 @@
+   const ctx = await chrome.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
+   const page = await ctx.newPage();
+   await page.goto(BASE + '/how-we-work/');
+-  const still = await page.evaluate(() => [...document.querySelectorAll('[data-xp] .xp-svg *')].every((e) => getComputedStyle(e).animationName === 'none'));
+-  const cardsVisible = await page.$$eval('[data-xp] .xp-slab, [data-xp] .xp-section', (a) => a.length > 0 && a.every((e) => getComputedStyle(e).opacity === '1' && !e.getAttribute('style')));
++  const still = await page.evaluate(() => [...document.querySelectorAll('[data-xp] .hw-svg *')].every((e) => getComputedStyle(e).animationName === 'none'));
++  const cardsVisible = await page.$$eval('[data-xp] .hw-part', (a) => a.length > 0 && a.every((e) => getComputedStyle(e).opacity === '1' && !e.getAttribute('style')));
+   check('Reduced motion: lifecycle shown complete without animation', still && cardsVisible);
+   // Internal terms: checked on every crawled page (see the crawl section).
+   await ctx.close();

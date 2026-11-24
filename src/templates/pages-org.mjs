@@ -267,7 +267,7 @@ ${hero({
     actions: html`${button({ ...contactLink({ src: 'how-we-work-hero' }), label: 'Talk to our team', track: 'how_hero_expert' })}${button({ href: '#workflow', label: 'See the lifecycle', variant: 'secondary', iconName: '', track: 'how_hero_workflow' })}`,
   })}
 
-<section class="xp" id="workflow" aria-labelledby="xp-h" data-xp>
+<section class="xp hww" id="workflow" aria-labelledby="xp-h" data-xp>
   <div class="container xp__head">
     <div class="xp__title"><p class="kicker">The lifecycle</p><h2 id="xp-h">${cap(numWord(stages.length))} stages. Use one, or all of them.</h2></div>
     <p class="xp__lede">Every program runs through the same ${numWord(stages.length)} stages, on your platforms, with AI inside the work and people approving each release. Results feed the next brief, so engagement stays always-on between campaign waves.</p>

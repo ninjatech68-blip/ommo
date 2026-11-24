@@ -27,7 +27,7 @@
 [data-proof="solo"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "label" "main" "src"; }
 [data-proof]::before { content: none; }
 .proof__label { grid-area: label; display: flex; align-items: center; gap: .6rem; margin: 0; font-size: var(--fs-2); font-weight: 600; color: var(--slate); }
-.proof__sq { width: 10px; height: 10px; background: var(--grad-signature); flex: none; }
+.proof__sq { width: 10px; height: 10px; background: var(--cyan-700); flex: none; }
 .proof__main { grid-area: main; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
 .proof__big { display: flex; align-items: baseline; gap: .35rem .9rem; flex-wrap: wrap; margin: 0; }
 .proof__unit { font-size: var(--fs-4); font-weight: 600; color: var(--ink); max-width: 22ch; }
@@ -56,6 +56,8 @@
 
 /* pairs: proof card + chart */
 .home-proof, .case-proof__grid { display: grid; gap: 1.25rem; align-items: stretch; }
+/* The chart card sizes to its content and sits centred against the taller proof card (no empty card). */
+@media (min-width: 64em) { :is(.home-proof, .case-proof__grid) > .chart-card { align-self: center; } }
 @media (min-width: 64em) {
   .home-proof--chart, .case-proof--chart .case-proof__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 }
@@ -97,7 +99,7 @@
 
 /* bar rows: HTML labels, SVG bars (attributes only, strict CSP) */
 .bars { display: grid; gap: 1rem; padding-top: .25rem; }
-.chart-card > .bars { flex: 1 1 auto; align-content: center; padding-block: .5rem 1rem; }
+.chart-card > .bars { padding-block: .5rem 1rem; }
 .bars__row { min-width: 0; }
 .bars__lab { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 .35rem; font-size: var(--fs-2); font-weight: 600; color: var(--ink); }
 .bars__lab span { min-width: 0; overflow-wrap: anywhere; }
@@ -109,13 +111,37 @@
 .bars__fill--neg { fill: #5D6A7E; }
 .bars__zero { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .bars__axis { display: flex; justify-content: space-between; margin: -.25rem 0 0; font-size: var(--fs-1); color: var(--muted); }
-.chart-card--overview .bars { gap: .75rem; }
-.chart-card--overview .bars__lab { font-size: var(--fs-1); }
-.chart-card--overview .bars__lab strong { font-size: var(--fs-2); }
-.chart-card--overview .bars__track { height: 12px; }
+/* stated range (one band, both ends labelled as published) */
+.range { display: grid; gap: .6rem; padding-block: .5rem 1rem; }
+.range__val { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem .75rem; margin: 0; font-size: var(--fs-2); color: var(--slate); }
+.range__val strong { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1; }
+.range__track { display: block; width: 100%; height: 18px; border-radius: 4px; overflow: hidden; }
+.range__band { fill: var(--cyan-700); }
+.range__axis { display: flex; justify-content: space-between; margin: 0; font-size: var(--fs-1); color: var(--muted); }
+/* hub overview: figures with different periods as tiles, in library order (not ranked) */
+.out-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.out-tile__link { display: grid; gap: .2rem; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg-white); color: var(--ink); text-decoration: none; transition: border-color var(--dur-2), box-shadow var(--dur-2); }
+.out-tile__link:hover { border-color: var(--line-strong); box-shadow: var(--sh-2); }
+.out-tile__val { font-size: var(--fs-6); line-height: 1.1; width: fit-content; }
+.out-tile__per { font-size: var(--fs-2); font-weight: 700; color: var(--ink); }
+.out-tile__name { font-size: var(--fs-2); color: var(--blue-600); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0,85,165,.3); }
+.out-tile__how { font-size: var(--fs-1); color: var(--muted); }
 .proof-outcomes__chart { margin-top: var(--sp-6); max-width: 56rem; }
 .svc-illus .chart-card { box-shadow: var(--sh-2); }
-@media (forced-colors: active) { .bars__fill { fill: Highlight; } .bars__bg { fill: Canvas; } }
+@media (forced-colors: active) {
+  .bars__fill, .range__band { fill: Highlight; } .bars__bg { fill: Canvas; stroke: CanvasText; stroke-width: .5; vector-effect: non-scaling-stroke; } .bars__zero { stroke: CanvasText; }
+  /* Illustrative SVGs keep their own light palette on a white plate, so class-set label fills stay legible on a dark theme. */
+  .chart-card svg.chart { forced-color-adjust: none; background: #fff; border-radius: 8px; }
+  .out-tile__link, .chart-card { border-color: CanvasText; }
+}
+/* Print: charts print complete, desktop version, without shadows; gradient numerals print as solid ink. */
+@media print {
+  .chart-card, .out-tile__link, [data-proof] { box-shadow: none; break-inside: avoid; }
+  .chart--d { display: block !important; } .chart--m { display: none !important; }
+  .bars__track, .range__track, .chart { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .g-num, .stat__value, .case-tile__value { background: none !important; color: #0B1630 !important; -webkit-text-fill-color: #0B1630; }
+  .chart-badge--real { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 
 /* ============ icon set v2 ============ */
 /* 1.5 px stroke at every rendered size (style frame §07). */
@@ -150,3 +176,8 @@
   .card, .card:has(.stretched), .svc-card__go, .phase-tabs__tab::after { transition: none; }
   .card:has(.stretched):hover, .card:has(.stretched:focus-visible) { transform: none; }
 }
+
+/* ============ colour discipline (council fix 3) ============ */
+/* Section headings are solid: no gradient on the last word. The hero headline (h1) is unchanged by owner
+   decision. This also covers any template that still emits .grad-text inside a heading. */
+:is(h2, h3, h4, h5, h6) .grad-text.grad-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; }

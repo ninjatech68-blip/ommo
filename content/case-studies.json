@@ -120,7 +120,7 @@
         "label": "reach across targeted HCPs"
       },
       {
-        "value": "20.5x",
+        "value": "~20.5x",
         "label": "cumulative ROI"
       }
     ],
@@ -577,7 +577,7 @@
     "headline": [
       {
         "value": "32%",
-        "label": "average monthly Rx growth"
+        "label": "increase in Rx"
       },
       {
         "value": "8,300",
@@ -1265,7 +1265,7 @@
   {
     "slug": "integrated-hcp-event-framework",
     "parentUrl": "https://www.indegene.com/insights/case-studies/hcp-customer-journey-and-event-optimization",
-    "title": "44% HCP email engagement from an integrated omnichannel event framework",
+    "title": "44% of HCPs opened an email from an integrated omnichannel event framework",
     "cardTitle": "Integrated omnichannel event framework",
     "summary": "A global pharma company ran HCP events through several vendors, with paper registration and follow-up up to a week late. Indegene connected registration, consent, the event day and follow-up in one framework.",
     "client": "Leading global pharma company",
@@ -1287,7 +1287,7 @@
     "headline": [
       {
         "value": "44%",
-        "label": "HCP email engagement"
+        "label": "of HCPs opened at least one email"
       },
       {
         "value": "100%",
@@ -1336,14 +1336,14 @@
       "marketing-operations"
     ],
     "flags": {},
-    "seoDescription": "A global pharma company connected registration, consent, the event day and follow-up for hybrid HCP events: 44% HCP email engagement.",
+    "seoDescription": "A global pharma company connected registration, consent, the event day and follow-up for hybrid HCP events: 44% of HCPs opened at least one email.",
     "addedAt": "2026-10-12T08:12:35Z",
     "updatedAt": "2026-10-14T13:08:35Z"
   },
   {
     "slug": "white-space-npp-mature-respiratory",
     "parentUrl": "https://www.indegene.com/insights/case-studies/boosting-engagement-with-omnichannel-npp",
-    "title": "Up to 7:1 ROI against a holdout control for a respiratory brand approaching LOE",
+    "title": "4.7–7:1 ROI against a holdout control for a respiratory brand approaching LOE",
     "cardTitle": "Respiratory brand defends share before LOE",
     "summary": "As a mature respiratory brand neared loss of exclusivity and field coverage fell, a whitespace non-personal promotion program kept HCPs engaged between rep calls.",
     "client": "Global pharmaceutical company",
@@ -1415,7 +1415,7 @@
       "omnichannel-activation"
     ],
     "flags": {},
-    "seoDescription": "A mature respiratory brand approaching LOE kept HCPs engaged with whitespace NPP: up to 7:1 ROI and 3,335 NBRx against a holdout control.",
+    "seoDescription": "A mature respiratory brand approaching LOE kept HCPs engaged with whitespace NPP: 4.7–7:1 ROI and 3,335 NBRx against a holdout control.",
     "addedAt": "2026-10-12T08:12:35Z",
     "updatedAt": "2026-10-14T13:08:35Z"
   }

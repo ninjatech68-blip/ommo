@@ -53,14 +53,6 @@ const BROWSERS = {
   chrome: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
   edge: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 };
-// Click an offer group the way a visitor does: in scroll mode the visible target is the pill
-// overlay (the title button sits under it for keyboard and assistive tech); otherwise the button.
-const clickGroup = async (pg, i, dbl = false) => {
-  const pill = await pg.$(`[data-offer] .offer__item:nth-of-type(${i + 1}) .offer__pill`);
-  const el = pill || (await pg.$('[data-offer] button.offer__trigger'))[i];
-  const opts = pill ? { position: { x: 24, y: 140 } } : {};   // inside the visible pill strip (the panel beyond it is clipped)
-  if (dbl) await el.dblclick(opts); else await el.click(opts);
-};
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, mobile: { width: 390, height: 844 } };
 const AXE = readFileSync(join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8');
 
@@ -295,49 +287,34 @@ for (const vp of ['desktop', 'mobile']) {
     check('Footer legal row: Privacy Policy (indegene.com), this site\'s Cookie Policy and the accessibility statement only', JSON.stringify(legal) === JSON.stringify([content('site').policies.privacy, '/cookies/', '/trust/#accessibility']), legal.join(', '));
     check('Footer has three columns (What we do, Who we serve, Practice) and no parent-site column', JSON.stringify(foot.map((f) => f.h)) === JSON.stringify(['What we do', 'Who we serve', 'Practice']) && !foot.flatMap((f) => f.hrefs).some((h) => /indegene\.com/.test(h)) && foot[0].n === OFFERINGS.length + 1 && foot[2].hrefs.includes('/rfp/') && !foot.flatMap((f) => f.hrefs).includes('/partner-access/'), foot.map((f) => `${f.h} (${f.n})`).join(', '));
   }
-  // Offer panels (What we offer): single-open accordion on / and /what-we-do/
+  // Offer map (What we do, fix round Nov 2026): every group is a visible lane, nothing to open.
+  // Behaviour in depth (anchors, keyboard, clipping, 320 px, reduced motion): tests/offer-scroll-e2e.mjs.
   for (const [path, prefix] of [['/', 'home'], ['/what-we-do/', 'wwd']]) {
     await page.goto(BASE + path);
-    const root = '[data-offer]';
-    await page.waitForSelector(`${root}[data-offer-ready]`);
-    const state = () => page.$$eval(`${root} .offer__item`, (items) => items.map((it) => ({ id: it.id, open: it.classList.contains('is-open'), expanded: it.querySelector('.offer__trigger').getAttribute('aria-expanded'), hidden: it.querySelector('.offer__panel').hidden })));
-    let st = await state();
-    check(`Offer panels ${path}: four groups, only the first open on load`, st.length === OFFER.groups.length && st[0].open && !st[0].hidden && st.slice(1).every((x) => !x.open && x.hidden && x.expanded === 'false'), st.map((x) => `${x.id}:${x.open ? 'open' : 'closed'}`).join(' '));
-    await clickGroup(page, 1);
-    await page.waitForFunction((id) => document.getElementById(id)?.classList.contains('is-open') && document.querySelectorAll('[data-offer] .offer__item.is-open').length === 1, `${prefix}-${OFFER.groups[1].id}`, { timeout: 3000 }).catch(() => {});
-    st = await state();
-    check(`Offer panels ${path}: clicking a group opens it and collapses the other`, st[1].open && !st[1].hidden && st[1].expanded === 'true' && !st[0].open && st[0].hidden && st.filter((x) => x.open).length === 1);
-    // Keyboard: arrows move between headers, Enter opens.
-    await page.focus(`#${prefix}-${OFFER.groups[1].id}-btn`);
-    await page.keyboard.press('ArrowDown');
-    const focused = await page.evaluate(() => document.activeElement?.id);
-    await page.keyboard.press('Enter');
-    await page.waitForFunction((id) => document.getElementById(id)?.classList.contains('is-open') && document.querySelectorAll('[data-offer] .offer__item.is-open').length === 1, `${prefix}-${OFFER.groups[2].id}`, { timeout: 3000 }).catch(() => {});
-    st = await state();
-    check(`Offer panels ${path}: ArrowDown moves focus to the next header and Enter opens it`, focused === `${prefix}-${OFFER.groups[2].id}-btn` && st[2].open && !st[2].hidden && st.filter((x) => x.open).length === 1, `focus ${focused}`);
-    await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp');
-    const wrapped = await page.evaluate(() => document.activeElement?.id);
-    check(`Offer panels ${path}: arrow keys wrap around`, wrapped === `${prefix}-${OFFER.groups[OFFER.groups.length - 1].id}-btn`, wrapped);
-    // Every offering card is linked to its page.
-    const cardHrefs = await page.$$eval(`${root} .offer-card`, (as) => as.map((a) => a.getAttribute('href')));
-    check(`Offer panels ${path}: every offering is linked and no retired page is`, OFFERINGS.every((it) => cardHrefs.includes(it.href)) && !cardHrefs.some((h) => RETIRED.some((r) => h.includes(r))));
+    await page.waitForSelector('[data-offer][data-offer-ready]');
+    const lanes = await page.$$eval('[data-offer] .omap__lane', (ls) => ls.map((l) => ({ id: l.id, shown: l.getBoundingClientRect().height > 0 && getComputedStyle(l).visibility !== 'hidden' })));
+    check(`Offer map ${path}: four groups shown as lanes with ids ${prefix}-<group>`, lanes.length === OFFER.groups.length && lanes.every((l, i) => l.shown && l.id === `${prefix}-${OFFER.groups[i].id}`), lanes.map((l) => l.id).join(' '));
+    const cardHrefs = await page.$$eval('[data-offer] .offer-card', (as) => as.filter((a) => a.getBoundingClientRect().height > 0).map((a) => a.getAttribute('href')));
+    check(`Offer map ${path}: every offering is visible and linked and no retired page is`, OFFERINGS.every((it) => cardHrefs.includes(it.href)) && !cardHrefs.some((h) => RETIRED.some((r) => h.includes(r))));
+    const pinned = await page.$$eval('[data-offer], [data-offer] *', (els) => els.some((e) => ['sticky', 'fixed'].includes(getComputedStyle(e).position)));
+    check(`Offer map ${path}: no pinned scroll`, !pinned);
   }
-  await page.goto(BASE + '/what-we-do/#wwd-growth');
-  await page.waitForSelector('[data-offer][data-offer-ready]');
-  await page.waitForFunction(() => document.getElementById('wwd-growth')?.classList.contains('is-open') && document.querySelectorAll('[data-offer] .offer__item.is-open').length === 1, null, { timeout: 3000 }).catch(() => {});
   {
-    const st = await page.$$eval('[data-offer] .offer__item', (items) => items.map((it) => ({ id: it.id, open: it.classList.contains('is-open') })));
-    const inView = await page.$eval('#wwd-growth', (e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
-    // From the mega menu, a group title opens that group on /what-we-do/.
+    const inView = (pg, id) => pg.$eval('#' + id, (e) => { const r = e.getBoundingClientRect(); return e.matches(':target') && r.top >= 0 && r.top < innerHeight / 2; });
+    await page.goto(BASE + '/what-we-do/#wwd-growth');
+    await page.waitForSelector('[data-offer][data-offer-ready]');
+    await page.waitForTimeout(800);   // smooth fragment scroll
+    check('Deep link /what-we-do/#wwd-growth lands on Growth & Visibility', await inView(page, 'wwd-growth'));
+    // From the mega menu, a group title lands on that group on /what-we-do/.
     const mp = await chrome.newPage({ viewport: VIEWPORTS.desktop });
     await mp.goto(BASE + '/');
     await mp.click('[aria-controls="mega-services"]');
     await mp.click('#mega-services a[href="/what-we-do/#wwd-marketing-media"]');
     await mp.waitForURL('**/what-we-do/#wwd-marketing-media');
     await mp.waitForSelector('[data-offer][data-offer-ready]');
-    check('Mega menu group title opens that group on /what-we-do/', await mp.$eval('#wwd-marketing-media', (e) => e.classList.contains('is-open')));
+    await mp.waitForTimeout(800);
+    check('Mega menu group title lands on that group on /what-we-do/', await inView(mp, 'wwd-marketing-media'));
     await mp.close();
-    check('Deep link /what-we-do/#wwd-growth opens Growth & Visibility and scrolls to it', st.find((x) => x.id === 'wwd-growth')?.open && st.filter((x) => x.open).length === 1 && inView, st.filter((x) => x.open).map((x) => x.id).join(','));
   }
   {
     // Without JavaScript every group is readable: all panels shown, every offering linked.
@@ -360,7 +337,7 @@ for (const vp of ['desktop', 'mobile']) {
     const dp = await dc.newPage();
     for (const hash of ['#workflow', '#team']) {
       await dp.goto(BASE + '/how-we-work/' + hash, { waitUntil: 'load' }); await dp.waitForTimeout(1200);
-      const r = await dp.evaluate((hs) => { const t = document.getElementById(hs.slice(1)).getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); const h2 = document.querySelector('#workflow h2').getBoundingClientRect(); const pin = document.querySelector('.xp__pin').getBoundingClientRect(); return { top: Math.round(t.top), hdr: Math.round(hd.bottom), covered: h2.bottom > hd.bottom && h2.top < innerHeight && pin.top < h2.bottom - 2 && pin.bottom > h2.top }; }, hash);
+      const r = await dp.evaluate((hs) => { const t = document.getElementById(hs.slice(1)).getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); const h2 = document.querySelector('#workflow h2').getBoundingClientRect(); const pin = document.querySelector('.hw-pin').getBoundingClientRect(); return { top: Math.round(t.top), hdr: Math.round(hd.bottom), covered: h2.bottom > hd.bottom && h2.top < innerHeight && pin.top < h2.bottom - 2 && pin.bottom > h2.top }; }, hash);
       check(`Deep link /how-we-work/${hash} lands on its target with the drawing clear of the heading (late fonts)`, !r.covered && r.top >= r.hdr - 2 && r.top <= r.hdr + 140, JSON.stringify(r));
     }
     await dc.close();
@@ -373,100 +350,14 @@ for (const vp of ['desktop', 'mobile']) {
     const zp = await zc.newPage();
     zp.on('pageerror', (e) => results.console.push({ url: zp.url(), text: `pageerror: ${e.message}` }));
     await zp.goto(BASE + '/'); await zp.waitForSelector('[data-offer][data-offer-ready]');
-    const hz = await zp.evaluate(() => { const he = document.querySelector('.hero').getBoundingClientRect(); return { bottom: Math.round(he.bottom), vh: innerHeight, mode: document.querySelector('[data-offer]').getAttribute('data-offer-mode') }; });
-    check(`Short screen ${zw}x${zh}: hero fits the first screen and the offer panels still unfold with scroll`, hz.bottom <= hz.vh + 1 && hz.mode === 'scroll', `hero ends ${hz.bottom}/${hz.vh}, mode ${hz.mode}`);
+    const hz = await zp.evaluate(() => { const he = document.querySelector('.hero').getBoundingClientRect(); return { bottom: Math.round(he.bottom), vh: innerHeight }; });
+    check(`Short screen ${zw}x${zh}: hero fits the first screen`, hz.bottom <= hz.vh + 1, `hero ends ${hz.bottom}/${hz.vh}`);
     await zp.goto(BASE + '/how-we-work/'); await zp.waitForTimeout(600);
-    const top = await zp.evaluate(() => document.querySelector('.xp__pin').getBoundingClientRect().top + scrollY);
+    const top = await zp.evaluate(() => document.querySelector('.hw-pin').getBoundingClientRect().top + scrollY);
     await zp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(top + 400)); await zp.waitForTimeout(800);
-    const xz = await zp.evaluate(() => { const pin = document.querySelector('.xp__inner').getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); return { animated: getComputedStyle(document.querySelector('.xp-slab')).animationName === 'xp-slide', top: Math.round(pin.top), bottom: Math.round(pin.bottom), hdr: Math.round(hd.bottom), vh: innerHeight }; });
+    const xz = await zp.evaluate(() => { const pin = document.querySelector('.hw-inner').getBoundingClientRect(); const hd = document.querySelector('.hdr').getBoundingClientRect(); return { animated: getComputedStyle(document.querySelector('.hw-part--plan')).animationName === 'hw-left', top: Math.round(pin.top), bottom: Math.round(pin.bottom), hdr: Math.round(hd.bottom), vh: innerHeight }; });
     check(`Short screen ${zw}x${zh}: How we work drawing animates (CSS scroll-driven) and its sticky frame fits below the header`, xz.animated && xz.top >= xz.hdr - 1 && xz.bottom <= xz.vh + 1, JSON.stringify(xz));
     await zc.close();
-  }
-  // ---- Offer panels unfold with scroll on desktop (client request, 8 Oct 2026)
-  {
-    const geo = (pg) => pg.evaluate(() => {
-      const t = document.querySelector('[data-offer-track]'); const r = document.querySelector('[data-offer]');
-      const n = r.querySelectorAll('.offer__item').length; const frame = t.querySelector('.offer__frame');
-      const top = parseFloat(t.style.getPropertyValue('--offer-top')) || 0;
-      return { mode: r.getAttribute('data-offer-mode'), n, top, trackTop: t.getBoundingClientRect().top + scrollY, step: parseFloat(t.style.getPropertyValue('--offer-step')) || (parseFloat(t.style.height) - frame.offsetHeight) / n, range: parseFloat(t.style.height) - frame.offsetHeight };
-    });
-    const openIdx = (pg) => pg.$$eval('[data-offer] .offer__item', (its) => its.map((it) => it.classList.contains('is-open')));
-    for (const vpw of [[1440, 900], [1024, 768]]) {
-      const sc = await chrome.newContext({ viewport: { width: vpw[0], height: vpw[1] } });
-      await sc.addInitScript(([v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
-      const sp = await sc.newPage();
-      sp.on('pageerror', (e) => results.console.push({ url: sp.url(), text: `pageerror: ${e.message}` }));
-      for (const path of ['/what-we-do/', '/']) {
-        await sp.goto(BASE + path);
-        await sp.waitForSelector('[data-offer][data-offer-ready]');
-        const g = await geo(sp);
-        // Scroll through the track: the open group follows the scroll position, one at a time.
-        const seen = [];
-        for (let i = 0; i < g.n; i++) {
-          await sp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(g.trackTop - g.top + (i + 0.5) * g.step));
-          await sp.waitForTimeout(350);   // let the slide and any re-measure settle (busy machines)
-          const st = await openIdx(sp);
-          seen.push(st.filter(Boolean).length === 1 ? st.indexOf(true) : -1);
-        }
-        // Containment: sampled through every slide, no group leaves the row and the page never
-        // scrolls sideways (regression: panels grew without bound inside the home page's grid).
-        let contained = true, worst = '';
-        for (let k = 0; k <= 24; k++) {
-          await sp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(g.trackTop - g.top + (k / 24) * g.range));
-          await sp.waitForTimeout(320);   // the slide eases over 220ms; measure the settled frame
-          const c = await sp.evaluate(() => { const row = document.querySelector('[data-offer]').getBoundingClientRect(); const right = Math.max(...[...document.querySelectorAll('[data-offer] .offer__item')].map((i) => { const r = i.getBoundingClientRect(); const cp = (i.style.clipPath || '').split(' '); const cut = cp[0] && cp[0].indexOf('inset') === 0 ? parseFloat(cp[1]) || 0 : 0; return r.right - cut; }));   /* visible extent: panels are clipped to their slide width */ return { ok: right <= row.right + 5 && /* the row clips; allow sub-transition rounding */ document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, right: Math.round(right), row: Math.round(row.right) }; });
-          if (!c.ok) { contained = false; worst = `items end at ${c.right}px, row at ${c.row}px`; break; }
-        }
-        check(`Offer panels ${path} at ${vpw[0]}: sliding panels stay inside the row (no sideways overflow)`, contained, worst);
-        // The frame is pinned below the sticky header while the track scrolls.
-        const pinned = await sp.evaluate(() => { const r = document.querySelector('[data-offer]').getBoundingClientRect(); const h = document.querySelector('.hdr').getBoundingClientRect(); return r.top >= h.bottom - 1 && r.bottom <= innerHeight + 1; });
-        check(`Offer panels ${path} at ${vpw[0]}: scrolling through the section opens 01 to 04 in turn, pinned below the header`, g.mode === 'scroll' && seen.join() === [...Array(g.n).keys()].join() && pinned, `mode ${g.mode}, open ${seen.join(' ')}, pinned ${pinned}`);
-        // A title click scrolls to that group's place in the track, so scroll and state agree.
-        await sp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), Math.round(g.trackTop - g.top + 0.5 * g.step));
-        await sp.waitForTimeout(150);
-        await clickGroup(sp, 2);
-        await sp.waitForTimeout(1600);
-        const band = await sp.evaluate(([top, step]) => Math.floor((top - document.querySelector('[data-offer-track]').getBoundingClientRect().top) / step), [g.top, g.step]);
-        const st = await openIdx(sp);
-        check(`Offer panels ${path} at ${vpw[0]}: clicking group 03 scrolls to its position and keeps it open`, band === 2 && st[2] && st.filter(Boolean).length === 1, `band ${band}, open ${st.indexOf(true)}`);
-      }
-      // Double-click guard (QA D1): the second click never lands on a card link of the group that opened.
-      let navs = 0;
-      for (let k = 0; k < 6; k++) {
-        await sp.goto(BASE + '/what-we-do/');
-        await sp.waitForSelector('[data-offer][data-offer-ready]');
-        await clickGroup(sp, 1 + (k % 3), true);
-        await sp.waitForTimeout(400);
-        if (!sp.url().startsWith(BASE + '/what-we-do/') || new URL(sp.url()).pathname !== '/what-we-do/') navs++;
-      }
-      check(`Offer panels at ${vpw[0]}: double-clicking a closed group 6 times never navigates away (QA D1)`, navs === 0, `${navs} navigations`);
-      await sc.close();
-    }
-    // Reduced motion: no tall track; a click accordion that does not move the page.
-    const rm = await chrome.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
-    await rm.addInitScript(([v]) => { localStorage.setItem('ommo-consent', JSON.stringify({ analytics: 'denied', version: v, at: 'test' })); }, [COOKIE_V]);
-    const rp = await rm.newPage();
-    await rp.goto(BASE + '/what-we-do/');
-    await rp.waitForSelector('[data-offer][data-offer-ready]');
-    await rp.$eval('#offer', (e) => e.scrollIntoView({ block: 'start' }));
-    const y0 = await rp.evaluate(() => scrollY);
-    // A raw pointer click: Playwright's click() would scroll the target into view itself.
-    const bb = await rp.$eval('#wwd-marketing-media-btn', (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + Math.min(r.height, innerHeight - r.top) / 2]; });
-    await rp.mouse.click(bb[0], bb[1]);
-    await rp.waitForTimeout(300);
-    const rmState = await rp.evaluate(() => ({ mode: document.querySelector('[data-offer]').getAttribute('data-offer-mode'), h: document.querySelector('[data-offer-track]').style.height, open: document.querySelector('#wwd-marketing-media').classList.contains('is-open'), y: scrollY }));
-    check('Offer panels with reduced motion: click accordion, no scroll track, the page does not move', rmState.mode === 'click' && !rmState.h && rmState.open && Math.abs(rmState.y - y0) < 2, JSON.stringify(rmState));
-    let rmNavs = 0;
-    for (let k = 0; k < 6; k++) {
-      await rp.goto(BASE + '/what-we-do/');
-      await rp.waitForSelector('[data-offer][data-offer-ready]');
-      const b = await rp.$$('[data-offer] button.offer__trigger');
-      await b[1 + (k % 3)].dblclick();
-      await rp.waitForTimeout(300);
-      if (new URL(rp.url()).pathname !== '/what-we-do/') rmNavs++;
-    }
-    check('Offer panels with reduced motion: double-clicking a closed group never navigates away (QA D1)', rmNavs === 0, `${rmNavs} navigations`);
-    await rm.close();
   }
   // Same-page mega-menu link closes the menu (QA D6, UX P1-2).
   await page.goto(BASE + '/what-we-do/');
@@ -474,7 +365,7 @@ for (const vp of ['desktop', 'mobile']) {
   await page.click('[aria-controls="mega-services"]');
   await page.click('#mega-services a[href="/what-we-do/#wwd-growth"]');
   await page.waitForTimeout(1600);
-  check('Mega menu closes after a same-page link and the group opens', !(await page.isVisible('#mega-services')) && (await page.$eval('#wwd-growth', (e) => e.classList.contains('is-open'))));
+  check('Mega menu closes after a same-page link and lands on the group', !(await page.isVisible('#mega-services')) && (await page.$eval('#wwd-growth', (e) => e.matches(':target'))));
   // Header lockup: the logo image (alt: the full name) is the link home; "a practice of Indegene" sits beside it as plain text (no link,
   // no indegene.com link in the header). The footer keeps the endorsement line.
   {
@@ -509,7 +400,7 @@ for (const vp of ['desktop', 'mobile']) {
   // Exploded lifecycle lives on How we work: animates on desktop, every stage linked
   await page.goto(BASE + '/how-we-work/');
   check('How we work lists every stage once, each with an anchor', (await page.$$('#workflow [id^="stage-"]')).length === JSON.parse(readFileSync(join(ROOT, 'content/lifecycle.json'), 'utf8')).stages.length);
-  check('Exploded lifecycle animates on desktop (CSS scroll-driven, no GSAP)', await page.evaluate(() => !window.gsap && !document.querySelector('script[src*="gsap"]') && getComputedStyle(document.querySelector('[data-xp] .xp-slab')).animationName === 'xp-slide'));
+  check('Exploded lifecycle animates on desktop (CSS scroll-driven, no GSAP)', await page.evaluate(() => !window.gsap && !document.querySelector('script[src*="gsap"]') && getComputedStyle(document.querySelector('[data-xp] .hw-part--plan')).animationName === 'hw-left'));
   // Verify flags: every flag was resolved (13 Oct 2026), so /about/ shows none. If one is added again,
   // it must show by default in review builds and the review toggle must hide it.
   await page.goto(BASE + '/about/');
@@ -817,16 +708,15 @@ for (const vp of ['desktop', 'mobile']) {
     await page.goto(BASE + sticky);
     check('Following the sticky CTA preselects the topic on /contact/', await page.isChecked('input[name="topic"][value="campaign-operations"]'));
   }
-  // Below 64em every offer group is open and stacked; titles are headings, not buttons.
+  // At 390 px every offer group shows its cards; titles are headings, not buttons.
   {
     await page.goto(BASE + '/what-we-do/');
     await page.waitForSelector('[data-offer][data-offer-ready]');
     const m = await page.evaluate(() => ({
-      mode: document.querySelector('[data-offer]').getAttribute('data-offer-mode'),
       open: [...document.querySelectorAll('[data-offer] .offer__item')].map((it) => !it.querySelector('.offer__panel').hidden && it.querySelector('.offer__panel').getBoundingClientRect().height > 0),
       buttons: document.querySelectorAll('[data-offer] button.offer__trigger, [data-offer] [aria-disabled]').length,
     }));
-    check('Offer panels at 390: every group open and stacked, titles are plain headings', m.mode === 'stack' && m.open.length === OFFER.groups.length && m.open.every(Boolean) && m.buttons === 0, JSON.stringify(m));
+    check('Offer map at 390: every group shown, titles are plain headings', m.open.length === OFFER.groups.length && m.open.every(Boolean) && m.buttons === 0, JSON.stringify(m));
     await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     await page.waitForTimeout(900);
     const hiddenCards = await page.$$eval('[data-offer] .offer-card', (cs) => cs.filter((c) => getComputedStyle(c).opacity !== '1').length);
@@ -846,8 +736,8 @@ for (const vp of ['desktop', 'mobile']) {
   const ctx = await chrome.newContext({ viewport: VIEWPORTS.desktop, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(BASE + '/how-we-work/');
-  const still = await page.evaluate(() => [...document.querySelectorAll('[data-xp] .xp-svg *')].every((e) => getComputedStyle(e).animationName === 'none'));
-  const cardsVisible = await page.$$eval('[data-xp] .xp-slab, [data-xp] .xp-section', (a) => a.length > 0 && a.every((e) => getComputedStyle(e).opacity === '1' && !e.getAttribute('style')));
+  const still = await page.evaluate(() => [...document.querySelectorAll('[data-xp] .hw-svg *')].every((e) => getComputedStyle(e).animationName === 'none'));
+  const cardsVisible = await page.$$eval('[data-xp] .hw-part', (a) => a.length > 0 && a.every((e) => getComputedStyle(e).opacity === '1' && !e.getAttribute('style')));
   check('Reduced motion: lifecycle shown complete without animation', still && cardsVisible);
   // Internal terms: checked on every crawled page (see the crawl section).
   await ctx.close();

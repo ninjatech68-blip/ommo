@@ -1,8 +1,13 @@
 // Data visuals (style frame §06, docs/visual-review/03-proposal.md D). Two kinds, never mixed:
-// - ILLUSTRATIVE charts explain an idea. They are labelled "Illustrative" and carry no numbers on any axis.
-// - REAL-DATA charts use only figures present in the case content. Each figure is read out of the
-//   case's own headline or result text at build time; if any pattern no longer matches (an editor
-//   changed the wording or the figure), the chart is skipped instead of showing a stale number.
+// - ILLUSTRATIVE charts explain an idea. They are labelled "Illustrative", carry no numbers on any axis,
+//   and are drawn in a hatched, neutral treatment so they never look like a result.
+// - REAL-DATA charts use only figures present in the case content. Each figure is read from the case's
+//   structured headline fields ({ value, label }) where one exists, otherwise from one result sentence.
+//   If a configured chart cannot find a figure, the BUILD FAILS with a message naming the case and the
+//   figure (CaseChartError). A chart never disappears silently and never shows a stale number.
+// Every real-data chart carries its own measurement line (`basis`), written for the figures it plots.
+// It never reuses the case's `method` field, which describes the headline result, not every figure.
+// Colour: cyan and blue only. Magenta is reserved for human checkpoints and approvals (kit v2).
 // Inline SVG and HTML only. Bars are drawn with SVG attributes (no inline style, strict CSP).
 // Every chart has a text equivalent: role="img" plus an aria-label or title/desc, and a caption.
 import { html, raw } from '../lib/html.mjs';
@@ -11,6 +16,7 @@ import { uid } from './components.mjs';
 const r1 = (n) => Math.round(n * 10) / 10;
 const WORDNUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const toNum = (s) => (WORDNUM[String(s).toLowerCase()] ?? parseFloat(String(s).replace(/,/g, '')));
+const NUM_RE = /\d[\d,]*(?:\.\d+)?/g;
 
 // ---- primitives ------------------------------------------------------------
 // rows: [{ label, value (number, same unit in one chart), display (text as in the content), tone }]
@@ -34,6 +40,19 @@ export const barRows = (rows, { label, diverging = false, scale = null } = {}) =
   </div>`;
 };
 
+// A stated range on a scale from zero: one band from `lo` to `hi`, both labelled as in the content.
+// Nothing is computed from the two ends; the band is the claim, exactly as published.
+export const rangeBar = ({ lo, hi, loText, hiText, label, unitLabel }) => {
+  const top = Math.ceil(hi * 1.15);
+  const X = (v) => r1((v / top) * 100);
+  const aria = `${label}: a stated range from ${loText} to ${hiText}${unitLabel ? `, ${unitLabel}` : ''}. Scale from zero.`;
+  return html`<div class="range" role="img" aria-label="${aria}">
+    <p class="range__val" aria-hidden="true"><strong class="g-num">${loText}</strong><span>to</span><strong class="g-num">${hiText}</strong></p>
+    ${raw(`<svg class="range__track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="bars__bg" width="100" height="10"/><rect class="range__band" x="${X(lo)}" width="${r1(X(hi) - X(lo))}" height="10"/></svg>`)}
+    <p class="range__axis" aria-hidden="true"><span>0</span><span>Scale from zero</span></p>
+  </div>`;
+};
+
 export const chartCard = ({ title, real = false, body, caption, cls = '', headingLevel = 3 }) => {
   const h = raw(`h${headingLevel}`);
   return html`<figure class="chart-card${cls ? ` ${cls}` : ''}">
@@ -44,89 +63,79 @@ export const chartCard = ({ title, real = false, body, caption, cls = '', headin
 };
 
 // ---- real-data case charts ---------------------------------------------------
-// Each spec lists the rows and the pattern that finds each figure in the case text. `src` is
-// 'h' (headline "value label" lines) or 'r' (result sentences). A capture group yields the number.
-const CASE_CHARTS = {
+// Each row finds one figure:
+//   h: a pattern for the LABEL of a structured headline field; the number is taken from its value
+//      (n picks the nth number in the value, default 0, e.g. "28% → 10.7%").
+//   r: a pattern over the result sentences, used only where no headline field holds the figure;
+//      its first capture group is the number.
+// `basis` is the chart's own measurement line. Audit notes per chart: docs/visual-rollout/fix-b-log.md.
+export const CASE_CHARTS = {
   'cardiovascular-digital-first-transition': {
-    title: 'Growth while field promotion was resized', src: 'h',
+    title: 'Growth while field promotion was resized',
+    basis: 'Two different growth measures as reported in the case: growth in the prescribing base, and year-on-year TRx growth. Not a control-group comparison.',
     rows: [
-      { re: /^(\d+(?:\.\d+)?)% larger prescribing base/, label: 'Prescribing base', show: (v) => `+${v}%` },
-      { re: /^(\d+(?:\.\d+)?)% TRx growth year on year/, label: 'TRx, year on year', show: (v) => `+${v}%` },
+      { h: /larger prescribing base/i, label: 'Prescribing base', show: (v) => `+${v}%` },
+      { h: /TRx growth year on year/i, label: 'TRx, year on year', show: (v) => `+${v}%` },
     ],
   },
   'urology-whitespace-primary-care': {
-    title: 'Reach and engagement across targeted HCPs', src: 'r', scale: 100, axis: true,
+    title: 'Reach and engagement across targeted HCPs', scale: 100,
+    basis: 'Reach and engagement across the targeted HCPs, as reported in the case. Not a control-group comparison.',
     rows: [
-      { re: /(\d+(?:\.\d+)?)% reach and \d+(?:\.\d+)?% engagement across targeted HCPs/, label: 'Reach across targeted HCPs', show: (v) => `${v}%` },
-      { re: /\d+(?:\.\d+)?% reach and (\d+(?:\.\d+)?)% engagement across targeted HCPs/, label: 'Engagement across targeted HCPs', show: (v) => `${v}%` },
+      { h: /reach across targeted HCPs/i, label: 'Reach across targeted HCPs', show: (v) => `${v}%` },
+      { r: /(\d+(?:\.\d+)?)% engagement across targeted HCPs/, label: 'Engagement across targeted HCPs', show: (v) => `${v}%` },
     ],
   },
   'multiple-sclerosis-launch-whitespace': {
-    title: 'Sales and marketing cost as a share of revenue', src: 'h', scale: 100, axis: true,
+    title: 'Sales and marketing cost as a share of revenue', scale: 100,
+    basis: 'Before and after the program, as reported. Not a control-group comparison.',
     rows: [
-      { re: /^(\d+(?:\.\d+)?)% → \d+(?:\.\d+)?% sales and marketing cost/, label: 'Before the program', show: (v) => `${v}%`, tone: 'base' },
-      { re: /^\d+(?:\.\d+)?% → (\d+(?:\.\d+)?)% sales and marketing cost/, label: 'After the program', show: (v) => `${v}%` },
+      { h: /sales and marketing cost/i, n: 0, label: 'Before the program', show: (v) => `${v}%`, tone: 'base' },
+      { h: /sales and marketing cost/i, n: 1, label: 'After the program', show: (v) => `${v}%` },
     ],
   },
   'pain-relief-portfolio-market-share': {
-    title: 'Incremental sales by program year', src: 'r',
+    title: 'Incremental sales by program year',
+    basis: 'Incremental sales for each program year, as reported under the gain-share model. The two years make up the $45M over 2 years; the sales force was realigned after year one.',
     rows: [
-      { re: /\$(\d+(?:\.\d+)?) million incremental sales in year one/, label: 'Year one', show: (v) => `$${v}M`, tone: 'base' },
-      { re: /year two delivered \$(\d+(?:\.\d+)?) million incremental sales/, label: 'Year two', show: (v) => `$${v}M` },
+      { r: /\$(\d+(?:\.\d+)?) million incremental sales in year one/, label: 'Year one', show: (v) => `$${v}M`, tone: 'base' },
+      { r: /year two delivered \$(\d+(?:\.\d+)?) million incremental sales/, label: 'Year two', show: (v) => `$${v}M` },
     ],
   },
   'restless-legs-syndrome-mature-brand': {
-    title: 'Market share change by segment', src: 'r', diverging: true,
+    title: 'Market share change by segment', diverging: true,
+    basis: 'Engaged segments against segments Indegene did not engage, as reported. Not a randomized control.',
     rows: [
-      { re: /Market share up (\d+)% in the whitespace segment/, label: 'Whitespace segment', show: (v) => `+${v}%` },
-      { re: /and (\d+)% in the greyspace segment/, label: 'Greyspace segment', show: (v) => `+${v}%` },
-      { re: /against a (\d+)% decrease among segments Indegene did not engage/, label: 'Segments not engaged', show: (v) => `−${v}%`, sign: -1 },
+      { h: /share growth in the whitespace segment/i, label: 'Whitespace segment', show: (v) => `+${v}%` },
+      { r: /and (\d+)% in the greyspace segment/, label: 'Greyspace segment', show: (v) => `+${v}%` },
+      { r: /against a (\d+)% decrease among segments Indegene did not engage/, label: 'Segments not engaged', show: (v) => `−${v}%`, sign: -1 },
     ],
   },
   'eu-channel-mix-optimization': {
-    title: 'Spend and sales across three brands', src: 'r', diverging: true,
+    title: 'Spend and sales across three brands', diverging: true,
+    basis: 'Approximate changes across three brands, as reported in the case. Not a control-group comparison.',
     rows: [
-      { re: /Marketing spend about (\d+)% lower/, label: 'Marketing spend', show: (v) => `about −${v}%`, sign: -1 },
-      { re: /brand sales about (\d+)% higher/, label: 'Brand sales', show: (v) => `about +${v}%` },
+      { h: /lower marketing spend/i, label: 'Marketing spend', show: (v) => `about −${v}%`, sign: -1 },
+      { h: /higher brand sales/i, label: 'Brand sales', show: (v) => `about +${v}%` },
     ],
   },
   'oncology-co-commercialized-launch': {
-    title: 'Engagement and field adoption', src: 'r',
+    title: 'Engagement and field adoption',
+    basis: 'Two different measures as reported in the case: the average increase in the engagement index, and the increase in next best action adoption. Not a control-group comparison.',
     rows: [
-      { re: /Engagement index up (\d+(?:\.\d+)?)% on average/, label: 'Engagement index, average increase', show: (v) => `+${v}%` },
-      { re: /next best action adoption in the field up (\d+(?:\.\d+)?)%/, label: 'Next best action adoption in the field', show: (v) => `+${v}%` },
+      { h: /increase in engagement index/i, label: 'Engagement index, average increase', show: (v) => `+${v}%` },
+      { h: /next best action adoption/i, label: 'Next best action adoption in the field', show: (v) => `+${v}%` },
     ],
   },
-  'mid-year-vendor-transition': {
-    title: 'Improvements reported after the transition', src: 'h',
-    rows: [
-      { re: /^(\d+(?:\.\d+)?)% improvement in lead intake quality/, label: 'Lead intake quality', show: (v) => `+${v}%` },
-      { re: /^(\d+(?:\.\d+)?)% faster time to market/, label: 'Time to market (faster)', show: (v) => `${v}%` },
-      { re: /^(\d+(?:\.\d+)?)% increase in MAP utilization/, label: 'MAP utilization', show: (v) => `+${v}%` },
-    ],
-  },
-  'segment-led-hcp-journeys': {
-    title: 'Email send-outs by wave', src: 'r',
-    rows: [1, 2, 3, 4].map((n) => ({ re: new RegExp(`\\(${'([\\d,]+)(?: \\+ )?'.repeat(4)}\\)`), group: n, label: `Wave ${n}`, show: (v, s) => s })),
-  },
-  'integrated-hcp-event-framework': {
-    title: 'Event campaign rates', src: 'r', scale: 100, axis: true,
-    rows: [
-      { re: /(\d+(?:\.\d+)?)% email open rate/, label: 'Email open rate', show: (v) => `${v}%` },
-      { re: /(\d+(?:\.\d+)?)% click rate/, label: 'Click rate', show: (v) => `${v}%` },
-      { re: /(\d+(?:\.\d+)?)% registration rate/, label: 'Registration rate', show: (v) => `${v}%` },
-      { re: /(\d+(?:\.\d+)?)% attendance rate/, label: 'Attendance rate', show: (v) => `${v}%` },
-    ],
-  },
+  // M1: the investment/total-return bars implied about 4:1 against the stated 4.7–7:1. The chart now
+  // shows only the stated ROI range; nothing is divided or derived.
   'white-space-npp-mature-respiratory': {
-    title: 'Investment and total return', src: 'r',
-    rows: [
-      { re: /total return of \$[\d.]+M from a \$(\d+(?:\.\d+)?)K investment/, label: 'Investment', show: (v) => `$${v}K`, unit: 0.001, tone: 'base' },
-      { re: /total return of \$(\d+(?:\.\d+)?)M from a \$[\d.]+K investment/, label: 'Total return', show: (v) => `$${v}M` },
-    ],
+    title: 'Return on investment, as a stated range', kind: 'range',
+    basis: 'Return on investment against a holdout control, as stated in the case. The source gives a range, not a single figure.',
+    range: { h: /return on investment/i, show: (v) => `${v}:1`, unitLabel: 'return on investment' },
   },
 };
-// Cases left without a chart, and why (also in docs/visual-rollout/proof-log.md).
+// Cases left without a chart, and why (also in docs/visual-rollout/proof-log.md and fix-b-log.md).
 export const CASE_CHART_SKIPS = {
   'type-2-diabetes-nbrx-whitespace': 'Two figures in different units (revenue, writers); nothing comparable.',
   'pediatric-rare-disease-awareness': 'HCPs identified and HCPs engaged are not stated as one funnel; revenue and cost of sales are not comparable.',
@@ -136,48 +145,88 @@ export const CASE_CHART_SKIPS = {
   'launch-ready-marketing-operations': 'Delivery volumes of different things (projects, templates, blocks).',
   'npi-level-media-eye-care-launch': 'Data providers and HCP universe are not comparable.',
   'hcp-consents-paid-social': 'Impressions, clicks and consents differ by orders of magnitude; a to-scale funnel would hide the consents, and conversion rates are not stated.',
+  'mid-year-vendor-transition': 'Three different measures with no baselines (council M6); bars would suggest a comparison the source does not make.',
+  'segment-led-hcp-journeys': 'Send-outs per wave are activity volume, not an outcome (council m7).',
+  'integrated-hcp-event-framework': 'The four rates have different bases; as bars they read as a funnel the source does not describe (council M6).',
 };
 
-const textOf = (k, src) => (src === 'h' ? k.headline.map((m) => `${m.value} ${m.label}`) : k.results);
+export class CaseChartError extends Error {
+  constructor(slug, what) {
+    super(`Case chart for "${slug}": ${what}. The case wording or figures changed. Update CASE_CHARTS in src/templates/charts.mjs, or move the case to CASE_CHART_SKIPS.`);
+    this.name = 'CaseChartError';
+  }
+}
+
+const findHeadline = (k, re) => (k.headline || []).find((m) => re.test(String(m.label)));
+
+// Returns the figures for one row as { raw } or throws CaseChartError.
+const figure = (k, row, what) => {
+  if (row.h) {
+    const m = findHeadline(k, row.h);
+    const nums = m ? String(m.value).match(NUM_RE) : null;
+    const raw1 = nums?.[row.n || 0];
+    if (raw1 === undefined) throw new CaseChartError(k.slug, `no headline field matching ${row.h} with a figure for "${what}"`);
+    return raw1;
+  }
+  for (const t of k.results || []) { const m = String(t).match(row.r); if (m) return m[1]; }
+  throw new CaseChartError(k.slug, `no result sentence matching ${row.r} for "${what}"`);
+};
 
 export const caseChartData = (k) => {
   const spec = CASE_CHARTS[k.slug];
   if (!spec) return null;
-  const lines = textOf(k, spec.src);
-  const rows = [];
-  for (const row of spec.rows) {
-    let m = null;
-    for (const t of lines) { m = String(t).match(row.re); if (m) break; }
-    if (!m) return null;                       // wording changed: skip rather than show a stale figure
-    const raw1 = m[row.group || 1];
-    const v = toNum(raw1);
-    if (!Number.isFinite(v)) return null;
-    rows.push({ label: row.label, value: v * (row.sign || 1) * (row.unit || 1), display: row.show(raw1, raw1), tone: row.tone });
+  if (spec.kind === 'range') {
+    const m = findHeadline(k, spec.range.h);
+    const nums = m ? String(m.value).match(NUM_RE) : null;
+    if (!nums || nums.length < 2) throw new CaseChartError(k.slug, `no headline field matching ${spec.range.h} with a stated range`);
+    const [lo, hi] = nums.slice(0, 2).map(toNum);
+    if (!(Number.isFinite(lo) && Number.isFinite(hi) && hi > lo)) throw new CaseChartError(k.slug, `the range "${m.value}" is not low to high`);
+    return { ...spec, lo, hi, loText: spec.range.show(nums[0]), hiText: spec.range.show(nums[1]) };
   }
+  const rows = spec.rows.map((row) => {
+    const raw1 = figure(k, row, row.label);
+    const v = toNum(raw1);
+    if (!Number.isFinite(v)) throw new CaseChartError(k.slug, `"${raw1}" is not a number for "${row.label}"`);
+    return { label: row.label, value: v * (row.sign || 1) * (row.unit || 1), display: row.show(raw1, raw1), tone: row.tone };
+  });
   return { ...spec, rows };
 };
 
 export const caseChart = (k, { headingLevel = 3, cls = '' } = {}) => {
   const d = caseChartData(k);
   if (!d) return '';
+  if (d.kind === 'range') {
+    return chartCard({
+      title: d.title, real: true, headingLevel, cls: `chart-card--range${cls ? ` ${cls}` : ''}`,
+      body: rangeBar({ ...d, label: `From the case study. ${d.title}`, unitLabel: d.range.unitLabel }),
+      caption: html`From the case study. Band drawn to scale from zero. Measurement: ${d.basis}`,
+    });
+  }
   return chartCard({
     title: d.title, real: true, headingLevel, cls,
     body: barRows(d.rows, { label: `Bar chart from the case study. ${d.title}`, diverging: d.diverging, scale: d.scale }),
-    caption: html`From the case study. ${d.axis ? 'Bars on a 0 to 100% scale. ' : 'Bars drawn to scale from zero. '}Measurement: ${k.method}.`,
+    caption: html`From the case study. ${d.scale === 100 ? 'Bars on a 0 to 100% scale. ' : d.diverging ? 'Bars drawn to scale from a zero line. ' : 'Bars drawn to scale from zero. '}Measurement: ${d.basis}`,
   });
 };
 
 // ---- results overview for /case-studies/ ----------------------------------------
-// The incremental revenue and sales each program reports (usdIncremental, the same figures as the
-// outcomes table). Bars to scale from zero; the caveat that methods differ travels with it.
+// The incremental revenue and sales each program reports (the structured usdIncremental field, the
+// same figures as the outcomes table). The periods differ (10 months to 24 months), so the figures are
+// shown as tiles in library order, each with its own period and method, and are NOT ranked on a scale.
+const periodOf = (k) => (!k.period || /^not stated/i.test(k.period) ? 'Period not reported in the case study' : k.period);
 export const resultsOverview = (c) => {
-  const rows = c.cases.filter((k) => typeof k.usdIncremental === 'number').sort((a, b) => b.usdIncremental - a.usdIncremental);
+  const rows = c.cases.filter((k) => typeof k.usdIncremental === 'number');
   if (rows.length < 2) return '';
-  const data = rows.map((k) => ({ label: k.cardTitle || k.title, value: k.usdIncremental, display: `$${k.usdIncremental}M`, slug: k.slug }));
   return chartCard({
     title: 'Incremental revenue and sales, by program', real: true, cls: 'chart-card--overview',
-    body: barRows(data, { label: 'Bar chart of incremental revenue and sales reported by each program' }),
-    caption: html`From the case studies: ${rows.length} programs that report incremental revenue or sales in US dollars, ${'$'}${c.totals.incrementalUsdM.toFixed(1)}M in total. Measurement methods differ by program, so the bars are not directly comparable. Periods and methods are in the table below.`,
+    body: html`<ul class="out-tiles">${rows.map((k) => html`
+      <li class="out-tile"><a class="out-tile__link" href="/case-studies/${k.slug}/" data-track="case_card_click" data-case="${k.slug}">
+        <span class="out-tile__val g-num">${'$'}${k.usdIncremental}M</span>
+        <span class="out-tile__per">${periodOf(k)}</span>
+        <span class="out-tile__name">${k.cardTitle || k.title}</span>
+        <span class="out-tile__how">Measurement: ${k.method || 'as reported'}</span>
+      </a></li>`)}</ul>`,
+    caption: html`From the case studies: ${rows.length} programs that report incremental revenue or sales in US dollars, ${'$'}${c.totals.incrementalUsdM.toFixed(1)}M in total. Periods and measurement methods differ by program, so the figures are not directly comparable and are not ranked.`,
   });
 };
 
@@ -199,14 +248,14 @@ const lifecycleSvg = (id, m) => {
     return `${label}${i < 3 ? `<path d="M${X(b)} 40V300" stroke="#D5DCE8" stroke-dasharray="3 4"/>` : ''}`;
   }).join('');
   return `${svgOpen(id, m ? 'chart--m' : 'chart--d', `0 0 ${W} 372`, 'Illustrative brand lifecycle curve', LC_DESC)}
-<defs><linearGradient id="${id}-g" gradientUnits="userSpaceOnUse" x1="${X(0.625)}" y1="0" x2="${X(1)}" y2="0"><stop offset="0" stop-color="#0077B0"/><stop offset="1" stop-color="#C5007C"/></linearGradient><linearGradient id="${id}-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C0F3" stop-opacity=".16"/><stop offset="1" stop-color="#ED0677" stop-opacity=".18"/></linearGradient></defs>
+<defs><pattern id="${id}-a" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="c-hatch-bg" width="7" height="7" fill="#EAF6FB"/><path class="c-hatch" d="M0 0V7" stroke="#8FD0E3" stroke-width="2"/></pattern></defs>
 <path d="${prog}L${X(1)} 300L${X(0.625)} 300Z" fill="url(#${id}-a)"/>
 <path d="${curve}L${X(1)} 300L${X(0)} 300Z" fill="#fff"/>
 ${ph}
 <path d="M${x0} 300H${x1}M${x0} 300V40" stroke="#7A87A1" stroke-width="1.25" fill="none"/>
 <text class="c-ax" transform="translate(${x0 - 14} 170) rotate(-90)" text-anchor="middle">Brand sales</text><text x="${x1}" y="${m ? 366 : 350}" class="c-ax" text-anchor="end">Time</text>
 <path d="${curve}" fill="none" stroke="#5D6A7E" stroke-width="2" stroke-dasharray="6 5"/>
-<path d="${prog}" fill="none" stroke="url(#${id}-g)" stroke-width="3"/>
+<path d="${prog}" fill="none" class="c-line" stroke="#0077B0" stroke-width="3"/>
 <rect x="${X(0.625) - 6}" y="98" width="12" height="12" fill="#fff" stroke="#007FA3" stroke-width="2.5"/>
 <path d="M${X(0.625)} 90V64" stroke="#007FA3" stroke-width="1.25"/><text x="${X(0.625)}" y="56" class="c-lab" text-anchor="middle">Program starts</text>
 <text x="${lab}" y="166" class="c-lab">With the</text><text x="${lab}" y="183" class="c-lab">program</text>
@@ -233,14 +282,14 @@ const liftSvg = (id, m) => {
   const test = `M${X(0)} 218C${X(0.12)} 212 ${X(0.24)} 222 ${start} 212C${X(0.6)} 170 ${X(0.8)} 128 ${X(1)} 112`;
   const gap = `M${start} 212C${X(0.6)} 170 ${X(0.8)} 128 ${X(1)} 112L${X(1)} 206C${X(0.8)} 214 ${X(0.6)} 202 ${start} 210Z`;
   return `${svgOpen(id, m ? 'chart--m' : 'chart--d', `0 0 ${W} 372`, 'Illustrative lift chart: test group against control', LIFT_DESC)}
-<defs><linearGradient id="${id}-g" gradientUnits="userSpaceOnUse" x1="${start}" y1="0" x2="${X(1)}" y2="0"><stop offset="0" stop-color="#0077B0"/><stop offset="1" stop-color="#C5007C"/></linearGradient><linearGradient id="${id}-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00C0F3" stop-opacity=".16"/><stop offset="1" stop-color="#ED0677" stop-opacity=".2"/></linearGradient></defs>
+<defs><pattern id="${id}-a" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="c-hatch-bg" width="7" height="7" fill="#EAF6FB"/><path class="c-hatch" d="M0 0V7" stroke="#8FD0E3" stroke-width="2"/></pattern></defs>
 <rect x="${x0}" y="40" width="${r1(start - x0)}" height="260" fill="#F6F7FA"/>
 <text x="${r1((x0 + start) / 2)}" y="324" class="c-ax" text-anchor="middle">Baseline</text><text x="${r1((start + x1) / 2)}" y="324" class="c-ax" text-anchor="middle">Program running</text>
 <path d="${gap}" fill="url(#${id}-a)"/>
 <path d="M${x0} 300H${x1}M${x0} 300V40" stroke="#7A87A1" stroke-width="1.25" fill="none"/>
 <text class="c-ax" transform="translate(${x0 - 14} 170) rotate(-90)" text-anchor="middle">Prescriptions</text><text x="${x1}" y="${m ? 366 : 350}" class="c-ax" text-anchor="end">Time</text>
 <path d="${ctrl}" fill="none" stroke="#5D6A7E" stroke-width="2" stroke-dasharray="6 5"/>
-<path d="${test}" fill="none" stroke="url(#${id}-g)" stroke-width="3"/>
+<path d="${test}" fill="none" class="c-line" stroke="#0077B0" stroke-width="3"/>
 <path d="M${start} 40V300" stroke="#007FA3" stroke-width="1.25" stroke-dasharray="2 3"/>
 <rect x="${start - 6}" y="206" width="12" height="12" fill="#fff" stroke="#007FA3" stroke-width="2.5"/>
 <text x="${start}" y="${m ? 30 : 32}" class="c-lab" text-anchor="middle">Program starts</text>

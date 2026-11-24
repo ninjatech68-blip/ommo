@@ -16,23 +16,23 @@ export function activation(c) {
   const n = (id) => pad(c.stageMap[id].n);
   const outlets = ['Email and rep-triggered email', 'Web, microsites and HCP portals', 'Mobile, SMS and WhatsApp', 'Paid media setups'];
   const ol = [['email', ['Email and', 'rep-triggered email']], ['web', ['Web, microsites', 'and HCP portals']], ['sms', ['Mobile, SMS', 'and WhatsApp']], ['paid', ['Paid media setups']]];
-  const gates = [[420, 'G1', ['Proof against', 'approved version']], [540, 'G2', ['Render and', 'function QA']], [660, 'G3', ['Consent and', 'suppression check']]];
+  const gates = [[410, 'G1', ['Proof against', 'approved version']], [520, 'G2', ['Render and', 'function QA']], [630, 'G3', ['Consent and', 'suppression check']]];
   const desktop = ksvg(1260, 470, (K) => [
     K.step(0, 166, 142, 88, 'Intake', ['Brief and assets', 'checked'], { phase: 'plan' }),
     K.flow('M142 210H170'),
     K.step(172, 166, 150, 88, 'Build', ['In your marketing', 'automation or CRM'], { phase: 'build' }),
-    K.zone(352, 62, 514, 286, { kind: 'gate', rx: 18, label: `Stage ${n('build')} · Build, QA and release`, tag: 'Release gates', pad: 22, ly: 30 }),
-    K.active('M322 210H900', K.grad('rl', 322, 0, 900, 0)),
+    K.zone(352, 62, 478, 286, { kind: 'gate', rx: 18, label: `Stage ${n('build')} · Build, QA and release`, tag: 'Release gates', pad: 22, ly: 30 }),
+    K.active('M322 210H870', K.grad('rl', 322, 0, 870, 0)),
     K.at(7),
     ...gates.map(([x, code, label]) => K.gate(x, 210, code, { label })),
-    K.check(795, 210, 52, { label: 'Release approval', sub: ['Named person on', 'your side'], ty: 286 }),
-    K.branch(900, 210, [80, 168, 256, 344], 918),
-    K.group(K.kk(1012, 36, `Stage ${n('deploy')} · Go live`, { anchor: 'middle' })),
-    ...ol.map(([ic, l], i) => K.channel(920, 49 + i * 88, 186, 62, ic, l)),
-    K.merge(1106, [80, 168, 256, 344], 1124, 210, 1132),
-    K.step(1134, 150, 126, 120, 'Optimize', ['Prune lists', 'Refresh content', 'Geo-target'], { phase: 'run' }),
-    K.ret('M1197 270V420H247V258'),
-    K.group(K.text(722, 448, 'Changes go back through build and the same gates', 'k-s k-s--ink', { anchor: 'middle' })),
+    K.check(770, 210, 52, { label: ['Release', 'approval'], sub: ['Named person on', 'your side'], ty: 286 }),
+    K.branch(870, 210, [80, 168, 256, 344], 888),
+    K.group(K.kk(993, 36, `Stage ${n('deploy')} · Go live`, { anchor: 'middle' })),
+    ...ol.map(([ic, l], i) => K.channel(890, 49 + i * 88, 206, 62, ic, l)),
+    K.merge(1096, [80, 168, 256, 344], 1110, 210, 1118),
+    K.step(1120, 150, 140, 120, 'Optimize', ['Prune lists', 'Refresh content', 'Geo-target'], { phase: 'run' }),
+    K.ret('M1190 270V420H247V258'),
+    K.group(K.text(700, 448, 'Changes go back through build and the same gates', 'k-s k-s--ink', { anchor: 'middle' })),
   ].join(''));
   const mobile = ksvg(340, 1050, (K) => [
     K.step(20, 0, 300, 70, 'Intake', 'Brief and assets checked', { phase: 'plan' }),
@@ -118,11 +118,12 @@ export function systemContext(c) {
     out.push(
       K.flow(`M320 ${mid(0)}H478`), K.group(K.clabel(gx, mid(0), 'Operates in')),
       K.flow(`M320 ${mid(1)}H478`), K.group(K.clabel(gx, mid(1), ['Routing and', 'checkpoints'])),
-      K.flow(`M320 ${mid(2)}H${gx - 30}`, { arrow: false }), K.flow(`M${gx + 30} ${mid(2)}H478`),
+      K.flow(`M320 ${mid(2)}H${gx - 52}`, { arrow: false }), K.flow(`M${gx + 52} ${mid(2)}H478`),
       K.group(K.clabel(gx, mid(2) - 30, ['Audiences,', 'next best action'])),
-      K.gate(gx, mid(2), 'C', { r: 18 }),
-      K.flow(`M480 ${mid(3)}H${gx}V${mid(2) + 31}`),
-      K.group(K.text(gx, mid(3) + 22, ['Consent', 'check before', 'audience build'], 'k-s k-s--ink', { anchor: 'middle', lh: 16 })),
+      // The consent check runs in your consent system: a system node on the audience flow, not a release gate.
+      K.system(gx - 52, mid(2) - 22, 98, 44, 'Consent', [], { tile: 0 }),
+      K.flow(`M480 ${mid(3)}H${gx + 36}V${mid(2) + 30}`),
+      K.group(K.text(gx + 28, mid(2) + 52, ['Checked', 'before', 'audience', 'build'], 'k-s k-s--ink', { anchor: 'end', lh: 17.5 })),
       K.flow(`M320 ${mid(4)}H478`), K.group(K.clabel(gx, mid(4), 'Submissions')),
       K.flow(`M322 ${mid(5)}H478`, { both: true }), K.group(K.clabel(gx, mid(5), ['Connected', 'HCP view'])),
       K.flow(`M940 ${mid(0)}H782`), K.group(K.clabel(860, mid(0), ['Registration,', 'attendance'])),
@@ -145,8 +146,8 @@ export function systemContext(c) {
     zoneOf('ind', 'Indegene', SC.ind.filter(Boolean), sys);
     // flows Indegene → client
     let t = y;
-    out.push(K.flow(`M36 ${t + 4}V${t + 112}`), K.gate(36, t + 52, 'C', { r: 13 }),
-      K.group(K.text(68, t + 26, ['Operates in · Routing and checkpoints', 'Audiences and next best action,', 'through the consent check (C)', 'Submissions · Connected HCP view'], 'k-s k-s--ink', { lh: 18 })));
+    out.push(K.flow(`M36 ${t + 4}V${t + 112}`), K.group(`<rect x="23" y="${t + 39}" width="26" height="26" rx="6" fill="${KC.blue}"/>` + K.icon('shield', 27, t + 43, 18, '#fff')),
+      K.group(K.text(68, t + 26, ['Operates in · Routing and checkpoints', 'Audiences and next best action,', 'through your consent system', 'Submissions · Connected HCP view'], 'k-s k-s--ink', { lh: 18 })));
     y = t + 120;
     const cliNodes = SC.cli.filter(Boolean);
     const cliStart = y;
@@ -174,7 +175,7 @@ export function systemContext(c) {
 
 // ---- D-07 measurement: three instruments, each drawn as the chart it is -------------------
 // Illustrative: no numbers on any axis; the shapes are not results.
-const card = (K, x, y, w, h) => K.group(`<g filter="${K.depth}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#fff" stroke="${KC.line}"/></g>`);
+const card = (K, x, y, w, h) => K.group(K.card(x, y, w, h));
 const axisCol = '#A3AEC2';
 function mTest(K, ox, oy, pw, stage) {
   const L = ox + 24, R = ox + pw - 24, cw = R - L - 16;
@@ -207,7 +208,7 @@ function mDre(K, ox, oy, pw, narrow) {
   if (!narrow) {
     chans.forEach(([ic, t], i) => out.push(K.channel(L, oy + 96 + i * 54, 170, 44, ic, t, { tile: 30 })));
     out.push(K.merge(L + 170, chans.map((_, i) => oy + 118 + i * 54), L + 188, oy + 199, L + 202));
-    out.push(K.system(L + 204, oy + 164, 146, 70, 'DRE model', [], { icon: 'analytics' }));
+    out.push(K.system(L + 204, oy + 164, 152, 70, 'DRE model', [], { icon: 'analytics' }));
     out.push(K.flow(`M${L + 277} ${oy + 240}V${oy + 266}`));
     out.push(K.output(L + 204, oy + 270, 152, 56, 'Rep-call units', [], { mark: false }));
     out.push(K.group(K.text(L, oy + 370, ['Each digital touch is valued in rep-call', 'terms, so field and digital share a unit.'], 'k-s k-s--ink')));
@@ -351,7 +352,7 @@ export function mediaFlow(c, steps4) {
         + `<path d="M40 322H250" stroke="${axisCol}" stroke-width="1.5"/>` + K.text(250, 340, 'Time', 'k-ax', { anchor: 'end' })),
       // Buy: where inventory is bought
       K.flow('M425 170V196', { arrow: false }),
-      ...MEDIA_CH.map(([i2, t], i) => K.chip(i % 2 ? 428 : 300, 200 + Math.floor(i / 2) * 42, 124, i2, t)),
+      ...MEDIA_CH.map(([i2, t], i) => K.chip(i % 2 ? 438 : 300, 200 + Math.floor(i / 2) * 42, 132, i2, t)),
       // Traffic: checks
       K.group(['Trafficked', 'Tagged', 'Checked before launch'].map((t, i) => K.icon('qa', 722, 202 + i * 34, 20, KC.flow) + K.text(750, 217 + i * 34, t, 'k-c k-c--sm')).join('')),
       // Optimize: pacing against budget (illustrative)
@@ -415,7 +416,7 @@ export function aiLayers(c) {
         + st.filter((s) => !lit.has(s.n) && !(l.id === "create" && s.n <= 3) && !(l.id === "orchestrate" && s.n >= 7)).map((s) => `<circle cx="${cx(s)}" cy="${y + BH / 2}" r="3" fill="#9ED8EA"/>`).join('')));
       for (const s of st.filter((s2) => s2.layer === l.id)) {
         const t = s.aiShort.includes(' · ') ? s.aiShort.split(' · ') : wrap(s.aiShort, 13);
-        out.push(K.group(`<g filter="${K.depth}"><rect x="${x(s) + 6}" y="${y + 9}" width="${w - 12}" height="44" rx="8" fill="${KC.flow}"/></g>` + K.text(cx(s), y + 31 + 5 - (t.length - 1) * 7.5, t, 'k-ai', { anchor: 'middle', lh: 15 })));
+        out.push(K.group(K.shade(x(s) + 6, y + 9, w - 12, 44, 8) + `<rect x="${x(s) + 6}" y="${y + 9}" width="${w - 12}" height="44" rx="8" fill="${KC.flow}"/>` + K.text(cx(s), y + 31 + 5 - (t.length - 1) * 8.25, t, 'k-ai', { anchor: 'middle', lh: 16.5 })));
       }
     }
     // checkpoints inside layers
@@ -442,7 +443,7 @@ export function aiLayers(c) {
       else out.push(K.group(`<rect x="0" y="${y}" width="128" height="${h}" rx="10" fill="#F8F8F8" stroke="${KC.team}" stroke-dasharray="5 4"/>` + K.text(14, y + 22, pad(s.n), 'k-n') + K.text(14, y + 42, s.short || s.name, 'k-t')));
       if (s.layer) {
         const l = layers.find((l2) => l2.id === s.layer);
-        out.push(K.group(`<path d="M128 ${y + h / 2}H140" stroke="${KC.flow}" stroke-width="2"/><g filter="${K.depth}"><rect x="140" y="${y}" width="200" height="${h}" rx="10" fill="${KC.flow}"/></g>`
+        out.push(K.group(`<path d="M128 ${y + h / 2}H140" stroke="${KC.flow}" stroke-width="2"/>` + K.shade(140, y, 200, h) + `<rect x="140" y="${y}" width="200" height="${h}" rx="10" fill="${KC.flow}"/>`
           + K.text(154, y + 22, l.name.split(':')[0].toUpperCase(), 'k-n k-n--on') + K.text(154, y + 42, s.aiShort, 'k-ai')));
       } else out.push(K.group(`<rect x="140" y="${y}" width="200" height="${h}" rx="10" fill="#fff" stroke="${KC.team}" stroke-dasharray="5 4"/>` + K.text(154, y + 33, 'People-led, no AI layer', 'k-s k-s--ink')));
       y += h + 8;
@@ -501,11 +502,11 @@ export function eventOps(c) {
     const dayX = sx(1) + sw / 2;
     const out = [
       K.group(`<path d="M0 44H1252" stroke="${axisCol}" stroke-width="2" marker-end="${K.arrow}"/>` + K.text(0, 30, 'Time', 'k-ax')),
-      K.group(`<g filter="${K.depth}"><circle cx="${dayX}" cy="44" r="20" fill="${KC.midnight}"/></g>` + K.icon('events', dayX - 11, 33, 22, KC.cyan5) + K.kk(dayX + 30, 30, 'Event day')),
+      K.group(`<circle cx="${dayX}" cy="46" r="20" fill="#0B1630" fill-opacity=".1"/><circle cx="${dayX}" cy="44" r="20" fill="${KC.midnight}"/>` + K.icon('events', dayX - 11, 33, 22, KC.cyan5) + K.kk(dayX + 30, 30, 'Event day')),
     ];
     ev.phases.forEach((p, i) => {
       out.push(K.zone(sx(i), 80, sw, 296, { kind: EV_TINT[p.id] || 'build', label: `${p.when} the event · ${p.name}` }));
-      out.push(evItems(K, p, sx(i) + 20, 124, sw - 40, 62, 45, fieldN));
+      out.push(evItems(K, p, sx(i) + 20, 124, sw - 40, 62, 40, fieldN));
       if (i < ev.phases.length - 1) out.push(K.flow(`M${sx(i) + sw} 228H${sx(i + 1) - 2}`));
     });
     out.push(K.group(K.kk(0, 414, 'The follow-up loop')));
@@ -525,7 +526,7 @@ export function eventOps(c) {
       out.push(K.zone(28, zy(i), 312, zh, { kind: EV_TINT[p.id] || 'build', label: `${p.when} the event · ${p.name}`, pad: 16 }));
       out.push(evItems(K, p, 42, zy(i) + 50, 284, 54, 33, fieldN));
     });
-    out.push(K.group(`<g filter="${K.depth}"><circle cx="12" cy="${zy(1) + 23}" r="12" fill="${KC.midnight}"/></g>` + K.icon('events', 4, zy(1) + 15, 16, KC.cyan5)));
+    out.push(K.group(`<circle cx="12" cy="${zy(1) + 23}" r="12" fill="${KC.midnight}"/>` + K.icon('events', 4, zy(1) + 15, 16, KC.cyan5)));
     let y = zy(3) + 12;
     out.push(K.group(K.kk(28, y, 'The follow-up loop')));
     y += 14;
@@ -545,5 +546,56 @@ export function eventOps(c) {
     desktop, mobile,
     textEq: html`${ev.phases.map((p) => html`<p class="bp-phase">${p.when} the event · ${p.name}</p><ul class="bp-list">${p.items.map((t) => html`<li><span class="bp-list__n" aria-hidden="true">·</span><span class="bp-list__t">${t}</span></li>`)}</ul>`)}
       <p class="bp-phase">The follow-up loop</p>${steps(ev.loop.map((t) => [t, '']))}`,
+  });
+}
+
+// ---- Home "How it runs" (midnight band): every release, the same checks, people approve ----------
+// A compact gates-and-approval strip for the dark band. Release lines (channels) merge into one build,
+// pass the same three release gates, and reach HCPs and patients only after a person approves.
+// Wired into pages-home.mjs by the integrator: `drawings.homeRun(c)` inside `.home-run__fig`.
+const HR_LINES = [['email', 'Email'], ['web', 'Web and portals'], ['paid', 'Media'], ['events', 'Events']];
+const HR_GATES = [['G1', 'Proof'], ['G2', ['Render', 'and QA']], ['G3', 'Consent']];
+export function homeRun(c) {
+  const bn = c?.stageMap?.build?.n;
+  const desktop = ksvg(1260, 252, (K) => [
+    K.group(K.kk(0, 22, 'Every release')),
+    ...HR_LINES.map(([ic, t], i) => K.chip(0, 40 + i * 48, 168, ic, t)),
+    K.merge(168, HR_LINES.map((_, i) => 57 + i * 48), 190, 129, 212),
+    K.step(214, 83, 196, 92, 'Build', ['Indegene Cortex helps', 'draft and route'], { phase: 'build', icon: 'spark' }),
+    K.zone(440, 30, 500, 210, { kind: 'gate', rx: 18, label: bn ? `Stage ${pad(bn)} · Same checks, every release` : 'Same checks, every release', pad: 22, ly: 30 }),
+    K.active('M410 129H1000', K.grad('hr', 410, 0, 1000, 0)),
+    K.at(6),
+    ...HR_GATES.map(([code, label], i) => K.gate(516 + i * 112, 129, code, { r: 26, label })),
+    K.check(860, 129, 46, { label: 'People approve', sub: 'Your teams decide', ty: 196 }),
+    K.output(1002, 94, 258, 70, ['HCP and patient', 'channels'], [], { icon: 'audience', mark: false }),
+  ].join(''), { dark: true });
+  let mH = 0;
+  const mobile = ksvg(340, 9999, (K) => {
+    const out = [K.group(K.kk(0, 16, 'Every release'))];
+    HR_LINES.forEach(([ic, t], i) => out.push(K.chip(i % 2 ? 174 : 0, 30 + Math.floor(i / 2) * 44, 166, ic, t)));
+    out.push(K.flow('M170 118V140'));
+    out.push(K.step(0, 144, 340, 70, 'Build', 'Indegene Cortex helps draft and route', { phase: 'build', icon: 'spark' }));
+    const z = 240;
+    out.push(K.zone(0, z, 340, 300, { kind: 'gate', vertical: true, label: 'Same checks, every release', pad: 18, ly: 28 }));
+    out.unshift(K.active(`M40 214V${z + 330}`, K.grad('hrm', 0, z, 0, z + 300, [['0', '#00C0F3'], ['1', '#FF5CAA']])));
+    HR_GATES.forEach(([code, label], i) => out.push(K.gate(40, z + 76 + i * 62, code, { r: 18, label: [].concat(label).join(' '), pos: 'right' })));
+    out.push(K.check(40, z + 76 + 3 * 62, 34, { pos: 'right', label: 'People approve', sub: 'Your teams decide', small: true }));
+    out.push(K.output(0, z + 332, 340, 60, 'HCP and patient channels', [], { icon: 'audience', mark: false }));
+    mH = z + 396;
+    return out.join('');
+  }, { dark: true }).replace('viewBox="0 0 340 9999"', () => `viewBox="0 0 340 ${mH}"`);
+  return kfigure({
+    title: 'How every release runs',
+    scope: 'Every release line passes the same checks, and a person on your side approves before anything reaches an HCP or patient. Gates shown are a typical set; the checklist follows each client’s SOP.',
+    desktop, mobile, dark: true, cls: 'k-fig--home-run',
+    textEq: steps([
+      ['Every release line', 'Email, web and portals, media and events.'],
+      ['Build', 'Indegene Cortex helps draft and route the work.'],
+      ['Gate 1: proof against the approved version', ''],
+      ['Gate 2: render and function QA', ''],
+      ['Gate 3: consent and suppression check', ''],
+      ['People approve', 'Your teams approve content and journeys before release.'],
+      ['HCP and patient channels', 'Nothing reaches an HCP or patient before approval.'],
+    ]),
   });
 }

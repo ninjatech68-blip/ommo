@@ -2,6 +2,7 @@ import { html, raw } from '../lib/html.mjs';
 import { icon, button, linkArrow, verify, tag, stageChip, proofCard } from './components.mjs';
 import { offerPanels } from './offer.mjs';
 import { caseChart } from './charts.mjs';
+import * as drawings from './drawings.mjs';
 import { leadForm } from './forms.mjs';
 
 export const PARTNER_GROUPS = [
@@ -19,7 +20,18 @@ const SHIFTS = [
   ['Compliance moves into the workflow', 'Speed only helps if every asset stays approved and traceable.', 'Checks are built into the build and release workflow, not added at the end.'],
 ];
 
-const grad = (text) => { const i = text.lastIndexOf(' '); return html`${text.slice(0, i + 1)}<span class="grad-text">${text.slice(i + 1)}</span>`; };
+// Section headings are solid (council fix 3): the gradient is kept for numbers, gates, active paths and
+// 1.5 px borders. The hero headline is unchanged by owner decision.
+
+// Featured-proof figures beside the chart: the headline ROI, new writers and TRx per Digital Rep
+// Equivalent. Reach (99%) is left to the chart so it is not shown twice, and the cumulative ROI is left
+// to the case page, where its approximation and context are shown. Each figure is read from content;
+// a figure that cannot be found is simply not shown.
+const homeFigures = (k, lead) => {
+  const writers = k.headline.find((h) => /new writers/i.test(h.label));
+  const dre = (k.results || []).map((t) => String(t).match(/^(\d+(?:\.\d+)?) (TRx generated per Digital Rep Equivalent)/)).find(Boolean);
+  return [lead, writers, dre && { value: dre[1], label: dre[2] }].filter(Boolean);
+};
 
 export function home(c) {
   // Featured proof: a case without the virtual-support (V) flag (SEO P1-6, compliance P1-1).
@@ -50,7 +62,7 @@ export function home(c) {
 <section class="band home-band" aria-labelledby="shift-h">
   <div class="container home-narrow">
     <p class="kicker">What’s changing</p>
-    <h2 id="shift-h" class="home-h2">${grad('The shifts shaping marketing and media operations.')}</h2>
+    <h2 id="shift-h" class="home-h2">The shifts shaping marketing and media operations.</h2>
     <div class="shifts">${SHIFTS.map(([t, what, us], i) => html`
       <details class="shift" name="shifts"${i === 0 ? raw(' open') : ''}>
         <summary><span class="shift__n">${pad(i + 1)}</span><span class="shift__t">${t}</span><span class="shift__i" aria-hidden="true"></span></summary>
@@ -63,7 +75,7 @@ export function home(c) {
 <section class="band band--mist home-band" aria-labelledby="do-h">
   <div class="container">
     <p class="kicker">What we do</p>
-    <h2 id="do-h" class="home-h2">${grad('One team runs the whole operation.')}</h2>
+    <h2 id="do-h" class="home-h2">One team runs the whole operation.</h2>
     <p class="home-body home-entity">Omnichannel Marketing &amp; Media Operations (OMMO) is Indegene’s practice for planning, running and measuring the campaigns, events and media behind life sciences brands, inside the platforms they already use.</p>
     ${offerPanels(c.offer.groups, { prefix: 'home' })}
     <div class="home-foot">${linkArrow('/what-we-do/', 'Explore what we do', 'home_services')}</div>
@@ -73,7 +85,7 @@ export function home(c) {
 ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" aria-labelledby="diff-h">
   <div class="container">
     <p class="kicker">Why teams choose us</p>
-    <h2 id="diff-h" class="home-h2">${grad('Four differences, each shown in a published case.')}</h2>
+    <h2 id="diff-h" class="home-h2">Four differences, each shown in a published case.</h2>
     <div class="grid grid--2 home-diff">${c.credentials.whyOmmo.map((d) => html`
       <article class="card home-diff__card">
         <span class="icon-tile">${icon(d.icon || 'check')}</span>
@@ -87,7 +99,8 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
 <section class="band band--midnight home-band" aria-labelledby="run-h">
   <div class="container home-narrow">
     <p class="kicker">How it runs</p>
-    <h2 id="run-h" class="home-h2">Always on, with every release <span class="grad-text">approved.</span></h2>
+    <h2 id="run-h" class="home-h2">Always on, with every release approved.</h2>
+    ${typeof drawings.homeRun === 'function' ? html`<div class="home-run__fig">${drawings.homeRun(c)}</div>` : ''}
     <ul class="run-lines">
       <li>Every release goes through the same defined checks.</li>
       <li>People approve content and journeys before they reach an HCP or patient.</li>
@@ -102,7 +115,7 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
 <section class="band home-band" aria-labelledby="ev-h">
   <div class="container home-narrow">
     <p class="kicker">EventOps</p>
-    <h2 id="ev-h" class="home-h2">Events that keep working after the session <span class="grad-text">ends.</span></h2>
+    <h2 id="ev-h" class="home-h2">Events that keep working after the session ends.</h2>
     <p class="home-body">Webinars, virtual and hybrid events, congress support and speaker programs, with the follow-up that turns attendance into engagement.</p>
     <div>${linkArrow('/eventops/', 'Explore EventOps', 'home_eventops')}</div>
   </div>
@@ -114,7 +127,7 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
     <h2 id="proof-h" class="visually-hidden">A featured result</h2>
     <div class="home-proof${chart ? ' home-proof--chart' : ''}">
       ${proofCard(proof, {
-        figures: [m, ...proof.headline.filter((h) => h !== m).slice(0, 3)],
+        figures: chart ? homeFigures(proof, m) : [m, ...proof.headline.filter((h) => h !== m).slice(0, 3)],
         title: 'A urology brand moves beyond its sales-force list into primary care',
         line: 'A urology brand reached mainly through its sales force needed a broader primary-care audience. We activated one journey across email, programmatic, social and EHR, with messaging kept unified across every channel.',
         flags: [proof.flags?.publicity],

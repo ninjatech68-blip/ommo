@@ -149,8 +149,10 @@ export const stagesLabel = (ids, c) => {
   return contiguous ? `Stages ${pad(nums[0])}–${pad(nums[nums.length - 1])}` : `Stages ${nums.map(pad).join(' · ')}`;
 };
 
-// Parent convention: the last word of a section heading carries the signature gradient.
-export const gradLast = (t) => { const s = String(t); const i = s.trimEnd().lastIndexOf(' '); return i < 0 ? html`<span class="grad-text">${s}</span>` : html`${s.slice(0, i + 1)}<span class="grad-text">${s.slice(i + 1)}</span>`; };
+// Section headings are solid (council fix 3, owner decision): the gradient is kept for numbers, release
+// gates, active paths and 1.5 px borders, never the last word of a heading. Kept as a pass-through so
+// existing callers (pages-org.mjs) need no change.
+export const gradLast = (t) => html`${String(t)}`;
 export const bandHead = ({ kicker, title, lede, id, split = false, center = false }) => html`
   <header class="band-head${split ? ' band-head--split' : ''}${center ? ' band-head--center' : ''}">
     <div class="stack">${kicker ? html`<p class="kicker">${kicker}</p>` : ''}<h2${id ? html` id="${id}"` : ''}>${gradLast(title)}</h2></div>

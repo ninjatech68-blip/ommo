@@ -270,7 +270,7 @@ test('parent alignment: adapted cases carry an indegene.com source and parent fi
   const vals = (s) => c.caseMap[s].headline.map((h) => h.value);
   assert.deepEqual(vals('eu-channel-mix-optimization').slice(0, 2), ['~20%', '~10%']);
   assert.ok(vals('type-2-diabetes-nbrx-whitespace').includes('>101,160'));
-  assert.ok(vals('urology-whitespace-primary-care').includes('1.9x') && vals('urology-whitespace-primary-care').includes('20.5x'));
+  assert.ok(vals('urology-whitespace-primary-care').includes('1.9x') && vals('urology-whitespace-primary-care').includes('~20.5x'));
   assert.deepEqual(vals('mid-year-vendor-transition'), ['65%', '40%', '25%']);
   assert.equal(c.eventops.featured.featured, 'integrated-hcp-event-framework');
   const txt = JSON.stringify(c.caseMap['mid-year-vendor-transition'].results) + JSON.stringify(c.caseMap['mid-year-vendor-transition'].headline);
