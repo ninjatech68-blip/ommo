@@ -1,12 +1,14 @@
-// Diagram kit, quiet treatment (pare-back round, 24 Nov 2026; built on kit v2). Server-rendered
-// SVG built from a handful of node types and three connectors, so every drawing on the site
-// (service pages, AI, EventOps, How we work, home) shares one notation.
-// White nodes with hairline borders, no depth, small muted icons only where they aid recognition.
-// Colour carries one meaning each: thin cyan = flow, gradient = release gates, magenta = human
-// checkpoint or approval ONLY. Faint phase planes and thin phase edges appear on How we work only.
-// CSP-safe: classes and SVG presentation attributes only (no style attributes, no filters).
-// Motion: one short fade of the whole drawing (v5-kit.css); kit.js arms a figure only when motion
-// is allowed, so without JS, with reduced motion and in print the drawing is complete.
+// Diagram kit v2 (style frame v1 §02–04, approved Nov 2026). Server-rendered SVG built from
+// seven node types, three connectors, phase tints and soft two-layer depth, so every drawing on
+// the site (service pages, AI, EventOps, How we work, home) shares one notation.
+// Colour carries one meaning each: cyan = flow, gradient = release gates, magenta = human
+// checkpoint or approval ONLY, blue = systems and platforms. Phase edges: plan blue, build cyan,
+// run violet.
+// CSP-safe: classes and SVG presentation attributes only (no style attributes).
+// Draw-on: groups carry .k-in / paths .k-draw plus a .kd-N delay class; kit.js arms a figure only
+// when motion is allowed, so without JS (and in print) the drawing is complete.
+// Depth is a flat two-layer offset shade drawn under each node, not an SVG filter, so the
+// draw-on fades plain groups (opacity only) and never re-runs a filter per frame.
 // Type roles live in v5-kit.css: desktop labels are at least 14 viewBox units (12 px rendered at
 // 1440), phone labels at least 12.75 units.
 // The legacy blueprint primitives (svg, box, hold, balloon…) were retired in the Nov 2026 fix
@@ -27,36 +29,31 @@ export const wrap = (text, max) => {
   return out;
 };
 
-// Pare-back (24 Nov 2026): the kit is QUIET. White nodes with hairline borders, small muted icons,
-// faint or no zone tints, no depth. Colour only where it means something: the gradient on release
-// gates, magenta on human approvals, thin cyan flow lines.
 export const KC = {
-  flow: '#007FA3', flowTile: '#EEF8FB', line: '#DCE2EA', ret: '#8A96AB',
-  blue: '#003EA1', blueFace: '#FFFFFF', bluePlate: '#DCE6F5', sysLine: '#C9D3E2',
+  flow: '#007FA3', flowTile: '#E6F7FC', line: '#D5DCE8', ret: '#5D6A7E',
+  blue: '#003EA1', blueFace: '#F3F7FD', bluePlate: '#DCE6F5',
   mag: '#D4006F', magText: '#C5007C', magFace: '#FFF0F7',
-  ink: '#0F172A', slate: '#334155', muted: '#5D6A7E', icon: '#64748B', team: '#A3AEC2', midnight: '#0A1530', cyan5: '#00C0F3',
-  result: '#F5F7FA',
-  phase: { plan: '#7FA3D6', build: '#6FC3DA', run: '#A99BD6' },
+  ink: '#0F172A', slate: '#334155', muted: '#5D6A7E', team: '#7A87A1', midnight: '#0A1530', cyan5: '#00C0F3',
+  phase: { plan: '#003EA1', build: '#007FA3', run: '#6B3FB0' },
 };
 // The same meanings on a midnight ground (home "How it runs"). Contrast checked on #0A1530.
 const KD = {
   ...KC,
-  flow: '#00C0F3', flowTile: '#0E2E45', line: '#2E3F68', ret: '#A9B6CF',
-  blue: '#7FB7F0', blueFace: '#0F1C3F', bluePlate: '#1A2D58', sysLine: '#3A4C78',
+  flow: '#00C0F3', flowTile: '#0E2E45', line: '#3A4C78', ret: '#A9B6CF',
+  blue: '#7FB7F0', blueFace: '#0F2148', bluePlate: '#1A2D58',
   mag: '#FF5CAA', magText: '#FF8FC0', magFace: '#33102C',
-  ink: '#FFFFFF', slate: '#C3CDE0', muted: '#A9B6CF', icon: '#A9B6CF', team: '#5A6A90', midnight: '#050B1F',
-  result: '#13234A',
+  ink: '#FFFFFF', slate: '#C3CDE0', muted: '#A9B6CF', team: '#8D99B3', midnight: '#050B1F',
   phase: { plan: '#7FB7F0', build: '#00C0F3', run: '#B79BE6' },
 };
-// Zone tints: very faint phase planes (How we work only), otherwise hairline outlines. [fill, stroke, dashed]
+// Zone tints: phase planes, ownership planes and lanes. [fill, stroke, dashed]
 const ZT = {
-  plan: ['#F8FAFD', '#E3E9F2'], build: ['#F6FBFD', '#DDEDF3'], run: ['#FAF8FD', '#E8E3F3'],
-  ind: ['none', '#E1E6EE'], client: ['none', '#E1E6EE'], tp: ['none', '#D5DCE6', true],
-  team: ['none', '#D5DCE6', true], white: ['none', '#E1E6EE'],
+  plan: ['#F1F6FD', '#C9D6EA'], build: ['#EFFAFD', '#BFE6F2'], run: ['#F6F2FC', '#D9CCEF'],
+  ind: ['#EFFAFD', '#7FCDE3'], client: ['#F1F6FD', '#8FA9D6'], tp: ['#F7F8FA', '#A3AEC2', true],
+  team: ['#F8F8F8', '#A3AEC2', true], white: ['#FFFFFF', '#D5DCE8'],
 };
 const ZD = {
-  plan: ['none', '#2A3C66'], build: ['none', '#244A63'], run: ['none', '#3A3470'],
-  team: ['none', '#3E4E78', true], white: ['none', '#2E3F68'],
+  plan: ['#0E1D40', '#2F4C82'], build: ['#0B2236', '#1F5A75'], run: ['#1A1640', '#4A3C85'],
+  team: ['#0D1838', '#5A6A90', true], white: ['#0D1838', '#3A4C78'],
 };
 
 // Line icons on a 24 px grid (style frame §07 set plus a few drawing-only marks).
@@ -107,18 +104,11 @@ function kit(id, { m = false, dark = false } = {}) {
   const TL = m ? 18 : 19.5, SL = m ? 16.5 : 17.5, NL = m ? 19 : 20.5, CL = m ? 16 : 17.5, PL = m ? 17 : 18.5;
   const D = (o = {}) => Math.max(0, Math.min(30, o.d ?? seq++));
   const G = (d, inner) => `<g class="k-in kd-${d}">${inner}</g>`;
-  // No depth in the quiet kit: kept as a no-op so callers stay simple.
-  const shade = () => '';
-  const box = (x, y, w, h, fill, stroke, extraAttrs = '') => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="8" fill="${fill}" stroke="${stroke}"${extraAttrs}/>`;
-  // Title + sub block, vertically centred in a node.
-  const label = (tx, y, h, ts, s, sCls = 'k-s') => {
-    const tot = ts.length * TL - 2 + s.length * SL;
-    const ty = y + (h - tot) / 2 + 12;
-    return K.text(tx, ty, ts, 'k-t', { lh: TL }) + K.text(tx, ty + (ts.length - 1) * TL + TL + 1, s, sCls, { lh: SL });
-  };
+  // Soft two-layer depth: a hairline under-edge and a wider, lower wash (no filter).
+  const shade = (x, y, w, h, rx = 10) => (dark ? '' : `<rect x="${r1(x)}" y="${r1(y + 1)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="#0B1630" fill-opacity=".06"/><rect x="${r1(x + 3)}" y="${r1(y + 5)}" width="${r1(Math.max(0, w - 6))}" height="${r1(h)}" rx="${rx}" fill="#0B1630" fill-opacity=".05"/>`);
   const K = {
     id, m, dark, C, shade, TL, SL,
-    sig: `url(#${id}-sg)`, deep: `url(#${id}-dg)`,
+    sig: `url(#${id}-sg)`, deep: `url(#${id}-dg)`, zoneH: `url(#${id}-zh)`, zoneV: `url(#${id}-zv)`,
     arrow: `url(#${id}-ar)`, arrowRet: `url(#${id}-rr)`, arrowSlate: `url(#${id}-sr)`,
     defs: () => extra.join(''),
     // Set the next delay index of the auto sequence.
@@ -132,125 +122,145 @@ function kit(id, { m = false, dark = false } = {}) {
     kk: (x, y, s, { anchor = 'start', g = false } = {}) => T(x, y, String(s).toUpperCase(), g ? 'k-k k-k--g' : 'k-k', anchor, g ? K.deep : ''),
     icon: (name, x, y, size = 24, color = C.flow) => `<g class="k-ic" transform="translate(${r1(x)} ${r1(y)}) scale(${Math.round(size / 24 * 1000) / 1000})" color="${color}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ''}</g>`,
     group: (inner, o = {}) => G(D(o), inner),
-    // A plain white card with a hairline border.
-    card: (x, y, w, h, rx = 12) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${CARD}" stroke="${C.line}"/>`,
+    // A plain white card with soft depth (chart cards, frames inside a drawing).
+    card: (x, y, w, h, rx = 16) => shade(x, y, w, h, rx) + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${CARD}" stroke="${C.line}"/>`,
 
     // ---- nodes ----------------------------------------------------------------
-    // Step: white card, hairline. edge: a thin phase edge (How we work only). dashed: people-run
-    // work (a team's stage). icon: a small muted mark, top right.
+    // Step: white card, soft depth, phase tint on the leading edge. dashed: people-run work
+    // (a team's stage), drawn with the team outline.
     step: (x, y, w, h, title, sub = [], o = {}) => {
       const s = lines(sub), ts = lines(title), n = o.n ? 1 : 0;
       const tot = ts.length * TL - 2 + s.length * SL + n * NL;
       const top = y + (h - tot) / 2;
       const ty = top + 12 + n * NL;
-      const face = o.dashed ? box(x, y, w, h, CARD, C.team, ' stroke-dasharray="4 4"') : box(x, y, w, h, CARD, C.line);
+      const face = o.dashed
+        ? `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${dark ? '#0D1838' : '#F8F8F8'}" stroke="${C.team}" stroke-dasharray="5 4"/>`
+        : shade(x, y, w, h) + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${CARD}" stroke="${C.line}"/>`;
       return G(D(o), face
-        + (o.edge ? `<path d="M${r1(x + 1)} ${r1(y + 14)}V${r1(y + h - 14)}" stroke="${C.phase[o.phase || 'build']}" stroke-width="2" stroke-linecap="round"/>` : '')
+        + `<path d="M${r1(x + 1.5)} ${r1(y + 12)}V${r1(y + h - 12)}" stroke="${C.phase[o.phase || 'build']}" stroke-width="3" stroke-linecap="round"/>`
         + (n ? T(x + 16, top + 11, o.n, 'k-n') : '')
-        + (o.icon ? K.icon(o.icon, x + w - 30, y + 12, 18, o.iconColor || C.icon) : '')
+        + (o.icon ? K.icon(o.icon, x + w - 34, y + 12, 22, o.iconColor || C.phase[o.phase || 'build']) : '')
         + K.text(x + 16, ty, ts, 'k-t', { lh: TL }) + K.text(x + 16, ty + (ts.length - 1) * TL + TL + 1, s, 'k-s', { lh: SL }));
     },
-    // System or platform: white card with a slightly cooler hairline and an optional small blue mark.
+    // System or platform: stacked blue plate with a platform icon tile.
     system: (x, y, w, h, title, sub = [], o = {}) => {
       const s = lines(sub), ts = lines(title);
-      const ic = o.icon && o.tile !== 0;
-      const iy = o.tileTop ? y + 16 : y + (h - (ts.length * TL - 2 + s.length * SL)) / 2 - 3;
-      return G(D(o), box(x, y, w, h, C.blueFace, C.sysLine)
-        + (ic ? K.icon(o.icon, x + 16, iy, 20, C.blue) : '')
-        + label(x + (ic ? 46 : 16), y, h, ts, s, 'k-s')
+      const tot = ts.length * TL - 2 + s.length * SL;
+      const ty = y + (h - tot) / 2 + 12;
+      const tile = o.tile ?? 30;
+      const tyy = o.tileTop ? y + 12 : y + h / 2 - tile / 2;
+      return G(D(o), `<rect x="${r1(x + 6)}" y="${r1(y + 6)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${C.bluePlate}"/>`
+        + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${C.blueFace}" stroke="${C.blue}" stroke-width="1.5"/>`
+        + (tile ? `<rect x="${r1(x + 12)}" y="${r1(tyy)}" width="${tile}" height="${tile}" rx="6" fill="${dark ? '#2B5BB0' : KC.blue}"/>` + K.icon(o.icon || 'stack', x + 12 + tile * 0.17, tyy + tile * 0.17, tile * 0.66, '#fff') : '')
+        + K.text(x + (tile ? 24 + tile : 16), ty, ts, 'k-t', { lh: TL }) + K.text(x + (tile ? 24 + tile : 16), ty + (ts.length - 1) * TL + TL + 1, s, 'k-s k-s--ink', { lh: SL })
         + (o.extra || ''));
     },
-    // Channel: white card, small muted icon, label in k-c (or bold title + subs).
-    channel: (x, y, w, h, icon, label2, o = {}) => {
-      const ls = lines(label2), s = lines(o.sub);
+    // Channel: white card with its icon in a cyan tile; label in k-c (or bold title + subs).
+    channel: (x, y, w, h, icon, label, o = {}) => {
+      const ls = lines(label), s = lines(o.sub);
+      const tile = o.tile ?? 34;
       const tot = ls.length * CL - 2 + s.length * SL;
       const ty = y + (h - tot) / 2 + 11;
-      const ic = icon && o.tile !== 0;
-      const tx = x + (ic ? 44 : 16);
-      return G(D(o), box(x, y, w, h, CARD, C.line)
-        + (ic ? K.icon(icon, x + 15, y + h / 2 - 9.5, 19, C.icon) : '')
+      const tx = x + 20 + tile;
+      return G(D(o), shade(x, y, w, h) + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${CARD}" stroke="${C.line}"/>`
+        + `<rect x="${r1(x + 10)}" y="${r1(y + h / 2 - tile / 2)}" width="${tile}" height="${tile}" rx="7" fill="${C.flowTile}"/>` + K.icon(icon, x + 10 + tile * 0.147, y + h / 2 - tile * 0.353, tile * 0.706, C.flow)
         + K.text(tx, ty, ls, s.length ? 'k-c k-c--b' : 'k-c', { lh: CL }) + K.text(tx, ty + (ls.length - 1) * CL + CL + 2, s, 'k-s', { lh: SL }));
     },
-    // Chip: small pill (icon + one short label).
-    chip: (x, y, w, icon, label2, o = {}) => G(D(o), `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="34" rx="17" fill="${CARD}" stroke="${C.line}"/>`
-      + K.icon(icon, x + 11, y + 8, 18, C.icon) + T(x + 36, y + 22, label2, 'k-c k-c--sm')),
-    // Team: people, not systems. Dashed hairline, white.
-    team: (x, y, w, h, title, sub = [], o = {}) => G(D(o), box(x, y, w, h, CARD, C.team, ' stroke-dasharray="4 4"')
-      + (o.icon ? K.icon(o.icon, x + 15, y + h / 2 - 10, 20, C.icon) : '')
-      + label(x + (o.icon ? 46 : 16), y, h, lines(title), lines(sub))),
+    // Chip: small channel pill (icon + one short label).
+    chip: (x, y, w, icon, label, o = {}) => G(D(o), `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="34" rx="17" fill="${dark ? '#0E2E45' : '#F1FAFE'}" stroke="${dark ? '#1F5A75' : '#BFE6F2'}"/>`
+      + K.icon(icon, x + 9, y + 7, 20, C.flow) + T(x + 35, y + 22, label, 'k-c k-c--sm')),
+    // Team: people, not systems. Dashed outline, neutral fill.
+    team: (x, y, w, h, title, sub = [], o = {}) => {
+      const s = lines(sub), ts = lines(title);
+      const tot = ts.length * TL - 2 + s.length * SL;
+      const ty = y + (h - tot) / 2 + 12;
+      return G(D(o), `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${dark ? '#0D1838' : '#F8F8F8'}" stroke="${C.team}" stroke-dasharray="5 4"/>`
+        + K.icon(o.icon || 'audience', x + 12, y + h / 2 - 13, 26, C.slate)
+        + K.text(x + 48, ty, ts, 'k-t', { lh: TL }) + K.text(x + 48, ty + (ts.length - 1) * TL + TL + 1, s, 'k-s', { lh: SL }));
+    },
     // Human checkpoint: magenta, and only here. s = inner square size.
     check: (cx, cy, s, o = {}) => {
       const h = s / 2, ic = s * 0.58;
       const lab = lines(o.label), sub = lines(o.sub), pos = o.pos || 'below';
       const n = lab.length * PL + sub.length * SL;
-      let tx = cx, ty = cy + h + 28, anchor = 'middle';
-      if (pos === 'right') { tx = cx + h + 16; anchor = 'start'; ty = cy - n / 2 + 13; }
-      if (pos === 'left') { tx = cx - h - 16; anchor = 'end'; ty = cy - n / 2 + 13; }
+      let tx = cx, ty = cy + h + 30, anchor = 'middle';
+      if (pos === 'right') { tx = cx + h + 18; anchor = 'start'; ty = cy - n / 2 + 13; }
+      if (pos === 'left') { tx = cx - h - 18; anchor = 'end'; ty = cy - n / 2 + 13; }
       if (pos === 'above') { ty = cy - h - 20 - (n - PL); }
       if (o.ty != null) ty = o.ty;
-      return G(D(o), `<rect x="${r1(cx - h - 5)}" y="${r1(cy - h - 5)}" width="${r1(s + 10)}" height="${r1(s + 10)}" rx="9" fill="none" stroke="${C.mag}" stroke-opacity="${dark ? '.4' : '.22'}"/>`
-        + `<rect x="${r1(cx - h)}" y="${r1(cy - h)}" width="${r1(s)}" height="${r1(s)}" rx="${s > 30 ? 7 : 5}" fill="${C.magFace}" stroke="${C.mag}" stroke-width="1.5"/>`
+      return G(D(o), `<rect x="${r1(cx - h - 7)}" y="${r1(cy - h - 7)}" width="${r1(s + 14)}" height="${r1(s + 14)}" rx="10" fill="none" stroke="${C.mag}" stroke-opacity="${dark ? '.5' : '.35'}"/>`
+        + shade(cx - h, cy - h, s, s, s > 30 ? 8 : 6) + `<rect x="${r1(cx - h)}" y="${r1(cy - h)}" width="${r1(s)}" height="${r1(s)}" rx="${s > 30 ? 8 : 6}" fill="${C.magFace}" stroke="${C.mag}" stroke-width="2"/>`
         + K.icon('approval', cx - ic / 2, cy - ic / 2, ic, C.magText)
         + K.text(tx, ty, lab, o.small ? 'k-cp k-cp--sm' : 'k-cp', { anchor, lh: PL }) + K.text(tx, ty + (lab.length ? (lab.length - 1) * PL + PL + 1 : 0), sub, 'k-s', { anchor, lh: SL }));
     },
     // Release gate: gradient diamond, code inside, check named beside or below.
     gate: (cx, cy, code, o = {}) => {
-      const r = o.r ?? 30, R = r + 7, lab = lines(o.label);
+      const r = o.r ?? 34, R = r + 10, lab = lines(o.label);
       const pos = o.pos || 'below';
-      const lt = pos === 'right' ? K.text(cx + R + 12, cy - (lab.length * SL) / 2 + 12, lab, 'k-s k-s--ink', { lh: SL }) : K.text(cx, cy + R + 28, lab, 'k-s k-s--ink', { anchor: 'middle', lh: SL });
-      const dia = (q) => `M${r1(cx)} ${r1(cy - q)}L${r1(cx + q)} ${r1(cy)}L${r1(cx)} ${r1(cy + q)}L${r1(cx - q)} ${r1(cy)}Z`;
-      return G(D(o), `<path d="${dia(R)}" fill="none" stroke="${K.sig}" stroke-opacity="${dark ? '.6' : '.3'}"/>`
+      const lt = pos === 'right' ? K.text(cx + R + 12, cy - (lab.length * SL) / 2 + 12, lab, 'k-s k-s--ink', { lh: SL }) : K.text(cx, cy + R + 32, lab, 'k-s k-s--ink', { anchor: 'middle', lh: SL });
+      const dia = (q, dy = 0) => `M${r1(cx)} ${r1(cy - q + dy)}L${r1(cx + q)} ${r1(cy + dy)}L${r1(cx)} ${r1(cy + q + dy)}L${r1(cx - q)} ${r1(cy + dy)}Z`;
+      return G(D(o), `<path d="${dia(R)}" fill="none" stroke="${K.sig}" stroke-width="1.5" stroke-opacity="${dark ? '.8' : '.5'}"/>`
+        + (dark ? '' : `<path d="${dia(r, 4)}" fill="#0B1630" fill-opacity=".08"/>`)
         + `<path d="${dia(r)}" fill="${K.deep}"/>`
         + T(cx, cy + (r < 26 ? 5 : 6), code, r < 26 ? 'k-gate k-gate--sm' : 'k-gate', 'middle') + lt);
     },
-    // Output: the result, on a very light neutral face.
+    // Output: the result, set on midnight with a nested-arch mark.
     output: (x, y, w, h, title, sub = [], o = {}) => {
       const s = lines(sub), ts = lines(title);
       const tot = ts.length * TL - 2 + s.length * SL;
       const ty = y + (h - tot) / 2 + 12;
-      const tx = x + (o.icon ? 46 : 16);
-      return G(D(o), box(x, y, w, h, C.result, C.line)
-        + (o.icon ? K.icon(o.icon, x + 15, y + h / 2 - 10, 20, C.icon) : '')
-        + K.text(o.center ? x + w / 2 : tx, ty, ts, 'k-t', { lh: TL, anchor: o.center ? 'middle' : 'start' }) + K.text(tx, ty + (ts.length - 1) * TL + TL + 1, s, 'k-s', { lh: SL }));
+      const ax = x + w - 32, ay = y + h - 12;
+      const tx = x + (o.icon ? 48 : 16);
+      return G(D(o), shade(x, y, w, h) + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${C.midnight}"${dark ? ` stroke="${KD.line}"` : ''}/>`
+        + (o.icon ? K.icon(o.icon, x + 14, y + h / 2 - 12, 24, KC.cyan5) : '')
+        + K.text(o.center ? x + w / 2 : tx, ty, ts, 'k-t k-t--on', { lh: TL, anchor: o.center ? 'middle' : 'start' }) + K.text(tx, ty + (ts.length - 1) * TL + TL + 1, s, 'k-s k-s--on', { lh: SL })
+        + (o.mark === false || h < 50 ? '' : `<path d="M${ax} ${ay}V${ay - 16}H${ax + 16}V${ay}M${ax + 5} ${ay}V${ay - 11}H${ax + 11}V${ay}" fill="none" stroke="${KC.cyan5}" stroke-width="1.5"/>`));
     },
-    // Exit: a distinct path out of the commercial flow (safety, medical): slate outline.
-    exit: (x, y, w, h, title, sub = [], o = {}) => G(D(o), box(x, y, w, h, CARD, C.slate, ' stroke-width="1.25"')
-      + K.icon(o.icon || 'shield', x + 16, y + h / 2 - 10, 20, C.slate)
-      + label(x + 48, y, h, lines(title), lines(sub), 'k-s k-s--ink')),
-    // Zone: a faint phase plane (How we work), a hairline lane, or the gradient-edged release zone.
+    // Exit: a solid, distinct path out of the commercial flow (safety, medical).
+    exit: (x, y, w, h, title, sub = [], o = {}) => {
+      const s = lines(sub), ts = lines(title);
+      const tot = ts.length * TL - 2 + s.length * SL;
+      const ty = y + (h - tot) / 2 + 12;
+      return G(D(o), shade(x, y, w, h) + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="10" fill="${CARD}" stroke="${C.slate}" stroke-width="2"/>`
+        + `<rect x="${r1(x + 12)}" y="${r1(y + h / 2 - 17)}" width="34" height="34" rx="7" fill="${KC.slate}"/>` + K.icon(o.icon || 'shield', x + 17, y + h / 2 - 12, 24, '#fff')
+        + K.text(x + 58, ty, ts, 'k-t', { lh: TL }) + K.text(x + 58, ty + (ts.length - 1) * TL + TL + 1, s, 'k-s k-s--ink', { lh: SL }));
+    },
+    // Zone: phase plane, ownership plane, lane, or the gradient-edged release zone.
     zone: (x, y, w, h, o = {}) => {
-      const kind = o.kind || 'white';
-      const rx = o.rx ?? 14;
-      const z = Z[kind] || Z.white;
+      const kind = o.kind || 'build';
+      const rx = o.rx ?? 16;
+      const z = Z[kind] || Z.build;
       const body = kind === 'gate'
-        ? `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="none" stroke="${K.sig}" stroke-opacity="${dark ? '.7' : '.45'}"/>`
-        : `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${z[0]}" stroke="${z[1]}"${z[2] ? ' stroke-dasharray="5 5"' : ''}/>`;
+        ? `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${dark ? '#0E1A3A' : (o.vertical ? K.zoneV : K.zoneH)}" stroke="${K.sig}" stroke-width="1.5"/>`
+        : `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="${z[0]}" stroke="${z[1]}" stroke-width="${o.sw || 1.25}"${z[2] ? ' stroke-dasharray="6 5"' : ''}/>`;
       const p = o.pad ?? 20, ly = y + (o.ly ?? 28);
       return G(D(o), body + (o.label ? K.kk(x + p, ly, o.label) : '') + (o.tag ? K.kk(x + w - p, ly, o.tag, { anchor: 'end', g: kind === 'gate' }) : '') + (o.note ? K.text(x + w - p, ly, o.note, 'k-s', { anchor: 'end' }) : ''));
     },
 
     // ---- connectors ------------------------------------------------------------
-    flow: (d, o = {}) => G(D(o), `<path d="${d}" fill="none" stroke="${o.color || C.flow}" stroke-width="${o.w || 1.5}" stroke-linejoin="round"${o.arrow === false ? '' : ` marker-end="${o.color === KC.slate ? K.arrowSlate : K.arrow}"`}${o.both ? ` marker-start="${K.arrow}"` : ''}/>`),
-    // Active path (gradient through the release gates, or cyan).
-    active: (d, stroke, o = {}) => `<path class="k-draw kd-${D(o)}" pathLength="1" d="${d}" fill="none" stroke="${stroke}" stroke-width="${o.w || 2}" stroke-linejoin="round"/>`,
-    ret: (d, o = {}) => G(D(o), `<path d="${d}" fill="none" stroke="${C.ret}" stroke-width="1.25" stroke-dasharray="5 5" stroke-linejoin="round" marker-end="${K.arrowRet}"/>`),
-    // Branch: a bus at x with a small junction at (x, jy), arrows on to x2 at each y.
+    flow: (d, o = {}) => G(D(o), `<path d="${d}" fill="none" stroke="${o.color || C.flow}" stroke-width="${o.w || 2}" stroke-linejoin="round"${o.arrow === false ? '' : ` marker-end="${o.color === KC.slate ? K.arrowSlate : K.arrow}"`}${o.both ? ` marker-start="${K.arrow}"` : ''}/>`),
+    // Active path, drawn on as the figure enters view (gradient through gates, or cyan).
+    active: (d, stroke, o = {}) => `<path class="k-draw kd-${D(o)}" pathLength="1" d="${d}" fill="none" stroke="${stroke}" stroke-width="${o.w || 3}" stroke-linejoin="round"/>`,
+    ret: (d, o = {}) => G(D(o), `<path d="${d}" fill="none" stroke="${C.ret}" stroke-width="1.75" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="${K.arrowRet}"/>`),
+    // Branch: a bus at x with a square junction at (x, jy), arrows on to x2 at each y.
     branch: (x, jy, ys, x2, o = {}) => {
       const lo = Math.min(jy, ...ys), hi = Math.max(jy, ...ys);
-      return G(D(o), `<path d="M${x} ${lo}V${hi}" stroke="${C.flow}" stroke-width="1.5" fill="none"/>`
-        + ys.map((y) => `<path d="M${x} ${y}H${x2}" stroke="${C.flow}" stroke-width="1.5" fill="none"${o.arrow === false ? '' : ` marker-end="${K.arrow}"`}/>`).join('')
-        + K.junction(x, jy));
+      return G(D(o), `<path d="M${x} ${lo}V${hi}" stroke="${C.flow}" stroke-width="2" fill="none"/>`
+        + ys.map((y) => `<path d="M${x} ${y}H${x2}" stroke="${C.flow}" stroke-width="2" fill="none"${o.arrow === false ? '' : ` marker-end="${K.arrow}"`}/>`).join('')
+        + `<rect x="${x - 5}" y="${jy - 5}" width="10" height="10" fill="${C.flow}"/>`);
     },
     // Merge: lines from x1 at each y into a bus at x, then on to x2 at jy.
     merge: (x1, ys, x, jy, x2, o = {}) => {
       const lo = Math.min(jy, ...ys), hi = Math.max(jy, ...ys);
-      return G(D(o), ys.map((y) => `<path d="M${x1} ${y}H${x}" stroke="${C.flow}" stroke-width="1.5" fill="none"/>`).join('')
-        + `<path d="M${x} ${lo}V${hi}" stroke="${C.flow}" stroke-width="1.5" fill="none"/><path d="M${x} ${jy}H${x2}" stroke="${C.flow}" stroke-width="1.5" fill="none" marker-end="${K.arrow}"/>`
-        + K.junction(x, jy));
+      return G(D(o), ys.map((y) => `<path d="M${x1} ${y}H${x}" stroke="${C.flow}" stroke-width="2" fill="none"/>`).join('')
+        + `<path d="M${x} ${lo}V${hi}" stroke="${C.flow}" stroke-width="2" fill="none"/><path d="M${x} ${jy}H${x2}" stroke="${C.flow}" stroke-width="2" fill="none" marker-end="${K.arrow}"/>`
+        + `<rect x="${x - 5}" y="${jy - 5}" width="10" height="10" fill="${C.flow}"/>`);
     },
-    junction: (x, y) => `<circle cx="${x}" cy="${y}" r="3" fill="${C.flow}"/>`,
+    junction: (x, y) => `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="${C.flow}"/>`,
     // Connector label: centred on x, its bottom line 8 units above y.
-    clabel: (x, y, v, o = {}) => { const l = lines(v); return K.text(x, y - 8 - (l.length - 1) * SL, l, o.cls || 'k-s', { anchor: o.anchor || 'middle', lh: SL }); },
+    clabel: (x, y, v, o = {}) => { const l = lines(v); return K.text(x, y - 8 - (l.length - 1) * SL, l, o.cls || 'k-s k-s--ink', { anchor: o.anchor || 'middle', lh: SL }); },
+    // Pill badge ("Illustrative", method names).
+    badge: (x, y, label = 'Illustrative', o = {}) => { const w = o.w ?? Math.round(label.length * (m ? 7.6 : 8.4) + 24); const bx = o.anchor === 'end' ? x - w : x; return `<g class="k-badge"><rect x="${r1(bx)}" y="${r1(y)}" width="${w}" height="26" rx="13" fill="${CARD}" stroke="#7A87A1"/>${T(bx + w / 2, y + 17.5, label, 'k-n k-n--ink', 'middle')}</g>`; },
   };
   return K;
 }
@@ -265,9 +275,11 @@ export function ksvg(w, h, body, { cls = '', dark = false } = {}) {
   const defs = `<defs>`
     + `<linearGradient id="${id}-sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C0F3"/><stop offset="1" stop-color="#ED0677"/></linearGradient>`
     + `<linearGradient id="${id}-dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0077B0"/><stop offset="1" stop-color="#C5007C"/></linearGradient>`
-    + `<marker id="${id}-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5Z" fill="${C.flow}"/></marker>`
-    + `<marker id="${id}-rr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5L9 5L1 8.5" fill="none" stroke="${C.ret}" stroke-width="1.5"/></marker>`
-    + `<marker id="${id}-sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5L9 5L1 8.5Z" fill="#334155"/></marker>`
+    + `<linearGradient id="${id}-zh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1FAFE"/><stop offset="1" stop-color="#FDF3F8"/></linearGradient>`
+    + `<linearGradient id="${id}-zv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1FAFE"/><stop offset="1" stop-color="#FDF3F8"/></linearGradient>`
+    + `<marker id="${id}-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="${C.flow}"/></marker>`
+    + `<marker id="${id}-rr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="${C.ret}" stroke-width="1.6"/></marker>`
+    + `<marker id="${id}-sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#334155"/></marker>`
     + K.defs() + `</defs>`;
   return `<svg class="k-svg ${dark ? 'k-svg--dark ' : ''}${cls}" viewBox="0 0 ${w} ${h}" focusable="false" aria-hidden="true">${defs}${b}</svg>`;
 }

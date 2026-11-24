@@ -1,7 +1,7 @@
-// Diagram kit: a short fade-in and "Show as list" (reduced-motion safe). Owned by the diagram squad.
+// Diagram kit v2: draw-on and "Show as list" (reduced-motion safe). Owned by the diagram squad.
 // 1. "Show as list": every kit figure has a hidden button; this script shows it and toggles the
 //    text equivalent on phones (aria-expanded). Without this script the list is visible on phones.
-// 2. Fade-in (one short fade per drawing, v5-kit.css): arms a figure only when motion is allowed and IntersectionObserver exists; without
+// 2. Draw-on: arms a figure only when motion is allowed and IntersectionObserver exists; without
 //    this script, with reduced motion, or in print, every drawing shows complete. Each figure plays once.
 (function () {
   var figs = document.querySelectorAll('[data-k-draw]');

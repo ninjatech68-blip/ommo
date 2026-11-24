@@ -1,6 +1,7 @@
 import { html, raw } from '../lib/html.mjs';
 import { icon, button, linkArrow, verify, tag, stageChip } from './components.mjs';
 import { offerPanels } from './offer.mjs';
+import { homeRun } from './drawings.mjs';
 import { leadForm } from './forms.mjs';
 
 export const PARTNER_GROUPS = [
@@ -87,6 +88,7 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
   <div class="container home-narrow">
     <p class="kicker">How it runs</p>
     <h2 id="run-h" class="home-h2">Always on, with every release approved.</h2>
+    <div class="home-run__fig">${homeRun(c)}</div>
     <ul class="run-lines">
       <li>Every release goes through the same defined checks.</li>
       <li>People approve content and journeys before they reach an HCP or patient.</li>
