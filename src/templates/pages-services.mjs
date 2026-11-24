@@ -190,7 +190,7 @@ export function servicesIndex(c) {
 
 <section class="offer" id="offer" aria-labelledby="offer-h">
   <div class="offer__shell">
-    <h2 id="offer-h">What we offer</h2>
+    <h2 id="offer-h">What we <span class="offer__accent">offer</span></h2>
     <p class="offer__lead">Four groups, eight services. Bring us in for one, or let one team run them together.</p>
     ${offerPanels(c.offer.groups, { prefix: 'wwd', spine: { stages: c.lifecycle.stages, map: c.serviceMap } })}
   </div>

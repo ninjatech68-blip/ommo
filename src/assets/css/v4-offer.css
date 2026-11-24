@@ -1,123 +1,259 @@
-/* What we do: the operations map (fix round, Nov 2026). Markup: src/templates/offer.mjs.
-   Diagram kit v2 language: tinted lanes (kit zones) with a square junction node, kit node cards with
-   the lane tint on the leading edge, a flow connector through each lane's cards. Everything is
-   visible at every width, with or without JS: no pinned scroll, no hidden panels, nothing to clip.
-   Interaction is CSS only: hover, focus-within and :target light up a lane (stronger edge, soft depth,
-   and the gradient on the active indicator only). Magenta is not used here (approvals only).
-   Layout: < 40em one column with a vertical flow rail (designed phone version); 40-80em the lane head
-   above a 2-column card grid (64em+: head beside a 2x2 grid); >= 80em head beside four cards in a row. */
-
-/* ---- section shell (used by /what-we-do/) ---- */
+/* Offer panels (indegene.com "What We Offer" pattern). Spec: docs/repositioning/02-offer-component-spec.md */
+/* Layout modes
+   - no JS (row lacks [data-offer-ready]): every group open, stacked, at every width.
+   - < 64em with JS (data-offer-mode=stack): every group open and stacked; titles are headings.
+   - >= 64em with JS: horizontal row of tall blue panels, one open panel takes the rest.
+       data-offer-mode=scroll: the row sits in a sticky frame inside a tall track
+       ([data-offer-scroll], height set by ui.js); scrolling opens 01 -> 04 in turn.
+       data-offer-mode=click: click accordion (reduced motion, or viewport under 680px tall).
+   - >= 74em: the image strip shows under the cards (hidden below: it would out-rank the cards). */
 .offer { padding-block: var(--sp-section); background: var(--bg-white); }
 .offer__shell { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter-x); }
 .offer h2 { font-size: var(--fs-5); }
+.offer__accent { background: var(--grad-text-light); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .offer__lead { margin-top: var(--sp-4); max-width: 60ch; font-size: var(--fs-4); color: var(--slate); }
 
-/* ---- lane tints: [edge/icon, text, face, line] ---- */
-.omap__lane--cyan   { --t: #007FA3; --t-ink: #006580; --t-face: #EFFAFD; --t-line: #BFE6F2; }
-.omap__lane--blue   { --t: #003EA1; --t-ink: #003EA1; --t-face: #F1F6FD; --t-line: #C9D6EA; }
-.omap__lane--violet { --t: #6B3FB0; --t-ink: #5A3399; --t-face: #F6F2FC; --t-line: #D9CCEF; }
-.omap__lane--green  { --t: #0E7C5A; --t-ink: #0B6549; --t-face: #EEF8F3; --t-line: #BCE3D1; }
+.offer__track { margin-top: clamp(28px, 3.2vw, 44px); }
+.offer__row { --offer-pill: clamp(72px, 5.6vw, 84px); display: flex; flex-direction: column; gap: var(--sp-3); }
+.offer__item { border-radius: var(--r-md); background: var(--btn-blue); display: flex; flex-direction: column; min-width: 0; }
+.offer__item.is-open, .offer__row:not([data-offer-ready]) .offer__item { background: var(--bg-mist); border: 1px solid rgba(15,23,42,.08); padding: 20px; }
 
-.omap { margin-top: clamp(24px, 3vw, 40px); min-width: 0; }
-.omap__lanes { display: grid; gap: clamp(12px, 1.2vw, 16px); min-width: 0; }
+/* Heading wraps the button (WAI-ARIA accordion): no type of its own. */
+.offer__h { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; display: flex; min-width: 0; }
 
-/* ---- lane: a kit zone ---- */
-.omap__lane { position: relative; display: grid; gap: var(--sp-4); min-width: 0; padding: clamp(16px, 1.6vw, 24px); border: 1px solid var(--t-line); border-radius: var(--r-lg); background: var(--t-face); transition: border-color var(--dur-lift) var(--ease-out), box-shadow var(--dur-lift) var(--ease-out); }
-/* Active indicator: the one gradient in the section, on the lane's leading edge. */
-.omap__lane::before { content: ""; position: absolute; left: -1px; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--grad-signature); opacity: 0; transition: opacity var(--dur-lift) var(--ease-out); }
-.omap__lane:hover, .omap__lane:focus-within, .omap__lane:target, .omap__lane.is-target { border-color: var(--t); box-shadow: 0 1px 2px rgba(11,22,48,.05), 0 10px 28px -12px rgba(11,22,48,.18); }
-.omap__lane:hover::before, .omap__lane:focus-within::before, .omap__lane:target::before, .omap__lane.is-target::before { opacity: 1; }
+/* Trigger: collapsed = blue header row; open = panel head. */
+.offer__trigger { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 66px; padding: 14px 16px; border: 0; border-radius: var(--r-md); background: transparent; color: #fff; text-align: left; cursor: pointer; }
+.offer__trigger:hover { background: var(--blue-650); }
+.offer__num { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-sm); background: #fff; color: var(--btn-blue); font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); line-height: 1; letter-spacing: -0.01em; }
+.offer__label { min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-4); line-height: 1.25; }
+.offer__plus { flex: none; width: 24px; height: 24px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 
-.omap__head { display: grid; align-content: start; gap: 6px; min-width: 0; }
-.omap__n { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-body); font-weight: 700; font-size: var(--fs-1); letter-spacing: .06em; text-transform: uppercase; color: var(--t-ink); font-variant-numeric: tabular-nums; }
-/* Square junction node (kit connector grammar). */
-.omap__node { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--t); box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--t-line); }
-.omap__h { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
-.offer__trigger { display: inline; }
-.omap__intro { margin: 0; max-width: 46ch; font-size: var(--fs-2); line-height: 1.5; color: var(--slate); }
+.offer__item.is-open .offer__trigger,
+.offer__row:not([data-offer-ready]) .offer__trigger { min-height: 0; padding: 0; gap: 14px; color: var(--ink); background: transparent; cursor: default; }
+.offer__item.is-open .offer__num,
+.offer__row:not([data-offer-ready]) .offer__num { width: 44px; height: 44px; background: var(--grad-text-light); color: #fff; }
+.offer__item.is-open .offer__label,
+.offer__row:not([data-offer-ready]) .offer__label { font-weight: 800; font-size: var(--fs-5); line-height: 1.15; letter-spacing: -0.01em; }
+.offer__item.is-open .offer__plus,
+.offer__row:not([data-offer-ready]) .offer__plus { display: none; }
+.offer__trigger:focus-visible { border-radius: var(--r-md); }
+.offer__item.is-open .offer__trigger:focus-visible { outline-offset: 6px; border-radius: var(--r-sm); }
 
-/* ---- node cards ---- */
-.omap__body { min-width: 0; }
-.omap__cards { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.omap__cards > li { position: relative; display: flex; min-width: 0; }
-.offer-card { position: relative; flex: 1; display: grid; grid-template-columns: 36px minmax(0, 1fr) 16px; grid-template-areas: "ic eb ar" "ic tt ar" "ic sp ar"; align-items: start; align-content: start; column-gap: 12px; row-gap: 2px; min-width: 0; padding: 14px 14px 14px 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(11,22,48,.05), 0 6px 18px -8px rgba(11,22,48,.12); transition: transform var(--dur-lift) var(--ease-out), box-shadow var(--dur-lift) var(--ease-out), border-color var(--dur-lift) var(--ease-out); }
-/* Leading edge in the lane tint (the kit step node). */
-.offer-card::before { content: ""; position: absolute; left: -1px; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: var(--t, var(--blue-600)); }
-.offer-card:hover, .offer-card:focus-visible { color: var(--ink); transform: translateY(-2px); box-shadow: 0 2px 4px rgba(11,22,48,.06), 0 14px 30px -10px rgba(11,22,48,.2); }
+/* Panel body */
+.offer__panel { display: flex; flex-direction: column; min-height: 0; }
+.offer__row[data-offer-ready] .offer__item.is-open .offer__panel { animation: offer-in var(--dur-3) var(--ease-out) 120ms both; }
+@keyframes offer-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.offer__cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); margin-top: 18px; }
+/* Fixed minimum row height (not 1fr), so the cards and the strip keep the same size from group to group. */
+@media (min-width: 40em) { .offer__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(118px, auto); gap: clamp(16px, 1.6vw, 24px); } }
+.offer__cards > li { display: flex; min-width: 0; }
+
+.offer-card { position: relative; flex: 1; display: grid; align-content: start; gap: 6px; min-height: 106px; padding: clamp(18px, 1.7vw, 26px) 44px clamp(18px, 1.7vw, 26px) clamp(16px, 1.4vw, 22px); border-radius: var(--r-md); background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(11,22,48,.05), 0 8px 24px rgba(11,22,48,.10); transition: transform var(--dur-lift) ease, box-shadow var(--dur-lift) ease; }
+.offer-card:hover { color: var(--ink); transform: translateY(-4px); box-shadow: 0 2px 4px rgba(11,22,48,.06), 0 14px 34px rgba(11,22,48,.14); }
 .offer-card:focus-visible { border-radius: var(--r-md); }
-.omap__ic { grid-area: ic; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--t-face, var(--bg-cloud)); color: var(--t, var(--blue-600)); }
-.omap__ic .icon { width: 22px; height: 22px; }
-.offer-card__eyebrow { grid-area: eb; font-family: var(--font-body); font-weight: 700; font-size: var(--fs-1); line-height: 1.35; letter-spacing: .02em; color: var(--t-ink, var(--blue-600)); }
-.offer-card__title { grid-area: tt; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); line-height: 1.3; letter-spacing: -0.01em; }
-.offer-card__arrow { grid-area: ar; align-self: center; width: 16px; height: 16px; fill: none; stroke: var(--blue-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-lift) var(--ease-out); }
+.offer-card__eyebrow { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-1); line-height: 1.3; letter-spacing: .12em; color: var(--blue-600); }
+.offer-card__title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); line-height: 1.3; letter-spacing: -0.01em; }
+.offer-card__arrow { width: 16px; height: 16px; margin-top: 10px; fill: none; stroke: var(--magenta-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-lift) ease; }
 .offer-card:hover .offer-card__arrow, .offer-card:focus-visible .offer-card__arrow { transform: translateX(3px); }
-.offer-card:hover .offer-card__arrow--ext, .offer-card:focus-visible .offer-card__arrow--ext { transform: translate(2px, -2px); }
-/* Proof cell: a case result, on the approved 1.5 px gradient border. */
-.offer-card--proof { background: linear-gradient(#fff, #fff) padding-box, var(--grad-signature) border-box; border: 1.5px solid transparent; }
-.offer-card--proof::before { display: none; }
-.offer-card--proof .omap__ic { background: var(--bg-cloud); color: var(--blue-600); }
-.offer-card--proof .offer-card__eyebrow { color: var(--slate); }
-/* Context cell: a related page; flat, no depth. */
-.offer-card--context { background: #FCFDFE; box-shadow: none; border-color: var(--t-line, var(--line)); }
-.offer-card--context::before { display: none; }
-.offer-card--context .omap__ic { background: transparent; border: 1px dashed var(--t-line, var(--line)); }
-.offer-card--context .offer-card__eyebrow { color: var(--slate); }
-.offer-card--context:hover, .offer-card--context:focus-visible { transform: none; box-shadow: none; border-color: var(--t, var(--line-strong)); }
 
-/* ---- nine-stage spine (What we do) ---- */
-.omap__spine { grid-area: sp; display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.omap__cells { display: inline-grid; grid-template-columns: repeat(9, 8px); gap: 3px; flex: none; }
-.omap__cells i { width: 8px; height: 8px; border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 1px #A3AEC2; }
-.omap__cells i.is-on { background: var(--t, var(--blue-600)); box-shadow: none; }
-.omap__spine--all { flex-wrap: wrap; row-gap: 4px; }
-.omap__spine--all .omap__rail { width: 96px; height: 3px; border-radius: 2px; background: var(--t, var(--blue-600)); }
-.omap__spine-t { font-size: var(--fs-1); font-weight: 600; color: var(--slate); }
-.omap__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 var(--sp-4); font-size: var(--fs-2); color: var(--slate); }
-.omap__legend .omap__cells i.is-on { background: var(--blue-600); }
+/* Image strip: an image slot (or <img>) cropped to a wide band; desktop only. */
+.offer__strip { display: none; }
 
-/* ---- phones: a vertical flow rail through the cards, each card on a square junction ---- */
-@media (max-width: 39.99em) {
-  .omap__cards { padding-left: 26px; }
-  .omap__cards::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 26px; width: 1.5px; background: var(--t-line); }
-  .omap__cards > li::before { content: ""; position: absolute; left: -22px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 2px; background: var(--t); }
-  .omap__cards > li::after { content: ""; position: absolute; left: -13px; top: 50%; width: 13px; height: 1.5px; background: var(--t-line); }
-  .offer-card { padding: 12px 12px 12px 14px; column-gap: 10px; grid-template-columns: 32px minmax(0, 1fr) 16px; }
-  .omap__ic { width: 32px; height: 32px; }
-  .omap__ic .icon { width: 20px; height: 20px; }
+/* ---- >= 64em: the horizontal panel row (JS only) ---- */
+@media (min-width: 64em) {
+  .offer__row[data-offer-ready] { flex-direction: row; align-items: stretch; gap: var(--sp-4); min-height: clamp(540px, 44vw, 640px); }
+  .offer__row[data-offer-ready] .offer__item { flex: 0 0 var(--offer-pill); transition: flex-grow var(--dur-4) cubic-bezier(.22,1,.36,1), flex-basis var(--dur-4) cubic-bezier(.22,1,.36,1), background-color var(--dur-3) ease; }
+  .offer__row[data-offer-ready] .offer__item.is-open { flex: 1 1 60%; padding: clamp(22px, 2.2vw, 32px); }
+  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__h { flex: 1 1 auto; min-height: 0; }
+  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__trigger { flex-direction: column; justify-content: space-between; gap: var(--sp-4); padding: clamp(22px, 2.3vw, 32px) 10px 18px; }
+  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__num { width: 44px; height: 44px; }
+  /* Rotated label: reads bottom to top; its text stays the button's accessible name. */
+  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 0; max-height: 100%; }
+  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__plus { margin-left: 0; }
+  .offer__row[data-offer-ready] .offer__panel { flex: 1 1 auto; }
+  .offer__row[data-offer-ready] .offer__cards { flex: 0 0 auto; }
+}
+@media (min-width: 74em) {
+  .offer__row[data-offer-ready] .offer__strip { display: grid; flex: 1 1 140px; min-height: 0; max-height: 220px; aspect-ratio: auto; margin-top: clamp(20px, 1.6vw, 28px); border-radius: var(--r-md); padding: var(--sp-4); overflow: hidden; }
+  .offer__row[data-offer-ready] .offer__strip img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 }
 
-@media (min-width: 40em) {
-  .omap__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .offer-card { grid-template-columns: minmax(0, 1fr) 16px; grid-template-areas: "ic ar" "eb eb" "tt tt" "sp sp"; grid-template-rows: auto auto auto 1fr; row-gap: 4px; padding: 16px 16px 16px 20px; }
-  .omap__ic { margin-bottom: 6px; }
-  .offer-card__arrow { align-self: start; margin-top: 10px; }
+/* Every group readable on paper. */
+@media print {
+  .offer__panel[hidden] { display: flex !important; }
+  .offer__row { display: block !important; }
+  .offer__item { background: none !important; border: 1px solid #999 !important; margin-bottom: 12px; }
+  .offer__trigger, .offer__label { color: #000 !important; writing-mode: horizontal-tb !important; transform: none !important; }
+}
+.offer__lede { margin-top: 12px; max-width: 62ch; color: var(--slate); }
+/* Cells 3 and 4: proof (a case result) and context (a related page). */
+.offer-card--proof .offer-card__title { font-size: var(--fs-4); }
+.offer-card--proof { background: linear-gradient(#fff, #fff) padding-box, var(--grad-signature) border-box; border: 1.5px solid transparent; }
+.offer-card--context { background: rgba(255,255,255,.6); box-shadow: none; border: 1px solid var(--line); }
+
+/* ---- platform fixes (docs/repositioning/fix-platform-ui.md) ---- */
+/* Text titles (no JS, and below 64em) read as headings, not controls. */
+span.offer__trigger { cursor: auto; }
+span.offer__trigger:hover { background: transparent; }
+/* On a mist band the open panel is white, so it does not melt into the band (UX P2-1). */
+.band--mist .offer__item.is-open,
+.band--mist .offer__row:not([data-offer-ready]) .offer__item { background: var(--bg-white); }
+/* First paint after JS: no transitions or entry animation until the visitor acts (UX P2-5). */
+.offer__row[data-offer-still] .offer__item,
+.offer__row[data-offer-still] .offer__panel { transition: none !important; animation: none !important; }
+/* Click-through guard (QA D1): while a group is opening, its cards ignore the pointer. */
+.offer__row[data-offer-opening] .offer__panel { pointer-events: none; }
+/* Context cell links to indegene.com: a flatter hover than the internal cards (UX P2-4). */
+.offer-card--context:hover { transform: none; box-shadow: none; border-color: var(--line-strong, rgba(15,23,42,.24)); }
+.offer-card:hover .offer-card__arrow--ext, .offer-card:focus-visible .offer-card__arrow--ext { transform: translate(2px, -2px); }
+/* Below 64em: cards still below the fold rise in as they arrive (motion allowed only). */
+.offer__row[data-offer-mode="stack"] .offer-card { transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out), box-shadow var(--dur-lift) ease; }
+.offer__row[data-offer-mode="stack"] .offer-card.is-armed { opacity: 0; transform: translateY(16px); }
+
+@media (min-width: 64em) {
+  /* 64em to 74em: no strip, so a shorter row avoids an empty band under the cards (UX P2-3). */
+  .offer__row[data-offer-ready] { min-height: 480px; }
+  /* Scroll mode: sticky frame below the sticky header; the track height comes from ui.js. */
+  .offer__track[data-offer-scroll] { position: relative; }
+  .offer__track[data-offer-scroll] .offer__frame { position: sticky; top: var(--offer-top, 88px); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { min-height: clamp(460px, calc(100vh - var(--offer-top, 88px) - 32px), 640px); }
+}
+@media (min-width: 74em) {
+  .offer__row[data-offer-mode="click"] { min-height: clamp(540px, 44vw, 640px); }
+}
+
+/* ---- Calm motion (owner: "smooth and subtle"). Overrides the earlier, quicker settings.
+   One easing for every change; the width eases, colors crossfade, and text only fades
+   (no slides), timed so content appears after the panel has mostly settled. */
+.offer { --offer-ease: cubic-bezier(.45, 0, .2, 1); --offer-dur: 760ms; }
+@keyframes offer-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes offer-fade-in-b { from { opacity: 0; } to { opacity: 1; } }
+.offer__row[data-offer-ready] .offer__item.is-open .offer__panel { animation: offer-fade-in 520ms var(--offer-ease) 300ms both; }
+@media (min-width: 64em) {
+  .offer__row[data-offer-ready] .offer__item {
+    transition: flex-grow var(--offer-dur) var(--offer-ease), flex-basis var(--offer-dur) var(--offer-ease),
+                background-color 520ms var(--offer-ease), border-color 520ms var(--offer-ease), padding var(--offer-dur) var(--offer-ease);
+  }
+  /* The header switches between rotated pill and panel title; fade it in rather than letting it jump. */
+  .offer__row[data-offer-ready] .offer__item.is-open.is-changing .offer__h { animation: offer-fade-in 420ms var(--offer-ease) 220ms both; }
+  .offer__row[data-offer-ready] .offer__item.is-changing:not(.is-open) .offer__h { animation: offer-fade-in-b 420ms var(--offer-ease) 220ms both; }
+  .offer__trigger:hover { transition: background-color 240ms var(--offer-ease); }
+}
+/* Below 64em: cards arrive with a short, small fade only. */
+.offer__row[data-offer-mode="stack"] .offer-card { transition: opacity 600ms var(--offer-ease), transform 600ms var(--offer-ease), box-shadow var(--dur-lift) ease; }
+.offer__row[data-offer-mode="stack"] .offer-card.is-armed { opacity: 0; transform: translateY(6px); }
+/* Card hover: a gentle lift. */
+.offer-card:hover { transform: translateY(-2px); }
+.offer-card--context:hover { transform: none; }
+/* First paint and reduced motion: still. */
+.offer__row[data-offer-still] .offer__h { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .offer__row .offer__item, .offer__row .offer__panel, .offer__row .offer__h, .offer-card { transition: none !important; animation: none !important; }
 }
 @media (min-width: 64em) {
-  .omap__lane { grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); align-items: stretch; }
-  .omap__head { padding-top: 4px; }
-}
-/* Wide: four cards in a row on a flow connector that runs from the lane's node. */
-@media (min-width: 80em) {
-  .omap__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; height: 100%; }
-  .omap__cards::before { content: ""; position: absolute; left: calc(-1 * clamp(16px, 2vw, 32px)); right: 8px; top: 50%; height: 1.5px; background: var(--t-line); }
+  /* Scroll mode: a fixed-height row, and panels clip while they widen, so cards that wrap
+     mid-transition never push the row taller (no jolt while the frame is pinned). */
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(460px, calc(100vh - var(--offer-top, 88px) - 32px), 640px); min-height: 0; }
+  .offer__track[data-offer-scroll] .offer__item { min-height: 0; }
+  .offer__track[data-offer-scroll] .offer__panel { min-height: 0; overflow: hidden; }
+  .offer__track[data-offer-scroll] .offer__strip { flex-shrink: 1; }
 }
 
-/* Every lane readable on paper; no depth or motion there. */
-@media print {
-  .omap__lane { break-inside: avoid; box-shadow: none !important; border-color: #999 !important; background: none !important; }
-  .omap__lane::before { display: none; }
-  .offer-card { box-shadow: none !important; border: 1px solid #999 !important; }
+/* ---- Scroll mode: panels slide with the scroll (ui.js scrub). Every group shares one
+   pill-width basis; ui.js sets flex-grow so the two groups in motion split the free width.
+   Only short smoothing transitions here, so wheel steps glide instead of jumping. */
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__item,
+  .offer__track[data-offer-scroll] .offer__item.is-open { flex: 0 0 var(--offer-pill); flex-grow: 0; overflow: hidden;
+    transition: flex-grow 220ms cubic-bezier(.25, .1, .25, 1), background-color 420ms var(--offer-ease, ease), border-color 420ms var(--offer-ease, ease), padding 420ms var(--offer-ease, ease); }
+  .offer__track[data-offer-scroll] .offer__panel,
+  .offer__track[data-offer-scroll] .offer__h { animation: none !important; transition: opacity 220ms ease-out, transform 220ms ease-out; will-change: opacity, transform; }
+  .offer__track[data-offer-scroll] .offer__item:not(.is-open) .offer__trigger:focus-visible { outline-offset: -4px; }
 }
-/* High contrast: keep the lane and card boundaries and the stage cells. */
-@media (forced-colors: active) {
-  .omap__lane, .offer-card { border: 1px solid CanvasText; }
-  .omap__cells i { border: 1px solid CanvasText; }
-  .omap__cells i.is-on { background: CanvasText; }
-  .omap__node { background: CanvasText; }
+@media (min-width: 64em) {
+  /* Curtain slide: panel content keeps the open width and is clipped by the moving edge. */
+  .offer__track[data-offer-scroll] .offer__item.is-open .offer__panel { width: var(--offer-open-w, 760px); max-width: none; flex: 0 0 auto; transform: none; }
+  .offer__track[data-offer-scroll] .offer__item.is-open .offer__h { width: var(--offer-open-w, 760px); }
+  .offer__track[data-offer-scroll] .offer__item.is-open .offer__label { white-space: nowrap; }
+  .offer__track[data-offer-scroll] .offer__item { padding-inline: 0; }
+  .offer__track[data-offer-scroll] .offer__item.is-open { padding: clamp(22px, 2.2vw, 32px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .omap__lane, .omap__lane::before, .offer-card, .offer-card__arrow { transition: none !important; }
-  .offer-card:hover, .offer-card:focus-visible { transform: none; }
+
+/* Containment: the section never grows wider than its column. Inside a grid container (the home
+   page's band) a grid item's min-width is its content by default, which let the sliding panels
+   widen the whole row. */
+.offer__track, .offer__frame, .offer__row { min-width: 0; max-width: 100%; }
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll], .offer__track[data-offer-scroll] .offer__frame, .offer__track[data-offer-scroll] .offer__row { width: 100%; }
+  .offer__track[data-offer-scroll] .offer__row { overflow: hidden; }
 }
-@media (min-width: 40em) { .omap__spine { align-self: end; } }
+
+/* ============ scroll mode on short screens and the slide (folded from v4-viewport.css, final round) ============ */
+/* ---- Offer panels: the sticky frame shrinks with the screen; the photo strip gives way first. */
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(360px, calc(100svh - var(--offer-top, 88px) - 24px), 640px); }
+}
+@media (min-width: 64em) and (max-height: 780px) {
+  .offer__track[data-offer-scroll] .offer__strip { display: none; }
+  .offer__track[data-offer-scroll] .offer__item.is-open { padding: clamp(16px, 2.6svh, 28px); }
+  .offer__track[data-offer-scroll] .offer__cards { margin-top: 12px; gap: 14px; }
+  .offer-card { min-height: 0; }
+}
+
+/* ---- Offer panels, scroll mode: zero layout shift (CLS) and no repaint while scrolling.
+   Every group is laid out once as a full-size open panel, absolutely placed in the row. Its content
+   sits in .offer__body (added by ui.js in this mode). ui.js moves the group (a rounded overflow clip)
+   so its right edge is at the visible width and moves the body back by the same amount: both are
+   compositor-only transforms, so a slide never changes layout or repaints (the earlier clip-path cut
+   repainted both moving panels every frame). Closed panels keep their box ([hidden] is visibility
+   only here), so a group opening or closing mid-slide re-lays out nothing. The blue pill is an
+   overlay (.offer__pill) that fades as its panel opens. Values follow the scroll directly; there are
+   no smoothing transitions (each one restarted on every scroll frame). */
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { position: relative; display: block; overflow: hidden; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item,
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item.is-open {
+    position: absolute; top: 0; bottom: 0; left: 0; width: var(--offer-full-w, 800px); flex: none;
+    padding: 0; border: 0; border-radius: 12px; background: transparent;
+    overflow: hidden; will-change: transform; pointer-events: none; transition: none;
+  }
+  .offer__track[data-offer-scroll] .offer__body {
+    position: absolute; inset: 0; display: flex; flex-direction: column; min-width: 0;
+    padding: var(--offer-pad, 28px); border-radius: 12px; background: var(--bg-mist, #F8F8F8);
+    will-change: transform; pointer-events: auto;
+  }
+  .band--mist .offer__track[data-offer-scroll] .offer__body { background: #fff; }
+  .offer__track[data-offer-scroll] .offer__item .offer__panel { width: var(--offer-open-w, 760px); max-width: none; flex: 0 0 auto; transition: none; }
+  .offer__track[data-offer-scroll] .offer__item .offer__panel[hidden] { display: flex; visibility: hidden; }
+  .offer__track[data-offer-scroll] .offer__h, .offer__track[data-offer-scroll] .offer__pill { transition: none; }
+  /* Every title keeps the open-panel layout (no rotated pill text inside the panel itself). */
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__trigger { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 0; padding: 0; gap: 14px; color: var(--ink); background: transparent; cursor: default; width: var(--offer-open-w, 760px); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__num { width: 44px; height: 44px; background: var(--grad-text-light); color: #fff; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__label { writing-mode: horizontal-tb; transform: none; white-space: nowrap; font-weight: 800; font-size: var(--fs-5); line-height: 1.15; max-height: none; overflow: visible; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__plus { display: none; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__h { width: var(--offer-open-w, 760px); flex: 0 0 auto; }
+  /* The pill overlay: same look as the click-mode pill. */
+  .offer__pill { display: none; }
+  .offer__track[data-offer-scroll] .offer__pill {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    width: 100%; padding: clamp(22px, 2.3vw, 32px) 0 18px; background: var(--btn-blue, #0047AB); color: #fff; border-radius: 12px; cursor: pointer;
+  }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill > * { width: var(--offer-pill-w, 80px); display: flex; justify-content: center; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__num { width: 44px; height: 44px; margin-inline: calc((var(--offer-pill-w, 80px) - 44px) / 2); background: #fff; color: var(--btn-blue, #0047AB); border-radius: var(--r-sm, 8px); display: inline-grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-4); white-space: nowrap; overflow: hidden; flex: 1 1 auto; min-height: 0; align-items: center; padding-block: 16px; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { width: 24px; height: 24px; margin-inline: calc((var(--offer-pill-w, 80px) - 24px) / 2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .offer__track[data-offer-scroll] .offer__item:hover .offer__pill { background: var(--blue-650, #00308A); }
+  /* The real control (the title button) sits under the pill; show its focus on the pill. */
+  .offer__track[data-offer-scroll] .offer__item:has(.offer__trigger:focus-visible) .offer__pill { outline: 3px solid var(--focus, #004E9D); outline-offset: -5px; }
+}
+@media (prefers-reduced-motion: reduce) { .offer__track[data-offer-scroll] .offer__item, .offer__pill { transition: none !important; } }
+
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 700; line-height: 1.25; max-height: 100%; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__num { background: #fff; color: var(--btn-blue, #0047AB); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { display: block; }
+}
+
+/* The pill overlay only takes clicks while its group is closed. On the open group it has faded out
+   but still covered the panel, so every card inside was unclickable. */
+.offer__track[data-offer-scroll] .offer__item.is-open .offer__pill { pointer-events: none; }

@@ -178,6 +178,3 @@
 }
 
 /* ============ colour discipline (council fix 3) ============ */
-/* Section headings are solid: no gradient on the last word. The hero headline (h1) is unchanged by owner
-   decision. This also covers any template that still emits .grad-text inside a heading. */
-:is(h2, h3, h4, h5, h6) .grad-text.grad-text { background: none; color: inherit; -webkit-text-fill-color: currentColor; }

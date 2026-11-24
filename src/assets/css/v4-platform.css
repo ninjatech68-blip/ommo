@@ -118,6 +118,9 @@ html:has(.jump) { scroll-padding-top: 148px; }
 .mega__col-link { color: inherit; text-decoration: none; }
 .mega__col-link:hover { color: var(--blue-600); text-decoration: underline; text-underline-offset: 2px; }
 
+/* ---- offer panels: no motion until the visitor opens a group (ui.js data-offer-still) ---- */
+.offer__row[data-offer-still] .offer__item,
+.offer__row[data-offer-still] .offer__item * { transition: none !important; animation: none !important; }
 /* Group titles wrap to two lines in narrow columns; reserve two lines so the offerings line up. */
 .mega__grid--offer .mega__col-title { line-height: 1.4; min-height: calc(2.8em + var(--sp-2)); }
 

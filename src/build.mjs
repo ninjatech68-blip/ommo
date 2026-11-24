@@ -104,7 +104,7 @@ const css = cssOrder.map((f) => readFileSync(join(ROOT, 'src/assets/css', f), 'u
   if (risky) console.warn(`  CSS warning: descendant pseudo-class selectors the minifier would merge: ${[...new Set(risky)].slice(0, 5).join(' | ')}`);
 }
 const cssMin = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
-const jsOrder = ['core.js', 'analytics.js', 'nav.js', 'ui.js', 'offer.js', 'filter.js', 'forms.js', 'kit.js'];
+const jsOrder = ['core.js', 'analytics.js', 'nav.js', 'ui.js', 'filter.js', 'forms.js', 'kit.js'];
 const js = `(function(){'use strict';\n${jsOrder.map((f) => `// ${f}\n${readFileSync(join(ROOT, 'src/assets/js', f), 'utf8')}`).join('\n')}\n})();`;
 // Fail the build on a script syntax error rather than shipping a page with no behavior.
 try { new Function(js); } catch (e) { console.error('JS syntax error in the site bundle: ' + e.message); process.exit(1); }
