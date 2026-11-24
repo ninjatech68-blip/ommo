@@ -1,0 +1,656 @@
+{
+ "what-we-do-d": {
+  "top": 69,
+  "height": 487,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "What we do",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 592,
+    "h": 265,
+    "text": "Home What we do Omnichannel Marketing & Media Operations What we do Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms. Talk to our team"
+   },
+   {
+    "cls": "phero__panel wwd-jump",
+    "w": 423,
+    "h": 343,
+    "text": "Four groups 01 Campaign & Event Operations 02 Omnichannel Strategy & Activation 03 Marketing & Media Operations 04 Growth & Visibility"
+   }
+  ],
+  "next": {
+   "cls": "offer",
+   "bg": "rgb(255, 255, 255)"
+  }
+ },
+ "service-d": {
+  "top": 69,
+  "height": 408,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Campaign build, QA and release operations",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 264,
+    "text": "Home What we do Campaign Operations 01 · Campaign & Event Operations Campaign build, QA and release operations We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platfo"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "eventops-d": {
+  "top": 69,
+  "height": 408,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "HCP event operations, from registration to follow-up",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 264,
+    "text": "Home What we do EventOps 01 · Campaign & Event Operations HCP event operations, from registration to follow-up We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "ai-d": {
+  "top": 69,
+  "height": 464,
+  "cls": "phero phero--deep ai-hero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "AI inside marketing and media operations, powered by Indegene Cortex",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 320,
+    "text": "Home AI & Cortex Powered by Indegene Cortex AI inside marketing and media operations, powered by Indegene Cortex AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team "
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "who-we-serve-d": {
+  "top": 69,
+  "height": 380,
+  "cls": "phero org-hero org-hero--solo",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Pharma, biotech, medtech and animal health teams",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 236,
+    "text": "Home Who we serve Who we serve Pharma, biotech, medtech and animal health teams We run HCP and patient campaigns and events for four life sciences industries. Start with your industry, or with your role. Talk to our team"
+   }
+  ],
+  "next": {
+   "cls": "band band--mist",
+   "bg": "rgb(248, 248, 248)"
+  }
+ },
+ "industry-d": {
+  "top": 69,
+  "height": 408,
+  "cls": "phero org-hero org-hero--solo",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Omnichannel marketing and media operations for pharmaceutical brands",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 264,
+    "text": "Home Who we serve Pharmaceuticals Who we serve Omnichannel marketing and media operations for pharmaceutical brands For pharma companies running launches and in-market brands across many markets, where field, marketing a"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "how-we-work-d": {
+  "top": 69,
+  "height": 352,
+  "cls": "phero org-hero org-hero--solo",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "One operating model, from brief to measured result",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 208,
+    "text": "Home How we work How we work One operating model, from brief to measured result Nine stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop. Talk to our team See the lifecycle"
+   }
+  ],
+  "next": {
+   "cls": "xp hww",
+   "bg": "rgb(10, 21, 48)"
+  }
+ },
+ "case-studies-d": {
+  "top": 69,
+  "height": 361,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "19 programs, each with a reported result",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 217,
+    "text": "Home Case studies Insights & proof 19 programs, each with a reported result Programs we ran across launch, whitespace and mature brands. Find one like yours by the service it used, the therapy area or the lifecycle stage"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "case-d": {
+  "top": 69,
+  "height": 384,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "75,000 customer profiles unified for a co-commercialized oncology launch",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 240,
+    "text": "Home Case studies Co-commercialized oncology launch unifies data Oncology Launch Pharmaceuticals 75,000 customer profiles unified for a co-commercialized oncology launch Partners launching an oncology therapy together ha"
+   }
+  ],
+  "next": {
+   "cls": "case-results on-dark",
+   "bg": "rgb(10, 21, 48)"
+  }
+ },
+ "about-d": {
+  "top": 69,
+  "height": 628,
+  "cls": "phero org-hero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "A practice of Indegene",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 592,
+    "h": 317,
+    "text": "Home About About us A practice of Indegene Omnichannel Marketing & Media Operations (OMMO) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured resu"
+   },
+   {
+    "cls": "phero__media",
+    "w": 423,
+    "h": 484,
+    "text": "Parent company Indegene 20 of 20 trusted by top 20 global pharma companies 27+ years of life sciences expertise Source: indegene.com Practice Omnichannel Marketing & Media Operations Eight services Nine lifecycle stages "
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "trust-d": {
+  "top": 69,
+  "height": 380,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Security, privacy, compliance and responsible AI",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 1088,
+    "h": 236,
+    "text": "Home Trust Center Trust Center Security, privacy, compliance and responsible AI How we protect data and route content through your review. How we govern AI, and how we keep this website accessible. Ask a security or comp"
+   }
+  ],
+  "next": {
+   "cls": "trust",
+   "bg": "rgb(10, 21, 48)"
+  }
+ },
+ "rfp-d": {
+  "top": 69,
+  "height": 672,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "What evaluators need, in one place",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 592,
+    "h": 302,
+    "text": "Home Planning an RFP? For sourcing and evaluation teams What evaluators need, in one place Offerings, evidence, engagement models, governance and security, in one place. Talk to our team"
+   },
+   {
+    "cls": "phero__panel",
+    "w": 423,
+    "h": 528,
+    "text": "At a glance 19 published programs with measured outcomes Published programs $176.2M incremental revenue and sales across 5 programs Total of figures reported by five programs. Measurement methods differ by program; the f"
+   }
+  ],
+  "next": {
+   "cls": "band band--tight ratings",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "contact-d": {
+  "top": 69,
+  "height": 1065,
+  "cls": "contact-page",
+  "bg": "none",
+  "h1": {
+   "text": "Talk to our team",
+   "size": "36px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "container contact",
+    "w": 1216,
+    "h": 924,
+    "text": "Home Contact Talk to our team Tell us about your brands, channels, media or events. A practice lead will arrange a 30-minute conversation. We reply to agree a time that works for you. Planning an RFP? See the RFP guide ·"
+   }
+  ],
+  "next": null
+ },
+ "what-we-do-m": {
+  "top": 69,
+  "height": 711,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "What we do",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 272,
+    "text": "Home What we do Omnichannel Marketing & Media Operations What we do Campaign, event, media and marketing operations for life sciences brands, run by one accountable team on your platforms. Talk to our team"
+   },
+   {
+    "cls": "phero__panel wwd-jump",
+    "w": 358,
+    "h": 327,
+    "text": "Four groups 01 Campaign & Event Operations 02 Omnichannel Strategy & Activation 03 Marketing & Media Operations 04 Growth & Visibility"
+   }
+  ],
+  "next": {
+   "cls": "offer",
+   "bg": "rgb(255, 255, 255)"
+  }
+ },
+ "service-m": {
+  "top": 69,
+  "height": 408,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Campaign build, QA and release operations",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 328,
+    "text": "Home What we do Campaign Operations 01 · Campaign & Event Operations Campaign build, QA and release operations We brief, build, check and release HCP and patient campaigns for pharma and biotech brands inside your platfo"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "eventops-m": {
+  "top": 69,
+  "height": 434,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "HCP event operations, from registration to follow-up",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 354,
+    "text": "Home What we do EventOps 01 · Campaign & Event Operations HCP event operations, from registration to follow-up We run the operations behind webinars, virtual and hybrid events, congress support and speaker programs. Each"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "ai-m": {
+  "top": 69,
+  "height": 520,
+  "cls": "phero phero--deep ai-hero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "AI inside marketing and media operations, powered by Indegene Cortex",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 440,
+    "text": "Home AI & Cortex Powered by Indegene Cortex AI inside marketing and media operations, powered by Indegene Cortex AI works inside the workflow. Proprietary AI/ML suggests who to reach and what to do next. Your brand team "
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "who-we-serve-m": {
+  "top": 69,
+  "height": 443,
+  "cls": "phero org-hero org-hero--solo",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Pharma, biotech, medtech and animal health teams",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 363,
+    "text": "Home Who we serve Who we serve Pharma, biotech, medtech and animal health teams We run HCP and patient campaigns and events for four life sciences industries. Start with your industry, or with your role. Talk to our team"
+   }
+  ],
+  "next": {
+   "cls": "band band--mist",
+   "bg": "rgb(248, 248, 248)"
+  }
+ },
+ "industry-m": {
+  "top": 69,
+  "height": 484,
+  "cls": "phero org-hero org-hero--solo",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Omnichannel marketing and media operations for pharmaceutical brands",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 404,
+    "text": "Home Who we serve Pharmaceuticals Who we serve Omnichannel marketing and media operations for pharmaceutical brands For pharma companies running launches and in-market brands across many markets, where field, marketing a"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "how-we-work-m": {
+  "top": 69,
+  "height": 443,
+  "cls": "phero org-hero org-hero--solo",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "One operating model, from brief to measured result",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 363,
+    "text": "Home How we work How we work One operating model, from brief to measured result Nine stages, run by one accountable team. Bring us in at one stage, or hand us the whole loop. Talk to our team See the lifecycle"
+   }
+  ],
+  "next": {
+   "cls": "xp hww",
+   "bg": "rgb(10, 21, 48)"
+  }
+ },
+ "case-studies-m": {
+  "top": 69,
+  "height": 388,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "19 programs, each with a reported result",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 308,
+    "text": "Home Case studies Insights & proof 19 programs, each with a reported result Programs we ran across launch, whitespace and mature brands. Find one like yours by the service it used, the therapy area or the lifecycle stage"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "case-m": {
+  "top": 69,
+  "height": 479,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "75,000 customer profiles unified for a co-commercialized oncology launch",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 399,
+    "text": "Home Case studies Co-commercialized oncology launch unifies data Oncology Launch Pharmaceuticals 75,000 customer profiles unified for a co-commercialized oncology launch Partners launching an oncology therapy together ha"
+   }
+  ],
+  "next": {
+   "cls": "case-results on-dark",
+   "bg": "rgb(10, 21, 48)"
+  }
+ },
+ "about-m": {
+  "top": 69,
+  "height": 400,
+  "cls": "phero org-hero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "A practice of Indegene",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 320,
+    "text": "Home About About us A practice of Indegene Omnichannel Marketing & Media Operations (OMMO) is a practice of Indegene. We run the campaigns, events and media behind life sciences brands, from the plan to the measured resu"
+   },
+   {
+    "cls": "phero__media",
+    "w": 0,
+    "h": 0,
+    "text": " Parent companyIndegene 20 of 20 trusted by top 20 global pharma companies27+ years of life sciences expertise Source: indegene.com PracticeOmnichannel Marketing & Media Operations Eight servicesNine lifecycle stagesThre"
+   }
+  ],
+  "next": {
+   "cls": "band",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "trust-m": {
+  "top": 69,
+  "height": 415,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "Security, privacy, compliance and responsible AI",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 335,
+    "text": "Home Trust Center Trust Center Security, privacy, compliance and responsible AI How we protect data and route content through your review. How we govern AI, and how we keep this website accessible. Ask a security or comp"
+   }
+  ],
+  "next": {
+   "cls": "trust",
+   "bg": "rgb(10, 21, 48)"
+  }
+ },
+ "rfp-m": {
+  "top": 69,
+  "height": 1013,
+  "cls": "phero",
+  "bg": "linear-gradient(140deg, rgb(7, 9, 29) 0%, rgb(17, 21, 75) 46%, rgb(7, 9, 29) 100",
+  "h1": {
+   "text": "What evaluators need, in one place",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "",
+    "w": 358,
+    "h": 275,
+    "text": "Home Planning an RFP? For sourcing and evaluation teams What evaluators need, in one place Offerings, evidence, engagement models, governance and security, in one place. Talk to our team"
+   },
+   {
+    "cls": "phero__panel",
+    "w": 358,
+    "h": 626,
+    "text": "At a glance 19 published programs with measured outcomes Published programs $176.2M incremental revenue and sales across 5 programs Total of figures reported by five programs. Measurement methods differ by program; the f"
+   }
+  ],
+  "next": {
+   "cls": "band band--tight ratings",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ },
+ "contact-m": {
+  "top": 69,
+  "height": 1695,
+  "cls": "contact-page",
+  "bg": "none",
+  "h1": {
+   "text": "Talk to our team",
+   "size": "30px",
+   "weight": "300",
+   "family": "Outfit"
+  },
+  "cols": [
+   {
+    "cls": "container contact",
+    "w": 390,
+    "h": 1591,
+    "text": "Home Contact Talk to our team Tell us about your brands, channels, media or events. A practice lead will arrange a 30-minute conversation. We reply to agree a time that works for you. Planning an RFP? See the RFP guide ·"
+   }
+  ],
+  "next": null
+ }
+}
