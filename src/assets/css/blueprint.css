@@ -190,7 +190,7 @@
 .proof-feature__big > .vf { display: inline-block; vertical-align: middle; margin-left: var(--sp-2); font-size: var(--fs-3); line-height: 1.2; letter-spacing: 0; }
 
 /* ==========================================================================
-   How we work: the campaign assembly on diagram kit v2 (fix round, 24 Nov 2026). Markup: motion.mjs.
+   How we work: the campaign assembly on the quiet kit (pare-back, 24 Nov 2026; travel distances softened). Markup: motion.mjs.
    The kit figure (white card on the midnight band) with a designed phone drawing and "Show as list"
    like every service page. Motion: the owner-approved CSS scroll-driven assembly, kept: only where
    scroll timelines exist, on wide screens with motion allowed, the frame sticks below the header and
@@ -213,7 +213,7 @@
     .hww .hw-fig .k-svg--d { max-height: calc(100svh - var(--hdr-h, 69px) - 15rem); }
     .hww .hw-fig .bp__cap { font-size: var(--fs-1); }
     /* the scroll timeline drives the desktop drawing, so the kit draw-on stands down there */
-    .hww .k-armed .hw-svg .k-in { opacity: 1; transition: none; }
+    .hww .k-armed .bp__draw .hw-svg, .hww .k-armed .hw-svg .k-in { opacity: 1; transition: none; }
     .hww .k-armed .hw-svg .k-draw { stroke-dashoffset: 0; transition: none; }
     .hw-svg .hw-part, .hw-svg .hw-hold, .hw-svg .hw-gates, .hw-svg .hw-ties, .hw-svg .hw-plate, .hw-svg .hw-loop, .hw-svg .hw-flow { animation: hw-in linear both; animation-timeline: --hw; }
     .hw-svg .hw-part--plan { animation-name: hw-left; animation-range: contain 4% contain 28%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
@@ -240,10 +240,10 @@
   }
 }
 @keyframes hw-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
-@keyframes hw-left { from { opacity: 0; transform: translateX(-120px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes hw-right { from { opacity: 0; transform: translateX(120px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes hw-drop { from { opacity: 0; visibility: hidden; transform: translateY(-24px); } to { opacity: 1; visibility: visible; transform: none; } }
-@keyframes hw-up { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+@keyframes hw-left { from { opacity: 0; transform: translateX(-40px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes hw-right { from { opacity: 0; transform: translateX(40px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes hw-drop { from { opacity: 0; visibility: hidden; transform: translateY(-10px); } to { opacity: 1; visibility: visible; transform: none; } }
+@keyframes hw-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes hw-on { from, to { color: #fff; } }
 @keyframes hw-on-num { from, to { color: var(--cyan-300); } }
 @media print { .hww .hw-pin { height: auto !important; } .hww .hw-inner { position: static !important; height: auto !important; } }

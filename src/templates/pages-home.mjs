@@ -1,8 +1,6 @@
 import { html, raw } from '../lib/html.mjs';
-import { icon, button, linkArrow, verify, tag, stageChip, proofCard } from './components.mjs';
+import { icon, button, linkArrow, verify, tag, stageChip } from './components.mjs';
 import { offerPanels } from './offer.mjs';
-import { caseChart } from './charts.mjs';
-import * as drawings from './drawings.mjs';
 import { leadForm } from './forms.mjs';
 
 export const PARTNER_GROUPS = [
@@ -23,22 +21,11 @@ const SHIFTS = [
 // Section headings are solid (council fix 3): the gradient is kept for numbers, gates, active paths and
 // 1.5 px borders. The hero headline is unchanged by owner decision.
 
-// Featured-proof figures beside the chart: the headline ROI, new writers and TRx per Digital Rep
-// Equivalent. Reach (99%) is left to the chart so it is not shown twice, and the cumulative ROI is left
-// to the case page, where its approximation and context are shown. Each figure is read from content;
-// a figure that cannot be found is simply not shown.
-const homeFigures = (k, lead) => {
-  const writers = k.headline.find((h) => /new writers/i.test(h.label));
-  const dre = (k.results || []).map((t) => String(t).match(/^(\d+(?:\.\d+)?) (TRx generated per Digital Rep Equivalent)/)).find(Boolean);
-  return [lead, writers, dre && { value: dre[1], label: dre[2] }].filter(Boolean);
-};
-
 export function home(c) {
   // Featured proof: a case without the virtual-support (V) flag (SEO P1-6, compliance P1-1).
   const proof = c.caseMap['urology-whitespace-primary-care'];
   const m = proof.headline.find((h) => h.value === '1.9x') || proof.headline[0];
   const pad = (n) => String(n).padStart(2, '0');
-  const chart = caseChart(proof);
   return {
     title: 'Campaign, event and media operations',
     description: 'Indegene runs omnichannel campaign, event and media operations for pharma, biotech and medtech, from strategy and activation to marketing operations.',
@@ -100,7 +87,6 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
   <div class="container home-narrow">
     <p class="kicker">How it runs</p>
     <h2 id="run-h" class="home-h2">Always on, with every release approved.</h2>
-    ${typeof drawings.homeRun === 'function' ? html`<div class="home-run__fig">${drawings.homeRun(c)}</div>` : ''}
     <ul class="run-lines">
       <li>Every release goes through the same defined checks.</li>
       <li>People approve content and journeys before they reach an HCP or patient.</li>
@@ -125,17 +111,13 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
   <div class="container">
     <p class="kicker">Proof</p>
     <h2 id="proof-h" class="visually-hidden">A featured result</h2>
-    <div class="home-proof${chart ? ' home-proof--chart' : ''}">
-      ${proofCard(proof, {
-        figures: chart ? homeFigures(proof, m) : [m, ...proof.headline.filter((h) => h !== m).slice(0, 3)],
-        title: 'A urology brand moves beyond its sales-force list into primary care',
-        line: 'A urology brand reached mainly through its sales force needed a broader primary-care audience. We activated one journey across email, programmatic, social and EHR, with messaging kept unified across every channel.',
-        flags: [proof.flags?.publicity],
-        extra: html`<ul class="proof__chips" aria-label="Channels used">${[['email', 'Email'], ['paid', 'Programmatic'], ['audience', 'Social'], ['web', 'EHR']].map(([i, t]) => html`<li>${icon(i)}${t}</li>`)}</ul>`,
-      })}
-      ${chart}
+    <div class="proof-feature">
+      <p class="proof-feature__big">${m.value}<span>incremental ROI for a urology brand moving into primary care, with 3,767 new writers activated.</span>${verify(m.verify)}${verify(proof.flags?.publicity)}</p>
+      <div class="stack">
+        <p class="home-body">A urology brand reached mainly through its sales force needed a broader primary-care audience. We activated one journey across email, programmatic, social and EHR, with messaging kept unified across every channel.</p>
+        <div class="actions">${button({ href: `/case-studies/${proof.slug}/`, label: 'Read the case', track: 'home_case' })}${button({ href: '/case-studies/', label: 'All case studies', variant: 'secondary', iconName: '', track: 'home_cases' })}</div>
+      </div>
     </div>
-    <div class="actions home-proof__actions">${button({ href: `/case-studies/${proof.slug}/`, label: 'Read the case', track: 'home_case' })}${button({ href: '/case-studies/', label: 'All case studies', variant: 'secondary', iconName: '', track: 'home_cases' })}</div>
   </div>
 </section>
 

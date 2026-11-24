@@ -7,10 +7,9 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, tag,
-  ctaBand, faqList, verify, contactLink, proofCard,
+  ctaBand, faqList, verify, contactLink,
 } from './components.mjs';
 import { offerPanels } from './offer.mjs';
-import { lifecycleChart, liftChart, flightChart } from './charts.mjs';
 import { activation, systemContext, measurement, fieldHandoff, mediaFlow, aiLayers, eventOps } from './drawings.mjs';
 
 // ---- shared helpers ------------------------------------------------------------
@@ -114,7 +113,12 @@ const proofBlock = (c, p, slug, bg = ' band--mist') => {
   <div class="container">
     ${bandHead({ kicker: 'Proof', id: 'sproof-h', title: 'A program that shows it', lede: NOT_NAMED, split: true })}
     <div class="svp">
-      ${proofCard(k, { figures: figs, line: p.line, cls: 'card svp__feat', flags: [p.verify, publicity(k)], extra: html`<div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}</div>` })}
+      <article class="card svp__feat" data-case="${k.slug}">
+        <div class="svp__figs svp__figs--${figs.length}">${figs.map((m) => html`<div class="svp__metric"><span class="svp__value">${m.value}</span><span class="svp__label">${m.label}${verify(m.verify)}</span></div>`)}</div>
+        <h3><a href="/case-studies/${k.slug}/" data-track="case_card_click" data-case="${k.slug}">${k.cardTitle || k.title}</a></h3>
+        <p>${p.line}${verify(p.verify)}${verify(publicity(k))}</p>
+        <div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}</div>
+      </article>
       ${p.also?.length ? html`<div class="svp__side">${p.also.map((a) => alsoTile(c, a))}</div>` : ''}
     </div>
     <div class="svp__links">${linkArrow('/case-studies/', 'Browse all case studies', `svc_cases_${slug}`)}</div>
@@ -246,24 +250,6 @@ const DRAW = {
   mediaFlow: (c, s) => mediaFlow(c, s.how.steps),
 };
 
-// Illustrative charts (style frame §06): labelled "Illustrative", no numbers on any axis.
-const ILLUSTRATIVE = {
-  'lifecycle-optimization': { chart: lifecycleChart, kicker: 'The idea', title: 'The second curve', lede: 'A brand loses momentum late in maturity and after loss of exclusivity. The program starts before the decline and slows it.' },
-  'omnichannel-strategy-orchestration': { chart: liftChart, kicker: 'The idea', title: 'Lift, measured against control', lede: 'The result is the gap between a test group and its control.' },
-  'media-planning-operations': { chart: flightChart, kicker: 'The idea', title: 'Flights planned, pacing watched', lede: 'Each channel runs in flights across the plan. Delivery is checked against plan as it runs, and budget moves when pacing slips.' },
-};
-const illustrativeBand = (slug, bg) => {
-  const x = ILLUSTRATIVE[slug];
-  if (!x) return '';
-  return html`
-<section class="band${bg} svc-illus" id="illustration" aria-labelledby="illus-h">
-  <div class="container split split--4-8 split--top">
-    <div class="stack"><p class="kicker">${x.kicker}</p><h2 id="illus-h">${x.title}</h2><p class="why__lede">${x.lede}</p></div>
-    ${x.chart()}
-  </div>
-</section>`;
-};
-
 // Supporting blocks, each with the anchor a retired URL redirects to.
 const contentReviewBlock = (s, bg) => {
   const r = s.contentReview;
@@ -369,7 +355,6 @@ ${s.problem?.length ? whySection(s.slug, s.problem, bg(), s.problemLine) : ''}
   </div>
 </section>
 
-${ILLUSTRATIVE[s.slug] ? illustrativeBand(s.slug, bg()) : ''}
 ${s.contentReview ? contentReviewBlock(s, bg()) : ''}
 ${s.field ? fieldBlock(s, bg()) : ''}
 ${s.measurement ? measurementBlock(c, s, bg()) : ''}

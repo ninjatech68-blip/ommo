@@ -6,7 +6,7 @@
 import { html, raw } from '../lib/html.mjs';
 import { INDUSTRY_LABELS } from '../lib/content.mjs';
 import {
-  gradLast, icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, trustStrip, certLine, contactLink, proofCard,
+  gradLast, icon, button, linkArrow, bandHead, breadcrumbs, stat, caseTile, ctaBand, trustStrip, certLine, contactLink,
 } from './components.mjs';
 import { PARTNER_GROUPS } from './pages-home.mjs';
 import { assembly } from './motion.mjs';
@@ -178,10 +178,7 @@ ${(i.overview || []).length ? html`<section class="band" id="overview" aria-labe
   <div class="container">
     ${bandHead({ kicker: 'Proof', id: 'proof-h', title: !cases.length ? 'No published case studies yet' : own.length ? 'Programs relevant to this industry' : 'Comparable programs from other industries', split: true, lede: cases.length ? (i.proofNote || `${plural(own.length, 'published program', 'published programs')} with measured outcomes. Clients are not named for confidentiality.`) : `We have not published a case study for ${team}. Comparable programs from other industries are in the case study library.` })}
     ${cases.length ? html`
-      <div class="org-proof org-proof--v5${shown.length > 1 ? '' : ' org-proof--one'}">
-        ${proofCard(shown[0], { figures: shown[0].headline.slice(0, 3), line: shown[0].summary, flags: [shown[0].flags?.publicity] })}
-        <div class="org-proof__side">${shown.slice(1).map((k) => caseTile(k))}${shown.length === 1 ? html`<div class="card org-proof__more"><p class="h-label">More proof</p><p>Comparable programs from other industries are in the case study library.</p>${linkArrow('/case-studies/', 'Browse all case studies')}</div>` : ''}</div>
-      </div>
+      <div class="grid ${shown.length === 1 ? 'grid--2' : 'grid--3'} org-proof">${shown.map((k) => caseTile(k))}${shown.length === 1 ? html`<div class="card org-proof__more"><p class="h-label">More proof</p><p>Comparable programs from other industries are in the case study library.</p>${linkArrow('/case-studies/', 'Browse all case studies')}</div>` : ''}</div>
       <div class="center-action">${own.length > shown.length ? linkArrow(libraryHref, `See all ${own.length} relevant case studies`, `industry_cases_${i.slug}`) : linkArrow('/case-studies/', 'Browse all case studies', `industry_cases_${i.slug}`)}</div>` : html`
       <div class="empty org-empty"><h3>Programs from other industries</h3><p>Filter the library by service or lifecycle stage to find a comparable program.</p>${linkArrow('/case-studies/', 'Browse all case studies', `industry_empty_library_${i.slug}`)}</div>`}
   </div>

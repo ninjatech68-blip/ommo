@@ -86,7 +86,6 @@ const ICONS = {
   audience: '<circle cx="12" cy="8" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="5" cy="10.5" r="2"/><circle cx="19" cy="10.5" r="2"/><path d="M2 18a3 3 0 0 1 4.3-2.7M22 18a3 3 0 0 0-4.3-2.7"/>',
   stack: '<path d="m12 3.5 8.5 4.25L12 12 3.5 7.75Z"/><path d="m3.5 12 8.5 4.25L20.5 12M3.5 16.25 12 20.5l8.5-4.25"/>',
 };
-export const ICON_NAMES = Object.keys(ICONS);
 export const icon = (name, cls = '') =>
   raw(`<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.info}</svg>`);
 
@@ -170,31 +169,6 @@ export const stat = (m, { size = '', src = '' } = {}) => html`
     <p class="stat__label">${m.label}${verify(m.verify)}</p>
     ${src ? html`<p class="stat__src">${src}</p>` : ''}
   </div>`;
-
-// ---- proof module (style frame §05) ------------------------------------------
-// Gradient numerals in a 1.5 px gradient-bordered card labelled "Result on record". Figures are the
-// case's own headline metrics (each keeps its verify note); no client names. `cls` lets a caller keep
-// the class its tests and scripts look for (the service pages keep "card svp__feat").
-export const proofCard = (k, { figures, line = '', title, href, headingLevel = 3, cls = 'proof', extra = '', flags = [], method = true, link = true } = {}) => {
-  const figs = (figures && figures.length ? figures : k.headline).filter(Boolean);
-  const [lead, ...rest] = figs;
-  const h = raw(`h${headingLevel}`);
-  const id = uid('proof');
-  const name = title || k.cardTitle || k.title;
-  const url = href || `/case-studies/${k.slug}/`;
-  return html`
-  <article class="${cls}" data-case="${k.slug}" data-proof="${rest.length ? 'stats' : 'solo'}" aria-labelledby="${id}">
-    <p class="proof__label"><span class="proof__sq" aria-hidden="true"></span>Result on record</p>
-    <div class="proof__main">
-      <p class="proof__big"><span class="g-num g-num--xl">${lead.value}</span><span class="proof__unit">${lead.label}${verify(lead.verify)}</span></p>
-      <${h} id="${id}" class="proof__h">${link ? html`<a href="${url}" data-track="case_card_click" data-case="${k.slug}">${name}</a>` : name}</${h}>
-      ${line ? html`<p class="proof__ctx">${line}${flags.map((f) => verify(f))}</p>` : flags.map((f) => verify(f))}
-      ${extra}
-    </div>
-    ${rest.length ? html`<dl class="proof__stats">${rest.map((m) => html`<div><dt>${m.label}${verify(m.verify)}</dt><dd class="g-num">${m.value}</dd></div>`)}</dl>` : ''}
-    <p class="proof__src">From the case study${method && k.method ? html` · Measurement: ${k.method}` : ''}</p>
-  </article>`;
-};
 
 export const alert = (kind, title, body) => html`
   <div class="alert alert--${kind}" role="${kind === 'error' ? 'alert' : 'status'}">
