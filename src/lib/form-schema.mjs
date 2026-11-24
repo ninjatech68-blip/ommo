@@ -16,7 +16,7 @@ export const SOLUTION_OPTIONS = [
   ['ai-cortex', 'AI and Indegene Cortex'],
 ];
 
-// Contact form topic pills use the exact offering names (compliance P2-4); values match SOLUTION_OPTIONS for routing.
+// Contact form topic options (one select) use the exact offering names (compliance P2-4); values match SOLUTION_OPTIONS for routing.
 const TOPIC_OPTIONS = [
   ['campaign-operations', 'Campaign Operations'],
   ['event-operations', 'EventOps'],
@@ -75,7 +75,7 @@ export const FORMS = {
     submit: 'Request a conversation',
     success: 'A practice lead will contact you to arrange a conversation.',
     fields: {
-      topic: { type: 'radio', pills: true, label: 'What would you like to discuss?', msg: 'Choose a topic.', required: true, options: TOPIC_OPTIONS, aliases: LEGACY_TOPIC_ALIASES },
+      topic: { type: 'select', wide: true, placeholder: 'Choose a topic', label: 'What would you like to discuss?', msg: 'Choose a topic.', required: true, options: TOPIC_OPTIONS, aliases: LEGACY_TOPIC_ALIASES },
       fullName: name, email: { ...email, hint: undefined }, company, role,
       message: { type: 'textarea', label: 'Anything we should know?', required: false, max: 2000, rows: 3, hint: 'Therapy area, markets or timing help us bring the right specialist.' },
       privacy, marketing, ...context,

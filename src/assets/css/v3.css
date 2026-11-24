@@ -5,8 +5,6 @@
 
 /* ---- type and controls ---- */
 .link-arrow { font-family: var(--font-body); font-weight: 700; }
-.hdr .icon-btn { border-color: var(--line); color: var(--ink); }
-.hdr .icon-btn:hover { background: var(--bg-mist); }
 .card { box-shadow: none; }
 .icon-tile { box-shadow: none; }
 
@@ -32,18 +30,31 @@
 .contact__intro { display: grid; gap: var(--sp-5); align-content: start; }
 .contact__intro .crumbs ol { margin-bottom: 0; }
 .contact__intro h1 { font-size: var(--fs-6); }
-.next-steps { list-style: none; counter-reset: ns; display: grid; gap: var(--sp-3); padding-top: var(--sp-2); }
-.next-steps li { counter-increment: ns; position: relative; padding-left: 40px; color: var(--slate); font-size: var(--fs-2); }
-.next-steps li::before { content: counter(ns); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: var(--fs-1); font-weight: 700; color: var(--blue-600); }
-.next-steps strong { color: var(--ink); font-weight: 700; }
-.contact__other { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: grid; gap: var(--sp-3); }
-.contact__other h2 { font-size: var(--fs-3); font-family: var(--font-body); font-weight: 700; }
-.contact__other dl { margin: 0; display: grid; gap: var(--sp-3); }
-.contact__other dl > div { display: grid; gap: 2px; }
-.contact__other dt { font-size: var(--fs-2); color: var(--muted); }
-.contact__other dd { margin: 0; font-size: var(--fs-2); font-weight: 600; }
-.contact__form { background: var(--bg-white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, .9rem + 1.6vw, 2.5rem); }
-@media (min-width: 64em) { .contact__form { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 92px); } }
+/* Contact, simplified (contact-log.md): one lead line, one quiet next-step line, one small line of other routes.
+   The form sits on the page without a card; whitespace does the grouping. */
+.contact__next { color: var(--slate); font-size: var(--fs-3); margin: 0; }
+.contact__other { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-2); color: var(--muted); max-width: 46ch; }
+.contact__other a { color: var(--ink); text-underline-offset: 2px; }
+.contact__other span { margin-inline: .35em; }
+.contact__form { padding-top: var(--sp-2); }
+@media (min-width: 64em) { .contact__form { padding: var(--sp-6) 0 0 var(--sp-8); border-left: 1px solid var(--line); } }
+.contact__form .form { display: grid; gap: var(--sp-5); }
+.contact__form .form__grid { row-gap: var(--sp-2); column-gap: var(--sp-5); }   /* each text field keeps its 18px error row, so nothing shifts when an error clears */
+@media (min-width: 37.5em) { .contact__form .form__grid { row-gap: var(--sp-3); } }
+/* Checkboxes sit last in their group, so an empty error row can collapse without moving anything above it. */
+.contact__form .field--check .field__error:empty { display: none; }
+.contact__form .field { gap: var(--sp-2); }
+.contact__form .field__notice { margin-top: 0; }
+.contact__form .form__actions { padding-top: 0; }
+.contact__form .form__notice { margin-top: 0; }
+.form__notice[data-collapsed] { gap: var(--sp-1); }
+.form__notice-more summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+.form__notice-more summary:hover { color: var(--ink); }
+.form__notice-more summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.form__notice-more[open] summary { margin-bottom: var(--sp-2); }
+/* Open, the full text starts with the same sentence as the short line, so the short line steps aside. */
+.form__notice[data-collapsed]:has(.form__notice-more[open]) .form__notice-line { display: none; }
+.form__notice-more p + p { margin-top: var(--sp-2); }
 
 .form__success { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 0; }
 .form__success-icon { width: 48px; height: 48px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: grid; place-items: center; }
@@ -53,27 +64,7 @@
 .form__ref { font-size: var(--fs-2); color: var(--muted); }
 .form__ref span { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* ---- brand lockup: mark + "OMMO" (the link home) | "a practice of Indegene" (plain text) ---- */
-.brand-lockup { display: flex; align-items: center; gap: 12px; margin-right: auto; flex: none; min-width: 0; }
-.brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--blue-650); text-decoration: none; border-radius: var(--r-xs); }
-.brand__logo { display: block; flex: none; width: 172px; height: auto; max-width: none; }
-.brand__endorse { display: block; max-width: 7.5em; padding-left: 12px; border-left: 1px solid var(--line); font-size: .75rem; line-height: 1.25; color: var(--muted); }
-.brand__parent { font-weight: 600; color: var(--slate); }
-@media (min-width: 30em) { .brand__endorse { max-width: none; white-space: nowrap; font-size: .8125rem; } }
-@media (min-width: 70em) and (max-width: 84.99em) { .brand__endorse { max-width: 7.5em; white-space: normal; font-size: .75rem; } }
-@media (max-width: 23.99em) { .brand-lockup { gap: 8px; } .brand__logo, .drawer__head .brand-lockup .brand__logo { width: 124px; } .brand__endorse { padding-left: 8px; max-width: 6.5em; font-size: .6875rem; } }
-.drawer__head .brand { color: #fff; min-height: 0; }
-.drawer__head .brand__logo { width: 152px; }
-.drawer__head .brand__endorse { border-left-color: var(--line-dark); color: var(--on-dark-3); }
-.drawer__head .brand__parent { color: var(--on-dark-2); }
-
-@media (min-width: 70em) { .hdr__actions { flex: none; } }
-
-@media (min-width: 70em) {
-  .hdr__inner { gap: var(--sp-4); }
-  .nav__btn, .nav__link { padding: 0 9px; font-size: var(--fs-2); }
-  .hdr .btn--primary { padding: 0 18px; }
-}
+/* The header, brand lockup and nav moved to the one header block in components.css (nav polish). */
 
 /* ---- D-01 exploded campaign assembly (blueprint, midnight ground) ---- */
 .xp { background: var(--bg-midnight); color: var(--on-dark); --focus: #7FDCFF; --line: var(--line-dark); }

@@ -137,7 +137,8 @@ export function contactLink(q = {}) {
   return { href: `/contact/${topic ? `?topic=${topic}` : ''}`, attrs };
 }
 export const linkArrow = (href, label, track) => html`<a class="link-arrow" href="${href}"${track ? html` data-track="cta_click" data-cta="${track}"` : ''}>${label}${icon('arrow')}</a>`;
-export const tag = (text, variant = '') => html`<span class="tag${variant ? ` tag--${variant}` : ''}">${text}</span>`;
+// Empty or "Not stated" values render no tag (a tag saying a fact is missing is noise on a card).
+export const tag = (text, variant = '') => (!text || /^not stated$/i.test(String(text).trim()) ? '' : html`<span class="tag${variant ? ` tag--${variant}` : ''}">${text}</span>`);
 export const stageChip = (label, href) => (href ? html`<a class="stage-chip" href="${href}">${label}</a>` : html`<span class="stage-chip">${label}</span>`);
 export const stagesLabel = (ids, c) => {
   const nums = ids.map((id) => c.stageMap[id].n).sort((a, b) => a - b);
@@ -223,8 +224,8 @@ export const caseTile = (k, { glass = false, headingLevel = 3 } = {}) => {
   return html`
   <article class="card case-tile${glass ? ' card--glass' : ''}" data-industry="${k.industry}" data-stage="${k.stage}" data-therapy="${k.therapyArea}" data-services="${k.services.join(' ')}">
     <div class="case-tile__metric"><span class="case-tile__value">${first.value}</span><span class="case-tile__label">${first.label}</span>${verify(first.verify)}</div>
-    <${h}><a href="/case-studies/${k.slug}/" class="stretched" data-track="case_card_click" data-case="${k.slug}">${k.cardTitle || k.title}</a></${h}>
-    <p class="case-tile__summary">${k.summary}</p>
+    <div class="case-tile__body"><${h}><a href="/case-studies/${k.slug}/" class="stretched" data-track="case_card_click" data-case="${k.slug}">${k.cardTitle || k.title}</a></${h}>
+    <p class="case-tile__summary">${k.summary}</p></div>
     <div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}</div>
   </article>`;
 };

@@ -28,9 +28,9 @@ button { font: inherit; color: inherit; }
 main:focus { outline: none; }
 ::selection { background: rgba(0,192,243,.25); }
 
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer) { color: var(--on-dark); --focus: #7FDCFF; }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer) a:not(.btn):not(.stretched):not(.tag):not(.proof-chip):not(.pill):not(.mega__item):not(.mega__feature) { color: var(--cyan-300); }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer) a:not(.btn):not(.stretched):not(.tag):not(.proof-chip):not(.pill):not(.mega__item):not(.mega__feature):hover { color: #fff; }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) { color: var(--on-dark); --focus: #7FDCFF; }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) a:not(.btn):not(.stretched):not(.tag):not(.proof-chip):not(.pill):not(.mega__item):not(.mega__feature) { color: var(--cyan-300); }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) a:not(.btn):not(.stretched):not(.tag):not(.proof-chip):not(.pill):not(.mega__item):not(.mega__feature):hover { color: #fff; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: var(--sp-4); top: -100px; z-index: 100; background: #fff; color: var(--ink); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); box-shadow: var(--sh-3); font-weight: 700; }
@@ -39,17 +39,17 @@ main:focus { outline: none; }
 /* Eyebrow labels are small text, so they are solid (1.4.3): blue-600 is 9.5:1 on white, 9.0:1 on mist; cyan-300 is 11:1+ on the hero gradient and midnight, 6.2:1 on the brightest text area of the CTA band.
    The signature gradient stays on large .grad-text headline words only. */
 .kicker { font-size: var(--fs-2); font-weight: 700; line-height: 1.4; letter-spacing: .01em; color: var(--blue-600); justify-self: start; }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer,.xp) .kicker { color: var(--cyan-300); }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.xp) .kicker { color: var(--cyan-300); }
 .lead { font-size: var(--fs-4); line-height: 1.5; color: var(--slate); max-width: 60ch; }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer) .lead { color: var(--on-dark-2); }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) .lead { color: var(--on-dark-2); }
 .muted { color: var(--muted); }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer) .muted { color: var(--on-dark-3); }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) .muted { color: var(--on-dark-3); }
 .small { font-size: var(--fs-2); }
 .h-label { font-size: var(--fs-2); color: var(--muted); font-weight: 600; }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer) .h-label { color: var(--on-dark-3); }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) .h-label { color: var(--on-dark-3); }
 /* Signature gradient: exact on dark grounds, deeper stops on light grounds (large text only). */
 .grad-text { background: var(--grad-text-light); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.drawer,.xp) .grad-text { background-image: var(--grad-signature); }
+:is(.on-dark,.phero__panel,.hero,.phero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.xp) .grad-text { background-image: var(--grad-signature); }
 @media (forced-colors: active) { .grad-text { color: CanvasText; background: none; } }
 
 .prose { max-width: 68ch; overflow-wrap: anywhere; }

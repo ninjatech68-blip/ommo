@@ -21,3 +21,80 @@
   .card:has(.stretched):hover, .card:has(.stretched:focus-visible) { transform: none; }
 }
 @media print { .card { box-shadow: none !important; transform: none !important; } }
+
+/* ============ proof: aligned, structured cards (24 Nov 2026) ============
+   Service "A program that shows it" rows, What we do, industry and case-study grids, the home feature
+   and stat bands. Every proof card is a subgrid of three rows (figures, title and text, tags), so in
+   one row of cards the numbers share a baseline, labels and titles start on one line, the hairline
+   under the figures lines up and the tags sit on the bottom edge. One figure style for all of them. */
+
+/* figures: big number, quiet label */
+.svp__value, .case-tile__value { font-family: var(--font-hero); font-weight: 400; font-size: var(--fs-6); line-height: 1; letter-spacing: -0.025em; color: var(--blue-600); font-variant-numeric: lining-nums; white-space: nowrap; }
+.svp__label, .case-tile__label { font-size: var(--fs-2); font-weight: 500; line-height: 1.4; color: var(--slate); }
+.svp__metric { display: grid; align-content: start; gap: var(--sp-2); min-width: 0; }
+.svp__figs { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-4) var(--sp-5); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+.svp__figs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svp__figs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-tile__metric { display: grid; align-content: start; gap: var(--sp-2); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+
+/* title, text, tags */
+.svp__body > h3, .case-tile__body > h2, .case-tile__body > h3, .svp-also > h3 { margin: 0; font-family: var(--font-display); font-size: var(--fs-4); font-weight: 700; line-height: 1.3; }
+.svp__body, .case-tile__body, .svp-also > h3 { margin-top: var(--sp-4); }
+.svp__body > h3 a { color: var(--ink); text-decoration: none; }
+.svp__body > h3 a:hover { color: var(--blue-600); text-decoration: underline; text-underline-offset: 3px; }
+.svp__body > p, .case-tile__body > .case-tile__summary { margin: var(--sp-2) 0 0; font-size: var(--fs-2); line-height: 1.55; color: var(--slate); }
+.svp__feat > .tags, .case-tile > .tags, .svp-also__flags { margin-top: var(--sp-4); }
+.svp-also__flags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+/* the card scaffold: three subgrid rows, no gaps between them (the spacing is in the margins above) */
+.svp { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+.svp > .card, .case-grid > .card { padding: 28px; border-radius: var(--r-lg); }
+@media (max-width: 37.49em) { .svp > .card, .case-grid > .card { padding: var(--sp-5); } }
+@supports (grid-template-rows: subgrid) {
+  .svp > .card, .case-grid > .card { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .svp__feat > .svp__figs, .case-tile > .case-tile__metric { grid-row: 1; }
+  .svp__feat > .svp__body, .case-tile > .case-tile__body, .svp-also > h3 { grid-row: 2; }
+  .svp__feat > .tags, .case-tile > .tags, .case-tile > .svp-also__flags { grid-row: 3; align-self: end; }
+  .case-grid > .org-proof__more { display: flex; flex-direction: column; gap: var(--sp-3); }
+}
+@supports not (grid-template-rows: subgrid) {
+  .svp__feat > .tags, .case-tile > .tags, .svp-also__flags { margin-top: auto; padding-top: var(--sp-4); }
+}
+
+/* columns. The feature spans one column per figure; tiles take one column each. */
+@media (min-width: 48em) {
+  .svp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svp > .svp__feat { grid-column: 1 / -1; }
+  .svp--f1.svp--t1 > .svp__feat { grid-column: span 1; }
+  .svp--f2.svp--t1, .svp--f1.svp--t2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svp--f2.svp--t1 > .svp__feat { grid-column: span 2; }
+  .svp--f1.svp--t2 > .svp__feat { grid-column: span 1; }
+}
+@media (min-width: 80em) {
+  .svp--f2.svp--t2, .svp--f3.svp--t1 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .svp--f3.svp--t2 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .svp--f2.svp--t2 > .svp__feat { grid-column: span 2; }
+  .svp--f3 > .svp__feat { grid-column: span 3; }
+}
+/* A feature with no tiles: figures on the left, the story on the right, split by a hairline. */
+@media (min-width: 48em) {
+  .svp--t0 > .svp__feat { grid-column: 1 / -1; grid-row: auto; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: var(--sp-7); }
+  .svp--t0 > .svp__feat > .svp__figs { grid-column: 1; grid-row: 1 / -1; align-self: start; padding: 0 var(--sp-7) 0 0; border-bottom: 0; border-right: 1px solid var(--line); min-height: 100%; }
+  .svp--t0 > .svp__feat > .svp__body { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .svp--t0 > .svp__feat > .tags { grid-column: 2; grid-row: 2; align-self: end; }
+}
+
+/* Home: one featured result as a card, figure | story, top-aligned and split by a hairline. */
+.card.proof-feature { display: grid; gap: var(--sp-5); align-items: start; margin-top: var(--sp-4); padding: clamp(24px, 3.4vw, 48px); }
+.proof-feature__body { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+@media (min-width: 52em) {
+  .card.proof-feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; }
+  .card.proof-feature > .proof-feature__big { padding-right: var(--sp-7); }
+  .proof-feature__body { align-self: stretch; padding: 0 0 0 var(--sp-7); border-top: 0; border-left: 1px solid var(--line); }
+}
+
+/* Stat bands (case-study results, the hub totals): value, label and source on shared rows, so a
+   label that wraps to two lines does not push one source line below the others. */
+@supports (grid-template-rows: subgrid) {
+  .stats > .stat { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--sp-2); }
+}

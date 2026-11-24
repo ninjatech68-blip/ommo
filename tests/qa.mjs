@@ -583,13 +583,13 @@ for (const vp of ['desktop', 'mobile']) {
   // Contact form: validation, success, stored record with consent
   const { ctx, page } = await newPage(chrome, 'desktop');
   {
-    const topics = await page.goto(BASE + '/contact/').then(() => page.$$eval('input[name="topic"]', (r) => r.map((x) => x.value)));
+    const topics = await page.goto(BASE + '/contact/').then(() => page.$$eval('#expert-topic option', (r) => r.map((x) => x.value).filter(Boolean)));
     check('Contact topics are the eight offerings plus AI and other (no retired topic)', OFFERINGS.every((it) => topics.includes(it.slug)) && topics.includes('ai-cortex') && topics.includes('other') && !topics.some((t) => RETIRED.includes(t)), topics.join(', '));
     await page.goto(BASE + '/contact/?topic=media-planning-operations');
-    check('Topic prefilled from URL', await page.isChecked('input[name="topic"][value="media-planning-operations"]'));
+    check('Topic prefilled from URL', (await page.inputValue('#expert-topic')) === 'media-planning-operations');
   }
   await page.goto(BASE + '/contact/?topic=measurement-analytics');
-  check('Old ?topic= value preselects the offering that replaced it', await page.isChecked('input[name="topic"][value="omnichannel-strategy-orchestration"]'));
+  check('Old ?topic= value preselects the offering that replaced it', (await page.inputValue('#expert-topic')) === 'omnichannel-strategy-orchestration');
   await page.click('form[data-lead-form="expert"] button[type="submit"]');
   check('Empty submit shows error summary', await page.isVisible('form[data-lead-form="expert"] .form__summary'));
   check('Error summary receives focus', await page.evaluate(() => document.activeElement?.classList.contains('form__summary')));
@@ -605,7 +605,7 @@ for (const vp of ['desktop', 'mobile']) {
   check('Server rejects free email with a clear message', /work email/.test(await page.textContent('#expert-email-err')));
   await page.fill('#expert-email', 'test.buyer@examplepharma.com');
   await page.fill('#expert-message', 'Mature oncology brand, US, field reassigned to launch.');
-  await page.check('#expert-remember');   // progressive profiling needs explicit consent to remember
+  check('Contact form has no "Remember my details" box (contact simplification; the download dialog keeps it)', (await page.$$('#expert-remember, form[data-lead-form="expert"] [data-remember]')).length === 0);
   await page.click('form[data-lead-form="expert"] button[type="submit"]');
   await page.waitForSelector('form[data-lead-form="expert"] .form__success:not([hidden])');
   const ref = await page.textContent('form[data-lead-form="expert"] [data-ref]');
@@ -613,10 +613,9 @@ for (const vp of ['desktop', 'mobile']) {
   const lead = leads().find((l) => l.reference === ref);
   check('Lead stored with route, grade and consent version', lead && lead.route === 'practice:omnichannel-strategy-orchestration' && lead.practiceGroup === 'strategy-activation' && lead.consent.privacy.given && /^\d{4}-\d{2}-v\d+$/.test(lead.consent.privacy.version) && lead.grade === 'A', lead ? `${lead.route} ${lead.practiceGroup} grade ${lead.grade}` : 'missing');
   check('Browser form solved the proof-of-work bot check (lead verified, not flagged)', lead && lead.spam.verified === true && lead.spam.suspect === false, lead ? JSON.stringify(lead.spam) : 'missing');
-  // Progressive profiling on the next visit, and the /rfp/ CTA presets the topic and records the source.
+  // The /rfp/ CTA presets the topic. (Progressive profiling is checked after the download gate, which keeps the remember box.)
   await page.goto(BASE + '/contact/?topic=rfp');
-  check('Progressive profiling hides known fields', await page.isVisible('form[data-lead-form="expert"] .form__known') && !(await page.isVisible('#expert-email')));
-  check('/rfp/ CTA presets the topic ("RFP or vendor evaluation")', await page.isChecked('form[data-lead-form="expert"] input[name="topic"][value="rfp"]'));
+  check('/rfp/ CTA presets the topic ("RFP or vendor evaluation")', (await page.inputValue('form[data-lead-form="expert"] select[name="topic"]')) === 'rfp');
   {
     // API: an old topic value is still accepted (CRM and old forms) and lands in the new queue.
     const r = await page.request.post(BASE + '/api/leads', { data: { formType: 'expert', fullName: 'Alias Buyer', email: 'alias@examplepharma.com', company: 'Example', role: 'manager', topic: 'field-virtual-engagement', privacy: 'on', privacyVersion: CONSENT_V, fillMs: 9000, pow: await powToken(page) }, headers: { Accept: 'application/json' } });
@@ -627,6 +626,9 @@ for (const vp of ['desktop', 'mobile']) {
   await page.goto(BASE + '/case-studies/');
   await page.click('[data-download-gate="case-study-compendium"]');
   check('Download gate dialog opens', await page.isVisible('#download-dialog'));
+  await page.fill('#dl-email', 'test.buyer@examplepharma.com');
+  await page.fill('#dl-company', 'Example Pharma');
+  await page.check('#dl-remember');   // progressive profiling needs explicit consent to remember
   await page.check('#dl-privacy');
   await backdate(page, '#download-dialog');
   await page.click('#download-dialog button[type="submit"]');
@@ -642,6 +644,9 @@ for (const vp of ['desktop', 'mobile']) {
   check('Gated download returns a PDF via signed link', pdf.status() === 200 && pdf.headers()['content-type'] === 'application/pdf' && (await pdf.body()).subarray(0, 5).toString() === '%PDF-', href.slice(0, 60));
   const bad = await page.request.get(BASE + href.replace(/sig=[^&]+/, 'sig=bad'));
   check('Tampered download link is rejected', bad.status() === 403);
+  // Progressive profiling on the next visit: the remembered details are hidden on the contact form too.
+  await page.goto(BASE + '/contact/');
+  check('Progressive profiling hides known fields', await page.isVisible('form[data-lead-form="expert"] .form__known') && !(await page.isVisible('#expert-email')));
   const rfpHtml = await (await page.request.get(BASE + '/rfp/')).text();
   const trustHtml = await (await page.request.get(BASE + '/trust/')).text();
   const contactHtml = await (await page.request.get(BASE + '/contact/')).text();
@@ -815,7 +820,7 @@ for (const vp of ['desktop', 'mobile']) {
     const q = new URL(sticky, BASE).searchParams;
     check('Sticky and drawer CTAs on an offering page pass the topic in the URL and src as a data attribute (QA D3)', q.get('topic') === 'campaign-operations' && !q.has('src') && /^[a-z0-9-]+$/.test(stickySrc || '') && drawerCta === sticky, `${sticky} src=${stickySrc}`);
     await page.goto(BASE + sticky);
-    check('Following the sticky CTA preselects the topic on /contact/', await page.isChecked('input[name="topic"][value="campaign-operations"]'));
+    check('Following the sticky CTA preselects the topic on /contact/', (await page.inputValue('#expert-topic')) === 'campaign-operations');
   }
   // Below 64em every offer group is open and stacked; titles are headings, not buttons.
   {
@@ -834,7 +839,7 @@ for (const vp of ['desktop', 'mobile']) {
   }
   await page.goto(BASE + '/contact/');
   await page.fill('#expert-fullName', 'Mobile Tester'); await page.fill('#expert-email', 'mobile@examplepharma.com'); await page.fill('#expert-company', 'Example Bio');
-  await page.selectOption('#expert-role', 'director'); await page.click('label[for="expert-topic-1"]'); await page.check('#expert-privacy');
+  await page.selectOption('#expert-role', 'director'); await page.selectOption('#expert-topic', 'event-operations'); await page.check('#expert-privacy');
   await backdate(page);
   await page.click('form[data-lead-form="expert"] button[type="submit"]');
   await page.waitForSelector('form[data-lead-form="expert"] .form__success:not([hidden])');
@@ -887,7 +892,7 @@ await chrome.close();
   check('Edge: case filter works', (await page.textContent('[data-results-count]')).includes(`Showing ${CASES.filter((k) => k.stage === 'Launch').length} of ${CASES.length}`));
   await page.goto(BASE + '/contact/');
   await page.fill('#expert-fullName', 'Edge Tester'); await page.fill('#expert-email', 'edge@examplepharma.com'); await page.fill('#expert-company', 'Example Pharma');
-  await page.selectOption('#expert-role', 'manager'); await page.check('input[name="topic"][value="ai-cortex"]', { force: true }); await page.check('#expert-privacy');
+  await page.selectOption('#expert-role', 'manager'); await page.selectOption('#expert-topic', 'ai-cortex'); await page.check('#expert-privacy');
   await backdate(page);
   await page.click('form[data-lead-form="expert"] button[type="submit"]');
   await page.waitForSelector('form[data-lead-form="expert"] .form__success:not([hidden])');

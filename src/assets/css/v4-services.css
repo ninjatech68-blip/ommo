@@ -40,18 +40,7 @@
 @media (min-width: 40em) { .svc-deliv > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 /* ---- proof ------------------------------------------------------------------ */
-.svp { display: grid; gap: var(--sp-5); align-items: start; }
-@media (min-width: 64em) { .svp { grid-template-columns: 7fr 5fr; } }
-.svp__feat { padding: 36px; gap: var(--sp-4); }
-.svp__metric { display: grid; gap: 4px; }
-.svp__value { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-7); line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
-.svp__label { color: var(--slate); font-weight: 600; }
-.svp__feat h3 { font-size: var(--fs-4); margin: 0; }
-.svp__feat h3 a { color: var(--ink); text-decoration: none; }
-.svp__feat h3 a:hover { color: var(--blue-600); text-decoration: underline; }
-.svp__feat p { margin: 0; color: var(--slate); }
-.svp__side { display: grid; gap: var(--sp-5); }
-
+/* The proof row (.svp, its feature card and tiles) is styled in v5-proof.css (proof alignment, 24 Nov 2026). */
 .svp__links { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-6); }
 
 /* ---- related row above the CTA band ------------------------------------------ */
@@ -114,11 +103,6 @@
 .svc-note p { margin: 0; max-width: 80ch; }
 .svc-faq__vf { margin: 0; }
 
-/* Proof: several featured figures side by side; compact "also" tiles. */
-.svp__figs { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-7); }
-.svp__figs--3 .svp__value { font-size: var(--fs-6); }
-.svp-also h3 { font-size: var(--fs-4); }
-.svp-also__flags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto 0 0; }
 
 /* EventOps: deliverables beyond the four formats. */
 .ev-extras { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); }

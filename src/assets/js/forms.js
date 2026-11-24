@@ -188,10 +188,15 @@ onReady(function () {
       var first = $('[data-known] input', form); if (first) first.focus();
     });
 
-    // Character counters.
+    // Character counters: hidden until the text reaches 80% of the limit.
     $$('textarea[maxlength]', form).forEach(function (t) {
       var out = $('[data-count]', t.parentNode);
-      t.addEventListener('input', function () { if (out) out.textContent = t.value.length; });
+      var box = out && out.parentNode;
+      t.addEventListener('input', function () {
+        if (!out) return;
+        out.textContent = t.value.length;
+        box.hidden = t.value.length < t.maxLength * 0.8;
+      });
     });
 
     form.addEventListener('focusin', function () { pow.warm(); if (!started) { started = true; OMMO.track('form_start', { form: type }); } });

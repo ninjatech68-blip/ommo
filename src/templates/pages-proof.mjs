@@ -125,7 +125,7 @@ ${phero([{ label: 'Home', href: '/' }, { label: 'Case studies' }], 'Insights & p
       <button type="reset" class="btn btn--ghost" data-filter-reset>Clear filters</button>
     </form>
     <p class="results-count" role="status" aria-live="polite" data-results-count>Showing all ${c.cases.length} case studies</p>
-    <div class="grid grid--3" data-results>${c.cases.map((k) => caseTile(k))}</div>
+    <div class="grid grid--3 case-grid" data-results>${c.cases.map((k) => caseTile(k))}</div>
     <div class="empty" data-empty hidden>
       <h3>No case study matches all of those filters</h3>
       <p>Try removing one filter, or tell us about your situation and we will share examples from published programs.</p>
@@ -199,7 +199,7 @@ export function casePage(c, k) {
 <section class="band band--mist" aria-labelledby="rel-h">
   <div class="container">
     ${bandHead({ kicker: 'Related programs', id: 'rel-h', title: 'Programs that used the same services' })}
-    <div class="grid grid--3">${related.map((x) => caseTile(x))}</div>
+    <div class="grid grid--3 case-grid">${related.map((x) => caseTile(x))}</div>
   </div>
 </section>
 ${ctaBand({ title: 'Have a brand in a similar position?', text: 'Talk to our team about programs like this one.', primary: { href: '/contact/', label: 'Talk to our team', track: `case_band_${k.slug}` }, secondary: compendium(c, 'case_band_compendium') })}`,

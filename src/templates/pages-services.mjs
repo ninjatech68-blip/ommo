@@ -102,24 +102,27 @@ const alsoTile = (c, a) => {
   </article>`;
 };
 
-// Proof: one featured program (figures + line) and up to two compact tiles.
+// Proof: one featured program (figures + line) and up to two compact tiles, in one row of equal-height
+// cards (v5-proof.css): figures on one line, titles and tags aligned across cards. The svp--f<n>
+// and svp--t<n> classes give the number of figures and tiles, which set the columns.
 // Rendered only when a featured case exists ("needs proof" gaps stay empty).
 const proofBlock = (c, p, slug, bg = ' band--mist') => {
   const k = p && c.caseMap[p.featured];
   if (!k) return '';
   const figs = (p.figures?.length ? p.figures : [k.headline[0].value]).map((v) => metric(k, v));
+  const tiles = (p.also || []).map((a) => alsoTile(c, a)).filter(Boolean);
   return html`
 <section class="band${bg}" id="proof" aria-labelledby="sproof-h">
   <div class="container">
     ${bandHead({ kicker: 'Proof', id: 'sproof-h', title: 'A program that shows it', lede: NOT_NAMED, split: true })}
-    <div class="svp">
+    <div class="svp svp--f${figs.length} svp--t${tiles.length}">
       <article class="card svp__feat" data-case="${k.slug}">
         <div class="svp__figs svp__figs--${figs.length}">${figs.map((m) => html`<div class="svp__metric"><span class="svp__value">${m.value}</span><span class="svp__label">${m.label}${verify(m.verify)}</span></div>`)}</div>
-        <h3><a href="/case-studies/${k.slug}/" data-track="case_card_click" data-case="${k.slug}">${k.cardTitle || k.title}</a></h3>
-        <p>${p.line}${verify(p.verify)}${verify(publicity(k))}</p>
+        <div class="svp__body"><h3><a href="/case-studies/${k.slug}/" data-track="case_card_click" data-case="${k.slug}">${k.cardTitle || k.title}</a></h3>
+        <p>${p.line}${verify(p.verify)}${verify(publicity(k))}</p></div>
         <div class="tags">${tag(k.therapyArea)}${tag(k.stage, 'muted')}</div>
       </article>
-      ${p.also?.length ? html`<div class="svp__side">${p.also.map((a) => alsoTile(c, a))}</div>` : ''}
+      ${tiles}
     </div>
     <div class="svp__links">${linkArrow('/case-studies/', 'Browse all case studies', `svc_cases_${slug}`)}</div>
   </div>
@@ -224,7 +227,7 @@ export function servicesIndex(c) {
 <section class="band band--mist" id="proof" aria-labelledby="wwd-proof-h">
   <div class="container">
     ${bandHead({ kicker: 'Proof', id: 'wwd-proof-h', title: 'Results from client programs', lede: NOT_NAMED, split: true })}
-    <div class="grid grid--3">${WWD_PROOF.map((a) => alsoTile(c, a))}</div>
+    <div class="grid grid--3 case-grid">${WWD_PROOF.map((a) => alsoTile(c, a))}</div>
     <div class="center-action">${linkArrow('/case-studies/', `Browse all ${c.cases.length} case studies`, 'wwd_cases')}</div>
   </div>
 </section>

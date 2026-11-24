@@ -49,6 +49,20 @@ onReady(function () {
     if (!b.closest('.has-mega').contains(e.target)) closeAll();
   });
 
+  // Sticky header: a soft shadow under the divider once the page has scrolled. Passive listener,
+  // one rAF per frame at most, and a class write only when the state changes (no layout read).
+  var hdr = $('[data-header]');
+  if (hdr) {
+    var scrolled = false, ticking = false;
+    var syncHeader = function () {
+      ticking = false;
+      var s = (window.scrollY || window.pageYOffset) > 4;
+      if (s !== scrolled) { scrolled = s; hdr.classList.toggle('is-scrolled', s); }
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(syncHeader); } }, { passive: true });
+    syncHeader();
+  }
+
   // Operating bar: jump to a workflow stage and select it.
   $$('[data-wf-jump]').forEach(function (a) {
     a.addEventListener('click', function (e) {

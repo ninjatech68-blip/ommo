@@ -172,7 +172,7 @@ export function contactPage(c) {
   return {
     title: 'Talk to our team',
     seoTitle: 'Contact our marketing and media operations team',
-    description: 'Talk to an Indegene practice lead about campaigns, events, media, marketing operations or AI, plan an RFP, or find careers and privacy contacts.',
+    description: 'Talk to an Indegene practice lead about campaigns, events, media, marketing operations or AI, plan an RFP, or find the privacy contact.',
     breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }],
     section: '/contact/',
     key: 'contact',
@@ -184,21 +184,10 @@ export function contactPage(c) {
       ${breadcrumbs([{ label: 'Home', href: '/' }, { label: 'Contact' }])}
       <h1>Talk to our team</h1>
       <p class="lead">Tell us about your brands, channels, media or events. A practice lead will arrange a 30-minute conversation.</p>
-      <ol class="next-steps" aria-label="What happens next">
-        <li><strong>We route your request</strong> to the practice lead for your topic.</li>
-        <li><strong>We reply</strong> to agree a time that works for you.</li>
-        <li><strong>We talk for 30 minutes</strong> about your brands, with examples from published programs.</li>
-      </ol>
-      <div class="contact__other">
-        <h2>Other enquiries</h2>
-        <dl>
-          <div id="rfp"><dt>RFPs and supplier onboarding</dt><dd><a href="/rfp/" data-track="contact_route_rfp">Planning an RFP?</a>, or use this form and choose “RFP or vendor evaluation”.</dd></div>
-          <div><dt>Careers</dt><dd>indegene.com/careers</dd></div>
-          <div><dt>Privacy requests</dt><dd><a href="mailto:${c.site.contacts.privacy}">${c.site.contacts.privacy}</a></dd></div>
-        </dl>
-      </div>
+      <p class="contact__next">We reply to agree a time that works for you.</p>
+      <p class="contact__other" id="rfp">Planning an RFP? See the <a href="/rfp/" data-track="contact_route_rfp">RFP guide</a> <span aria-hidden="true">·</span> Privacy requests: <a href="mailto:${c.site.contacts.privacy}">${c.site.contacts.privacy}</a></p>
     </div>
-    <div class="contact__form">${leadForm('expert', c.site)}</div>
+    <div class="contact__form">${leadForm('expert', c.site, { remember: false, collapseNotice: true })}</div>
   </div>
 </section>`,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Talk to our team' }],

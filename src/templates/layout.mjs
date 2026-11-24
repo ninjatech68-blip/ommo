@@ -147,6 +147,8 @@ const INDUSTRY_DESC = { pharmaceuticals: 'Launches and in-market brands', 'emerg
 const item = (href, iconName, title, desc) => html`<a class="mega__item" href="${href}">${icon(iconName)}<span class="mega__item-title">${title}</span>${desc ? html`<span class="mega__item-desc">${desc}</span>` : ''}</a>`;
 // Text-only feature tile on a dark ground: no image, so it never renders as an empty box.
 const feature = (href, kicker, title, text) => html`<a class="mega__feature mega__feature--text" href="${href}"><span class="mega__feature-kicker">${kicker}</span><span class="mega__feature-title">${title}</span>${text ? html`<span class="mega__feature-text">${text}</span>` : ''}<span class="mega__feature-go">${icon('arrow')}</span></a>`;
+// Mega menu footer: one labelled row of shortcuts (the label column lines the rows up).
+const footRow = (label, pills) => html`<div class="mega__foot-row"><span class="mega__foot-label">${label}</span><div class="mega__pills">${pills}</div></div>`;
 const col = (title, items) => html`<div class="mega__col"><p class="mega__col-title">${title}</p>${items}</div>`;
 const svcHref = (x) => x.href || `/what-we-do/${x.slug}/`;
 // "I want to" shortcuts (copy deck §8.2).
@@ -191,7 +193,7 @@ export function menus(c) {
       cols: groups.map((g) => col(html`<a class="mega__col-link" href="/what-we-do/#wwd-${g.id}"><span class="mega__col-num">${g.n}</span> ${g.short}</a>`, g.items.map((x) => item(x.href, x.icon, x.name, x.desc)))),
       feature: html`<div class="mega__features">${feature('/ai/', 'AI & Cortex', 'AI inside the workflow', 'Indegene Cortex is the context layer that powers how modern life sciences operations run. Here it supports targeting, content adaptation and agentic workflows; people approve each release.')}</div>`,
       // Procurement path (UX P1-6): RFP and Trust Center sit in this footer too, so they are two clicks from any page.
-      foot: html`<span class="mega__foot-label">I want to</span>${WANTS.map(([l, h]) => html`<a class="pill" href="${h}">${l}</a>`)}<span class="actions mega__eval"><span class="mega__foot-label">Evaluating us</span><a class="pill" href="/rfp/">Planning an RFP?</a><a class="pill" href="/trust/">Trust Center</a></span>`,
+      foot: html`${footRow('I want to', WANTS.map(([l, h]) => html`<a class="pill" href="${h}">${l}</a>`))}${footRow('Evaluating us', html`<a class="pill" href="/rfp/">Planning an RFP?</a><a class="pill" href="/trust/">Trust Center</a>`)}`,
       all: { href: '/what-we-do/', label: 'View all services' },
     },
     industries: {
@@ -206,7 +208,7 @@ export function menus(c) {
           : [item('/who-we-serve/#roles', 'users', 'Start from your role', '')])),
       ],
       feature: html`<div class="mega__features">${feature('/rfp/', 'Evaluating us?', 'Planning an RFP?', 'Services, evidence, engagement models and security in one place.')}</div>`,
-      foot: html`<span class="mega__foot-label">Also</span><a class="pill" href="/about/">About the practice</a><a class="pill" href="/trust/">Trust Center</a>`,
+      foot: footRow('Also', html`<a class="pill" href="/about/">About the practice</a><a class="pill" href="/trust/">Trust Center</a>`),
       all: { href: '/who-we-serve/', label: 'Who we serve' },
     },
   };
@@ -255,10 +257,10 @@ const isCurrentSection = (page, href) => page.section === href || (page.path || 
 
 // Brand lockup (header and menu drawer): the logo (the link home), then the endorsement
 // "a practice of Indegene" as plain text beside it, outside the link.
-// The logo is an image of the full lockup (tools/logo-image.mjs): the transparent version on the white
-// header, the white-word version in the dark menu drawer. 978x193 source, shown at 172x34.
+// The logo is an image of the full lockup (tools/logo-image.mjs). The header and the menu drawer are both
+// white (nav polish, 24 Nov 2026), so both use the transparent version. 978x193 source, shown at 172x34.
 function brandLockup({ home }) {
-  const src = home ? '/assets/img/logo.webp' : '/assets/img/logo-on-dark.webp';
+  const src = '/assets/img/logo.webp';
   const name = html`<img class="brand__logo" src="${src}" alt="Omnichannel Marketing &amp; Media Operations${home ? ', home' : ''}" width="172" height="34" decoding="async">`;
   return html`<div class="brand-lockup">${home ? html`<a class="brand" href="/">${name}</a>` : html`<span class="brand">${name}</span>`}<span class="brand__endorse">a practice of <span class="brand__parent">Indegene</span></span></div>`;
 }
@@ -280,7 +282,7 @@ function header(c, page) {
           <button type="button" class="nav__btn" aria-expanded="false" aria-controls="mega-${it.menu}" data-mega${current ? raw(' data-current') : ''}>${mm.label}${current ? html`<span class="visually-hidden"> (current section)</span>` : ''}${icon('chevron')}</button>
           <div class="mega" id="mega-${it.menu}" hidden><div class="container">
             <div class="mega__grid${mm.grid ? ` mega__grid--${mm.grid}` : ''}">${mm.cols}${mm.feature}</div>
-            <div class="mega__foot">${mm.foot}<a class="mega__all" href="${mm.all.href}">${mm.all.label}${icon('arrow')}</a></div>
+            <div class="mega__foot"><div class="mega__foot-rows">${mm.foot}</div><a class="mega__all" href="${mm.all.href}">${mm.all.label}${icon('arrow')}</a></div>
           </div></div>
         </li>`;
         })}

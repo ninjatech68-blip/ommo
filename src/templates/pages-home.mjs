@@ -113,9 +113,9 @@ ${(c.credentials.whyOmmo || []).length ? html`<section class="band home-band" ar
   <div class="container">
     <p class="kicker">Proof</p>
     <h2 id="proof-h" class="visually-hidden">A featured result</h2>
-    <div class="proof-feature">
+    <div class="card proof-feature">
       <p class="proof-feature__big">${m.value}<span>incremental ROI for a urology brand moving into primary care, with 3,767 new writers activated.</span>${verify(m.verify)}${verify(proof.flags?.publicity)}</p>
-      <div class="stack">
+      <div class="stack proof-feature__body">
         <p class="home-body">A urology brand reached mainly through its sales force needed a broader primary-care audience. We activated one journey across email, programmatic, social and EHR, with messaging kept unified across every channel.</p>
         <div class="actions">${button({ href: `/case-studies/${proof.slug}/`, label: 'Read the case', track: 'home_case' })}${button({ href: '/case-studies/', label: 'All case studies', variant: 'secondary', iconName: '', track: 'home_cases' })}</div>
       </div>

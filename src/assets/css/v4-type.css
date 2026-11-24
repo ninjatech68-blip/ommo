@@ -70,4 +70,4 @@ main p, main li, main dd { line-height: 1.6; }
 
 /* One heading family (Outfit): its 600 matches the weight of the former Nunito Sans 700 headings, so the
    lighter look is kept. h1 stays Outfit 300 (strong words 700). */
-h2, h3, h4, .drawer__title, .mega__feature-title, .footer__col h2 { font-weight: 700; }
+h2, h3, h4, .mega__feature-title, .footer__col h2 { font-weight: 700; }
