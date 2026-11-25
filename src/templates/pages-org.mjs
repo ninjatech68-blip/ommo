@@ -166,7 +166,7 @@ ${(i.overview || []).length ? html`<section class="band" id="overview" aria-labe
   <div class="container">
     ${bandHead({ kicker: 'What we hear', id: 'ch-h', title: `What ${team} teams tell us`, split: true })}
     <div class="grid ${gridN(i.pressures.length)} pressures">${i.pressures.map((p, n) => html`
-      <article class="card pressure"><span class="pressure__num" aria-hidden="true">${pad(n + 1)}</span><h3>${p.title}</h3><p>${p.text}</p></article>`)}</div>
+      <article class="card pressure"><h3>${p.title}</h3><p>${p.text}</p></article>`)}</div>
   </div>
 </section>
 

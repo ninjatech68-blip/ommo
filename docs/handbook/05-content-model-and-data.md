@@ -504,6 +504,7 @@ Both scripts open the database through `openDb()` (so the file rename above runs
 |---|---|---|
 | [scripts/migrate-ommo.mjs](../../scripts/migrate-ommo.mjs) | `node scripts/migrate-ommo.mjs <DATA_DIR> [--dry-run]` | The old visible practice name becomes "Omnichannel Marketing & Media Operations"; content keys that used the old code name are renamed (for example the credentials list now called `whyOmmo`, and `ommoStats`); the old subdomain becomes `ommo.indegene.com`; `site.brand` is added. |
 | [scripts/migrate-final-round.mjs](../../scripts/migrate-final-round.mjs) | `node scripts/migrate-final-round.mjs <DATA_DIR> [--dry-run]` | Copies fields the final fix round changed from the seed: `addedAt`/`updatedAt` per case (only where missing), the Trust accessibility section, two service `h1` values, the procurement buyer-role link, `site.analytics.consentVersion`, and replaces "OMMO, a practice of Indegene" style phrases with the full name. Run `migrate-ommo.mjs` first. |
+| [scripts/migrate-banner-copy.mjs](../../scripts/migrate-banner-copy.mjs) | `node scripts/migrate-banner-copy.mjs <DATA_DIR> [--dry-run]` (or `--seed`) | Shorter banner titles and ledes (36 exact whole-value replacements in `ai`, `eventops`, `services`, `industries` and `case-studies`; see [banner-copy-log.md](../visual-rollout/banner-copy-log.md)). Run after `migrate-final-round.mjs` and `migrate-case-wording.mjs`. |
 
 ## 6. Where content goes during a publish
 

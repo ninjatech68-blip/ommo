@@ -503,7 +503,7 @@ onReady(function () {
         d.className = 'offer__pill';
         d.setAttribute('aria-hidden', 'true');
         var t = btns[k];
-        ['.offer__num', '.offer__label', '.offer__plus'].forEach(function (sel) { var n = t.querySelector(sel); if (n) d.appendChild(n.cloneNode(true)); });
+        ['.offer__label', '.offer__plus'].forEach(function (sel) { var n = t.querySelector(sel); if (n) d.appendChild(n.cloneNode(true)); });
         // No focus change on press: clicking a non-focusable overlay would otherwise move focus to <main>
         // (tabindex -1 for the skip link) and the browser would scroll to it, fighting the glide.
         d.addEventListener('mousedown', function (e) { e.preventDefault(); });

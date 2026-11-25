@@ -64,7 +64,7 @@
 .snapshot { display: grid; gap: var(--sp-3); margin: 0; }
 .snapshot div { display: grid; gap: 2px; }
 .snapshot dt { font-family: var(--font-body); font-size: var(--fs-1); color: var(--muted); }
-.snapshot dd { margin: 0; font-weight: 700; }
+.snapshot dd { margin: 0; font-weight: 500; }
 .case__body section + section { margin-top: var(--sp-7); }
 .case__body h2 { font-size: var(--fs-4); margin-bottom: var(--sp-4); }
 .approach { list-style: none; counter-reset: a; padding-left: 0 !important; display: grid; gap: var(--sp-3); }
@@ -89,7 +89,7 @@
 .swatch__chip { height: 64px; border-radius: var(--r-md); border: 1px solid var(--line); }
 .sw-midnight { background: var(--bg-midnight); } .sw-navy { background: var(--bg-navy); } .sw-deep { background: var(--bg-deep); } .sw-blue { background: var(--blue-600); } .sw-cyan { background: var(--cyan-500); } .sw-magenta { background: var(--magenta-600); } .sw-plum { background: var(--plum); } .sw-mist { background: var(--bg-mist); } .sw-ink { background: var(--ink); }
 .ds__type { display: grid; gap: var(--sp-3); }
-.ds__display { font-family: var(--font-display); font-size: var(--fs-7); line-height: 1; letter-spacing: -.025em; font-weight: 700; }
+.ds__display { font-family: var(--font-display); font-size: var(--fs-7); line-height: 1; letter-spacing: -.025em; font-weight: 500; }
 .ds__stack { display: grid; gap: var(--sp-3); max-width: 720px; }
 
 /* ============ mobile tidy ============ */

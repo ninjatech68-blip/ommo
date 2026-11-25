@@ -7,7 +7,7 @@
 import { html, raw } from '../lib/html.mjs';
 import {
   icon, button, linkArrow, bandHead, breadcrumbs, tag,
-  ctaBand, faqList, verify, contactLink, heroLedger, fitList,
+  ctaBand, faqList, verify, contactLink, heroLedger, fitList, stageNames,
 } from './components.mjs';
 import { offerPanels } from './offer.mjs';
 import { activation, systemContext, measurement, fieldHandoff, mediaFlow, aiLayers, eventOps } from './drawings.mjs';
@@ -27,28 +27,17 @@ const THIRD_PARTY = /Doximity|Salesforce|Adobe|Microsoft|Infobip|Jira|Cvent|Zoom
 const NOT_NAMED = 'Clients are not named for confidentiality.';
 const stageNums = (c, ids) => ids.map((id) => c.stageMap[id].n).sort((a, b) => a - b);
 
-// "Stages 05–06", "Stages 01–03 and 09", "Stage 04". Always derived from
-// lifecycle.json, never hardcoded.
-const stageList = (c, ids, { lower = false } = {}) => {
-  const n = stageNums(c, ids);
-  const w = lower ? 'stage' : 'Stage';
-  const runs = [];
-  for (const x of n) { const r = runs[runs.length - 1]; if (r && r[1] === x - 1) r[1] = x; else runs.push([x, x]); }
-  const parts = runs.map(([a, b]) => (a === b ? pad(a) : `${pad(a)}–${pad(b)}`));
-  const plural = n.length > 1 ? 's' : '';
-  const list = parts.length < 2 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
-  return `${w}${plural} ${list}`;
-};
-// {stages} and {stage:<id>} tokens in content copy resolve against lifecycle.json.
+// {stages} and {stage:<id>} tokens in content copy resolve against lifecycle.json, by name
+// ("the Content and Build & QA stages", "Field handoff & follow-up"); stage numbers stay on How we work.
 const fill = (c, text, ids = []) => String(text)
-  .replace(/\{stages\}/g, () => stageList(c, ids, { lower: true }))
-  .replace(/\{stage:([a-z]+)\}/g, (_, id) => pad(c.stageMap[id].n));
+  .replace(/\{stages\}/g, () => `the ${stageNames(ids, c, { list: true })} stage${new Set(ids).size > 1 ? 's' : ''}`)
+  .replace(/\{stage:([a-z]+)\}/g, (_, id) => c.stageMap[id].name);
 
 // One-line stage strip linking to the lifecycle on /how-we-work/. `line` is the
-// copy-deck wording; `all` drops the stage numbers (programs that use every stage).
+// copy-deck wording. Names only: the stage numbers live on How we work. (`all` is kept for callers.)
 export const stageStrip = (c, ids, line = '', { all = false } = {}) => {
   const names = line || stageNums(c, ids).map((n) => { const s = c.lifecycle.stages[n - 1]; return s.short || s.name; }).join(' → ');
-  return html`<p class="stage-strip">${all ? '' : html`<span class="stage-strip__n">Runs at ${stageList(c, ids, { lower: true })}</span>`}<span class="stage-strip__t">${names}</span><a href="${LIFECYCLE}" data-track="cta_click" data-cta="stage_strip">See the full lifecycle</a></p>`;
+  return html`<p class="stage-strip"><span class="stage-strip__t">${names}</span><a href="${LIFECYCLE}" data-track="cta_click" data-cta="stage_strip">See the full lifecycle</a></p>`;
 };
 
 // Offer group of an offering (content/offer.json is the single source).
@@ -56,16 +45,11 @@ const groupOf = (c, slug) => {
   const i = c.offer.groups.findIndex((g) => g.items.some((it) => !it.kind && it.slug === slug));
   return i < 0 ? null : { n: pad(i + 1), ...c.offer.groups[i] };
 };
-const kickerFor = (c, slug) => { const g = groupOf(c, slug); return g ? `${g.n} · ${g.name}` : 'What we do'; };
+const kickerFor = (c, slug) => { const g = groupOf(c, slug); return g ? g.name : 'What we do'; };
 
 // Banner ledger rows (Option A, v5-hero.css), from services.json / eventops.json / lifecycle.json only.
-// Stages: see ledgerStages (one full name, two or three short names, four or more as ranges).
-const ledgerStages = (c, ids) => {
-  const st = stageNums(c, ids).map((n) => c.lifecycle.stages[n - 1]);
-  // Banner standard: two lines at most. One stage: its full name. Two or three: short names. Four or more: the ranges.
-  if (st.length === 1) return `${pad(st[0].n)} ${st[0].name}`;
-  return st.length <= 3 ? st.map((s) => `${pad(s.n)} ${s.short || s.name}`).join(' · ') : stageList(c, ids);
-};
+// Stages by name (stageNames in components.mjs): one full name, two or three short names, four or more by phase.
+const ledgerStages = (c, ids) => stageNames(ids, c);
 const serviceLedger = (c, s) => {
   const tools = (s.tools || []).map(toolName).map((x) => x.name);
   const channels = s.how?.channels || [];
@@ -90,7 +74,7 @@ const publicity = (k) => k.flags?.publicity;
 const shifts = (name, items) => html`
   <div class="shifts svc-shifts">${items.map((p, i) => html`
     <details class="shift" name="${name}"${i === 0 ? raw(' open') : ''}>
-      <summary><span class="shift__n" aria-hidden="true">${pad(i + 1)}</span><span class="shift__t">${p.title}</span><span class="shift__i" aria-hidden="true"></span></summary>
+      <summary><span class="shift__t">${p.title}</span><span class="shift__i" aria-hidden="true"></span></summary>
       <div class="shift__body"><p>${p.text}</p><p class="shift__us"><span class="h-label">What changes</span> ${p.change}</p></div>
     </details>`)}
   </div>`;
@@ -207,7 +191,7 @@ export function servicesIndex(c) {
       ${button({ ...contactLink({ src: 'what-we-do' }), label: 'Talk to our team', track: 'wwd_hero_expert' })}
     </div>
   </div>
-  ${heroLedger(groups.map((g) => [g.n, html`<a href="#wwd-${g.id}" data-track="cta_click" data-cta="wwd_jump_${g.id}">${g.name}</a>`]), { variant: 'jump' })}
+  ${heroLedger(groups.map((g) => [html`<a href="#wwd-${g.id}" data-track="cta_click" data-cta="wwd_jump_${g.id}">${g.name}</a>`, `${g.offerings.length} ${g.offerings.length === 1 ? 'service' : 'services'}`]), { variant: 'jump' })}
 </div></section>
 
 <section class="offer" id="offer" aria-labelledby="offer-h">
@@ -223,7 +207,7 @@ export function servicesIndex(c) {
     ${bandHead({ kicker: 'All services', id: 'all-h', title: 'Every service in one line', split: true, lede: 'Each service runs inside your platforms and review process.' })}
     <div class="wwd-list">${groups.map((g) => html`
       <div class="wwd-list__group">
-        <p class="wwd-list__head"><span class="wwd-list__n" aria-hidden="true">${g.n}</span>${g.name}</p>
+        <p class="wwd-list__head">${g.name}</p>
         <ul>${g.offerings.map((s) => html`<li><a href="${svcHref(s)}" data-track="solution_tile_click" data-solution="${s.slug}">${s.name}${icon('arrow')}</a><p>${s.oneLiner}</p></li>`)}</ul>
       </div>`)}</div>
   </div>
@@ -513,7 +497,7 @@ export function aiPage(c) {
   </div>
   ${heroLedger([
     ['AI layers', ai.layers.map(verb).join(' · ')],
-    ['Where it works', stageList(c, c.lifecycle.stages.filter((st) => st.ai).map((st) => st.id))],
+    ['Where it works', stageNames(c.lifecycle.stages.filter((st) => st.ai).map((st) => st.id), c)],
     // The Trust Center's one-sentence version of the human-governed principle (two lines, not three).
     ['Who decides', (((c.trust.sections.find((s) => s.id === 'ai') || {}).facts || []).flatMap((x) => String(x).split('. ')).map((s) => s.trim().replace(/[.]?$/, '.')).find((s) => s.includes(' decide '))) || (ai.principles.find((p) => /human/i.test(p.name)) || {}).text || ''],
   ])}

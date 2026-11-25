@@ -24,16 +24,13 @@
 /* Trigger: collapsed = blue header row; open = panel head. */
 .offer__trigger { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 66px; padding: 14px 16px; border: 0; border-radius: var(--r-md); background: transparent; color: #fff; text-align: left; cursor: pointer; }
 .offer__trigger:hover { background: var(--blue-650); }
-.offer__num { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: var(--r-sm); background: #fff; color: var(--btn-blue); font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); line-height: 1; letter-spacing: -0.01em; }
-.offer__label { min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-4); line-height: 1.25; }
+.offer__label { min-width: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-4); line-height: 1.25; }
 .offer__plus { flex: none; width: 24px; height: 24px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 
 .offer__item.is-open .offer__trigger,
 .offer__row:not([data-offer-ready]) .offer__trigger { min-height: 0; padding: 0; gap: 14px; color: var(--ink); background: transparent; cursor: default; }
-.offer__item.is-open .offer__num,
-.offer__row:not([data-offer-ready]) .offer__num { width: 44px; height: 44px; background: var(--grad-text-light); color: #fff; }
 .offer__item.is-open .offer__label,
-.offer__row:not([data-offer-ready]) .offer__label { font-weight: 800; font-size: var(--fs-5); line-height: 1.15; letter-spacing: -0.01em; }
+.offer__row:not([data-offer-ready]) .offer__label { font-weight: 500; font-size: var(--fs-5); line-height: 1.15; letter-spacing: -0.01em; }
 .offer__item.is-open .offer__plus,
 .offer__row:not([data-offer-ready]) .offer__plus { display: none; }
 .offer__trigger:focus-visible { border-radius: var(--r-md); }
@@ -51,8 +48,8 @@
 .offer-card { position: relative; flex: 1; display: grid; align-content: start; gap: 6px; min-height: 106px; padding: clamp(18px, 1.7vw, 26px) 44px clamp(18px, 1.7vw, 26px) clamp(16px, 1.4vw, 22px); border-radius: var(--r-md); background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(11,22,48,.05), 0 8px 24px rgba(11,22,48,.10); transition: transform var(--dur-lift) ease, box-shadow var(--dur-lift) ease; }
 .offer-card:hover { color: var(--ink); transform: translateY(-4px); box-shadow: 0 2px 4px rgba(11,22,48,.06), 0 14px 34px rgba(11,22,48,.14); }
 .offer-card:focus-visible { border-radius: var(--r-md); }
-.offer-card__eyebrow { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-1); line-height: 1.3; letter-spacing: .12em; color: var(--blue-600); }
-.offer-card__title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); line-height: 1.3; letter-spacing: -0.01em; }
+.offer-card__eyebrow { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-1); line-height: 1.3; letter-spacing: .02em; color: var(--blue-600); }
+.offer-card__title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-3); line-height: 1.3; letter-spacing: -0.01em; }
 .offer-card__arrow { width: 16px; height: 16px; margin-top: 10px; fill: none; stroke: var(--magenta-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-lift) ease; }
 .offer-card:hover .offer-card__arrow, .offer-card:focus-visible .offer-card__arrow { transform: translateX(3px); }
 
@@ -66,9 +63,8 @@
   .offer__row[data-offer-ready] .offer__item.is-open { flex: 1 1 60%; padding: clamp(22px, 2.2vw, 32px); }
   .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__h { flex: 1 1 auto; min-height: 0; }
   .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__trigger { flex-direction: column; justify-content: space-between; gap: var(--sp-4); padding: clamp(22px, 2.3vw, 32px) 10px 18px; }
-  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__num { width: 44px; height: 44px; }
   /* Rotated label: reads bottom to top; its text stays the button's accessible name. */
-  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 0; max-height: 100%; }
+  .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 0; max-height: 100%; }
   .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__plus { margin-left: 0; }
   .offer__row[data-offer-ready] .offer__panel { flex: 1 1 auto; }
   .offer__row[data-offer-ready] .offer__cards { flex: 0 0 auto; }
@@ -228,8 +224,7 @@ span.offer__trigger:hover { background: transparent; }
   .offer__track[data-offer-scroll] .offer__h, .offer__track[data-offer-scroll] .offer__pill { transition: none; }
   /* Every title keeps the open-panel layout (no rotated pill text inside the panel itself). */
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__trigger { flex-direction: row; justify-content: flex-start; align-items: center; min-height: 0; padding: 0; gap: 14px; color: var(--ink); background: transparent; cursor: default; width: var(--offer-open-w, 760px); }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__num { width: 44px; height: 44px; background: var(--grad-text-light); color: #fff; }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__label { writing-mode: horizontal-tb; transform: none; white-space: nowrap; font-weight: 800; font-size: var(--fs-5); line-height: 1.15; max-height: none; overflow: visible; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__label { writing-mode: horizontal-tb; transform: none; white-space: nowrap; font-weight: 500; font-size: var(--fs-5); line-height: 1.15; max-height: none; overflow: visible; }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__plus { display: none; }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__h { width: var(--offer-open-w, 760px); flex: 0 0 auto; }
   /* The pill overlay: same look as the click-mode pill. */
@@ -239,8 +234,7 @@ span.offer__trigger:hover { background: transparent; }
     width: 100%; padding: clamp(22px, 2.3vw, 32px) 0 18px; background: var(--btn-blue, #0047AB); color: #fff; border-radius: 12px; cursor: pointer;
   }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill > * { width: var(--offer-pill-w, 80px); display: flex; justify-content: center; }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__num { width: 44px; height: 44px; margin-inline: calc((var(--offer-pill-w, 80px) - 44px) / 2); background: #fff; color: var(--btn-blue, #0047AB); border-radius: var(--r-sm, 8px); display: inline-grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-4); white-space: nowrap; overflow: hidden; flex: 1 1 auto; min-height: 0; align-items: center; padding-block: 16px; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-4); white-space: nowrap; overflow: hidden; flex: 1 1 auto; min-height: 0; align-items: center; padding-block: 16px; }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { width: 24px; height: 24px; margin-inline: calc((var(--offer-pill-w, 80px) - 24px) / 2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
   .offer__track[data-offer-scroll] .offer__item:hover .offer__pill { background: var(--blue-650, #00308A); }
   /* The real control (the title button) sits under the pill; show its focus on the pill. */
@@ -249,8 +243,7 @@ span.offer__trigger:hover { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .offer__track[data-offer-scroll] .offer__item, .offer__pill { transition: none !important; } }
 
 @media (min-width: 64em) {
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 700; line-height: 1.25; max-height: 100%; }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__num { background: #fff; color: var(--btn-blue, #0047AB); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--fs-4); font-weight: 500; line-height: 1.25; max-height: 100%; }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { display: block; }
 }
 

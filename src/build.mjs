@@ -110,7 +110,9 @@ const js = `(function(){'use strict';\n${jsOrder.map((f) => `// ${f}\n${readFile
 try { new Function(js); } catch (e) { console.error('JS syntax error in the site bundle: ' + e.message); process.exit(1); }
 
 // Fonts: each woff2 is fingerprinted; CSS references them through placeholders.
-const FONT_KEYS = { outfit: 'OUTFIT', 'nunito-sans': 'NUNITO' };
+// Public site: Outfit only (24 Nov 2026). nunito-sans-latin-var.woff2 stays in src/assets/fonts for the admin and
+// partner styles, which the server serves straight from that folder; the public build skips it.
+const FONT_KEYS = { outfit: 'OUTFIT' };
 const fontUrls = {};
 for (const f of readdirSync(join(ROOT, 'src/assets/fonts')).filter((x) => x.endsWith('.woff2'))) {
   const buf = readFileSync(join(ROOT, 'src/assets/fonts', f));
@@ -120,7 +122,8 @@ for (const f of readdirSync(join(ROOT, 'src/assets/fonts')).filter((x) => x.ends
   writeFileSync(join(assetsDir, 'fonts', name), buf);
   fontUrls[FONT_KEYS[key]] = `/assets/fonts/${name}`;
 }
-const cssFinal = cssMin.replace(/__FONT_(OUTFIT|NUNITO)__/g, (_, k) => fontUrls[k]);
+const cssFinal = cssMin.replace(/__FONT_(OUTFIT)__/g, (_, k) => fontUrls[k]);
+if (/__FONT_[A-Z]+__/.test(cssFinal)) { console.error('Unknown font placeholder left in the CSS: ' + cssFinal.match(/__FONT_[A-Z]+__/)[0]); process.exit(1); }
 const cssName = `site.${hash(cssFinal)}.css`;
 const jsName = `site.${hash(js)}.js`;
 writeFileSync(join(assetsDir, cssName), cssFinal);
@@ -134,8 +137,8 @@ const motion = [['vendor', 'gsap.min.js'], ['vendor', 'ScrollTrigger.min.js'], [
 });
 // Perf R3: no static motion <script> tags (layout.mjs renders none for an empty list). Pages with motion: true get
 // <meta name="ommo-motion">, and ui.js fetches the three only on wide screens with motion allowed.
-// Fonts: one preload (Outfit: body copy, banner titles and all headings since 24 Nov 2026). Nunito Sans is no longer used.
-const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], font: fontUrls.OUTFIT };   // headings are Outfit too (24 Nov 2026), so Nunito Sans is no longer preloaded
+// Fonts: one preload (Outfit: body copy, banner titles and all headings since 24 Nov 2026).
+const assets = { css: `/assets/${cssName}`, js: `/assets/${jsName}`, motion: [], fonts: [fontUrls.OUTFIT], font: fontUrls.OUTFIT };
 const motionMeta = `<meta name="ommo-motion" content="${motion.join(' ')}">`;
 
 // Images: top-level files plus the partners/ folder. Each is copied under its own name (admin, partner portal,

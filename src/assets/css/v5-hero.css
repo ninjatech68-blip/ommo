@@ -43,7 +43,7 @@
 .phero .crumbs [aria-current="page"] { color: var(--ink); font-weight: 600; }
 
 /* Kicker (group or industry, never the breadcrumb again) and case topic tags. */
-.phero .kicker { color: var(--blue-600); font-size: var(--fs-1); font-weight: 700; letter-spacing: .01em; margin-bottom: .75rem; }
+.phero .kicker { color: var(--blue-600); font-size: var(--fs-1); font-weight: 600; letter-spacing: .01em; margin-bottom: .75rem; }
 .phero .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
 .phero .tag, .phero .tag--muted { background: transparent; color: var(--slate); border: 1px solid var(--line-strong); font-weight: 600; }
 
@@ -58,7 +58,7 @@
 
 /* ---- The ledger ---- */
 .ledger { border-top: 1px solid var(--ink); padding-top: .9rem; color: var(--ink); min-width: 0; }
-.ledger__k { font-size: var(--fs-1); font-weight: 700; color: var(--ink); margin: 0 0 .25rem; }
+.ledger__k { font-size: var(--fs-1); font-weight: 600; color: var(--ink); margin: 0 0 .25rem; }
 .ledger dl { margin: 0; }
 .ledger dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .ledger dt { font-size: var(--fs-1); color: var(--muted); padding-top: .1rem; font-weight: 400; }
@@ -69,11 +69,13 @@
 .ledger dt a:hover { color: var(--blue-600); text-decoration-color: currentColor; }
 .ledger dd a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .ledger dd a:hover { color: var(--blue-600); text-decoration-color: currentColor; }
-.ledger__fig { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ledger__fig { font-weight: 600; font-variant-numeric: tabular-nums; }
 .ledger__src { display: block; margin-top: .15rem; font-size: var(--fs-1); color: var(--muted); }
-/* What we do: the four groups as numbered rows, each a jump link. */
-.ledger--jump dl > div { grid-template-columns: 2.25rem minmax(0, 1fr); }
-.ledger--jump dt { font-variant-numeric: tabular-nums; }
+/* What we do: the four groups as rows, each a jump link, with the number of services (no group numbers). */
+.ledger.ledger--jump dl > div { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+.ledger--jump dt { font-size: var(--fs-2); color: var(--ink); line-height: 1.45; }
+.ledger--jump dt a { color: var(--ink); }
+.ledger--jump dd { font-size: var(--fs-1); color: var(--muted); white-space: nowrap; }
 
 /* Footnotes that used to sit inside a banner panel (RFP) now sit just below it. */
 .phero-notes { padding-block: 1rem 0; font-size: var(--fs-1); color: var(--muted); line-height: 1.5; }
@@ -94,7 +96,7 @@
   .phero .actions, .phero .phero__actions { margin-top: 1.25rem; }
   .ledger { padding-top: .75rem; }
   .ledger dl > div { grid-template-columns: 6.75rem minmax(0, 1fr); gap: .75rem; padding: .55rem 0; }
-  .ledger--jump dl > div { grid-template-columns: 2.25rem minmax(0, 1fr); gap: .5rem; }
+  .ledger.ledger--jump dl > div { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }
   /* Phones: two ledger rows, so the first section stays near the fold (About keeps parent and practice). */
   .ledger dl > div:nth-child(n+3) { display: none; }
   /* ...except a complete list (the What we do groups, the Who we serve industries): a partial list would mislead. */
@@ -110,10 +112,9 @@
 
 /* ---- One type family, set like the light banners (owner, 24 Nov 2026) ----
    Headings use Outfit, as the banner titles do, in lighter weights with tight tracking for an open,
-   readable page. Replaces the earlier Nunito Sans 700/800 headings. Loaded last so it wins. */
-:root { --font-display: var(--font-hero); }
+   readable page. The family itself is set in tokens.css (--font-display). Loaded last so it wins. */
 h2, main h2, .home-h2, .band-head h2, .offer h2 { font-weight: 400; letter-spacing: -0.022em; }
-h3, h4, main h3, main h4, .mega__feature-title { font-weight: 500; letter-spacing: -0.01em; }
+h3, h4, main h3, main h4 { font-weight: 500; letter-spacing: -0.01em; }
 .svp__body > h3, .case-tile__body > h2, .case-tile__body > h3, .svp-also > h3 { font-weight: 500; }
 .offer__label, .offer__row:not([data-offer-ready]) .offer__label { font-weight: 500; }
 h1 strong, h1 b, h2 strong, h2 b { font-weight: 600; }

@@ -18,7 +18,6 @@
 /* ---------- industry page ---------- */
 .pressure { gap: var(--sp-3); }
 .pressure::before { transform: scaleX(1); }
-.pressure__num { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-6); line-height: 1; letter-spacing: -.03em; color: var(--blue-600); }
 .pressure h3 { font-size: var(--fs-4); }
 .pressure p { color: var(--slate); font-size: var(--fs-2); }
 
@@ -36,9 +35,9 @@
 .org-tree { gap: 0; }
 .org-tree__node { display: grid; gap: 6px; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); border: 1px solid var(--line-dark); background: rgba(255,255,255,.03); }
 .org-tree__node--self { border-color: transparent; background: linear-gradient(var(--bg-navy), var(--bg-navy)) padding-box, var(--grad-signal) border-box; border: 1.5px solid transparent; box-shadow: var(--glow-cyan); }
-.org-tree__name { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-5); line-height: 1.2; color: #fff; }
+.org-tree__name { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-5); line-height: 1.2; color: #fff; }
 .org-tree__facts { list-style: none; display: grid; gap: 2px; font-size: var(--fs-2); color: var(--on-dark-2); }
-.org-tree__facts strong { font-family: var(--font-display); font-weight: 700; color: #fff; }
+.org-tree__facts strong { font-family: var(--font-display); font-weight: 600; color: #fff; }
 .org-tree__src { font-family: var(--font-body); font-size: var(--fs-1); color: var(--on-dark-3); }
 .org-tree__link { width: 2px; height: 28px; margin-left: var(--sp-6); background: var(--grad-signal); }
 .org-tree__kids { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }

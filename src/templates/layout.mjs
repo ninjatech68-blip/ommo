@@ -46,10 +46,8 @@ export function metaDescription(text, max = DESCRIPTION_MAX) {
   return out || sentences[0].trim();
 }
 
-// Font preloads (final round, perf #11): Outfit (body, h1, hero) on every page, plus Nunito Sans (h2-h4, figures),
-// which renders in the first screen of every page measured except /contact/ (docs/final-round/squad-a-log.md).
-// Both are variable fonts, so one file each covers every weight. assets.fontDisplay is Nunito Sans's hashed URL;
-// until src/build.mjs passes it, only Outfit is preloaded, as before.
+// Font preloads: Outfit, the one public-site family (body, headings, hero; 24 Nov 2026), on every page.
+// assets.fontDisplay is an optional second preload; the build no longer passes one.
 export const preloadFonts = (assets, page) => [...assets.fonts, ...(assets.fontDisplay && page.key !== 'contact' && !assets.fonts.includes(assets.fontDisplay) ? [assets.fontDisplay] : [])];
 
 export function layout(c, assets, page) {
@@ -141,19 +139,16 @@ ${page.stickyCta === false ? '' : html`<aside class="sticky-cta" data-sticky-cta
 
 // ---- menus -----------------------------------------------------------------
 // Only "What we do" and "Who we serve" open a mega panel. EventOps sits inside "What we do"
-// (group 01) like every other offering. AI & Cortex, How we work and Case studies are plain links. Each destination is linked once.
-const INDUSTRY_ICON = { pharmaceuticals: 'capsule', 'emerging-biotech': 'dna', 'medtech-diagnostics': 'diagnostic', 'animal-health': 'paw' };
+// (in Campaign & Event Operations) like every other offering. AI & Cortex, How we work and Case studies are plain links. Each destination is linked once.
 const INDUSTRY_DESC = { pharmaceuticals: 'Launches and in-market brands', 'emerging-biotech': 'First and second launches', 'medtech-diagnostics': 'Education-led adoption', 'animal-health': 'Vets, clinics and owners' };
-const item = (href, iconName, title, desc) => html`<a class="mega__item" href="${href}">${icon(iconName)}<span class="mega__item-title">${title}</span>${desc ? html`<span class="mega__item-desc">${desc}</span>` : ''}</a>`;
-// Text-only feature tile on a dark ground: no image, so it never renders as an empty box.
-const feature = (href, kicker, title, text) => html`<a class="mega__feature mega__feature--text" href="${href}"><span class="mega__feature-kicker">${kicker}</span><span class="mega__feature-title">${title}</span>${text ? html`<span class="mega__feature-text">${text}</span>` : ''}<span class="mega__feature-go">${icon('arrow')}</span></a>`;
-// Mega menu footer: one labelled row of shortcuts (the label column lines the rows up).
-const footRow = (label, pills) => html`<div class="mega__foot-row"><span class="mega__foot-label">${label}</span><div class="mega__pills">${pills}</div></div>`;
+// Light menus (owner, 24 Nov 2026): plain text links, no icons, no descriptions, no numbers, no dark tile.
+// The descriptions still show in the mobile drawer (drawerSubs).
+const item = (href, title) => html`<a class="mega__item" href="${href}"><span class="mega__item-title">${title}</span></a>`;
+// Side column: a short labelled list of plain links (AI & Cortex, the procurement routes), on white.
+const aside = (label, links, note = '') => html`<div class="mega__aside"><p class="mega__aside-label">${label}</p>${note ? html`<p class="mega__aside-note">${note}</p>` : ''}<ul class="mega__aside-list">${links.map(([h, l]) => html`<li><a class="mega__aside-link" href="${h}">${l}${icon('arrow')}</a></li>`)}</ul></div>`;
 const col = (title, items) => html`<div class="mega__col"><p class="mega__col-title">${title}</p>${items}</div>`;
 const svcHref = (x) => x.href || `/what-we-do/${x.slug}/`;
-// "I want to" shortcuts (copy deck §8.2).
-const WANTS = [['scale campaign output', '/what-we-do/campaign-operations/'], ['run a congress', '/eventops/#congress'], ['find whitespace HCPs', '/what-we-do/omnichannel-strategy-orchestration/'], ['grow a mature brand', '/what-we-do/lifecycle-optimization/'], ['plan and buy HCP media', '/what-we-do/media-planning-operations/']];
-// Menu icons per offering (architecture §2.3).
+// Offering icons (architecture §2.3), kept on offerings() for other callers; the mega menu no longer shows them.
 const OFFER_ICON = { 'campaign-operations': 'release', 'event-operations': 'presenter', 'omnichannel-strategy-orchestration': 'orchestrate', 'omnichannel-activation': 'golive', 'media-planning-operations': 'megaphone', 'marketing-operations': 'ops', 'lifecycle-optimization': 'secondcurve', 'ai-search-optimization': 'aisearch' };
 const NUM_WORDS = { 4: 'four', 8: 'Eight' };
 
@@ -181,7 +176,7 @@ export function offerings(c) {
 }
 
 export function menus(c) {
-  const ind = (i) => item(`/who-we-serve/${i.slug}/`, INDUSTRY_ICON[i.slug] || 'target', i.name, INDUSTRY_DESC[i.slug] || '');
+  const ind = (i) => item(`/who-we-serve/${i.slug}/`, i.name);
   const half = Math.ceil(c.industries.length / 2);
   const groups = offerings(c);
   const count = groups.reduce((n, g) => n + g.items.length, 0);
@@ -190,10 +185,11 @@ export function menus(c) {
       label: 'What we do', desc: `${NUM_WORDS[count] || count} offerings in ${NUM_WORDS[groups.length] || groups.length} groups`,
       grid: 'offer',
       // Each group title opens that group on /what-we-do/ (ids from offerPanels, prefix "wwd").
-      cols: groups.map((g) => col(html`<a class="mega__col-link" href="/what-we-do/#wwd-${g.id}"><span class="mega__col-num">${g.n}</span> ${g.short}</a>`, g.items.map((x) => item(x.href, x.icon, x.name, x.desc)))),
-      feature: html`<div class="mega__features">${feature('/ai/', 'AI & Cortex', 'AI inside the workflow', 'Indegene Cortex is the context layer that powers how modern life sciences operations run. Here it supports targeting, content adaptation and agentic workflows; people approve each release.')}</div>`,
-      // Procurement path (UX P1-6): RFP and Trust Center sit in this footer too, so they are two clicks from any page.
-      foot: html`${footRow('I want to', WANTS.map(([l, h]) => html`<a class="pill" href="${h}">${l}</a>`))}${footRow('Evaluating us', html`<a class="pill" href="/rfp/">Planning an RFP?</a><a class="pill" href="/trust/">Trust Center</a>`)}`,
+      cols: groups.map((g) => col(html`<a class="mega__col-link" href="/what-we-do/#wwd-${g.id}">${g.short}</a>`, g.items.map((x) => item(x.href, x.name)))),
+      // A light side column replaces the dark AI tile and the two pill rows. Procurement path (UX P1-6):
+      // RFP and Trust Center stay here, so they remain two clicks from any page.
+      feature: html`<div class="mega__features">${aside('AI inside the workflow', [['/ai/', 'AI & Cortex']], 'Indegene Cortex supports targeting, content adaptation and agentic workflows. People approve each release.')}${aside('Evaluating us', [['/rfp/', 'Planning an RFP?'], ['/trust/', 'Trust Center']])}</div>`,
+      foot: '',
       all: { href: '/what-we-do/', label: 'View all services' },
     },
     industries: {
@@ -204,11 +200,11 @@ export function menus(c) {
         col(industryTitle(c.industries.slice(half)), c.industries.slice(half).map(ind)),
         // Role tiles live on /who-we-serve/#roles (one tile per buyer role, anchored #role-<id>).
         col('By role', (c.company && c.company.buyerRoles && c.company.buyerRoles.length
-          ? c.company.buyerRoles.map((r) => item(`/who-we-serve/#role-${r.id}`, r.icon || 'person', r.name, ''))
-          : [item('/who-we-serve/#roles', 'users', 'Start from your role', '')])),
+          ? c.company.buyerRoles.map((r) => item(`/who-we-serve/#role-${r.id}`, r.name))
+          : [item('/who-we-serve/#roles', 'Start from your role')])),
       ],
-      feature: html`<div class="mega__features">${feature('/rfp/', 'Evaluating us?', 'Planning an RFP?', 'Services, evidence, engagement models and security in one place.')}</div>`,
-      foot: footRow('Also', html`<a class="pill" href="/about/">About the practice</a><a class="pill" href="/trust/">Trust Center</a>`),
+      feature: html`<div class="mega__features">${aside('Evaluating us', [['/rfp/', 'Planning an RFP?'], ['/trust/', 'Trust Center'], ['/about/', 'About the practice']])}</div>`,
+      foot: '',
       all: { href: '/who-we-serve/', label: 'Who we serve' },
     },
   };
@@ -219,7 +215,7 @@ export function menus(c) {
 function drawerSubs(c) {
   return {
     services: [
-      ...offerings(c).map((g) => ({ id: `drawer-grp-${g.id}`, group: `${g.n} ${g.short}`, links: g.items.map((x) => ({ href: x.href, label: x.name, desc: x.desc })) })),
+      ...offerings(c).map((g) => ({ id: `drawer-grp-${g.id}`, group: g.short, links: g.items.map((x) => ({ href: x.href, label: x.name, desc: x.desc })) })),
       { links: [{ href: '/what-we-do/', label: 'All services', desc: 'Every offering, by group' }] },
     ],
     industries: [{ links: [{ href: '/who-we-serve/', label: 'Who we serve', desc: 'Industries and roles' }, ...c.industries.map((i) => ({ href: `/who-we-serve/${i.slug}/`, label: i.name, desc: INDUSTRY_DESC[i.slug] || '' }))] }],
@@ -282,7 +278,7 @@ function header(c, page) {
           <button type="button" class="nav__btn" aria-expanded="false" aria-controls="mega-${it.menu}" data-mega${current ? raw(' data-current') : ''}>${mm.label}${current ? html`<span class="visually-hidden"> (current section)</span>` : ''}${icon('chevron')}</button>
           <div class="mega" id="mega-${it.menu}" hidden><div class="container">
             <div class="mega__grid${mm.grid ? ` mega__grid--${mm.grid}` : ''}">${mm.cols}${mm.feature}</div>
-            <div class="mega__foot"><div class="mega__foot-rows">${mm.foot}</div><a class="mega__all" href="${mm.all.href}">${mm.all.label}${icon('arrow')}</a></div>
+            <div class="mega__foot"><a class="mega__all" href="${mm.all.href}">${mm.all.label}${icon('arrow')}</a></div>
           </div></div>
         </li>`;
         })}

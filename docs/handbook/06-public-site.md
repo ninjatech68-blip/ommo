@@ -169,7 +169,7 @@ All stylesheets in `src/assets/css/` are joined in this order (`cssOrder` in `sr
 
 Two build rules matter when you write CSS:
 
-- Fonts are referenced as `__FONT_OUTFIT__` and `__FONT_NUNITO__`. The build replaces them with the fingerprinted font URLs.
+- The font is referenced as `__FONT_OUTFIT__`; the build replaces it with the fingerprinted font URL and stops on any other `__FONT_*__` placeholder. Outfit is the only public-site family (24 Nov 2026).
 - The minifier removes the space before `:`, so a descendant selector such as `.a :focus` would become `.a:focus`. The build warns when it sees this; write `.a *:focus` instead.
 
 Styles must be classes in the stylesheet, not inline `style` attributes: the Content Security Policy allows only same-origin styles and scripts (see [10-security.md](10-security.md)).
@@ -228,7 +228,7 @@ The exploded campaign assembly on `/how-we-work/#workflow` (`assembly(c)` in [sr
 
 | Form (`FORMS` key) | Fields | Rendered on |
 |---|---|---|
-| `expert` | `topic` (pills), `fullName`, `email`, `company`, `role`, `message`, `privacy`, `marketing`, hidden context (`industry`, `src`, `caseRef`, `persona`) | `/contact/` |
+| `expert` | `topic` (one select), `fullName`, `email`, `company`, `role`, `message`, `privacy`, `marketing`, hidden context (`industry`, `src`, `caseRef`, `persona`) | `/contact/` |
 | `download` | `email`, `company`, hidden `asset`, `privacy`, `marketing` | The download dialog |
 | `subscribe` | `email`, `marketing` (required) | `/design-system/` only |
 | `rfp`, `security` | Defined in the schema and accepted by the server | Not rendered on any public page today |
@@ -241,14 +241,14 @@ Rules: `SOLUTION_OPTIONS` are the eight offerings plus `ai-cortex`; the contact 
 
 - hidden `formType`, `sourcePage` and `pow` fields, and a honeypot field `website` inside an `aria-hidden` wrapper;
 - an error summary (`.form__summary`), a live status region (`role="status"`, `aria-live="polite"`) and a success panel that shows the lead reference;
-- the consent checkboxes, whose wording comes from `site.consentText`, and a collection notice with the retention period (`leadRetentionDays()` in [src/lib/privacy-notice.mjs](../../src/lib/privacy-notice.mjs)).
+- the consent checkboxes, whose wording comes from `site.consentText`, and a collection notice with the retention period (`leadRetentionDays()` in [src/lib/privacy-notice.mjs](../../src/lib/privacy-notice.mjs)).  On `/contact/` (`collapseNotice: true`) the notice shows its first sentence plus a closed `<details>` "How we use your details" with the full, unchanged text. Textarea character counters stay hidden until 80% of the limit.
 
 Without JavaScript the form posts natively and the server answers with a 303 to `/thanks/`.
 
 ### 6.3 Client behaviour (`forms.js`)
 
 1. Inline validation on blur and change; on submit, an error summary that takes focus and links to each field, and `aria-invalid` on bad fields.
-2. "Remember my details" (opt-in): name, email and company are kept in `localStorage` for 90 days, so known fields can be hidden next time ("Not you?" clears them). Role and free text are never stored.
+2. "Remember my details" (opt-in, on the download dialog; `/contact/` renders without the box via `leadForm(…, { remember: false })` but still applies a stored profile): name, email and company are kept in `localStorage` for 90 days, so known fields can be hidden next time ("Not you?" clears them). Role and free text are never stored.
 3. Contact context from same-site link clicks is kept in `sessionStorage` and fills the hidden fields.
 4. The submission is sent as JSON with `fillMs` (time since the form opened) and a proof-of-work token. A 422 with `retry: "pow"` gets one retry with a fresh token; 422 field errors are shown in place; 429 shows "Too many attempts".
 5. Analytics events `form_start`, `form_submit`, `form_error` and `form_abandon` (only with consent, section 7).
@@ -341,7 +341,7 @@ The automated bar is no serious or critical axe-core violation on any page at de
 
 - **Fingerprinting.** CSS and JS bundles (`site.<hash>.css`, `site.<hash>.js`), fonts, hero media, uploaded case images and the vendor motion files get a content hash in the name (the first 10 hex characters of SHA-256). Images in `src/assets/img/` (and `partners/`) are copied twice: under their own name (so the admin, the partner portal and absolute `og:image` URLs keep working) and as `name.<hash>.ext`. `fingerprint()` rewrites site-relative image references in the pages to the hashed copies.
 - **Caching.** Fingerprinted files are served with `Cache-Control: public, max-age=31536000, immutable` (the server checks for a 10-hex segment under `/assets/`; `_headers` lists them for static hosts). HTML is `no-cache`, other files one hour. The server sends a weak `ETag` and answers 304s.
-- **Fonts.** Outfit and Nunito Sans are self-hosted variable fonts with `font-display: swap` and metric-matched fallbacks. `preloadFonts()` preloads Outfit on every page and Nunito Sans on every page except `/contact/`. The consent bar uses an "Outfit UI" face with `font-display: optional`, so a late font never re-wraps it.
+- **Fonts.** Outfit is the one public-site family (body, headings and hero since 24 Nov 2026): a self-hosted variable font with `font-display: swap` and a metric-matched fallback. `preloadFonts()` preloads it on every page. The consent bar uses an "Outfit UI" face with `font-display: optional`, so a late font never re-wraps it.
 - **Compression.** The build writes `.br` and `.gz` copies of text files of 1 KB or more: Brotli quality 11 for assets, 9 for HTML and other per-build files, gzip level 9. Results are cached by content hash in `OMMO_CACHE_DIR`, else `DATA_DIR/cache/compress` when `DATA_DIR` is set, else `.cache/compress`; entries unused for 30 days are pruned. The server serves `.br`, else `.gz`, when the browser accepts it.
 - **Loading.** One CSS file and one deferred script per page; no motion library is loaded; the hero video loads only after the page is idle and only where allowed.
 - **Budgets.** The code enforces no numeric size or speed budget. The build prints the CSS, JS and font sizes, and `tools/perf.mjs` measures LCP, page weight and word counts for key pages in Chrome against a server on port 4173. Target numbers are not determined from the code.

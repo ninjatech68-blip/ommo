@@ -96,7 +96,7 @@ ${ratingsBlock(c, 'Source: indegene.com')}
 <section class="band band--mist" id="scope" aria-labelledby="scope-h">
   <div class="container">
     ${bandHead({ kicker: 'What we can support', id: 'scope-h', title: 'Scope you can evaluate us for', split: true, lede: `${c.site.positioning || ''} Eight offerings in four groups, with AI built into each.`.trim() })}
-    <div class="rfp-scope">${offerings(c).map((g) => html`<div class="rfp-scope__grp"><h3 class="h4 rfp-scope__group" id="scope-${g.id}"><span class="mega__col-num">${g.n}</span> ${g.name}</h3>
+    <div class="rfp-scope">${offerings(c).map((g) => html`<div class="rfp-scope__grp"><h3 class="h4 rfp-scope__group" id="scope-${g.id}">${g.name}</h3>
       <div class="rfp-scope__grid">${g.items.map((x) => offerCard(c, x))}</div></div>`)}
       <div class="rfp-scope__grp"><h3 class="h4 rfp-scope__group" id="scope-ai">Built into every offering</h3><div class="rfp-scope__grid">${aiServiceCard()}</div></div></div>
     <p class="small muted rfp-scope__note">New content, medical writing and MLR review operations come from Indegene's Content team; medical-affairs programs from Indegene Medical Affairs. We adapt approved content and route it through your review.</p>
@@ -306,7 +306,7 @@ export function designSystemPage(c) {
   <h2>Colour</h2>
   <div class="swatches">${sw('--bg-midnight', 'sw-midnight')}${sw('--bg-navy', 'sw-navy')}${sw('--bg-deep', 'sw-deep')}${sw('--blue-600', 'sw-blue')}${sw('--cyan-500 (data, AI)', 'sw-cyan')}${sw('--magenta-600 (action)', 'sw-magenta')}${sw('--plum', 'sw-plum')}${sw('--bg-mist', 'sw-mist')}${sw('--ink', 'sw-ink')}</div>
   <h2>Typography</h2>
-  <div class="ds__type"><p class="ds__display">Outfit display</p><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><p class="lead">Lead paragraph in Nunito Sans.</p><p>Body text. ${term('TRx')} and ${term('NBRx')} have glossary tooltips.</p><p class="kicker">Space Mono kicker</p></div>
+  <div class="ds__type"><p class="ds__display">Outfit display</p><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><p class="lead">Lead paragraph in Outfit.</p><p>Body text. ${term('TRx')} and ${term('NBRx')} have glossary tooltips.</p><p class="kicker">Space Mono kicker</p></div>
   <h2>Buttons and links</h2>
   <div class="actions">${button({ href: '#', label: 'Primary' })}${button({ href: '#', label: 'Secondary', variant: 'secondary', iconName: '' })}${button({ href: '#', label: 'Ghost', variant: 'ghost', iconName: '' })}<button class="btn btn--primary is-loading" type="button" disabled><span>Loading</span></button>${linkArrow('#', 'Link with arrow')}</div>
   <h2>Tags, chips and status</h2>

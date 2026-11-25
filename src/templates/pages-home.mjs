@@ -53,7 +53,7 @@ export function home(c) {
     <h2 id="shift-h" class="home-h2">The shifts shaping marketing and media operations.</h2>
     <div class="shifts">${SHIFTS.map(([t, what, us], i) => html`
       <details class="shift" name="shifts"${i === 0 ? raw(' open') : ''}>
-        <summary><span class="shift__n">${pad(i + 1)}</span><span class="shift__t">${t}</span><span class="shift__i" aria-hidden="true"></span></summary>
+        <summary><span class="shift__t">${t}</span><span class="shift__i" aria-hidden="true"></span></summary>
         <div class="shift__body"><p>${what}</p><p class="shift__us">${us}</p></div>
       </details>`)}
     </div>

@@ -149,7 +149,7 @@
     },
     {
       "q": "What happens after an event ends?",
-      "a": "We run follow-up campaigns and publish on-demand content. Engaged HCPs go to your field team at stage {stage:field}. We report attendance and engagement, and feed what we learn into the next event."
+      "a": "We run follow-up campaigns and publish on-demand content. Engaged HCPs go to your field team at the {stage:field} stage. We report attendance and engagement, and feed what we learn into the next event."
     }
   ],
   "connected": [

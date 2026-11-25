@@ -140,14 +140,27 @@ export const linkArrow = (href, label, track) => html`<a class="link-arrow" href
 // Empty or "Not stated" values render no tag (a tag saying a fact is missing is noise on a card).
 export const tag = (text, variant = '') => (!text || /^not stated$/i.test(String(text).trim()) ? '' : html`<span class="tag${variant ? ` tag--${variant}` : ''}">${text}</span>`);
 export const stageChip = (label, href) => (href ? html`<a class="stage-chip" href="${href}">${label}</a>` : html`<span class="stage-chip">${label}</span>`);
-export const stagesLabel = (ids, c) => {
-  const nums = ids.map((id) => c.stageMap[id].n).sort((a, b) => a - b);
-  const pad = (n) => String(n).padStart(2, '0');
-  if (nums.length === 1) return `Stage ${pad(nums[0])}`;
-  // Only write a range when every stage in it is covered.
-  const contiguous = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
-  return contiguous ? `Stages ${pad(nums[0])}–${pad(nums[nums.length - 1])}` : `Stages ${nums.map(pad).join(' · ')}`;
+// Stages by name, never by number (owner, 24 Nov 2026): the numbers 01-09 appear only on the How we work
+// lifecycle. One stage: its full name. Two or three: short names. Four or more: a phase name where the whole
+// phase is covered (Plan, Build & release, Run & measure), short names otherwise. sep joins the parts;
+// list: true joins them as prose ("A, B and C").
+export const stageNames = (ids, c, { sep = ' · ', list = false } = {}) => {
+  const st = [...new Set(ids)].map((id) => c.stageMap[id]).filter(Boolean).sort((a, b) => a.n - b.n);
+  const short = (s) => s.short || s.name;
+  let parts;
+  if (st.length === 1) parts = [st[0].name];
+  else if (st.length <= 3) parts = st.map(short);
+  else {
+    parts = [];
+    for (const p of c.phases || []) {
+      const inP = st.filter((s) => s.n >= p.from && s.n <= p.to);
+      if (inP.length && inP.length === p.to - p.from + 1) parts.push(p.name); else parts.push(...inP.map(short));
+    }
+  }
+  if (!list || parts.length < 2) return parts.join(sep);
+  return `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`;
 };
+export const stagesLabel = (ids, c) => stageNames(ids, c);
 
 // Section headings are solid (council fix 3, owner decision): the gradient is kept for numbers, release
 // gates, active paths and 1.5 px borders, never the last word of a heading. Kept as a pass-through so

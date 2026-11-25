@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* ---- type and controls ---- */
-.link-arrow { font-family: var(--font-body); font-weight: 700; }
+.link-arrow { font-family: var(--font-body); font-weight: 600; }
 .card { box-shadow: none; }
 .icon-tile { box-shadow: none; }
 
@@ -16,8 +16,8 @@
 .img-slot { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-lg); border: 1px dashed var(--line-strong); background: var(--bg-mist); display: grid; place-items: center; padding: var(--sp-5); text-align: center; color: var(--slate); }
 .img-slot--wide { aspect-ratio: 21 / 9; }
 .img-slot figcaption { display: grid; gap: var(--sp-1); justify-items: center; max-width: 30ch; }
-.img-slot__id { font-weight: 700; font-size: var(--fs-1); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.img-slot__label { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3); color: var(--slate); }
+.img-slot__id { font-weight: 600; font-size: var(--fs-1); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.img-slot__label { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-3); color: var(--slate); }
 .img-slot__note { font-size: var(--fs-1); color: var(--muted); }
 
 /* ---- video poster without imagery ---- */
@@ -62,7 +62,7 @@
 .form__success-title { font-size: var(--fs-4); font-weight: 500; }
 .form__success p { color: var(--slate); }
 .form__ref { font-size: var(--fs-2); color: var(--muted); }
-.form__ref span { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.form__ref span { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* The header, brand lockup and nav moved to the one header block in components.css (nav polish). */
 
@@ -81,13 +81,13 @@
   .xp__pin { padding-block: var(--sp-5) var(--sp-7); }
   .xp__steps { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); list-style: none; font-size: var(--fs-1); color: #8D99B3; min-height: 1.5em; }
   .xp__step { display: none; gap: var(--sp-2); align-items: baseline; }
-  .xp__step span { font-weight: 700; color: #8D99B3; }
+  .xp__step span { font-weight: 600; color: #8D99B3; }
   .xp__sheet .bp__cap { font-size: var(--fs-1); }
 }
 .xp-svg .bp-label, .xp-svg .bp-note { font-size: 15px; }
 .xp-svg .bp-grid { opacity: 0; }
 .xp-core { display: none; }
-.xp-face { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+.xp-face { font-size: 14px; font-weight: 600; fill: #FFFFFF; }
 
 /* How we work drawing, CSS scroll-driven (final round, owner approved): no GSAP and no JS measuring.
    The markup is the finished drawing. Only where the browser supports scroll timelines, on wide

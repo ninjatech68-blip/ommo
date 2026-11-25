@@ -20,7 +20,7 @@ export const offerPanels = (groups, { prefix = 'offer', track = 'offer_panel_ope
     const label = g.image && IMAGE_SLOTS[g.image];
     return html`
     <div class="offer__item${i === open ? ' is-open' : ''}" id="${id}">
-      <h3 class="offer__h"><span class="offer__trigger" id="${id}-btn" data-controls="${id}-panel" data-group="${g.id}"><span class="offer__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="offer__label">${g.name}</span>${PLUS}</span></h3>
+      <h3 class="offer__h"><span class="offer__trigger" id="${id}-btn" data-controls="${id}-panel" data-group="${g.id}"><span class="offer__label">${g.name}</span>${PLUS}</span></h3>
       <div class="offer__panel" id="${id}-panel" role="region" aria-labelledby="${id}-btn">
         ${g.lede ? html`<p class="offer__lede">${g.lede}</p>` : ''}
         <ul class="offer__cards">${g.items.map((it) => html`

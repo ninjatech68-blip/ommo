@@ -10,18 +10,18 @@ body {
 }
 img, svg { max-width: 100%; height: auto; }
 img { display: block; }
-/* Type roles (indegene.com): Outfit 300/700 for h1, Nunito Sans 800 for h2, Nunito Sans 700 for h3/h4. One h2 scale. */
-h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 700; text-wrap: balance; color: inherit; }
+/* Type roles: one family, Outfit. h1 300, h2 400, h3/h4 500 (v5-hero.css sets the final weights). One h2 scale. */
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 500; text-wrap: balance; color: inherit; }
 h1 { font-family: var(--font-hero); font-size: var(--fs-6); line-height: 1.12; letter-spacing: -0.025em; font-weight: 300; }
-h1 strong, h1 b { font-weight: 700; }
-h2 { font-size: var(--fs-5); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+h1 strong, h1 b { font-weight: 600; }
+h2 { font-size: var(--fs-5); line-height: 1.15; letter-spacing: -0.02em; font-weight: 400; }
 h3 { font-size: var(--fs-4); line-height: 1.3; letter-spacing: -0.01em; }
 h4 { font-size: var(--fs-4); line-height: 1.3; letter-spacing: -0.005em; }
 p { margin: 0; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; }
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--blue-650); }
-strong { font-weight: 700; }
+strong { font-weight: 600; }
 code { font-family: var(--font-body); font-size: .9em; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
@@ -33,12 +33,12 @@ main:focus { outline: none; }
 :is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) a:not(.btn):not(.stretched):not(.tag):not(.proof-chip):not(.pill):not(.mega__item):not(.mega__feature):hover { color: #fff; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip { position: absolute; left: var(--sp-4); top: -100px; z-index: 100; background: #fff; color: var(--ink); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); box-shadow: var(--sh-3); font-weight: 700; }
+.skip { position: absolute; left: var(--sp-4); top: -100px; z-index: 100; background: #fff; color: var(--ink); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); box-shadow: var(--sh-3); font-weight: 600; }
 .skip:focus { top: var(--sp-3); }
 
 /* Eyebrow labels are small text, so they are solid (1.4.3): blue-600 is 9.5:1 on white, 9.0:1 on mist; cyan-300 is 11:1+ on the hero gradient and midnight, 6.2:1 on the brightest text area of the CTA band.
    The signature gradient stays on large .grad-text headline words only. */
-.kicker { font-size: var(--fs-2); font-weight: 700; line-height: 1.4; letter-spacing: .01em; color: var(--blue-600); justify-self: start; }
+.kicker { font-size: var(--fs-2); font-weight: 600; line-height: 1.4; letter-spacing: .01em; color: var(--blue-600); justify-self: start; }
 :is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results,.xp) .kicker { color: var(--cyan-300); }
 .lead { font-size: var(--fs-4); line-height: 1.5; color: var(--slate); max-width: 60ch; }
 :is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.trust,.cta-band,.case-results) .lead { color: var(--on-dark-2); }
