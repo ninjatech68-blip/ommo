@@ -84,14 +84,38 @@
   .svp--t0 > .svp__feat > .tags { grid-column: 2; grid-row: 2; align-self: end; }
 }
 
-/* Home: one featured result as a card, figure | story, top-aligned and split by a hairline. */
-.card.proof-feature { display: grid; gap: var(--sp-5); align-items: start; margin-top: var(--sp-4); padding: clamp(24px, 3.4vw, 48px); }
-.proof-feature__body { padding-top: var(--sp-5); border-top: 1px solid var(--line); }
-@media (min-width: 52em) {
-  .card.proof-feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; }
-  .card.proof-feature > .proof-feature__big { padding-right: var(--sp-7); }
-  .proof-feature__body { align-self: stretch; padding: 0 0 0 var(--sp-7); border-top: 0; border-left: 1px solid var(--line); }
+/* Home (Variation 1, "Refined current": docs/visual-review/home-options/README.md). The sections after the
+   panels take the inner-page language: split headings, aligned big-number cards, the kit on a light band. */
+.home-band > .container > .band-head { margin-bottom: 0; }
+.home-band .home-split { gap: var(--sp-6); }
+@media (min-width: 48em) { .home-band .home-split { gap: var(--sp-8); } }
+.home-split .home-h2 { margin-bottom: 0; }
+
+/* Why teams choose us: four cards, the figure, its label, a hairline, the difference and its case.
+   Subgrid keeps labels, names, lines and case links on shared rows across the cards. */
+.home-why { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40em) { .home-why { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); } }
+@media (min-width: 64em) { .home-why { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card.home-why__card { display: grid; grid-template-rows: auto auto auto 1fr auto; align-content: start; gap: 0; padding: clamp(22px, 1.4rem + .4vw, 28px); }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 40em) { .card.home-why__card { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; } }
 }
+.home-why__v { font-family: var(--font-hero); font-weight: 300; font-size: clamp(2.5rem, 2rem + 1.2vw, 3rem); line-height: 1; letter-spacing: -0.03em; color: var(--blue-600); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.home-why__l { margin-top: var(--sp-3); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); font-size: var(--fs-2); line-height: 1.45; color: var(--slate); }
+.home-why__card h3 { margin-top: var(--sp-4); font-size: var(--fs-4); font-weight: 500; line-height: 1.3; }
+.home-why__p { margin-top: var(--sp-2); font-size: var(--fs-2); line-height: 1.55; color: var(--slate); }
+.home-why__src { padding-top: var(--sp-4); }
+.home-why__src .link-arrow, .home-run__acts .link-arrow { display: inline; font-size: var(--fs-2); line-height: 1.45; }
+.home-why__src .link-arrow .icon, .home-run__acts .link-arrow .icon { display: inline-block; vertical-align: -0.2em; margin-left: var(--sp-2); }
+
+/* How it runs: the kit on its white card, then the two other lines and the platforms in three hairline columns. */
+.home-run-lines { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 52em) { .home-run-lines { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-7); } }
+.home-run-lines li { padding-top: var(--sp-4); border-top: 1px solid var(--ink); font-size: var(--fs-4); line-height: 1.5; color: var(--ink); }
+.home-run-lines li span:not(.visually-hidden) { color: var(--muted); }
+.home-run-lines .home-run-lines__plat { font-size: var(--fs-2); color: var(--slate); }
+.home-run-lines small { display: block; margin-top: var(--sp-2); font-size: var(--fs-1); line-height: 1.45; color: var(--muted); }
+.home-run__acts { margin-top: var(--sp-3); }
 
 /* Stat bands (case-study results, the hub totals): value, label and source on shared rows, so a
    label that wraps to two lines does not push one source line below the others. */

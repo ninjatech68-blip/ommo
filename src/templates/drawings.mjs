@@ -546,10 +546,11 @@ export function eventOps(c) {
   });
 }
 
-// ---- Home "How it runs" (midnight band): every release, the same checks, people approve ----------
-// A compact gates-and-approval strip for the dark band. Release lines (channels) merge into one build,
+// ---- Home "How it runs" (mist band): every release, the same checks, people approve ----------
+// A compact gates-and-approval strip for the home "How it runs" band. Release lines (channels) merge into one build,
 // pass the same three release gates, and reach HCPs and patients only after a person approves.
-// Wired into pages-home.mjs by the integrator: `drawings.homeRun(c)` inside `.home-run__fig`.
+// Wired into pages-home.mjs: `drawings.homeRun(c)` inside `.home-run__fig`, on the light mist band (home Variation 1,
+// docs/visual-review/home-options/README.md): white card, light palette, as on the service pages.
 const HR_LINES = [['email', 'Email'], ['web', 'Web and portals'], ['paid', 'Media'], ['events', 'Events']];
 const HR_GATES = [['G1', 'Proof'], ['G2', ['Render', 'and QA']], ['G3', 'Consent']];
 export function homeRun(c) {
@@ -564,7 +565,7 @@ export function homeRun(c) {
     ...HR_GATES.map(([code, label], i) => K.gate(516 + i * 112, 129, code, { r: 26, label })),
     K.check(860, 129, 46, { label: 'People approve', sub: 'Your teams decide', ty: 196 }),
     K.output(1002, 94, 258, 70, ['HCP and patient', 'channels'], [], { icon: 'audience', mark: false }),
-  ].join(''), { dark: true });
+  ].join(''));
   let mH = 0;
   const mobile = ksvg(340, 9999, (K) => {
     const out = [K.group(K.kk(0, 16, 'Every release'))];
@@ -573,17 +574,17 @@ export function homeRun(c) {
     out.push(K.step(0, 144, 340, 70, 'Build', 'Indegene Cortex helps draft and route', { phase: 'build', icon: 'spark' }));
     const z = 240;
     out.push(K.zone(0, z, 340, 300, { kind: 'gate', vertical: true, label: 'Same checks, every release', pad: 18, ly: 28 }));
-    out.unshift(K.active(`M40 214V${z + 330}`, K.grad('hrm', 0, z, 0, z + 300, [['0', '#00C0F3'], ['1', '#FF5CAA']])));
+    out.unshift(K.active(`M40 214V${z + 330}`, K.grad('hrm', 0, z, 0, z + 300, [['0', '#00C0F3'], ['1', '#ED0677']])));
     HR_GATES.forEach(([code, label], i) => out.push(K.gate(40, z + 76 + i * 62, code, { r: 18, label: [].concat(label).join(' '), pos: 'right' })));
     out.push(K.check(40, z + 76 + 3 * 62, 34, { pos: 'right', label: 'People approve', sub: 'Your teams decide', small: true }));
     out.push(K.output(0, z + 332, 340, 60, 'HCP and patient channels', [], { icon: 'audience', mark: false }));
     mH = z + 396;
     return out.join('');
-  }, { dark: true }).replace('viewBox="0 0 340 9999"', () => `viewBox="0 0 340 ${mH}"`);
+  }).replace('viewBox="0 0 340 9999"', () => `viewBox="0 0 340 ${mH}"`);
   return kfigure({
     title: 'How every release runs',
     scope: 'Every release line passes the same checks, and a person on your side approves before anything reaches an HCP or patient. Gates shown are a typical set; the checklist follows each client’s SOP.',
-    desktop, mobile, dark: true, cls: 'k-fig--home-run',
+    desktop, mobile, cls: 'k-fig--home-run',
     textEq: steps([
       ['Every release line', 'Email, web and portals, media and events.'],
       ['Build', 'Indegene Cortex helps draft and route the work.'],
