@@ -1,0 +1,244 @@
+{
+ "/": [
+  {
+   "tag": "A",
+   "txt": "Skip to content",
+   "outline": "solid 3px rgb(0, 78, 157)",
+   "shadow": true,
+   "ring": true,
+   "inView": true,
+   "underHeader": true
+  }
+ ],
+ "/how-we-work/": [
+  {
+   "tag": "A",
+   "txt": "Skip to content",
+   "outline": "solid 3px rgb(0, 78, 157)",
+   "shadow": true,
+   "ring": true,
+   "inView": true,
+   "underHeader": true
+  }
+ ],
+ "/who-we-serve/pharmaceuticals/": [
+  {
+   "tag": "A",
+   "txt": "Skip to content",
+   "outline": "solid 3px rgb(0, 78, 157)",
+   "shadow": true,
+   "ring": true,
+   "inView": true,
+   "underHeader": true
+  },
+  {
+   "tag": "A",
+   "txt": "Omnichannel Strategy & Orchestration",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Lifecycle Optimization",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Omnichannel Activation",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Cardiovascular brand moves to digital-fi",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Respiratory brand defends share before L",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Pain-relief portfolio on a gain-share mo",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  }
+ ],
+ "/case-studies/": [
+  {
+   "tag": "A",
+   "txt": "Skip to content",
+   "outline": "solid 3px rgb(0, 78, 157)",
+   "shadow": true,
+   "ring": true,
+   "inView": true,
+   "underHeader": true
+  },
+  {
+   "tag": "A",
+   "txt": "Cardiovascular brand moves to digital-fi",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Urology brand expands into primary care",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Type 2 diabetes brand activates whitespa",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Multiple sclerosis launch in whitespace ",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Pain-relief portfolio on a gain-share mo",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Pediatric rare-disease therapy builds aw",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Acquired oncology brand grows prescriber",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Mature neurology brand reverses Rx decli",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Mature PPI brand in a declining market",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "EU channel-mix optimization across three",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Co-commercialized oncology launch unifie",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Campaign operations hub across European ",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Mid-year switch from the prior vendor",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Launch-ready marketing operations",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "Segment-led HCP journeys in four waves",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  },
+  {
+   "tag": "A",
+   "txt": "NPI-level media for an eye care launch",
+   "outline": "none 3px rgb(15, 23, 42)",
+   "shadow": false,
+   "ring": false,
+   "inView": true,
+   "underHeader": false
+  }
+ ]
+}

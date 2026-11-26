@@ -1,0 +1,936 @@
+[
+ {
+  "view": "mobile",
+  "path": "/",
+  "status": 200,
+  "title": "Campaign, event and media operations | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "Every campaign, every event, run well."
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 17,
+  "diagrams": [
+   {
+    "role": null,
+    "label": false,
+    "hidden": "true"
+   }
+  ],
+  "showAsList": true,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 1,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 10
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "SUMMARY",
+    "txt": "Patients matter as much as HCP",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "AI does more of the work. Peop",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Compliance moves into the work",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Campaign OperationsEvery relea",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "EventOpsEvents, run and follow",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Case study · Vendor switchMid-",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel Strategy & Orchest",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "How we workWho runs your progr",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Media Planning & OperationsMed",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Marketing OperationsPlatforms,",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Case study · Operations hubOne",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Built onAI & Indegene Cortex",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/what-we-do/",
+  "status": 200,
+  "title": "What we do: campaigns, events and media | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "What we do"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 0,
+  "diagrams": [],
+  "showAsList": false,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 17
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "A",
+    "txt": "Campaign OperationsEvery relea",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "EventOpsEvents, run and follow",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Case study · Vendor switchMid-",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "With Indegene's Content teamCo",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel Strategy & Orchest",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel ActivationChannels",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Case study · Urology1.9x incre",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "How we workWho runs your progr",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Media Planning & OperationsMed",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Marketing OperationsPlatforms,",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Case study · Operations hubOne",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Built onAI & Indegene Cortex",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/what-we-do/campaign-operations/",
+  "status": 200,
+  "title": "HCP campaign build, QA and release operations | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "Campaign build, QA and release operations"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 26,
+  "diagrams": [
+   {
+    "role": null,
+    "label": false,
+    "hidden": "true"
+   }
+  ],
+  "showAsList": true,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 13
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "A",
+    "txt": "See the full lifecycle",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "BUTTON",
+    "txt": "Show as list",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "How AI is governed",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Who runs your program",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Mid-year switch from the prior",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Segment-led HCP journeys in fo",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Type 2 diabetes brand activate",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Browse all case studies",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Can we use only this service?",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Which platforms do you build i",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Do you create or approve conte",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Who approves a release?",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Pharmaceuticals",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/how-we-work/",
+  "status": 200,
+  "title": "How we work: campaign operating model | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "One operating model, from brief to measured result"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 36,
+  "diagrams": [
+   {
+    "role": null,
+    "label": false,
+    "hidden": "true"
+   }
+  ],
+  "showAsList": true,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 49
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "BUTTON",
+    "txt": "Show as list",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Trust Center",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Marketing Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Engagement models",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Talk to our team",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Planning an RFP?",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Indegene",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Campaign Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "EventOps",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel Strategy & Orchest",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel Activation",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Media Planning & Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Marketing Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Lifecycle Optimization",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "AI Search Optimization",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/who-we-serve/pharmaceuticals/",
+  "status": 200,
+  "title": "Marketing and media operations for pharma | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "Marketing and media operations for pharma brands"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 0,
+  "diagrams": [],
+  "showAsList": false,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 14
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "A",
+    "txt": "Omnichannel Strategy & Orchest",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Lifecycle Optimization",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel Activation",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "See all services",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Cardiovascular brand moves to ",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Respiratory brand defends shar",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Pain-relief portfolio on a gai",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "See all 19 relevant case studi",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Do you replace our field team?",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "How do you show that a program",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Can you support a brand before",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "Which platforms do you work in",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Talk to our team",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "All industries",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Indegene",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/case-studies/",
+  "status": 200,
+  "title": "Omnichannel pharma marketing case studies | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "19 programs, each with a reported result"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 0,
+  "diagrams": [],
+  "showAsList": false,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 15
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "A",
+    "txt": "Cardiovascular brand moves to ",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Urology brand expands into pri",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Type 2 diabetes brand activate",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Multiple sclerosis launch in w",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Pain-relief portfolio on a gai",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Pediatric rare-disease therapy",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Acquired oncology brand grows ",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Mature neurology brand reverse",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Mature PPI brand in a declinin",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "EU channel-mix optimization ac",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Co-commercialized oncology lau",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Campaign operations hub across",
+    "ring": false,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/case-studies/oncology-co-commercialized-launch/",
+  "status": 200,
+  "title": "Co-commercialized oncology launch unifies data | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "75,000 customer profiles unified for a co-launch"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 0,
+  "diagrams": [],
+  "showAsList": false,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": "Outfit",
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 16
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "A",
+    "txt": "Omnichannel Strategy & Orchest",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Marketing Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Plan · Platforms · Measure",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Pharmaceuticals",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Emerging biotech",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Discuss a similar challenge",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "How we report outcomes",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Source: Indegene case study (o",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Cardiovascular brand moves to ",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Urology brand expands into pri",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Type 2 diabetes brand activate",
+    "ring": false,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Talk to our team",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Get the compendium",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Indegene",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Campaign Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "EventOps",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ },
+ {
+  "view": "mobile",
+  "path": "/contact/",
+  "status": 200,
+  "title": "Contact our marketing and media operations team | Indegene",
+  "lang": "en-US",
+  "h1": [
+   "Talk to our team"
+  ],
+  "headingSkips": [],
+  "hOverflow": 0,
+  "imgsNoAlt": 0,
+  "skipLink": true,
+  "svgTextUnder11_5px": 0,
+  "svgTextTotal": 0,
+  "diagrams": [],
+  "showAsList": false,
+  "fonts": {
+   "h1": "Outfit",
+   "h2": null,
+   "body": "Outfit"
+  },
+  "canvasCharts": 0,
+  "bannedOMMOAlone": 0,
+  "oldNames": false,
+  "axeViolations": [],
+  "axeIncomplete": [
+   {
+    "id": "color-contrast",
+    "n": 1
+   }
+  ],
+  "focusIssues": [
+   {
+    "tag": "SELECT",
+    "txt": "Select…VP, SVP or C-levelDirec",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "TEXTAREA",
+    "txt": "",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "INPUT",
+    "txt": "",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Privacy Policy",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "INPUT",
+    "txt": "",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "BUTTON",
+    "txt": "Request a conversation",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "SUMMARY",
+    "txt": "How we use your details",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Indegene",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Campaign Operations",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "EventOps",
+    "ring": true,
+    "inView": false
+   },
+   {
+    "tag": "A",
+    "txt": "Omnichannel Strategy & Orchest",
+    "ring": true,
+    "inView": false
+   }
+  ]
+ }
+]

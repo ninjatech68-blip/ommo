@@ -1,0 +1,779 @@
+{
+ "summary": {
+  "urls": 41,
+  "ldBlocks": 172,
+  "ldErrors": 0,
+  "types": {
+   "Organization": 41,
+   "WebSite": 41,
+   "BreadcrumbList": 40,
+   "CollectionPage": 3,
+   "FAQPage": 13,
+   "Service": 8,
+   "WebPage": 5,
+   "AboutPage": 1,
+   "Article": 19,
+   "ContactPage": 1
+  },
+  "paramLinksTotal": 87,
+  "ogImagesDistinct": 1,
+  "extra": {
+   "/nope-404/": "404",
+   "/insights/": "301 /case-studies/",
+   "/insights/whitespace/": "404",
+   "/index.html": "301 /",
+   "/what-we-do": "301 /what-we-do/"
+  },
+  "problems": [
+   "/contact/: ContactPage without url"
+  ]
+ },
+ "rows": [
+  {
+   "path": "/",
+   "status": 200,
+   "title": "Campaign, event and media operations | Indegene",
+   "tlen": 47,
+   "dlen": 149,
+   "h1": [
+    "Every campaign, every event, run well."
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite"
+   ],
+   "paramLinks": 0
+  },
+  {
+   "path": "/what-we-do/",
+   "status": 200,
+   "title": "What we do: campaigns, events and media | Indegene",
+   "tlen": 50,
+   "dlen": 148,
+   "h1": [
+    "What we do"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "CollectionPage",
+    "FAQPage"
+   ],
+   "paramLinks": 0
+  },
+  {
+   "path": "/what-we-do/campaign-operations/",
+   "status": 200,
+   "title": "HCP campaign build, QA and release operations | Indegene",
+   "tlen": 56,
+   "dlen": 150,
+   "h1": [
+    "Campaign build, QA and release operations"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/what-we-do/omnichannel-strategy-orchestration/",
+   "status": 200,
+   "title": "Pharma omnichannel strategy and orchestration | Indegene",
+   "tlen": 56,
+   "dlen": 154,
+   "h1": [
+    "Omnichannel Strategy &amp; Orchestration"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/what-we-do/omnichannel-activation/",
+   "status": 200,
+   "title": "Omnichannel activation for HCP campaigns | Indegene",
+   "tlen": 51,
+   "dlen": 150,
+   "h1": [
+    "Omnichannel Activation"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/what-we-do/media-planning-operations/",
+   "status": 200,
+   "title": "Pharma media planning, buying and operations | Indegene",
+   "tlen": 55,
+   "dlen": 149,
+   "h1": [
+    "Media Planning &amp; Operations"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/what-we-do/marketing-operations/",
+   "status": 200,
+   "title": "Pharma marketing operations and CRM integration | Indegene",
+   "tlen": 58,
+   "dlen": 152,
+   "h1": [
+    "Marketing Operations"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/what-we-do/lifecycle-optimization/",
+   "status": 200,
+   "title": "Mature and pre-LOE brand growth for pharma | Indegene",
+   "tlen": 53,
+   "dlen": 152,
+   "h1": [
+    "Lifecycle Optimization"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/what-we-do/ai-search-optimization/",
+   "status": 200,
+   "title": "Pharma AI search visibility and monitoring | Indegene",
+   "tlen": 53,
+   "dlen": 153,
+   "h1": [
+    "AI search monitoring and operations"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/eventops/",
+   "status": 200,
+   "title": "EventOps: event operations for life sciences | Indegene",
+   "tlen": 55,
+   "dlen": 142,
+   "h1": [
+    "HCP event operations, from registration to follow-up"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/ai/",
+   "status": 200,
+   "title": "AI in pharma marketing and media operations | Indegene",
+   "tlen": 54,
+   "dlen": 146,
+   "h1": [
+    "AI inside marketing and media operations"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "WebPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/who-we-serve/",
+   "status": 200,
+   "title": "Who we serve: life sciences industries | Indegene",
+   "tlen": 49,
+   "dlen": 153,
+   "h1": [
+    "Pharma, biotech, medtech and animal health teams"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "CollectionPage"
+   ],
+   "paramLinks": 4
+  },
+  {
+   "path": "/who-we-serve/pharmaceuticals/",
+   "status": 200,
+   "title": "Marketing and media operations for pharma | Indegene",
+   "tlen": 52,
+   "dlen": 148,
+   "h1": [
+    "Marketing and media operations for pharma brands"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "WebPage",
+    "FAQPage"
+   ],
+   "paramLinks": 1
+  },
+  {
+   "path": "/who-we-serve/emerging-biotech/",
+   "status": 200,
+   "title": "Launch marketing and media operations for… | Indegene",
+   "tlen": 53,
+   "dlen": 146,
+   "h1": [
+    "Launch marketing and media operations for biotech"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "WebPage",
+    "FAQPage"
+   ],
+   "paramLinks": 1
+  },
+  {
+   "path": "/who-we-serve/medtech-diagnostics/",
+   "status": 200,
+   "title": "Omnichannel marketing for medtech &amp; diagnostics | Indegene",
+   "tlen": 62,
+   "dlen": 150,
+   "h1": [
+    "Marketing operations for medtech and diagnostics"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "WebPage",
+    "FAQPage"
+   ],
+   "paramLinks": 0
+  },
+  {
+   "path": "/who-we-serve/animal-health/",
+   "status": 200,
+   "title": "Omnichannel marketing for animal health | Indegene",
+   "tlen": 50,
+   "dlen": 151,
+   "h1": [
+    "Marketing and media operations for animal health"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "WebPage",
+    "FAQPage"
+   ],
+   "paramLinks": 0
+  },
+  {
+   "path": "/how-we-work/",
+   "status": 200,
+   "title": "How we work: campaign operating model | Indegene",
+   "tlen": 48,
+   "dlen": 152,
+   "h1": [
+    "One operating model, from brief to measured result"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList"
+   ],
+   "paramLinks": 0
+  },
+  {
+   "path": "/about/",
+   "status": 200,
+   "title": "About Omnichannel Marketing &amp; Media Operations | Indegene",
+   "tlen": 61,
+   "dlen": 149,
+   "h1": [
+    "A practice of Indegene"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "AboutPage"
+   ],
+   "paramLinks": 0
+  },
+  {
+   "path": "/case-studies/",
+   "status": 200,
+   "title": "Omnichannel pharma marketing case studies | Indegene",
+   "tlen": 52,
+   "dlen": 148,
+   "h1": [
+    "19 programs, each with a reported result"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "CollectionPage"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/cardiovascular-digital-first-transition/",
+   "status": 200,
+   "title": "Cardiovascular brand moves to digital-first | Indegene",
+   "tlen": 54,
+   "dlen": 153,
+   "h1": [
+    "Digital-first cardiovascular brand grows TRx 9%"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/urology-whitespace-primary-care/",
+   "status": 200,
+   "title": "Urology brand expands into primary care | Indegene",
+   "tlen": 50,
+   "dlen": 140,
+   "h1": [
+    "1.9x incremental ROI and 3,767 new writers"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/type-2-diabetes-nbrx-whitespace/",
+   "status": 200,
+   "title": "Type 2 diabetes brand activates whitespace | Indegene",
+   "tlen": 53,
+   "dlen": 152,
+   "h1": [
+    "$23M incremental revenue for a type 2 diabetes brand"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/multiple-sclerosis-launch-whitespace/",
+   "status": 200,
+   "title": "Multiple sclerosis launch in whitespace segments | Indegene",
+   "tlen": 59,
+   "dlen": 150,
+   "h1": [
+    "12% Rx lift against control for an MS launch"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/pain-relief-portfolio-market-share/",
+   "status": 200,
+   "title": "Pain-relief portfolio on a gain-share model | Indegene",
+   "tlen": 54,
+   "dlen": 149,
+   "h1": [
+    "$45M incremental sales for mature pain-relief brands"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/pediatric-rare-disease-awareness/",
+   "status": 200,
+   "title": "Pediatric rare-disease therapy builds awareness | Indegene",
+   "tlen": 58,
+   "dlen": 146,
+   "h1": [
+    "$7M incremental revenue for a pediatric rare-disease therapy"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/metastatic-breast-cancer-reactivation/",
+   "status": 200,
+   "title": "Acquired oncology brand grows prescribers | Indegene",
+   "tlen": 52,
+   "dlen": 127,
+   "h1": [
+    "$14.2M incremental sales and 936 new prescribers"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/restless-legs-syndrome-mature-brand/",
+   "status": 200,
+   "title": "Mature neurology brand reverses Rx decline | Indegene",
+   "tlen": 53,
+   "dlen": 141,
+   "h1": [
+    "32% Rx growth for a mature neurology brand"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/ppi-mature-brand-revitalization/",
+   "status": 200,
+   "title": "Mature PPI brand in a declining market | Indegene",
+   "tlen": 49,
+   "dlen": 131,
+   "h1": [
+    "1,715 new prescribers in a declining PPI market"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/eu-channel-mix-optimization/",
+   "status": 200,
+   "title": "EU channel-mix optimization across three brands | Indegene",
+   "tlen": 58,
+   "dlen": 139,
+   "h1": [
+    "~20% lower marketing spend, 10% higher brand sales"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/oncology-co-commercialized-launch/",
+   "status": 200,
+   "title": "Co-commercialized oncology launch unifies data | Indegene",
+   "tlen": 57,
+   "dlen": 155,
+   "h1": [
+    "75,000 customer profiles unified for a co-launch"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/campaign-operations-hub-european-markets/",
+   "status": 200,
+   "title": "Campaign operations hub across European markets | Indegene",
+   "tlen": 58,
+   "dlen": 128,
+   "h1": [
+    "One campaign operations hub for 25+ markets"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/mid-year-vendor-transition/",
+   "status": 200,
+   "title": "Mid-year switch from the prior vendor | Indegene",
+   "tlen": 48,
+   "dlen": 133,
+   "h1": [
+    "Mid-year vendor switch, 65% better lead intake quality"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/launch-ready-marketing-operations/",
+   "status": 200,
+   "title": "Launch-ready marketing operations | Indegene",
+   "tlen": 44,
+   "dlen": 143,
+   "h1": [
+    "Launch-ready marketing ops for a mid-size biopharma"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/segment-led-hcp-journeys/",
+   "status": 200,
+   "title": "Segment-led HCP journeys in four waves | Indegene",
+   "tlen": 49,
+   "dlen": 146,
+   "h1": [
+    "Segment-led HCP journeys, four waves in 12 months"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/npi-level-media-eye-care-launch/",
+   "status": 200,
+   "title": "NPI-level media for an eye care launch | Indegene",
+   "tlen": 49,
+   "dlen": 147,
+   "h1": [
+    "NPI-level media for a multi-brand eye care launch"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/hcp-consents-paid-social/",
+   "status": 200,
+   "title": "HCP consents from a paid social program | Indegene",
+   "tlen": 50,
+   "dlen": 154,
+   "h1": [
+    "Paid social brings 2.1K HCP consents in 2 months"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/integrated-hcp-event-framework/",
+   "status": 200,
+   "title": "Integrated omnichannel event framework | Indegene",
+   "tlen": 49,
+   "dlen": 146,
+   "h1": [
+    "44% of HCPs opened an email from one event framework"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/case-studies/white-space-npp-mature-respiratory/",
+   "status": 200,
+   "title": "Respiratory brand defends share before LOE | Indegene",
+   "tlen": 53,
+   "dlen": 135,
+   "h1": [
+    "4.7–7:1 ROI against a holdout control"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "Article"
+   ],
+   "paramLinks": 2
+  },
+  {
+   "path": "/rfp/",
+   "status": 200,
+   "title": "RFP and vendor evaluation guide | Indegene",
+   "tlen": 42,
+   "dlen": 159,
+   "h1": [
+    "What evaluators need, in one place"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList"
+   ],
+   "paramLinks": 3
+  },
+  {
+   "path": "/trust/",
+   "status": 200,
+   "title": "Trust Center: security, privacy and AI | Indegene",
+   "tlen": 49,
+   "dlen": 133,
+   "h1": [
+    "Security, privacy, compliance and responsible AI"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList"
+   ],
+   "paramLinks": 1
+  },
+  {
+   "path": "/contact/",
+   "status": 200,
+   "title": "Contact our marketing and media operations team | Indegene",
+   "tlen": 58,
+   "dlen": 135,
+   "h1": [
+    "Talk to our team"
+   ],
+   "ogImg": "https://ommo.indegene.com/assets/img/og-default.png",
+   "ldTypes": [
+    "Organization",
+    "WebSite",
+    "BreadcrumbList",
+    "ContactPage"
+   ],
+   "paramLinks": 1
+  }
+ ]
+}

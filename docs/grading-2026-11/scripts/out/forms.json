@@ -1,0 +1,93 @@
+{
+ "bannerNoGpc": "Site usage measurement May we measure how this site is used, so we can improve it? Only if you accept, page views, clicks, scroll depth and form use are sent to this website’s own server. No cookies are set for this and nothing goes to third parties. Your choice is kept in your browser’s storage. How this site uses cookies and browser storage. Reject Accept analytics",
+ "eventsBeforeChoice": 0,
+ "gpc": {
+  "bannerVisible": false,
+  "eventsSent": 0
+ },
+ "contact": {
+  "topicPreset": "RFP or vendor evaluation",
+  "privacyChecked": false,
+  "marketingChecked": false,
+  "notice": "Omnichannel Marketing & Media Operations, a practice of Indegene receives these details to answer your request and route it to the right team. How we use your details",
+  "healthNotice": true,
+  "submitY": 893,
+  "afterEmptySubmit": {
+   "focused": "form__summary",
+   "errorsShown": 5
+  },
+  "submit": {
+   "status": 200,
+   "ms": 2971,
+   "url": "http://127.0.0.1:4190/contact/?topic=rfp&src=grading",
+   "reviewNotice": false,
+   "success": true
+  }
+ },
+ "contactMobileSubmitY": 1539,
+ "download": {
+  "notice": [
+   "Privacy Policy, which explains how my details are used to respond to this request.",
+   "practice of Indegene receives these details to answer your request and route it to the right team.",
+   "365 days, then deleted.",
+   "Privacy Policy and the Cookie Policy."
+  ],
+  "privacyBox": true
+ },
+ "diagrams": {
+  "/how-we-work/": {
+   "print": [
+    {
+     "texts": 34,
+     "hiddenTexts": 16,
+     "svgOpacity": "1",
+     "display": "block"
+    }
+   ],
+   "forced": [
+    {
+     "texts": 34,
+     "hiddenTexts": 16,
+     "svgOpacity": "1",
+     "display": "block"
+    }
+   ]
+  },
+  "/what-we-do/campaign-operations/": {
+   "print": [
+    {
+     "texts": 34,
+     "hiddenTexts": 0,
+     "svgOpacity": "1",
+     "display": "block"
+    }
+   ],
+   "forced": [
+    {
+     "texts": 34,
+     "hiddenTexts": 0,
+     "svgOpacity": "1",
+     "display": "block"
+    }
+   ]
+  },
+  "/": {
+   "print": [
+    {
+     "texts": 20,
+     "hiddenTexts": 0,
+     "svgOpacity": "1",
+     "display": "block"
+    }
+   ],
+   "forced": [
+    {
+     "texts": 20,
+     "hiddenTexts": 0,
+     "svgOpacity": "1",
+     "display": "block"
+    }
+   ]
+  }
+ }
+}
