@@ -1,0 +1,15 @@
+/what-we-do/campaign-operations/
+desktop  base   forced 1 layouts 156 ms; 2 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23, UpdateLayoutTree@(anon):1401:15
+desktop  fixed  forced 1 layouts 1179 ms; 1 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23
+mobile   base   forced 3 layouts 1458 ms; 2 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23, UpdateLayoutTree@(anon):1401:15, Layout@(anon):1401:15
+mobile   fixed  forced 1 layouts 335 ms; 1 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23
+/
+desktop  base   forced 2 layouts 758 ms; 2 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23, UpdateLayoutTree@(anon):1401:15, Layout@(anon):1401:15
+desktop  fixed  forced 1 layouts 369 ms; 1 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23
+mobile   base   forced 2 layouts 125 ms; 2 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23, UpdateLayoutTree@(anon):1401:15, Layout@(anon):1401:15
+mobile   fixed  forced 2 layouts 1822 ms; 1 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23
+/how-we-work/
+desktop  base   forced 1 layouts 1400 ms; 2 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23, UpdateLayoutTree@(anon):1401:15
+desktop  fixed  forced 1 layouts 1026 ms; 1 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23
+mobile   base   forced 2 layouts 1492 ms; 2 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23, UpdateLayoutTree@(anon):1401:15, Layout@(anon):1401:15
+mobile   fixed  forced 2 layouts 1225 ms; 1 style recalcs; UpdateLayoutTree@syncHeader:223:23, Layout@syncHeader:223:23

@@ -1,0 +1,52 @@
+== [] 1
+after /what-we-do/campaign-operations/ fps 40 frames>33ms 22 total Paint ms 151
+== [] 2
+after /what-we-do/campaign-operations/ fps 42.4 frames>33ms 18 total Paint ms 504
+== [.k-svg--d{will-change:transform}] 1
+after /what-we-do/campaign-operations/ fps 39.2 frames>33ms 20 total Paint ms 333
+== [.k-svg--d{will-change:transform}] 2
+after /what-we-do/campaign-operations/ fps 38.4 frames>33ms 23 total Paint ms 402
+== [.k-fig{content-visibility:auto;contain-intrinsic-size:auto 640px}] 1
+after /what-we-do/campaign-operations/ fps 38.5 frames>33ms 21 total Paint ms 501
+== [.k-fig{content-visibility:auto;contain-intrinsic-size:auto 640px}] 2
+after /what-we-do/campaign-operations/ fps 39.1 frames>33ms 24 total Paint ms 334
+== [.k-svg .k-ic *{vector-effect:none}] 1
+after /what-we-do/campaign-operations/ fps 40.5 frames>33ms 18 total Paint ms 560
+== [.k-svg .k-ic *{vector-effect:none}] 2
+after /what-we-do/campaign-operations/ fps 40.2 frames>33ms 26 total Paint ms 432
+== [.hdr{transition:none}] 1
+after /what-we-do/campaign-operations/ fps 38.8 frames>33ms 23 total Paint ms 491
+== [.hdr{transition:none}] 2
+after /what-we-do/campaign-operations/ fps 38.9 frames>33ms 18 total Paint ms 383
+== [figure.bp{display:none!important}] 1
+after /what-we-do/campaign-operations/ fps 33.9 frames>33ms 27 total Paint ms 563
+== [figure.bp{display:none!important}] 2
+after /what-we-do/campaign-operations/ fps 41 frames>33ms 19 total Paint ms 436
+== [.k-frame{box-shadow:none!important}] 1
+after /what-we-do/campaign-operations/ fps 40.5 frames>33ms 21 total Paint ms 277
+== [.k-frame{box-shadow:none!important}] 2
+after /what-we-do/campaign-operations/ fps 40.6 frames>33ms 19 total Paint ms 494
+== [.k-svg--m{display:none!important}.k-svg defs{display:none}] 1
+after /what-we-do/campaign-operations/ fps 36.2 frames>33ms 27 total Paint ms 252
+== [.k-svg--m{display:none!important}.k-svg defs{display:none}] 2
+after /what-we-do/campaign-operations/ fps 37.9 frames>33ms 24 total Paint ms 512
+== [.phero{display:none!important}] 1
+after /what-we-do/campaign-operations/ fps 39.1 frames>33ms 23 total Paint ms 473
+== [.phero{display:none!important}] 2
+after /what-we-do/campaign-operations/ fps 37.6 frames>33ms 26 total Paint ms 331
+== [.hdr{display:none!important}] 1
+after /what-we-do/campaign-operations/ fps 38.8 frames>33ms 25 total Paint ms 446
+== [.hdr{display:none!important}] 2
+after /what-we-do/campaign-operations/ fps 37.6 frames>33ms 27 total Paint ms 499
+== [*{font-family:Arial!important}] 1
+after /what-we-do/campaign-operations/ fps 42.1 frames>33ms 16 total Paint ms 501
+== [*{font-family:Arial!important}] 2
+after /what-we-do/campaign-operations/ fps 42.6 frames>33ms 14 total Paint ms 468
+== [*{transition:none!important;animation:none!important}] 1
+after /what-we-do/campaign-operations/ fps 42.4 frames>33ms 13 total Paint ms 511
+== [*{transition:none!important;animation:none!important}] 2
+after /what-we-do/campaign-operations/ fps 40.7 frames>33ms 24 total Paint ms 465
+== [html{text-rendering:auto}body{text-rendering:auto!important;-webkit-font-smoothing:auto!important}] 1
+after /what-we-do/campaign-operations/ fps 33.8 frames>33ms 26 total Paint ms 416
+== [html{text-rendering:auto}body{text-rendering:auto!important;-webkit-font-smoothing:auto!important}] 2
+after /what-we-do/campaign-operations/ fps 44.1 frames>33ms 18 total Paint ms 430

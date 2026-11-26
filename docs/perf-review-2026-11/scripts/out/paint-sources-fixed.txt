@@ -1,0 +1,47 @@
+machine cpu before run 80%
+fixed /what-we-do/campaign-operations/ fps 42.6 frames>33ms 14 total Paint ms 64
+machine cpu before run 83%
+fixed /what-we-do/campaign-operations/ fps 42 frames>33ms 19 total Paint ms 146
+machine cpu before run 85%
+fixed /what-we-do/campaign-operations/ fps 39.9 frames>33ms 25 total Paint ms 88
+machine cpu 84%
+base /what-we-do/campaign-operations/ fps 36.9 frames>33ms 28 total Paint ms 436
+fixed /what-we-do/campaign-operations/ fps 50.9 frames>33ms 7 total Paint ms 112
+machine cpu 85%
+fixed /what-we-do/campaign-operations/ fps 44.6 frames>33ms 14 total Paint ms 79
+base /what-we-do/campaign-operations/ fps 43.4 frames>33ms 21 total Paint ms 426
+machine cpu 61%
+base /what-we-do/campaign-operations/ fps 41 frames>33ms 20 total Paint ms 408
+fixed /what-we-do/campaign-operations/ fps 46.4 frames>33ms 11 total Paint ms 75
+ceiling (draw-on off):
+fixed /what-we-do/campaign-operations/ fps 52.9 frames>33ms 6 total Paint ms 96
+fixed:
+fixed /what-we-do/campaign-operations/ fps 42.3 frames>33ms 19 total Paint ms 135
+ceiling (draw-on off):
+fixed /what-we-do/campaign-operations/ fps 46 frames>33ms 15 total Paint ms 186
+fixed:
+fixed /what-we-do/campaign-operations/ fps 42.8 frames>33ms 19 total Paint ms 149
+ceiling (draw-on off):
+fixed /what-we-do/campaign-operations/ fps 48.1 frames>33ms 7 total Paint ms 145
+fixed:
+fixed /what-we-do/campaign-operations/ fps 42.7 frames>33ms 19 total Paint ms 158
+== FINAL (opacity .3s) A/B, Thu Nov 26 11:28:20 IST 2026
+machine cpu 78%
+base /what-we-do/campaign-operations/ fps 39.7 frames>33ms 18 total Paint ms 360
+fixed /what-we-do/campaign-operations/ fps 55.4 frames>33ms 4 total Paint ms 50
+machine cpu 79%
+fixed /what-we-do/campaign-operations/ fps 47.8 frames>33ms 10 total Paint ms 146
+base /what-we-do/campaign-operations/ fps 42.9 frames>33ms 21 total Paint ms 475
+machine cpu 68%
+base /what-we-do/campaign-operations/ fps 40.3 frames>33ms 19 total Paint ms 242
+fixed /what-we-do/campaign-operations/ fps 51 frames>33ms 7 total Paint ms 152
+== FINAL BUILD 75322931 (opacity .3s, IO-only arming) A/B, Thu Nov 26 11:46:05 IST 2026
+machine cpu 30%
+base /what-we-do/campaign-operations/ fps 42.4 frames>33ms 18 total Paint ms 300
+fixed /what-we-do/campaign-operations/ fps 51.3 frames>33ms 8 total Paint ms 147
+machine cpu 76%
+fixed /what-we-do/campaign-operations/ fps 48.3 frames>33ms 8 total Paint ms 123
+base /what-we-do/campaign-operations/ fps 38.8 frames>33ms 20 total Paint ms 532
+machine cpu 62%
+base /what-we-do/campaign-operations/ fps 36.6 frames>33ms 29 total Paint ms 432
+fixed /what-we-do/campaign-operations/ fps 52.2 frames>33ms 7 total Paint ms 120

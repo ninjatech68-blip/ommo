@@ -234,8 +234,7 @@
     .hww .hw-fig .k-frame { overflow: hidden; }
     .hww .hw-fig .k-svg--d { max-height: calc(100svh - var(--hdr-h, 69px) - 10rem); }
     /* the scroll timeline drives the desktop drawing, so the kit draw-on stands down there */
-    .hww .k-armed .hw-svg .k-in { opacity: 1; transition: none; }
-    .hww .k-armed .hw-svg .k-draw { stroke-dashoffset: 0; transition: none; }
+    .hww .k-armed .k-svg.hw-svg { opacity: 1; transform: none; transition: none; will-change: auto; }
     .hw-svg .hw-part, .hw-svg .hw-hold, .hw-svg .hw-gates, .hw-svg .hw-ties, .hw-svg .hw-plate, .hw-svg .hw-loop, .hw-svg .hw-flow { animation: hw-in linear both; animation-timeline: --hw; }
     .hw-svg .hw-part--plan { animation-name: hw-left; animation-range: contain 4% contain 28%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
     .hw-svg .hw-part--build { animation-range: contain 2% contain 12%; }

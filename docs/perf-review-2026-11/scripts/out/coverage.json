@@ -1,0 +1,11264 @@
+{
+ "before|desktop|home": {
+  "css": {
+   "total": 133943,
+   "used": 33750,
+   "unusedPct": 74.8
+  },
+  "js": {
+   "total": 78354,
+   "used": 35614,
+   "unusedPct": 54.5
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 11,
+   "RecalcStyleMs": 145,
+   "LayoutCount": 6,
+   "LayoutMs": 108,
+   "ScriptMs": 26,
+   "TaskMs": 505,
+   "Nodes": 1474
+  },
+  "dom": 736,
+  "depth": 16,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "hero hero--video"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--midnight home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 158,
+  "svgHidden": 112,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "picture",
+    "src": "",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "loading": null,
+    "fp": null,
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "loading": null,
+    "fp": "high",
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "video",
+    "src": "/assets/media/hero-1080.9690e07129.webm",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": "none"
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-1080.9690e07129.webm",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-1080.632872ec8a.mp4",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|unloaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|unloaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/media/hero-poster.2ae01188ca.webp",
+    "b": 65938
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   },
+   {
+    "u": "/assets/media/hero-1080.9690e07129.webm",
+    "b": 2073444
+   }
+  ],
+  "cv": 0,
+  "willChange": 18,
+  "animated": 0,
+  "filtersCss": 2
+ },
+ "before|desktop|whatwedo": {
+  "css": {
+   "total": 133943,
+   "used": 34369,
+   "unusedPct": 74.3
+  },
+  "js": {
+   "total": 78354,
+   "used": 33771,
+   "unusedPct": 56.9
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 158,
+   "LayoutCount": 3,
+   "LayoutMs": 81,
+   "ScriptMs": 18,
+   "TaskMs": 340,
+   "Nodes": 1375
+  },
+  "dom": 770,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 165,
+  "svgHidden": 112,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|unloaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 16,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|desktop|service": {
+  "css": {
+   "total": 133943,
+   "used": 27243,
+   "unusedPct": 79.7
+  },
+  "js": {
+   "total": 78354,
+   "used": 18473,
+   "unusedPct": 76.4
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 88,
+   "LayoutCount": 2,
+   "LayoutMs": 63,
+   "ScriptMs": 10,
+   "TaskMs": 211,
+   "Nodes": 1473
+  },
+  "dom": 827,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 98,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "bp"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 241,
+  "svgHidden": 80,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|desktop|hww": {
+  "css": {
+   "total": 133943,
+   "used": 33488,
+   "unusedPct": 75
+  },
+  "js": {
+   "total": 78354,
+   "used": 19446,
+   "unusedPct": 75.2
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 106,
+   "LayoutCount": 4,
+   "LayoutMs": 81,
+   "ScriptMs": 8,
+   "TaskMs": 301,
+   "Nodes": 1525
+  },
+  "dom": 891,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 174,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "bp bp--dark xp__sheet"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero org-hero--solo"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 307,
+  "svgHidden": 80,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|unloaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|unloaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 63,
+  "filtersCss": 0
+ },
+ "before|desktop|industry": {
+  "css": {
+   "total": 133943,
+   "used": 22688,
+   "unusedPct": 83.1
+  },
+  "js": {
+   "total": 78354,
+   "used": 18473,
+   "unusedPct": 76.4
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 54,
+   "LayoutCount": 2,
+   "LayoutMs": 39,
+   "ScriptMs": 8,
+   "TaskMs": 153,
+   "Nodes": 1100
+  },
+  "dom": 595,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero org-hero--solo"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero org-hero--solo"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 116,
+  "svgHidden": 80,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|unloaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|desktop|cases": {
+  "css": {
+   "total": 133943,
+   "used": 22705,
+   "unusedPct": 83
+  },
+  "js": {
+   "total": 78354,
+   "used": 22483,
+   "unusedPct": 71.3
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 84,
+   "LayoutCount": 3,
+   "LayoutMs": 125,
+   "ScriptMs": 12,
+   "TaskMs": 319,
+   "Nodes": 1766
+  },
+  "dom": 842,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist proof-outcomes"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 101,
+  "svgHidden": 90,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|desktop|case": {
+  "css": {
+   "total": 133943,
+   "used": 24320,
+   "unusedPct": 81.8
+  },
+  "js": {
+   "total": 78354,
+   "used": 21011,
+   "unusedPct": 73.2
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 3,
+   "RecalcStyleMs": 44,
+   "LayoutCount": 2,
+   "LayoutMs": 51,
+   "ScriptMs": 11,
+   "TaskMs": 166,
+   "Nodes": 1219
+  },
+  "dom": 657,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 102,
+  "svgHidden": 88,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|unloaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|unloaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|desktop|contact": {
+  "css": {
+   "total": 133943,
+   "used": 17315,
+   "unusedPct": 87.1
+  },
+  "js": {
+   "total": 78354,
+   "used": 20519,
+   "unusedPct": 73.8
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 51,
+   "LayoutCount": 3,
+   "LayoutMs": 109,
+   "ScriptMs": 9,
+   "TaskMs": 234,
+   "Nodes": 1031
+  },
+  "dom": 560,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 88,
+  "svgHidden": 82,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|unloaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|unloaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|home": {
+  "css": {
+   "total": 133943,
+   "used": 25921,
+   "unusedPct": 80.6
+  },
+  "js": {
+   "total": 78354,
+   "used": 26286,
+   "unusedPct": 66.5
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 117,
+   "LayoutCount": 5,
+   "LayoutMs": 68,
+   "ScriptMs": 11,
+   "TaskMs": 263,
+   "Nodes": 1451
+  },
+  "dom": 710,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "hero hero--video"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--midnight home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 150,
+  "svgHidden": 90,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "picture",
+    "src": "",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "loading": null,
+    "fp": null,
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+    "loading": null,
+    "fp": "high",
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "video",
+    "src": "",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": "none"
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|whatwedo": {
+  "css": {
+   "total": 133943,
+   "used": 27096,
+   "unusedPct": 79.8
+  },
+  "js": {
+   "total": 78354,
+   "used": 25825,
+   "unusedPct": 67
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 123,
+   "LayoutCount": 5,
+   "LayoutMs": 65,
+   "ScriptMs": 13,
+   "TaskMs": 261,
+   "Nodes": 1338
+  },
+  "dom": 746,
+  "depth": 16,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 157,
+  "svgHidden": 90,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|service": {
+  "css": {
+   "total": 133943,
+   "used": 25764,
+   "unusedPct": 80.8
+  },
+  "js": {
+   "total": 78354,
+   "used": 18195,
+   "unusedPct": 76.8
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 77,
+   "LayoutCount": 4,
+   "LayoutMs": 106,
+   "ScriptMs": 8,
+   "TaskMs": 277,
+   "Nodes": 1454
+  },
+  "dom": 827,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 98,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "bp"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 241,
+  "svgHidden": 181,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|hww": {
+  "css": {
+   "total": 133943,
+   "used": 23896,
+   "unusedPct": 82.2
+  },
+  "js": {
+   "total": 78354,
+   "used": 19206,
+   "unusedPct": 75.5
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 86,
+   "LayoutCount": 4,
+   "LayoutMs": 53,
+   "ScriptMs": 9,
+   "TaskMs": 214,
+   "Nodes": 1535
+  },
+  "dom": 891,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 174,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "bp bp--dark xp__sheet"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero org-hero--solo"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist org-team"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 307,
+  "svgHidden": 257,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|industry": {
+  "css": {
+   "total": 133943,
+   "used": 21978,
+   "unusedPct": 83.6
+  },
+  "js": {
+   "total": 78354,
+   "used": 18195,
+   "unusedPct": 76.8
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 72,
+   "LayoutCount": 4,
+   "LayoutMs": 42,
+   "ScriptMs": 9,
+   "TaskMs": 183,
+   "Nodes": 1095
+  },
+  "dom": 595,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero org-hero--solo"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero org-hero--solo"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 116,
+  "svgHidden": 82,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|unloaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|cases": {
+  "css": {
+   "total": 133943,
+   "used": 22901,
+   "unusedPct": 82.9
+  },
+  "js": {
+   "total": 78354,
+   "used": 22205,
+   "unusedPct": 71.7
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 80,
+   "LayoutCount": 5,
+   "LayoutMs": 128,
+   "ScriptMs": 10,
+   "TaskMs": 322,
+   "Nodes": 1761
+  },
+  "dom": 842,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist proof-outcomes"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 101,
+  "svgHidden": 92,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|case": {
+  "css": {
+   "total": 133943,
+   "used": 24264,
+   "unusedPct": 81.9
+  },
+  "js": {
+   "total": 78354,
+   "used": 20733,
+   "unusedPct": 73.5
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 79,
+   "LayoutCount": 5,
+   "LayoutMs": 138,
+   "ScriptMs": 9,
+   "TaskMs": 291,
+   "Nodes": 1214
+  },
+  "dom": 657,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 102,
+  "svgHidden": 90,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2",
+   "font:/assets/fonts/nunito-sans.b86dc7c023.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "before|mobile|contact": {
+  "css": {
+   "total": 133943,
+   "used": 18376,
+   "unusedPct": 86.3
+  },
+  "js": {
+   "total": 78354,
+   "used": 20328,
+   "unusedPct": 74.1
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 60,
+   "LayoutCount": 6,
+   "LayoutMs": 167,
+   "ScriptMs": 10,
+   "TaskMs": 296,
+   "Nodes": 1061
+  },
+  "dom": 560,
+  "depth": 15,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 5,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 4,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 3,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 88,
+  "svgHidden": 84,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Nunito Sans|400 800|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded",
+   "Nunito Sans Fallback|100 549|unloaded",
+   "Nunito Sans Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo-on-dark.2f284e2a7f.webp",
+    "b": 16828
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/fonts/nunito-sans.b86dc7c023.woff2",
+    "b": 50324
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|desktop|home": {
+  "css": {
+   "total": 146755,
+   "used": 35705,
+   "unusedPct": 75.7
+  },
+  "js": {
+   "total": 81328,
+   "used": 37979,
+   "unusedPct": 53.3
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 12,
+   "RecalcStyleMs": 140,
+   "LayoutCount": 7,
+   "LayoutMs": 176,
+   "ScriptMs": 17,
+   "TaskMs": 480,
+   "Nodes": 1632
+  },
+  "dom": 885,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 117,
+    "vis": true,
+    "anim": 14,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-fig--home-run k-js k-armed"
+   },
+   {
+    "n": 107,
+    "vis": false,
+    "anim": 14,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-fig--home-run k-js k-armed"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "hero hero--video"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 318,
+  "svgHidden": 164,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "picture",
+    "src": "",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "loading": null,
+    "fp": null,
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "loading": null,
+    "fp": "high",
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "video",
+    "src": "/assets/media/hero-1080.9690e07129.webm",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": "none"
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-1080.9690e07129.webm",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-1080.632872ec8a.mp4",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/media/hero-poster.2ae01188ca.webp",
+    "b": 65938
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   },
+   {
+    "u": "/assets/media/hero-1080.9690e07129.webm",
+    "b": 2073444
+   }
+  ],
+  "cv": 0,
+  "willChange": 18,
+  "animated": 0,
+  "filtersCss": 2
+ },
+ "after|desktop|whatwedo": {
+  "css": {
+   "total": 146755,
+   "used": 35118,
+   "unusedPct": 76.1
+  },
+  "js": {
+   "total": 81328,
+   "used": 35226,
+   "unusedPct": 56.7
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 127,
+   "LayoutCount": 4,
+   "LayoutMs": 138,
+   "ScriptMs": 15,
+   "TaskMs": 381,
+   "Nodes": 1234
+  },
+  "dom": 681,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 109,
+  "svgHidden": 56,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 16,
+  "animated": 1,
+  "filtersCss": 0
+ },
+ "after|desktop|service": {
+  "css": {
+   "total": 146755,
+   "used": 29521,
+   "unusedPct": 79.9
+  },
+  "js": {
+   "total": 81328,
+   "used": 21007,
+   "unusedPct": 74.2
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 109,
+   "LayoutCount": 3,
+   "LayoutMs": 156,
+   "ScriptMs": 11,
+   "TaskMs": 369,
+   "Nodes": 1599
+  },
+  "dom": 955,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 150,
+    "vis": true,
+    "anim": 20,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-js k-armed is-in"
+   },
+   {
+    "n": 142,
+    "vis": false,
+    "anim": 20,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-js k-armed is-in"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 380,
+  "svgHidden": 167,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 14,
+  "filtersCss": 0
+ },
+ "after|desktop|hww": {
+  "css": {
+   "total": 146755,
+   "used": 27882,
+   "unusedPct": 81
+  },
+  "js": {
+   "total": 81328,
+   "used": 22067,
+   "unusedPct": 72.9
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 7,
+   "RecalcStyleMs": 107,
+   "LayoutCount": 4,
+   "LayoutMs": 162,
+   "ScriptMs": 10,
+   "TaskMs": 379,
+   "Nodes": 1499
+  },
+  "dom": 948,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 212,
+    "vis": false,
+    "anim": 35,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig hw-fig k-js k-armed is-in"
+   },
+   {
+    "n": 207,
+    "vis": true,
+    "anim": 36,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig hw-fig k-js k-armed is-in"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 459,
+  "svgHidden": 237,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 11,
+  "filtersCss": 0
+ },
+ "after|desktop|industry": {
+  "css": {
+   "total": 146755,
+   "used": 23624,
+   "unusedPct": 83.9
+  },
+  "js": {
+   "total": 81328,
+   "used": 19744,
+   "unusedPct": 75.7
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 75,
+   "LayoutCount": 3,
+   "LayoutMs": 117,
+   "ScriptMs": 8,
+   "TaskMs": 254,
+   "Nodes": 1011
+  },
+  "dom": 526,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 60,
+  "svgHidden": 24,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|desktop|cases": {
+  "css": {
+   "total": 146755,
+   "used": 23999,
+   "unusedPct": 83.6
+  },
+  "js": {
+   "total": 81328,
+   "used": 23802,
+   "unusedPct": 70.7
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 98,
+   "LayoutCount": 5,
+   "LayoutMs": 107,
+   "ScriptMs": 11,
+   "TaskMs": 318,
+   "Nodes": 1710
+  },
+  "dom": 799,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist proof-outcomes"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 47,
+  "svgHidden": 35,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|unloaded",
+   "Outfit Fallback|550 900|unloaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|desktop|case": {
+  "css": {
+   "total": 146755,
+   "used": 25378,
+   "unusedPct": 82.7
+  },
+  "js": {
+   "total": 81328,
+   "used": 22330,
+   "unusedPct": 72.5
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 79,
+   "LayoutCount": 3,
+   "LayoutMs": 123,
+   "ScriptMs": 11,
+   "TaskMs": 273,
+   "Nodes": 1149
+  },
+  "dom": 599,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 48,
+  "svgHidden": 33,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|desktop|contact": {
+  "css": {
+   "total": 146755,
+   "used": 16265,
+   "unusedPct": 88.9
+  },
+  "js": {
+   "total": 81328,
+   "used": 21814,
+   "unusedPct": 73.2
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 40,
+   "LayoutCount": 3,
+   "LayoutMs": 66,
+   "ScriptMs": 10,
+   "TaskMs": 173,
+   "Nodes": 945
+  },
+  "dom": 450,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 32,
+  "svgHidden": 26,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|mobile|home": {
+  "css": {
+   "total": 146755,
+   "used": 29219,
+   "unusedPct": 80.1
+  },
+  "js": {
+   "total": 81328,
+   "used": 28666,
+   "unusedPct": 64.8
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 8,
+   "RecalcStyleMs": 132,
+   "LayoutCount": 8,
+   "LayoutMs": 253,
+   "ScriptMs": 12,
+   "TaskMs": 505,
+   "Nodes": 1602
+  },
+  "dom": 863,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 117,
+    "vis": false,
+    "anim": 14,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-fig--home-run k-js k-armed"
+   },
+   {
+    "n": 107,
+    "vis": true,
+    "anim": 14,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-fig--home-run k-js k-armed"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "hero hero--video"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist home-band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 310,
+  "svgHidden": 152,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "picture",
+    "src": "",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": null
+   },
+   {
+    "tag": "source",
+    "src": "/assets/media/hero-poster.2ae01188ca.webp",
+    "loading": null,
+    "fp": null,
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+    "loading": null,
+    "fp": "high",
+    "w": "1280",
+    "h": "720",
+    "preload": null
+   },
+   {
+    "tag": "video",
+    "src": "",
+    "loading": null,
+    "fp": null,
+    "w": null,
+    "h": null,
+    "preload": "none"
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|mobile|whatwedo": {
+  "css": {
+   "total": 146755,
+   "used": 29425,
+   "unusedPct": 79.9
+  },
+  "js": {
+   "total": 81328,
+   "used": 27096,
+   "unusedPct": 66.7
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 130,
+   "LayoutCount": 6,
+   "LayoutMs": 123,
+   "ScriptMs": 11,
+   "TaskMs": 378,
+   "Nodes": 1205
+  },
+  "dom": 661,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "offer"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 101,
+  "svgHidden": 34,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 1,
+  "filtersCss": 0
+ },
+ "after|mobile|service": {
+  "css": {
+   "total": 146755,
+   "used": 31456,
+   "unusedPct": 78.6
+  },
+  "js": {
+   "total": 81328,
+   "used": 20729,
+   "unusedPct": 74.5
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 123,
+   "LayoutCount": 6,
+   "LayoutMs": 159,
+   "ScriptMs": 10,
+   "TaskMs": 392,
+   "Nodes": 1594
+  },
+  "dom": 955,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 150,
+    "vis": false,
+    "anim": 20,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-js k-armed is-in"
+   },
+   {
+    "n": 142,
+    "vis": true,
+    "anim": 20,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig k-js k-armed is-in"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 380,
+  "svgHidden": 177,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 16,
+  "filtersCss": 0
+ },
+ "after|mobile|hww": {
+  "css": {
+   "total": 146755,
+   "used": 26388,
+   "unusedPct": 82
+  },
+  "js": {
+   "total": 81328,
+   "used": 21740,
+   "unusedPct": 73.3
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 6,
+   "RecalcStyleMs": 114,
+   "LayoutCount": 6,
+   "LayoutMs": 196,
+   "ScriptMs": 9,
+   "TaskMs": 427,
+   "Nodes": 1495
+  },
+  "dom": 948,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 212,
+    "vis": true,
+    "anim": 35,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig hw-fig k-js k-armed is-in"
+   },
+   {
+    "n": 207,
+    "vis": false,
+    "anim": 36,
+    "filters": 5,
+    "cls": "bp bp--kit k-fig hw-fig k-js k-armed is-in"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 459,
+  "svgHidden": 234,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 1,
+  "filtersCss": 0
+ },
+ "after|mobile|industry": {
+  "css": {
+   "total": 146755,
+   "used": 24806,
+   "unusedPct": 83.1
+  },
+  "js": {
+   "total": 81328,
+   "used": 19466,
+   "unusedPct": 76.1
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 83,
+   "LayoutCount": 5,
+   "LayoutMs": 127,
+   "ScriptMs": 11,
+   "TaskMs": 274,
+   "Nodes": 1007
+  },
+  "dom": 526,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 5,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 4,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero org-hero"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 60,
+  "svgHidden": 26,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|mobile|cases": {
+  "css": {
+   "total": 146755,
+   "used": 25760,
+   "unusedPct": 82.4
+  },
+  "js": {
+   "total": 81328,
+   "used": 23524,
+   "unusedPct": 71.1
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 115,
+   "LayoutCount": 6,
+   "LayoutMs": 115,
+   "ScriptMs": 11,
+   "TaskMs": 330,
+   "Nodes": 1705
+  },
+  "dom": 799,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band band--mist proof-outcomes"
+   },
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "phero"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 47,
+  "svgHidden": 37,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 1,
+  "filtersCss": 0
+ },
+ "after|mobile|case": {
+  "css": {
+   "total": 146755,
+   "used": 26834,
+   "unusedPct": 81.7
+  },
+  "js": {
+   "total": 81328,
+   "used": 22052,
+   "unusedPct": 72.9
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 4,
+   "RecalcStyleMs": 83,
+   "LayoutCount": 5,
+   "LayoutMs": 114,
+   "ScriptMs": 11,
+   "TaskMs": 274,
+   "Nodes": 1145
+  },
+  "dom": 599,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 2,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 2,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": ""
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "cta-band"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 48,
+  "svgHidden": 35,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ },
+ "after|mobile|contact": {
+  "css": {
+   "total": 146755,
+   "used": 16784,
+   "unusedPct": 88.6
+  },
+  "js": {
+   "total": 81328,
+   "used": 21623,
+   "unusedPct": 73.4
+  },
+  "loadMetrics": {
+   "RecalcStyleCount": 5,
+   "RecalcStyleMs": 46,
+   "LayoutCount": 5,
+   "LayoutMs": 96,
+   "ScriptMs": 10,
+   "TaskMs": 212,
+   "Nodes": 940
+  },
+  "dom": 450,
+  "depth": 17,
+  "svgs": [
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": true,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "contact-page"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   },
+   {
+    "n": 1,
+    "vis": false,
+    "anim": 0,
+    "filters": 0,
+    "cls": "[object SVGAnimatedString]"
+   }
+  ],
+  "svgTotal": 32,
+  "svgHidden": 28,
+  "imgs": [
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   },
+   {
+    "tag": "img",
+    "src": "/assets/img/logo.ea1481f5e2.webp",
+    "loading": null,
+    "fp": null,
+    "w": "172",
+    "h": "34",
+    "preload": null
+   }
+  ],
+  "preloads": [
+   "font:/assets/fonts/outfit.6c18d579fd.woff2"
+  ],
+  "fonts": [
+   "Outfit|100 900|loaded",
+   "Outfit UI|100 900|loaded",
+   "Outfit Fallback|100 549|loaded",
+   "Outfit Fallback|550 900|loaded"
+  ],
+  "media": [
+   {
+    "u": "/assets/fonts/outfit.6c18d579fd.woff2",
+    "b": 32292
+   },
+   {
+    "u": "/assets/img/logo.ea1481f5e2.webp",
+    "b": 22320
+   },
+   {
+    "u": "/assets/img/favicon.013d7c654e.png",
+    "b": 6416
+   }
+  ],
+  "cv": 0,
+  "willChange": 0,
+  "animated": 0,
+  "filtersCss": 0
+ }
+}

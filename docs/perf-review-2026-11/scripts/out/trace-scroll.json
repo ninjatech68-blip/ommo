@@ -1,0 +1,138 @@
+{
+ "before|service": [
+  {
+   "run": 0,
+   "fps": 47.8,
+   "over33": 11,
+   "main:EvaluateScript": 1,
+   "main:FunctionCall": 171,
+   "main:PrePaint": 128,
+   "main:IntersectionObserverController::computeIntersections": 9,
+   "main:Layerize": 24,
+   "main:Commit": 207,
+   "main:HitTest": 52,
+   "main:ScrollLayer": 82,
+   "main:UpdateLayoutTree": 31,
+   "main:Paint": 137,
+   "main:Layout": 8
+  },
+  {
+   "run": 1,
+   "fps": 47.3,
+   "over33": 3,
+   "main:EvaluateScript": 3,
+   "main:FunctionCall": 64,
+   "main:PrePaint": 34,
+   "main:IntersectionObserverController::computeIntersections": 5,
+   "main:Layerize": 19,
+   "main:Commit": 55,
+   "main:ScrollLayer": 18,
+   "main:HitTest": 19,
+   "main:UpdateLayoutTree": 15,
+   "main:Paint": 59,
+   "main:Layout": 3
+  }
+ ],
+ "after|service": [
+  {
+   "run": 0,
+   "fps": 41.2,
+   "over33": 20,
+   "main:EvaluateScript": 5,
+   "main:FunctionCall": 214,
+   "main:PrePaint": 98,
+   "main:IntersectionObserverController::computeIntersections": 19,
+   "main:Layerize": 126,
+   "main:Commit": 223,
+   "main:ScrollLayer": 40,
+   "main:HitTest": 56,
+   "main:UpdateLayoutTree": 87,
+   "main:Paint": 466,
+   "main:Layout": 5
+  },
+  {
+   "run": 1,
+   "fps": 47.4,
+   "over33": 13,
+   "main:EvaluateScript": 6,
+   "main:FunctionCall": 161,
+   "main:PrePaint": 80,
+   "main:IntersectionObserverController::computeIntersections": 16,
+   "main:Layerize": 117,
+   "main:Commit": 158,
+   "main:ScrollLayer": 36,
+   "main:HitTest": 36,
+   "main:UpdateLayoutTree": 72,
+   "main:Paint": 423,
+   "main:Layout": 2
+  }
+ ],
+ "before|home": [
+  {
+   "run": 0,
+   "fps": 39.1,
+   "over33": 22,
+   "main:EvaluateScript": 6,
+   "main:FunctionCall": 253,
+   "main:PrePaint": 147,
+   "main:IntersectionObserverController::computeIntersections": 56,
+   "main:Layerize": 182,
+   "main:Commit": 401,
+   "main:ScrollLayer": 72,
+   "main:HitTest": 84,
+   "main:Paint": 279,
+   "main:UpdateLayoutTree": 211,
+   "main:Layout": 84
+  },
+  {
+   "run": 1,
+   "fps": 53.1,
+   "over33": 10,
+   "main:EvaluateScript": 11,
+   "main:FunctionCall": 390,
+   "main:PrePaint": 143,
+   "main:IntersectionObserverController::computeIntersections": 55,
+   "main:Layerize": 91,
+   "main:Commit": 509,
+   "main:ScrollLayer": 50,
+   "main:HitTest": 80,
+   "main:Paint": 173,
+   "main:UpdateLayoutTree": 105,
+   "main:Layout": 41
+  }
+ ],
+ "after|home": [
+  {
+   "run": 0,
+   "fps": 48.6,
+   "over33": 15,
+   "main:EvaluateScript": 1,
+   "main:FunctionCall": 222,
+   "main:PrePaint": 102,
+   "main:IntersectionObserverController::computeIntersections": 33,
+   "main:Layerize": 127,
+   "main:Commit": 186,
+   "main:ScrollLayer": 30,
+   "main:HitTest": 70,
+   "main:UpdateLayoutTree": 250,
+   "main:Paint": 264,
+   "main:Layout": 51
+  },
+  {
+   "run": 1,
+   "fps": 35.5,
+   "over33": 33,
+   "main:UpdateLayoutTree": 159,
+   "main:Layout": 29,
+   "main:PrePaint": 151,
+   "main:IntersectionObserverController::computeIntersections": 43,
+   "main:Paint": 116,
+   "main:Layerize": 185,
+   "main:Commit": 1041,
+   "main:HitTest": 14,
+   "main:EvaluateScript": 1,
+   "main:FunctionCall": 359,
+   "main:ScrollLayer": 93
+  }
+ ]
+}

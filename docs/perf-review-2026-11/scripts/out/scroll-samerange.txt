@@ -1,0 +1,54 @@
+before /what-we-do/campaign-operations/ fps 52.5 frames>33ms 6 total Paint ms 251
+after /what-we-do/campaign-operations/ fps 41.2 frames>33ms 22 total Paint ms 543
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+[2m  - navigating to "http://127.0.0.1:4173C:/Users/Piyush.Sharma/AppData/Local/Programs/Git/how-we-work/", waiting until "load"[22m
+
+    at C:\Users\Piyush.Sharma\Projects\oco-future-site\docs\perf-review-2026-11\scripts\paint-sources.mjs:13:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4173C:/Users/Piyush.Sharma/AppData/Local/Programs/Git/how-we-work/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.21.0
+before /what-we-do/campaign-operations/ fps 53.2 frames>33ms 8 total Paint ms 169
+after /what-we-do/campaign-operations/ fps 34.4 frames>33ms 30 total Paint ms 385
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+[2m  - navigating to "http://127.0.0.1:4173C:/Users/Piyush.Sharma/AppData/Local/Programs/Git/how-we-work/", waiting until "load"[22m
+
+    at C:\Users\Piyush.Sharma\Projects\oco-future-site\docs\perf-review-2026-11\scripts\paint-sources.mjs:13:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4173C:/Users/Piyush.Sharma/AppData/Local/Programs/Git/how-we-work/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.21.0
+before /what-we-do/campaign-operations/ fps 50.4 frames>33ms 6 total Paint ms 129
+after /what-we-do/campaign-operations/ fps 39.1 frames>33ms 21 total Paint ms 563
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+Call log:
+[2m  - navigating to "http://127.0.0.1:4173C:/Users/Piyush.Sharma/AppData/Local/Programs/Git/how-we-work/", waiting until "load"[22m
+
+    at C:\Users\Piyush.Sharma\Projects\oco-future-site\docs\perf-review-2026-11\scripts\paint-sources.mjs:13:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4173C:/Users/Piyush.Sharma/AppData/Local/Programs/Git/how-we-work/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.21.0

@@ -1,0 +1,8 @@
+before /what-we-do/campaign-operations/ 186ms 10 paints #document
+before /what-we-do/campaign-operations/ 79ms 4 paints html.has-sticky-cta
+before /what-we-do/campaign-operations/ 21ms 10 paints header.hdr
+before /what-we-do/campaign-operations/ 6ms 1 paints section#how.band.band--mist
+before /what-we-do/campaign-operations/ 1ms 2 paints svg.icon.
+after /what-we-do/campaign-operations/ 306ms 42 paints #document
+after /what-we-do/campaign-operations/ 92ms 33 paints section#how.band.band--mist
+after /what-we-do/campaign-operations/ 18ms 23 paints header.hdr.is-scrolled

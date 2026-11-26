@@ -1,0 +1,152 @@
+== [] 1
+after /what-we-do/campaign-operations/ fps 42.4 frames>33ms 19 total Paint ms 363
+after /what-we-do/campaign-operations/ 269ms 40 paints #document
+after /what-we-do/campaign-operations/ 81ms 27 paints section#how.band.band--mist
+== [] 2
+after /what-we-do/campaign-operations/ fps 43.6 frames>33ms 17 total Paint ms 504
+after /what-we-do/campaign-operations/ 362ms 45 paints #document
+after /what-we-do/campaign-operations/ 123ms 36 paints section#how.band.band--mist
+== [figure.bp{display:none!important}] 1
+after /what-we-do/campaign-operations/ fps 47.9 frames>33ms 14 total Paint ms 274
+after /what-we-do/campaign-operations/ 186ms 14 paints #document
+after /what-we-do/campaign-operations/ 69ms 4 paints html.has-sticky-cta
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:75:18)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at [kWriteToConsole] (node:internal/console/constructor:314:16)
+    at console.log (node:internal/console/constructor:417:26)
+    at file:///C:/Users/Piyush.Sharma/Projects/oco-future-site/docs/perf-review-2026-11/scripts/paint-sources.mjs:36:13
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4047,
+  syscall: 'write',
+  code: 'EPIPE'
+}
+
+Node.js v24.21.0
+== [figure.bp{display:none!important}] 2
+after /what-we-do/campaign-operations/ fps 50.2 frames>33ms 7 total Paint ms 268
+after /what-we-do/campaign-operations/ 168ms 15 paints #document
+after /what-we-do/campaign-operations/ 77ms 4 paints html.has-sticky-cta
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:75:18)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at [kWriteToConsole] (node:internal/console/constructor:314:16)
+    at console.log (node:internal/console/constructor:417:26)
+    at file:///C:/Users/Piyush.Sharma/Projects/oco-future-site/docs/perf-review-2026-11/scripts/paint-sources.mjs:36:13
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4047,
+  syscall: 'write',
+  code: 'EPIPE'
+}
+
+Node.js v24.21.0
+== [.k-armed .k-in{opacity:1!important;transition:none!important}.k-armed .k-draw{stroke-dashoffset:0!important;transition:none!important}] 1
+after /what-we-do/campaign-operations/ fps 46.9 frames>33ms 5 total Paint ms 100
+after /what-we-do/campaign-operations/ 82ms 9 paints #document
+after /what-we-do/campaign-operations/ 10ms 9 paints header.hdr.is-scrolled
+== [.k-armed .k-in{opacity:1!important;transition:none!important}.k-armed .k-draw{stroke-dashoffset:0!important;transition:none!important}] 2
+after /what-we-do/campaign-operations/ fps 54.5 frames>33ms 3 total Paint ms 95
+after /what-we-do/campaign-operations/ 88ms 8 paints #document
+after /what-we-do/campaign-operations/ 7ms 8 paints header.hdr.is-scrolled
+== [.k-svg--m{display:none!important}] 1
+after /what-we-do/campaign-operations/ fps 41 frames>33ms 21 total Paint ms 303
+after /what-we-do/campaign-operations/ 220ms 34 paints #document
+after /what-we-do/campaign-operations/ 74ms 22 paints section#how.band.band--mist
+== [.k-svg--m{display:none!important}] 2
+after /what-we-do/campaign-operations/ fps 35.3 frames>33ms 29 total Paint ms 549
+after /what-we-do/campaign-operations/ 416ms 33 paints #document
+after /what-we-do/campaign-operations/ 114ms 23 paints section#how.band.band--mist
+== [.k-fig{content-visibility:auto;contain-intrinsic-size:auto 640px}] 1
+after /what-we-do/campaign-operations/ fps 36.6 frames>33ms 24 total Paint ms 551
+after /what-we-do/campaign-operations/ 442ms 26 paints #document
+after /what-we-do/campaign-operations/ 87ms 16 paints figure#kf-3.bp.bp--kit.k-fig
+== [.k-fig{content-visibility:auto;contain-intrinsic-size:auto 640px}] 2
+after /what-we-do/campaign-operations/ fps 35.5 frames>33ms 32 total Paint ms 364
+after /what-we-do/campaign-operations/ 270ms 34 paints #document
+after /what-we-do/campaign-operations/ 81ms 21 paints figure#kf-3.bp.bp--kit.k-fig
+== [.bp--kit .k-frame{contain:paint;will-change:transform}] 1
+after /what-we-do/campaign-operations/ fps 45.7 frames>33ms 19 total Paint ms 369
+after /what-we-do/campaign-operations/ 273ms 50 paints #document
+after /what-we-do/campaign-operations/ 81ms 46 paints div.bp__draw.k-frame
+== [.bp--kit .k-frame{contain:paint;will-change:transform}] 2
+after /what-we-do/campaign-operations/ fps 38.8 frames>33ms 26 total Paint ms 571
+after /what-we-do/campaign-operations/ 400ms 34 paints #document
+after /what-we-do/campaign-operations/ 150ms 31 paints div.bp__draw.k-frame
+== [.phero{display:none!important}] 1
+after /what-we-do/campaign-operations/ fps 48.9 frames>33ms 11 total Paint ms 114
+after /what-we-do/campaign-operations/ 88ms 10 paints #document
+after /what-we-do/campaign-operations/ 12ms 2 paints html.has-sticky-cta
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:75:18)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at [kWriteToConsole] (node:internal/console/constructor:314:16)
+    at console.log (node:internal/console/constructor:417:26)
+    at file:///C:/Users/Piyush.Sharma/Projects/oco-future-site/docs/perf-review-2026-11/scripts/paint-sources.mjs:36:13
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4047,
+  syscall: 'write',
+  code: 'EPIPE'
+}
+
+Node.js v24.21.0
+== [.phero{display:none!important}] 2
+after /what-we-do/campaign-operations/ fps 52.1 frames>33ms 7 total Paint ms 155
+after /what-we-do/campaign-operations/ 130ms 11 paints #document
+after /what-we-do/campaign-operations/ 12ms 2 paints html.has-sticky-cta
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: EPIPE: broken pipe, write
+    at Socket._write (node:internal/net:75:18)
+    at writeOrBuffer (node:internal/streams/writable:574:12)
+    at _write (node:internal/streams/writable:503:10)
+    at Writable.write (node:internal/streams/writable:512:10)
+    at [kWriteToConsole] (node:internal/console/constructor:314:16)
+    at console.log (node:internal/console/constructor:417:26)
+    at file:///C:/Users/Piyush.Sharma/Projects/oco-future-site/docs/perf-review-2026-11/scripts/paint-sources.mjs:36:13
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4047,
+  syscall: 'write',
+  code: 'EPIPE'
+}
+
+Node.js v24.21.0
+== [.hdr{transition:none!important}.hdr.is-scrolled{box-shadow:none!important}] 1
+after /what-we-do/campaign-operations/ fps 45.9 frames>33ms 11 total Paint ms 241
+after /what-we-do/campaign-operations/ 166ms 46 paints #document
+after /what-we-do/campaign-operations/ 71ms 39 paints section#how.band.band--mist
+== [.hdr{transition:none!important}.hdr.is-scrolled{box-shadow:none!important}] 2
+after /what-we-do/campaign-operations/ fps 39.4 frames>33ms 24 total Paint ms 425
+after /what-we-do/campaign-operations/ 327ms 26 paints #document
+after /what-we-do/campaign-operations/ 88ms 18 paints section#how.band.band--mist

@@ -1,0 +1,10 @@
+desktop  home      base: dom 885, svg 318, hidden svg 164 | fixed: dom 765, svg 197, hidden svg 56
+desktop  service   base: dom 955, svg 380, hidden svg 167 | fixed: dom 795, svg 219, hidden svg 24
+desktop  hww       base: dom 948, svg 459, hidden svg 237 | fixed: dom 711, svg 221, hidden svg 24
+desktop  ai        base: dom 1085, svg 520, hidden svg 241 | fixed: dom 837, svg 271, hidden svg 24
+desktop  industry  base: dom 526, svg 60, hidden svg 24 | fixed: dom 526, svg 60, hidden svg 24
+mobile   home      base: dom 863, svg 310, hidden svg 146 | fixed: dom 733, svg 179, hidden svg 28
+mobile   service   base: dom 955, svg 380, hidden svg 171 | fixed: dom 787, svg 211, hidden svg 20
+mobile   hww       base: dom 948, svg 459, hidden svg 228 | fixed: dom 710, svg 220, hidden svg 20
+mobile   ai        base: dom 1085, svg 520, hidden svg 268 | fixed: dom 810, svg 244, hidden svg 20
+mobile   industry  base: dom 526, svg 60, hidden svg 20 | fixed: dom 526, svg 60, hidden svg 20

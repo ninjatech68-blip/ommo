@@ -17,9 +17,16 @@ const figures = {
 };
 
 for (const [name, fn] of Object.entries(figures)) {
-  test(`kit ${name}: two aria-hidden drawings, a list button tied to the text equivalent, no filters`, () => {
+  test(`kit ${name}: two aria-hidden drawings (phone one inert in a template), a list button tied to the text equivalent, no filters`, () => {
     const out = String(fn());
     assert.equal((out.match(/<svg class="k-svg/g) || []).length, 2, 'desktop + phone drawing');
+    // Lean DOM (perf fix): only the desktop drawing is live; the phone drawing ships in a <template> that kit.js clones below 64em.
+    const tpl = out.match(/<template class="k-tpl">([\s\S]*?)<\/template>/);
+    assert.ok(tpl, 'phone drawing in <template class="k-tpl">');
+    assert.match(tpl[1], /^<svg class="k-svg k-svg--m /, 'the template holds exactly the phone drawing');
+    assert.equal((tpl[1].match(/<svg /g) || []).length, 1);
+    assert.match(out.split('<template')[0], /<svg class="k-svg k-svg--d /, 'desktop drawing is live, before the template');
+    assert.doesNotMatch(out, /class="(k-in|k-draw)|\bkd-\d/, 'draw-on is one composited layer: no per-group animation classes');
     assert.equal((out.match(/<svg [^>]*aria-hidden="true"/g) || []).length, 2);
     const ctl = out.match(/class="k-listbtn" aria-expanded="false" aria-controls="([^"]+)" hidden/);
     assert.ok(ctl, 'Show as list button, hidden until kit.js runs');

@@ -1,0 +1,19 @@
+== before /what-we-do/campaign-operations/ running animations at end: 0
+ mutations: 1x aside.sticky-cta.is-visible [class]
+   1x html.has-sticky-cta [class]
+ transitions/animations: 2x transition transform on svg.icon
+== after /what-we-do/campaign-operations/ running animations at end: 0
+ mutations: 1x header.hdr.is-scrolled [class]
+   1x figure#kf-3.bp.bp--kit [class]
+   1x aside.sticky-cta.is-visible [class]
+   1x html.has-sticky-cta [class]
+ transitions/animations: 1x transition box-shadow on header.hdr.is-scrolled
+   1x transition opacity on g.k-in.kd-3
+   1x transition opacity on g.k-in.kd-12
+   1x transition opacity on g.k-in.kd-15
+   1x transition opacity on g.k-in.kd-16
+   1x transition opacity on g.k-in.kd-17
+   1x transition opacity on g.k-in.kd-14
+   1x transition opacity on g.k-in.kd-1
+   1x transition opacity on g.k-in.kd-8
+   1x transition opacity on g.k-in.kd-20

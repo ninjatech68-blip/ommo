@@ -5,10 +5,12 @@
 // checkpoint or approval ONLY, blue = systems and platforms. Phase edges: plan blue, build cyan,
 // run violet.
 // CSP-safe: classes and SVG presentation attributes only (no style attributes).
-// Draw-on: groups carry .k-in / paths .k-draw plus a .kd-N delay class; kit.js arms a figure only
-// when motion is allowed, so without JS (and in print) the drawing is complete.
+// Draw-on (perf fix, 27 Nov 2026): the whole <svg> fades in as ONE composited layer (opacity
+// only), so no SVG child is repainted per frame. kit.js arms a figure only on desktop
+// widths with motion allowed, so phones, no JS, reduced motion and print show the drawing complete.
+// Groups are therefore plain markup: K.group / G add no wrapper element (fewer DOM nodes).
 // Depth is a flat two-layer offset shade drawn under each node, not an SVG filter, so the
-// draw-on fades plain groups (opacity only) and never re-runs a filter per frame.
+// draw-on (one composited layer) never re-runs a filter or repaints the figure per frame.
 // Type roles live in v5-kit.css: desktop labels are at least 14 viewBox units (12 px rendered at
 // 1440), phone labels at least 12.75 units.
 // The legacy blueprint primitives (svg, box, hold, balloon…) were retired in the Nov 2026 fix
@@ -103,7 +105,7 @@ function kit(id, { m = false, dark = false } = {}) {
   // Line heights per role (viewBox units), matched to the type roles in v5-kit.css.
   const TL = m ? 18 : 19.5, SL = m ? 16.5 : 17.5, NL = m ? 19 : 20.5, CL = m ? 16 : 17.5, PL = m ? 17 : 18.5;
   const D = (o = {}) => Math.max(0, Math.min(30, o.d ?? seq++));
-  const G = (d, inner) => `<g class="k-in kd-${d}">${inner}</g>`;
+  const G = (d, inner) => inner;
   // Soft two-layer depth: a hairline under-edge and a wider, lower wash (no filter).
   const shade = (x, y, w, h, rx = 10) => (dark ? '' : `<rect x="${r1(x)}" y="${r1(y + 1)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="#0B1630" fill-opacity=".06"/><rect x="${r1(x + 3)}" y="${r1(y + 5)}" width="${r1(Math.max(0, w - 6))}" height="${r1(h)}" rx="${rx}" fill="#0B1630" fill-opacity=".05"/>`);
   const K = {
@@ -240,7 +242,7 @@ function kit(id, { m = false, dark = false } = {}) {
     // ---- connectors ------------------------------------------------------------
     flow: (d, o = {}) => G(D(o), `<path d="${d}" fill="none" stroke="${o.color || C.flow}" stroke-width="${o.w || 2}" stroke-linejoin="round"${o.arrow === false ? '' : ` marker-end="${o.color === KC.slate ? K.arrowSlate : K.arrow}"`}${o.both ? ` marker-start="${K.arrow}"` : ''}/>`),
     // Active path, drawn on as the figure enters view (gradient through gates, or cyan).
-    active: (d, stroke, o = {}) => `<path class="k-draw kd-${D(o)}" pathLength="1" d="${d}" fill="none" stroke="${stroke}" stroke-width="${o.w || 3}" stroke-linejoin="round"/>`,
+    active: (d, stroke, o = {}) => (D(o), `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${o.w || 3}" stroke-linejoin="round"/>`),
     ret: (d, o = {}) => G(D(o), `<path d="${d}" fill="none" stroke="${C.ret}" stroke-width="1.75" stroke-dasharray="6 5" stroke-linejoin="round" marker-end="${K.arrowRet}"/>`),
     // Branch: a bus at x with a square junction at (x, jy), arrows on to x2 at each y.
     branch: (x, jy, ys, x2, o = {}) => {
@@ -286,13 +288,16 @@ export function ksvg(w, h, body, { cls = '', dark = false } = {}) {
 
 // kfigure: desktop drawing + designed phone drawing (both aria-hidden), the text equivalent
 // (read by screen readers at every width) and the caption.
+// Lean DOM (perf fix, 27 Nov 2026): only the desktop drawing is in the document. The phone drawing
+// ships inert in a <template> (no nodes, no style or layout work); below 64em kit.js swaps it in for
+// the desktop one, and swaps back for print. Without JS, phones keep the visible text list.
 // On phones a "Show as list" button reveals the text equivalent. The button is rendered hidden
 // and kit.js shows it; without JS the list is simply visible on phones, so it stays reachable.
 export const kfigure = ({ id = '', title, scope = '', desktop, mobile, textEq, cls = '', dark = false, attrs = '' }) => {
   const fid = id || uid('kf');
   return html`
 <figure class="bp bp--kit k-fig${dark ? ' bp--dark k-fig--dark' : ''}${cls ? ` ${cls}` : ''}" id="${fid}" data-k-draw${raw(attrs ? ` ${attrs}` : '')}>
-  <div class="bp__draw k-frame">${raw(desktop.replace('class="k-svg ', 'class="k-svg k-svg--d '))}${raw(mobile.replace('class="k-svg ', 'class="k-svg k-svg--m '))}</div>
+  <div class="bp__draw k-frame">${raw(desktop.replace('class="k-svg ', 'class="k-svg k-svg--d '))}<template class="k-tpl">${raw(mobile.replace('class="k-svg ', 'class="k-svg k-svg--m '))}</template></div>
   <button type="button" class="k-listbtn" aria-expanded="false" aria-controls="${fid}-list" hidden>Show as list</button>
   <div class="bp__text" id="${fid}-list">${textEq}</div>
   <figcaption class="bp__cap"><span class="bp__title">${title}</span>${scope ? html` <span class="bp__scope">${scope}</span>` : ''}</figcaption>

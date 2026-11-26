@@ -1,0 +1,306 @@
+{
+ "before|home": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 6,
+   "Parse": 1,
+   "Script": 0,
+   "PrePaint": 2,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 1,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "after|home": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 2,
+   "Parse": 1,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 4,
+   "Paint": 1,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 2,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 6,
+   "Paint": 2,
+   "Parse": 4,
+   "Script": 0,
+   "PrePaint": 2,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "before|whatwedo": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 7,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "after|whatwedo": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 1,
+   "Paint": 7,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 1,
+   "Paint": 1,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "before|service": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 3,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 2,
+   "Parse": 1,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 1,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "after|service": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 1,
+   "Parse": 11,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "before|hww": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 2,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 1,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 1,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ],
+ "after|hww": [
+  {
+   "run": 0,
+   "Layout": 0,
+   "Style": 3,
+   "Paint": 2,
+   "Parse": 3,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 1,
+   "Layout": 0,
+   "Style": 2,
+   "Paint": 1,
+   "Parse": 2,
+   "Script": 0,
+   "PrePaint": 1,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  },
+  {
+   "run": 2,
+   "Layout": 0,
+   "Style": 0,
+   "Paint": 0,
+   "Parse": 0,
+   "Script": 0,
+   "PrePaint": 0,
+   "Layerize": 0,
+   "layouts": 0,
+   "forced": []
+  }
+ ]
+}
