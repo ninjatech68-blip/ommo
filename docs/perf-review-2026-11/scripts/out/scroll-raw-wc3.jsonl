@@ -1,0 +1,15 @@
+{"run":0,"cpu":4,"target":"home-full","version":"before","dist":6269,"wallMs":6001,"machineCpu":80,"frames":225,"fps":37.7,"p50":16.7,"p95":66.8,"over33":24,"over50":15,"longtasks":5,"ltMs":603}
+{"run":0,"cpu":4,"target":"home-full","version":"head","dist":6269,"wallMs":4143,"machineCpu":78,"frames":221,"fps":53.7,"p50":16.7,"p95":33.3,"over33":8,"over50":4,"longtasks":5,"ltMs":376}
+{"run":0,"cpu":4,"target":"home-full","version":"nowc","dist":6269,"wallMs":4791,"machineCpu":83,"frames":230,"fps":48.6,"p50":16.7,"p95":49.9,"over33":18,"over50":5,"longtasks":10,"ltMs":727}
+{"run":1,"cpu":4,"target":"home-full","version":"nowc","dist":6269,"wallMs":4712,"machineCpu":82,"frames":219,"fps":46.9,"p50":16.7,"p95":50.1,"over33":18,"over50":11,"longtasks":14,"ltMs":1036}
+{"run":1,"cpu":4,"target":"home-full","version":"head","dist":6269,"wallMs":4341,"machineCpu":67,"frames":203,"fps":48,"p50":16.7,"p95":50,"over33":17,"over50":10,"longtasks":11,"ltMs":904}
+{"run":1,"cpu":4,"target":"home-full","version":"before","dist":6269,"wallMs":4474,"machineCpu":76,"frames":201,"fps":45.3,"p50":16.7,"p95":50,"over33":19,"over50":10,"longtasks":8,"ltMs":653}
+{"run":2,"cpu":4,"target":"home-full","version":"before","dist":6269,"wallMs":5601,"machineCpu":85,"frames":242,"fps":43,"p50":16.7,"p95":50.1,"over33":21,"over50":14,"longtasks":8,"ltMs":548}
+{"run":2,"cpu":4,"target":"home-full","version":"head","dist":6269,"wallMs":4512,"machineCpu":76,"frames":207,"fps":46.3,"p50":16.7,"p95":50.1,"over33":21,"over50":13,"longtasks":14,"ltMs":1180}
+{"run":2,"cpu":4,"target":"home-full","version":"nowc","dist":6269,"wallMs":4627,"machineCpu":80,"frames":210,"fps":45.7,"p50":16.7,"p95":50,"over33":17,"over50":9,"longtasks":9,"ltMs":762}
+{"run":3,"cpu":4,"target":"home-full","version":"nowc","dist":6269,"wallMs":5082,"machineCpu":78,"frames":220,"fps":43.9,"p50":16.7,"p95":50.2,"over33":23,"over50":14,"longtasks":14,"ltMs":1220}
+{"run":3,"cpu":4,"target":"home-full","version":"head","dist":6269,"wallMs":4867,"machineCpu":83,"frames":210,"fps":44.2,"p50":16.7,"p95":50.2,"over33":26,"over50":11,"longtasks":14,"ltMs":1264}
+{"run":3,"cpu":4,"target":"home-full","version":"before","dist":6269,"wallMs":4841,"machineCpu":83,"frames":213,"fps":45,"p50":16.7,"p95":50,"over33":26,"over50":7,"longtasks":7,"ltMs":513}
+{"run":4,"cpu":4,"target":"home-full","version":"before","dist":6269,"wallMs":5986,"machineCpu":81,"frames":217,"fps":36.7,"p50":16.7,"p95":83.3,"over33":37,"over50":20,"longtasks":18,"ltMs":1663}
+{"run":4,"cpu":4,"target":"home-full","version":"head","dist":6269,"wallMs":4879,"machineCpu":83,"frames":226,"fps":46.8,"p50":16.7,"p95":50,"over33":23,"over50":10,"longtasks":10,"ltMs":775}
+{"run":4,"cpu":4,"target":"home-full","version":"nowc","dist":6269,"wallMs":4208,"machineCpu":81,"frames":223,"fps":53.3,"p50":16.7,"p95":33.3,"over33":10,"over50":2,"longtasks":6,"ltMs":362}

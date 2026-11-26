@@ -54,7 +54,7 @@
   });
 
   var armed = [];
-  // Done: drop the armed state (and its will-change layer) once the fade has finished.
+  // Done: drop the armed state once the fade has finished.
   function done(f) { f.classList.remove('k-armed', 'is-in'); }
   function show(f) {
     if (!f.classList.contains('k-armed') || f.classList.contains('is-in')) return;

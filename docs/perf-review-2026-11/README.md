@@ -289,7 +289,7 @@ The owner approved the top three fixes. The approved look is unchanged: same dra
 
 | Fix | Change | Files |
 |---|---|---|
-| **1. Cheap draw-on** | The whole `<svg>` now fades in as **one composited layer**: opacity only, 0.3 s, no stagger, with `will-change: opacity` only while it is armed. kit.js drops `.k-armed` when the fade ends. The 26–56 per-group fades (`.k-in` / `.kd-N`) and the `stroke-dashoffset` reveal (`.k-draw`) are gone, so `K.group` no longer emits a wrapper `<g>`. A Chrome trace (`scripts/anim-composite.mjs`) confirms the fade runs on the compositor, with no `compositeFailed`. Main-thread Paint while a figure fades is 17.8 ms, against 137.7 ms before (1× CPU). I also measured a fade plus a 16 px rise (transform) and dropped it: it cost about 4 fps more at 4× CPU than the plain fade. | `v5-kit.css`, `kit.js`, `bp.mjs`, `blueprint.css` (How we work stand-down) |
+| **1. Cheap draw-on** | The whole `<svg>` now fades in as **one composited layer**: opacity only, 0.3 s, no stagger and no `will-change` (Chrome composites the running fade by itself). kit.js drops `.k-armed` when the fade ends. The 26–56 per-group fades (`.k-in` / `.kd-N`) and the `stroke-dashoffset` reveal (`.k-draw`) are gone, so `K.group` no longer emits a wrapper `<g>`. A Chrome trace (`scripts/anim-composite.mjs`) confirms the fade runs on the compositor, with no `compositeFailed`. Main-thread Paint while a figure fades is 17.8 ms, against 137.7 ms before (1× CPU). I also measured a fade plus a 16 px rise (transform) and dropped it: it cost about 4 fps more at 4× CPU than the plain fade. | `v5-kit.css`, `kit.js`, `bp.mjs`, `blueprint.css` (How we work stand-down) |
 | **2. Desktop only** | Figures are armed only when `(max-width: 63.99em)` does not match and reduced motion is off. Phones and small screens show the finished drawing with no animation. | `kit.js` |
 | **3. Startup forced layout** | `getBoundingClientRect()` is gone. A first IntersectionObserver report, which Chrome computes during rendering and never forces, decides which figures start wholly below the view. Only those are armed, while they are still off screen, so a figure already in view never flashes. Every other startup write runs in one pass with no read in between. | `kit.js` |
 | **4. One drawing in the DOM** | Only the desktop SVG is live markup. The phone SVG ships inert in `<template class="k-tpl">`. Below 64em, kit.js clones it in place of the desktop SVG and swaps back on `beforeprint` / `afterprint` and on a resize across 64em. It stays CSP-safe: no inline script or style. Without JS, phones keep the visible text list, as before. | `bp.mjs` (`kfigure`), `kit.js`, `v5-kit.css` |
@@ -363,6 +363,44 @@ The owner approved the top three fixes. The approved look is unchanged: same dra
 - The forced layout that remains is nav.js `syncHeader`, which is outside this fix.
 - Task and Layout **durations** were not usable at this load: the industry control page, whose code is unchanged, moved +60% between versions.
 - **Re-run `mainthread.mjs` on a quiet machine** for the time figures (raw data: `out/mainthread-raw-fixed.jsonl`).
+
+### Follow-up: the "home whole-page regression" (27 Nov, after commit 88ec765)
+
+**The report.** A coordinator A/B (`out/scroll-raw-quiet.jsonl`; 5 runs, alternating order, machine CPU 77–86%) compared BEFORE `a36a36b` (:4184) with AFTER `88ec765` (:4185). Home, whole page, at 4× CPU: **43.4 → 38.0 fps**, long tasks 907 → 2,028 ms.
+
+**What the traces show** (`scripts/home-full-trace.mjs`, `scripts/fade-cost.mjs`):
+- **The home "How it runs" fade is not the cause.** Scrolling the figure into view at 4× CPU costs Paint **1–81 ms on 88ec765 against 521–619 ms on a36a36b**. The fade stays composited, with no `compositeFailed`.
+- **`<template>` instantiation is not the cause.** It never runs on desktop.
+- **kit.js is not the cause.** IntersectionObserver time is level, at 56–124 ms against 75–107 ms.
+- **The whole-page scroll is dominated by other work:** the hero video, the header shadow (which fails compositing, as `box-shadow`) and the offer-panel rAF handler (`ui.js update`). Both builds run all of these identically.
+- **Run-to-run swings are larger than the gap:**
+  - In the quiet A/B, single runs ranged 35.9–46.4 fps BEFORE and 34.7–40.8 AFTER.
+  - In my traces, 88ec765 ran 39.2 fps one run and 30.4 the next.
+  - In a 3-way 5-run check (`out/scroll-raw-wc3.jsonl`), 88ec765 *beat* a36a36b: 46.8 against 43.0 fps.
+
+**One real cost found and removed:**
+- `will-change: opacity` held the armed home SVG on its own compositor layer from page load until the figure was reached, which is almost the whole home scroll. That shows up as extra Commit and PrePaint on every scroll frame (traces: PrePaint up to 492 ms against 163–259 ms).
+- `will-change` is now dropped. Chrome still composites the running fade by itself (re-verified with `anim-composite.mjs`), so nothing is promoted until the fade starts.
+- Files: `v5-kit.css` (rule plus comment) and the `kit.js` comment.
+
+**Re-run of the same A/B** (`out/scroll-raw-recheck.jsonl`; 5 runs, alternating order; BEFORE `a36a36b` :4184 against this build :4186; machine CPU 79–86%):
+
+| Section | 1× CPU | 4× CPU fps | 4× p95 | 4× frames > 33 ms | 4× long tasks |
+|---|---|---|---|---|---|
+| Service diagram | 58.1 → 59.2 | **34.8 → 52.2** | 66.6 → 33.4 | 18 → 4 | 182 → 116 ms |
+| Home, whole page | 59.4 → 60 | **44.5 → 48.2** (after ahead in 4 of 5 pairs) | 50 → 49.9 | 18 → 16 | 805 → 822 ms |
+| Home offer panels | 60 → 59.1 | 43.9 → 44.1 | 50.1 → 66.6 | 13 → 14 | 887 → 653 ms |
+
+- The service-diagram gain holds.
+- The home whole-page scroll is level to slightly better. Long-task time is level, with per-run values spanning 407–2,480 ms in both builds.
+- **I couldn't reproduce a home regression on this machine.** If one remains, it is below the noise floor of an 80%+ loaded machine.
+- **Still open:** a run on a genuinely quiet machine or in CI would settle it. The hero video should be paused in the harness to remove the biggest noise source.
+
+**Checks on this build:**
+- `node --test tests/*.test.mjs`: 134 pass, 0 fail.
+- `offer-scroll-e2e .out-perffix`: 36 passed, 0 failed.
+- `qa.mjs` on a review build (`.out-perfqa`): 151 of 151 passed.
+- The visual design is unchanged: the end state is identical, and only the off-screen compositing hint was removed.
 
 ### Visual check
 

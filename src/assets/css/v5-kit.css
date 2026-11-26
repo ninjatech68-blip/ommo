@@ -80,8 +80,10 @@
    on phones, with reduced motion and in print every drawing shows complete. The whole <svg> fades in as ONE composited
    layer (opacity only, 0.3 s, no stagger), so the figure is rasterised once and never repainted per frame. A rise
    (transform) was measured and dropped: on a 4x CPU it cost about 4 fps more than the plain fade.
-   kit.js drops .k-armed (and the will-change layer) when the fade ends. ---- */
-.k-armed .k-svg { opacity: 0; will-change: opacity; }
+   No will-change: Chrome promotes the svg only while the fade runs (verified: composited), so no layer is held for
+   the whole page while a figure waits off screen (it added commit and pre-paint work to every scroll frame). kit.js
+   drops .k-armed when the fade ends. ---- */
+.k-armed .k-svg { opacity: 0; }
 .k-armed.is-in .k-svg { opacity: 1; transition: opacity .3s cubic-bezier(.2,.7,.2,1); }
 @media (prefers-reduced-motion: reduce) {
   .k-armed .k-svg { opacity: 1; transition: none; will-change: auto; }
