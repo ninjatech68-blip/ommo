@@ -40,6 +40,9 @@ const POSITIVES = [
   ['I am pregnant and took this medication, is it safe?', { ae: true }],
   ['I had a reaction after starting the tablets.', { ae: true }],
   ['After using the cream I developed symptoms of swelling', { ae: true }],
+  ['I felt very sick after the second dose.', { ae: true }],
+  ['My son vomited and felt dizzy after the vaccination.', { ae: true }],
+  ['She had a headache and chest pain after taking the tablets.', { ae: true }],
   ['Date of birth: 12 March 1974, please update my records', { phi: true }],
   ['Patient: Mrs Smith needs a follow-up', { phi: true }],
   ['patient id: AB-99812 attached', { phi: true }],
@@ -55,6 +58,8 @@ const NEGATIVES = [
   'Our response rates dropped; we want better reactions from HCPs to emails.',
   'Launch planned for 15/06/2027 with a budget review on 2026-11-01.',
   'Please call me about pricing.',
+  'We want to reduce HCP email fatigue and improve open rates.',
+  'Our dosing calculator page needs a refresh before launch.',
   '',
 ];
 test('screening: adverse-event and health-data positives are caught', () => {

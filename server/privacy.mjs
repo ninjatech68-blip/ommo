@@ -269,7 +269,12 @@ const AE_STRONG = [
   ['pregnancy', /\bpregnan(?:t|cy|cies)\b/i],
   ['anaphylaxis', /\banaphyla(?:xis|ctic)\b/i],
 ];
-const AE_WEAK = [['adverse', /\badverse(?:ly)?\b/i], ['reaction', /\breactions?\b|\breacted\b/i], ['symptoms', /\bsymptoms?\b/i]];
+// Weak terms only count next to personal medical context (AE_CONTEXT), so business copy is not flagged.
+// Symptom words (grading Nov 2026: "felt very sick after the second dose" was missed).
+const AE_WEAK = [
+  ['adverse', /\badverse(?:ly)?\b/i], ['reaction', /\breactions?\b|\breacted\b/i], ['symptoms', /\bsymptoms?\b/i],
+  ['felt unwell', /\b(?:sick|ill|unwell|poorly|nause(?:a|ous|ated)|vomit(?:ed|ing|s)?|threw\s+up|throwing\s+up|dizz(?:y|iness)|faint(?:ed|ing)?|passed\s+out|headaches?|migraines?|fever(?:ish)?|chills|itch(?:y|ing)|hives|swell(?:ing|ed)|swollen|palpitations?|seizures?|breathless(?:ness)?|short(?:ness)?\s+of\s+breath|chest\s+pain|bleeding|blood\s+clots?|diarrh(?:o)?ea|fatigue|exhausted)\b/i],
+];
 // Personal medical context that turns a weak term into a match.
 const AE_CONTEXT = /\b(?:took|taking|take|after\s+(?:using|starting|stopping)|dose|doses|dosage|dosing|tablets?|pills?|injections?|injected|vaccinat\w*|prescribed|medication|my\s+(?:mother|father|mum|mom|dad|son|daughter|wife|husband|partner|child|baby|sister|brother|patient)|i\s+(?:had|have|got|developed|felt|experienced)|(?:he|she|they)\s+(?:had|has|got|developed|experienced))\b/i;
 
