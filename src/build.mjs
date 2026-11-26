@@ -94,7 +94,7 @@ const assetsDir = join(DIST, 'assets');
 mkdirSync(join(assetsDir, 'img', 'partners'), { recursive: true });
 mkdirSync(join(assetsDir, 'fonts'), { recursive: true });
 
-const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'pages-services.css', 'pages-org.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-services.css', 'v4-org.css', 'v4-proof.css', 'v4-platform.css', 'v4-viewport.css', 'v4-type.css', 'v5-kit.css', 'v5-proof.css', 'v5-hero.css'];
+const cssOrder = ['tokens.css', 'base.css', 'layout.css', 'components.css', 'pages.css', 'v3.css', 'blueprint.css', 'v4-offer.css', 'v4-pages.css', 'v4-platform.css', 'v5-kit.css', 'v5-proof.css', 'v5-hero.css'];
 if (NETLIFY_REVIEW) cssOrder.push('review-netlify.css');   // banner and switched-off form styles, review copy only
 const css = cssOrder.map((f) => readFileSync(join(ROOT, 'src/assets/css', f), 'utf8')).join('\n');
 // The minifier below removes spaces before ":", which would turn a descendant

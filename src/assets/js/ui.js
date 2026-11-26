@@ -209,7 +209,7 @@ onReady(function () {
 onReady(function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 64em)');
-  var tall = window.matchMedia('(min-height: 520px)');   // short laptop screens at 100% zoom included; the frame sizes to the screen (v4-viewport.css)
+  var tall = window.matchMedia('(min-height: 520px)');   // short laptop screens at 100% zoom included; the frame sizes to the screen (v4-platform.css, short screens)
   var hdr = $('.hdr');
   // Click-through guard (QA D1): the panel that opens lands where the pill was, so the second
   // click of a double-click (or a fast repeat click) would hit a card link. Pointer activation
@@ -359,7 +359,7 @@ onReady(function () {
       var pill = Math.min(84, Math.max(72, 0.056 * vw)), pad = Math.min(32, Math.max(22, 0.022 * vw));
       // Measured from the track (a fixed-width block), never from the row, whose width depends on
       // this value: reading the row here fed back into itself inside grid containers (home page).
-      // The row is a fixed-width block in scroll mode (v4-viewport.css), so its width is safe to read here;
+      // The row is a fixed-width block in scroll mode (v4-platform.css, short screens), so its width is safe to read here;
       // it can be narrower than the track, and the slide must fit the row exactly.
       var avail = Math.min(trackW, rootW || trackW);
       var openW = Math.max(320, Math.floor(avail - (items.length - 1) * (pill + 16) - 2 * pad - 2));

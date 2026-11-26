@@ -4,13 +4,9 @@
    ========================================================================== */
 
 /* ---- type and controls ---- */
-.link-arrow { font-family: var(--font-body); font-weight: 600; }
+
 .card { box-shadow: none; }
 .icon-tile { box-shadow: none; }
-
-/* ---- platforms ---- */
-.plat { display: grid; gap: var(--sp-6); }
-@media (min-width: 64em) { .plat { grid-template-columns: 4fr 8fr; align-items: center; } }
 
 /* ---- image slots (photography to be produced): a calm dashed frame with a small label, no hatching ---- */
 .img-slot { margin: 0; aspect-ratio: 4 / 3; border-radius: var(--r-lg); border: 1px dashed var(--line-strong); background: var(--bg-mist); display: grid; place-items: center; padding: var(--sp-5); text-align: center; color: var(--slate); }
@@ -20,16 +16,13 @@
 .img-slot__label { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-3); color: var(--slate); }
 .img-slot__note { font-size: var(--fs-1); color: var(--muted); }
 
-/* ---- video poster without imagery ---- */
-.video__poster { background: var(--bg-navy); min-height: 220px; }
-
 /* ---- contact ---- */
 .contact-page { padding-block: var(--sp-7) var(--sp-section); background: var(--bg-white); }
 .contact { display: grid; gap: var(--sp-7); }
 @media (min-width: 64em) { .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-8); align-items: start; } }
 .contact__intro { display: grid; gap: var(--sp-5); align-content: start; }
 .contact__intro .crumbs ol { margin-bottom: 0; }
-.contact__intro h1 { font-size: var(--fs-6); }
+
 /* Contact, simplified (contact-log.md): one lead line, one quiet next-step line, one small line of other routes.
    The form sits on the page without a card; whitespace does the grouping. */
 .contact__next { color: var(--slate); font-size: var(--fs-3); margin: 0; }
@@ -68,26 +61,18 @@
 
 /* ---- D-01 exploded campaign assembly (blueprint, midnight ground) ---- */
 .xp { background: var(--bg-midnight); color: var(--on-dark); --focus: #7FDCFF; --line: var(--line-dark); }
-.xp__head { display: grid; gap: var(--sp-3); padding-top: var(--sp-section); }
-@media (min-width: 64em) { .xp__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--sp-8); } }
-.xp__title { display: grid; gap: var(--sp-3); }
-.xp__lede { color: var(--on-dark-2); max-width: 52ch; }
+
 .xp__pin { padding-block: var(--sp-6) var(--sp-section); }
-.xp__inner { display: grid; gap: var(--sp-4); }
-.xp__steps { display: none; }
 
 .xp a:not(.btn) { color: var(--cyan-300); }
 @media (min-width: 64em) {
   .xp__pin { padding-block: var(--sp-5) var(--sp-7); }
-  .xp__steps { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); list-style: none; font-size: var(--fs-1); color: #8D99B3; min-height: 1.5em; }
+
   .xp__step { display: none; gap: var(--sp-2); align-items: baseline; }
   .xp__step span { font-weight: 600; color: #8D99B3; }
-  .xp__sheet .bp__cap { font-size: var(--fs-1); }
 }
-.xp-svg .bp-label, .xp-svg .bp-note { font-size: 15px; }
-.xp-svg .bp-grid { opacity: 0; }
+
 .xp-core { display: none; }
-.xp-face { font-size: 14px; font-weight: 600; fill: #FFFFFF; }
 
 /* How we work drawing, CSS scroll-driven (final round, owner approved): no GSAP and no JS measuring.
    The markup is the finished drawing. Only where the browser supports scroll timelines, on wide
@@ -101,27 +86,17 @@
 @supports (animation-timeline: view()) {
   @media (min-width: 64em) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
     .xp .xp__pin { height: calc(320svh - var(--hdr-h, 69px)); padding-block: 0; view-timeline: --xp block; view-timeline-inset: var(--hdr-h, 69px) 0px; }
-    .xp .xp__inner { position: sticky; top: var(--hdr-h, 69px); height: calc(100svh - var(--hdr-h, 69px)); box-sizing: border-box; padding-block: clamp(10px, 2svh, 24px); display: flex; flex-direction: column; gap: clamp(6px, 1.2svh, 14px); min-height: 0; }
-    .xp .xp__sheet { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 0; }
-    .xp .xp__sheet .bp__draw { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
-    .xp .xp__sheet .xp-svg { height: 100%; width: auto; max-width: 100%; }
-    @media (max-height: 780px) { .xp .xp__sheet .bp__cap { line-height: 1.4; } }
-    .xp-svg .bp-grid, .xp-svg .xp-slab, .xp-svg .xp-plate, .xp-svg .xp-core, .xp-svg .xp-spans, .xp-callouts > *, .xp-ties > *, .xp-svg .xp-label, .xp-svg .xp-loop { animation: xp-in linear both; animation-timeline: --xp; }
-    .xp-svg .bp-grid { animation-name: xp-grid; animation-range: contain 0% contain 100%; }
+
+    .xp-callouts > *, .xp-ties > * { animation: xp-in linear both; animation-timeline: --xp; }
+
     .xp-core { display: inline; }
-    .xp-svg .xp-core { animation-name: xp-out; animation-range: contain 20% contain 26%; }
-    .xp-svg .xp-slab { animation-name: xp-slide; animation-range: contain 20% contain 40%; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
-    .xp-svg .xp-plate--ai { animation-name: xp-drop; animation-range: contain 48% contain 60%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-    .xp-svg .xp-plate--plat { animation-name: xp-drop; animation-range: contain 60% contain 70%; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-    .xp-svg .xp-spans { animation-name: xp-rise; animation-range: contain 36% contain 42%; }
+
     .xp-callouts > * { animation-range: contain 38% contain 41%; }
     .xp-callouts > :nth-child(n+7) { animation-range: contain 39% contain 42%; }
     .xp-callouts > :nth-child(n+13) { animation-range: contain 40% contain 43%; }
     .xp-ties > * { animation-range: contain 54% contain 57%; }
     .xp-ties > :nth-child(n+4) { animation-range: contain 55% contain 58%; }
-    .xp-svg .xp-label--ai { animation-range: contain 56% contain 60%; }
-    .xp-svg .xp-label--plat { animation-range: contain 66% contain 70%; }
-    .xp-svg .xp-loop { animation-range: contain 84% contain 90%; }
+
     /* The beat list: the current beat is lit (GSAP beats at 22 / 50 / 66 / 84 %). */
     .xp .xp__step { display: flex; }
     .xp .xp__step, .xp .xp__step span { animation: xp-on linear none; animation-timeline: --xp; }

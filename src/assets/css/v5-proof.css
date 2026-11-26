@@ -1,7 +1,7 @@
 /* Icon set v2 and a light craft layer (pare-back round, 24 Nov 2026). Loaded last.
    The proof module, the charts and the gradient numerals were removed: proof is back to the previous
    presentation (a few large numbers with quiet labels, styled in components.css, blueprint.css and
-   v4-services.css). Icons stay bare line icons, as before (blueprint.css). */
+   v4-pages.css). Icons stay bare line icons, as before (blueprint.css). */
 
 /* ============ icon set v2 ============ */
 /* 1.5 px stroke at every rendered size. */
@@ -11,10 +11,8 @@
 
 /* ============ craft layer: light and clean ============ */
 /* Cards rest flat on a hairline border; a link card lifts 2 px with a very soft shadow on hover. */
-.card { box-shadow: none; }
+
 .card:has(.stretched):hover, .card:has(.stretched:focus-visible) { border-color: var(--line-strong); box-shadow: 0 6px 18px -10px rgba(11,22,48,.14); transform: translateY(-2px); }
-.card--glass { box-shadow: var(--inset-glass); }
-.card--glass:has(.stretched):hover { box-shadow: var(--glow-cyan); border-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   .card, .card:has(.stretched) { transition: none; }
@@ -35,7 +33,7 @@
 .svp__figs { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--sp-4) var(--sp-5); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
 .svp__figs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .svp__figs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.case-tile__metric { display: grid; align-content: start; gap: var(--sp-2); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--line); }
+.case-tile__metric { display: grid; align-content: start; }
 
 /* title, text, tags */
 .svp__body > h3, .case-tile__body > h2, .case-tile__body > h3, .svp-also > h3 { margin: 0; font-family: var(--font-display); font-size: var(--fs-4); font-weight: 500; line-height: 1.3; }

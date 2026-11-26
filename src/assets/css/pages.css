@@ -1,3 +1,6 @@
+/* Page patterns: home, then What we do / services / EventOps / AI, then Who we serve / How we work / About.
+   Merged from pages.css, pages-services.css and pages-org.css (Nov 2026), in their original order. */
+
 /* ============ home hero ============
    The single definition of the home hero (previously flipped midnight → white → gradient across pages.css, v3.css
    and blueprint.css). The hero video layer lives in blueprint.css ("Hero video (home)") and is unchanged. */
@@ -10,7 +13,7 @@
 .hero__copy { display: grid; gap: var(--sp-5); max-width: none; }
 .hero h1 { font-size: var(--fs-7); line-height: 1.04; max-width: 18ch; }
 .hero h1 em { font-style: normal; color: inherit; }
-.hero .hero__statement { font-family: var(--font-hero); font-weight: 300; font-size: min(var(--fs-7), 10svh); line-height: 1; letter-spacing: -0.045em; max-width: none; color: #fff; }
+.hero .hero__statement { font-family: var(--font-hero); font-weight: 300; line-height: 1; letter-spacing: -0.045em; max-width: none; color: #fff; }
 .hero__statement strong { font-weight: 700; }
 .hero__line { display: block; }
 .hero__soft { color: #8D99B3; }
@@ -21,25 +24,16 @@
 .phero { position: relative; isolation: isolate; }
 .phero__inner { display: grid; gap: var(--sp-6); align-items: center; padding-block: var(--sp-7); }
 @media (min-width: 64em) { .phero__inner { grid-template-columns: 7fr 5fr; } }
-.phero h1 { max-width: 22ch; }
-.phero .lead { margin-top: var(--sp-4); }
+
+.phero .lead { margin-top: 1rem; }
 .phero__meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
 
 /* ============ AI band ============ */
 
-.principles { display: grid; gap: var(--sp-4); margin-top: var(--sp-7); }
-@media (min-width: 52em) { .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
 .cortex-quote { border-left: 3px solid var(--cyan-500); padding-left: var(--sp-4); font-family: var(--font-display); font-size: var(--fs-4); line-height: 1.35; color: #fff; }
 .cortex-quote cite { display: block; font-style: normal; font-family: var(--font-body); font-size: var(--fs-1); color: var(--on-dark-3); margin-top: var(--sp-2); }
-.scenario { display: grid; gap: var(--sp-3); }
-.scenario ol { list-style: none; display: grid; gap: var(--sp-2); counter-reset: sc; }
-.scenario li { counter-increment: sc; display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-3); border-radius: var(--r-md); background: rgba(5,11,31,.35); border: 1px solid var(--line-dark); font-size: var(--fs-2); color: var(--on-dark-2); }
-.scenario li::before { content: counter(sc, decimal-leading-zero); font-family: var(--font-body); font-size: var(--fs-1); color: var(--cyan-300); }
 
 /* ============ EventOps band ============ */
-.formats { display: grid; gap: var(--sp-4); }
-@media (min-width: 37.5em) { .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .format h3 { font-size: var(--fs-4); }
 .format p { font-size: var(--fs-2); color: var(--slate); }
@@ -58,7 +52,7 @@
 /* ============ case study ============ */
 .case-results { background: var(--bg-navy); color: #fff; padding-block: var(--sp-7); }
 .case__layout { display: grid; gap: var(--sp-7); padding-block: var(--sp-8); }
-@media (min-width: 64em) { .case__layout { grid-template-columns: 320px minmax(0, 1fr); } .case__aside { position: sticky; top: 100px; align-self: start; } }
+@media (min-width: 64em) { .case__aside { position: sticky; top: 100px; align-self: start; } }
 .case__aside { display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-5); background: var(--bg-mist); border-radius: var(--r-lg); }
 .case__aside .btn { white-space: normal; text-align: center; }
 .snapshot { display: grid; gap: var(--sp-3); margin: 0; }
@@ -78,9 +72,6 @@
 /* ============ contact ============ */
 .route { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--sp-2); background: #fff; }
 .route h2 { font-size: var(--fs-4); }
-
-/* ============ article ============ */
-.article .prose { padding-block: var(--sp-8); font-size: var(--fs-4); }
 
 /* ============ design system ============ */
 .ds h2 { font-size: var(--fs-4); margin: var(--sp-8) 0 var(--sp-4); }
@@ -104,4 +95,74 @@
 .badges-wrap { overflow-x: auto; margin-top: var(--sp-6); }
 .badges-wrap .badges { margin-top: 0; overflow: visible; }
 .case__aside { grid-template-columns: minmax(0, 1fr); }
-.stage-chip { white-space: normal; text-align: left; line-height: 1.4; padding-block: 3px; }
+.stage-chip { text-align: left; line-height: 1.4; padding-block: 3px; }
+
+/* ========================================================================
+   What we do, service pages, EventOps, AI & Cortex (was pages-services.css)
+   ======================================================================== */
+
+/* in-page anchors clear the sticky header + jump bar */
+.svx [id] { scroll-margin-top: 64px; }
+.svx .jump { margin-bottom: 0; }
+
+/* ============ shared: page hero extras ============ */
+
+/* ============ coverage matrix (dark band) ============ */
+
+/* ============ service page sections ============ */
+.svc-deliv .deliv strong { font-size: var(--fs-4); }
+@media (min-width: 52em) { .checks--grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ============ EventOps ============ */
+
+.ev-formats { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 37.5em) { .ev-formats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ev-format { padding: var(--sp-6); gap: var(--sp-4); }
+.ev-format:target { box-shadow: 0 0 0 3px var(--cyan-500); }
+.ev-format__top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.icon-tile--lg .icon { width: 30px; height: 30px; }
+.ev-format h3 { font-size: var(--fs-4); }
+.ev-format p { color: var(--slate); }
+
+/* ============ AI & Cortex ============ */
+.ai-hero { isolation: isolate; }
+.ai-hero::before { content: ""; position: absolute; inset: auto; background: var(--grad-signature); z-index: 1; pointer-events: none; }
+
+.cx-text { color: var(--on-dark-2); max-width: 60ch; }
+.cortex-quote cite a { color: var(--cyan-300); }
+
+.scn h3 { font-size: var(--fs-4); }
+.scn__steps { list-style: none; counter-reset: st; display: grid; margin-top: var(--sp-2); }
+.scn__steps li { counter-increment: st; position: relative; padding: 4px 0 var(--sp-5) 48px; font-size: var(--fs-2); color: var(--slate); min-height: 36px; }
+.scn__steps li:last-child { padding-bottom: 0; }
+.scn__steps li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--blue-600); background: var(--bg-white); color: var(--blue-600); font-family: var(--font-body); font-size: var(--fs-1); z-index: 1; }
+.scn__steps li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+.scn__steps li.is-check::before { content: ""; width: 24px; height: 24px; }
+.scn__steps li.is-check > span:last-child { color: var(--ink); font-weight: 600; }
+.scn__flag { display: block; font-family: var(--font-body); font-size: var(--fs-1); color: var(--magenta-700); }
+
+/* ========================================================================
+   Who we serve, industry pages, How we work, About (was pages-org.css)
+   ======================================================================== */
+
+/* hero */
+
+.org-hero__actions { margin-top: var(--sp-5); }
+
+/* ---------- who we serve: segment cards ---------- */
+.seg-rich { gap: var(--sp-4); }
+.seg-rich__top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+.seg-rich .seg-card__count { text-align: right; color: var(--blue-600); }
+.seg-rich .seg-rich__count--none { color: var(--muted); }
+.seg-rich h3 { font-size: var(--fs-4); }
+.seg-rich__intro { color: var(--slate); }
+.seg-rich__block { display: grid; gap: var(--sp-2); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+
+.seg-rich .svc-card__go { margin-top: auto; padding-top: var(--sp-2); }
+
+/* ---------- industry page ---------- */
+.pressure { gap: var(--sp-3); }
+.pressure::before { transform: scaleX(1); }
+.pressure h3 { font-size: var(--fs-4); }
+.pressure p { color: var(--slate); font-size: var(--fs-2); }

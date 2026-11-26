@@ -9,9 +9,9 @@
    - >= 74em: the image strip shows under the cards (hidden below: it would out-rank the cards). */
 .offer { padding-block: var(--sp-section); background: var(--bg-white); }
 .offer__shell { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter-x); }
-.offer h2 { font-size: var(--fs-5); }
+
 .offer__accent { background: var(--grad-text-light); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.offer__lead { margin-top: var(--sp-4); max-width: 60ch; font-size: var(--fs-4); color: var(--slate); }
+.offer__lead { margin-top: var(--sp-4); max-width: 60ch; color: var(--slate); }
 
 .offer__track { margin-top: clamp(28px, 3.2vw, 44px); }
 .offer__row { --offer-pill: clamp(72px, 5.6vw, 84px); display: flex; flex-direction: column; gap: var(--sp-3); }
@@ -38,7 +38,7 @@
 
 /* Panel body */
 .offer__panel { display: flex; flex-direction: column; min-height: 0; }
-.offer__row[data-offer-ready] .offer__item.is-open .offer__panel { animation: offer-in var(--dur-3) var(--ease-out) 120ms both; }
+
 @keyframes offer-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .offer__cards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); margin-top: 18px; }
 /* Fixed minimum row height (not 1fr), so the cards and the strip keep the same size from group to group. */
@@ -46,7 +46,7 @@
 .offer__cards > li { display: flex; min-width: 0; }
 
 .offer-card { position: relative; flex: 1; display: grid; align-content: start; gap: 6px; min-height: 106px; padding: clamp(18px, 1.7vw, 26px) 44px clamp(18px, 1.7vw, 26px) clamp(16px, 1.4vw, 22px); border-radius: var(--r-md); background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(11,22,48,.05), 0 8px 24px rgba(11,22,48,.10); transition: transform var(--dur-lift) ease, box-shadow var(--dur-lift) ease; }
-.offer-card:hover { color: var(--ink); transform: translateY(-4px); box-shadow: 0 2px 4px rgba(11,22,48,.06), 0 14px 34px rgba(11,22,48,.14); }
+.offer-card:hover { color: var(--ink); box-shadow: 0 2px 4px rgba(11,22,48,.06), 0 14px 34px rgba(11,22,48,.14); }
 .offer-card:focus-visible { border-radius: var(--r-md); }
 .offer-card__eyebrow { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-1); line-height: 1.3; letter-spacing: .02em; color: var(--blue-600); }
 .offer-card__title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-3); line-height: 1.3; letter-spacing: -0.01em; }
@@ -58,8 +58,8 @@
 
 /* ---- >= 64em: the horizontal panel row (JS only) ---- */
 @media (min-width: 64em) {
-  .offer__row[data-offer-ready] { flex-direction: row; align-items: stretch; gap: var(--sp-4); min-height: clamp(540px, 44vw, 640px); }
-  .offer__row[data-offer-ready] .offer__item { flex: 0 0 var(--offer-pill); transition: flex-grow var(--dur-4) cubic-bezier(.22,1,.36,1), flex-basis var(--dur-4) cubic-bezier(.22,1,.36,1), background-color var(--dur-3) ease; }
+  .offer__row[data-offer-ready] { flex-direction: row; align-items: stretch; gap: var(--sp-4); }
+  .offer__row[data-offer-ready] .offer__item { flex: 0 0 var(--offer-pill); }
   .offer__row[data-offer-ready] .offer__item.is-open { flex: 1 1 60%; padding: clamp(22px, 2.2vw, 32px); }
   .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__h { flex: 1 1 auto; min-height: 0; }
   .offer__row[data-offer-ready] .offer__item:not(.is-open) .offer__trigger { flex-direction: column; justify-content: space-between; gap: var(--sp-4); padding: clamp(22px, 2.3vw, 32px) 10px 18px; }
@@ -100,11 +100,9 @@ span.offer__trigger:hover { background: transparent; }
 /* Click-through guard (QA D1): while a group is opening, its cards ignore the pointer. */
 .offer__row[data-offer-opening] .offer__panel { pointer-events: none; }
 /* Context cell links to indegene.com: a flatter hover than the internal cards (UX P2-4). */
-.offer-card--context:hover { transform: none; box-shadow: none; border-color: var(--line-strong, rgba(15,23,42,.24)); }
+.offer-card--context:hover { box-shadow: none; border-color: var(--line-strong, rgba(15,23,42,.24)); }
 .offer-card:hover .offer-card__arrow--ext, .offer-card:focus-visible .offer-card__arrow--ext { transform: translate(2px, -2px); }
 /* Below 64em: cards still below the fold rise in as they arrive (motion allowed only). */
-.offer__row[data-offer-mode="stack"] .offer-card { transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out), box-shadow var(--dur-lift) ease; }
-.offer__row[data-offer-mode="stack"] .offer-card.is-armed { opacity: 0; transform: translateY(16px); }
 
 @media (min-width: 64em) {
   /* 64em to 74em: no strip, so a shorter row avoids an empty band under the cards (UX P2-3). */
@@ -112,7 +110,6 @@ span.offer__trigger:hover { background: transparent; }
   /* Scroll mode: sticky frame below the sticky header; the track height comes from ui.js. */
   .offer__track[data-offer-scroll] { position: relative; }
   .offer__track[data-offer-scroll] .offer__frame { position: sticky; top: var(--offer-top, 88px); }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { min-height: clamp(460px, calc(100vh - var(--offer-top, 88px) - 32px), 640px); }
 }
 @media (min-width: 74em) {
   .offer__row[data-offer-mode="click"] { min-height: clamp(540px, 44vw, 640px); }
@@ -149,7 +146,7 @@ span.offer__trigger:hover { background: transparent; }
 @media (min-width: 64em) {
   /* Scroll mode: a fixed-height row, and panels clip while they widen, so cards that wrap
      mid-transition never push the row taller (no jolt while the frame is pinned). */
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(460px, calc(100vh - var(--offer-top, 88px) - 32px), 640px); min-height: 0; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { min-height: 0; }
   .offer__track[data-offer-scroll] .offer__item { min-height: 0; }
   .offer__track[data-offer-scroll] .offer__panel { min-height: 0; overflow: hidden; }
   .offer__track[data-offer-scroll] .offer__strip { flex-shrink: 1; }
@@ -184,7 +181,7 @@ span.offer__trigger:hover { background: transparent; }
   .offer__track[data-offer-scroll] .offer__row { overflow: hidden; }
 }
 
-/* ============ scroll mode on short screens and the slide (folded from v4-viewport.css, final round) ============ */
+/* ============ scroll mode on short screens and the slide (folded from the old v4-viewport.css, final round) ============ */
 /* ---- Offer panels: the sticky frame shrinks with the screen; the photo strip gives way first. */
 @media (min-width: 64em) {
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(360px, calc(100svh - var(--offer-top, 88px) - 24px), 640px); }
@@ -234,7 +231,7 @@ span.offer__trigger:hover { background: transparent; }
     width: 100%; padding: clamp(22px, 2.3vw, 32px) 0 18px; background: var(--btn-blue, #0047AB); color: #fff; border-radius: 12px; cursor: pointer;
   }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill > * { width: var(--offer-pill-w, 80px); display: flex; justify-content: center; }
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-4); white-space: nowrap; overflow: hidden; flex: 1 1 auto; min-height: 0; align-items: center; padding-block: 16px; }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__label { font-family: var(--font-display); white-space: nowrap; overflow: hidden; flex: 1 1 auto; min-height: 0; align-items: center; padding-block: 16px; }
   .offer__track[data-offer-scroll] .offer__row[data-offer-ready] .offer__item .offer__pill .offer__plus { width: 24px; height: 24px; margin-inline: calc((var(--offer-pill-w, 80px) - 24px) / 2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
   .offer__track[data-offer-scroll] .offer__item:hover .offer__pill { background: var(--blue-650, #00308A); }
   /* The real control (the title button) sits under the pill; show its focus on the pill. */

@@ -7,10 +7,6 @@
 
 .band--mist { background: var(--bg-mist); }
 
-/* Two dark grounds only: the hero gradient (midnight and deep feature bands) and solid midnight (navy stat strips). */
-.band--midnight, .band--deep { background: var(--grad-hero); color: var(--on-dark); --focus: #7FDCFF; }
-.band--navy { background: var(--bg-midnight); color: var(--on-dark); --focus: #7FDCFF; }
-.band--midnight, .band--navy, .band--deep { --line: var(--line-dark); }
 /* Two plain (or two mist) bands in a row get a hairline, so different topics do not merge into one section. */
 .band:not([class*="band--"]) + .band:not([class*="band--"]), .band--mist + .band--mist { border-top: 1px solid var(--line); }
 
@@ -21,7 +17,6 @@
   .band-head--split .lead { justify-self: end; }
 }
 .band-head h2 { max-width: 24ch; }
-.band-head--center { margin-inline: auto; text-align: center; justify-items: center; }
 
 .grid { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
 @media (min-width: 37.5em) { .grid--2, .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -39,8 +34,7 @@
 .split { display: grid; gap: var(--sp-7); align-items: center; }
 @media (min-width: 64em) {
   .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); }
-  
-  
+
   .split--4-8 { grid-template-columns: 4fr 8fr; }
   .split--top { align-items: start; }
 }
@@ -49,7 +43,7 @@
 .row { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-top: var(--sp-2); }
 .center-action { display: flex; justify-content: center; margin-top: var(--sp-7); }
-.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-white); }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
 /* Scroll hint (06 P2-5): a soft shadow shows on the side that has more columns; it disappears at the end. */
 .table-wrap { background:
   linear-gradient(90deg, var(--bg-white) 30%, rgba(255,255,255,0)) left / 32px 100% no-repeat local,

@@ -1,14 +1,5 @@
 /* v4: platform (header, consent, sticky CTA, forms, review bar) fixes (owned by the platform pass). */
 
-
-/* ---- third-party platforms: plain text names plus trademark line ---- */
-.logo-wall--text { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.platforms { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0; margin: var(--sp-2) 0 0; }
-.platforms li { font-weight: 600; font-size: var(--fs-2); padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--bg-white); color: var(--ink); }
-:is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.cta-band) .platforms li { background: rgba(255,255,255,.04); border-color: var(--line-dark); color: #fff; }
-.tm-note { font-size: var(--fs-1); color: var(--muted); margin-top: var(--sp-3); max-width: 70ch; }
-:is(.on-dark,.hero,.band--midnight,.band--navy,.band--deep,.cta-band) .tm-note { color: var(--on-dark-3); }
-
 /* ---- consent banner (06 P1-4, 02 #2): a slim bar docked to the bottom edge, never over focus ----
    One row on desktop (<= 96px: title and text inline, equal-weight choices on the right), at most
    about 140px on phones (title kept for assistive tech, three short lines plus the buttons).
@@ -66,16 +57,16 @@ html:has(.jump) { scroll-padding-top: 148px; }
 .form__remember label { font-weight: 400; }
 
 /* ---- long URLs and words never force sideways scrolling (WCAG 1.4.10) ---- */
-.prose { overflow-wrap: anywhere; }
+
 .prose code { overflow-wrap: anywhere; }
 
 /* Review and preview bars sit in the page flow at the top, so they never cover content or focus. */
-.review-bar { position: static; left: auto; bottom: auto; max-width: none; border-radius: 0; border-width: 0 0 1px; box-shadow: none; justify-content: center; padding: 6px var(--sp-4); }
+.review-bar { bottom: auto; border-radius: 0; border-width: 0 0 1px; box-shadow: none; justify-content: center; padding: 6px var(--sp-4); }
 /* The banner is named by a short title, not a heading, so it never precedes the page's h1 in the outline. */
 @media (max-width: 47.49em) { .review-bar { gap: var(--sp-2); font-size: var(--fs-1); } .review-bar > span { display: none; } }
 
 /* Links inside running footer text are underlined (WCAG 1.4.1). */
-.footer .footer__endorse a:not(.btn), .footer .footer__recog a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
+.footer .footer__endorse a:not(.btn) { text-decoration: underline; text-underline-offset: 2px; }
 
 /* Footer: four columns (What we do, Who we serve, Practice, Indegene) and the positioning line. */
 @media (min-width: 64em) { .footer__cols { grid-template-columns: 1.2fr 1fr 1fr 1.2fr; } }
@@ -102,7 +93,7 @@ html:has(.jump) { scroll-padding-top: 148px; }
 cite > a:only-of-type { display: inline-block; padding-block: 4px; }
 /* Trademark lines (content handoff 3): quieter than the platform list they qualify.
    #A9B6CF on midnight #0A1530 is about 8.5:1, so the smaller size keeps AA. */
-.run-plat--tm { font-size: var(--fs-1); font-weight: 400; max-width: 62ch; }
+
 .ev-platforms { display: grid; gap: var(--sp-2); margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
 
 /* 404: plain list of good places to start. */
@@ -118,3 +109,76 @@ cite > a:only-of-type { display: inline-block; padding-block: 4px; }
 .form__notice a:hover, .form__notice a:focus-visible { color: var(--ink); }
 .form--compact .form__notice { font-size: var(--fs-1); }
 .form__success .form__review { border-left: 3px solid var(--warning, #B45309); padding: var(--sp-2) var(--sp-3); background: var(--warning-bg, #FFF7E6); color: var(--ink); font-size: var(--fs-2); max-width: 60ch; }
+
+/* v4: short screens. At 100% zoom many laptops give 600-760 CSS px of height (1366x768, or 1080p
+   with 125-150% Windows scaling). Motion stays on down to 520px; pinned frames size to the
+   screen below the sticky header instead of overflowing it. */
+
+/* ---- Hero: everything, pause control included, fits the first screen. */
+@media (min-width: 64em) and (max-height: 860px) {
+  .hero__inner { padding-block: clamp(20px, 4.5svh, 48px); }
+  .hero__copy { gap: clamp(12px, 2.4svh, 24px); }
+
+  .hero .lead { font-size: var(--fs-4); }
+}
+
+/* Review builds only: the draft bar sits above the header, so the hero leaves room for it too. */
+:root { --review-h: 0px; }
+:root:has(.review-bar) { --review-h: 41px; }
+@media (min-width: 64em) and (max-height: 860px) {
+  .hero__inner { min-height: calc(100svh - var(--hdr-h, 69px) - var(--review-h)); }
+}
+
+/* v4: lighter type scale (owner, 13 Oct 2026: "too heavy and overwhelming at 100% zoom").
+   Calibrated against indegene.com at 1366px (section h2 36px/800, inner-page h1 32px, home h1 65px)
+   and kept a step lighter: smaller headings, weight 700 instead of 800, 17-18px intros, 16px body.
+   Loaded last; changes the shared tokens plus the few roles that set their own size. */
+/* Sprint 4 (06 P2-1): one 7-step scale for the whole site; every font-size in the CSS uses a step.
+   Sizes at 390 / 1366 / 1920 px. The lighter look above is kept: same heading sizes and weights.
+     --fs-1  13          meta, labels, captions, table notes
+     --fs-2  15          secondary text, cards, buttons, nav, kicker
+     --fs-3  16          body
+     --fs-4  17 / 18     lead paragraphs, h3, h4, card and list titles
+     --fs-5  26 / 31 / 34   h2, figures, offer group titles
+     --fs-6  30 / 36     h1, large figures
+     --fs-7  38 / 56 / 68   display: home statement (also capped by viewport height), feature numbers
+   Headings and body are all Outfit (owner, 24 Nov 2026). */
+/* The type scale tokens (--fs-1 .. --fs-7 and their aliases) moved to tokens.css (final round). */
+
+/* Headings: one weight step lighter, tighter but readable leading. */
+main h2, .home-h2, .band-head h2, .offer h2 { font-size: var(--fs-h2); font-weight: 400; line-height: 1.18; letter-spacing: -0.022em; }
+main h3, main .h4 { font-size: var(--fs-h3); line-height: 1.3; }
+main h3, main h4 { font-weight: 500; letter-spacing: -0.01em; }
+.phero h1, main > section:first-child h1:not(.hero__statement), .contact__intro h1 { font-size: var(--fs-h1); line-height: 1.12; }
+.cta-band h2 { font-size: var(--fs-h2); }
+
+/* Intro paragraphs and long-form copy. */
+.lead, .offer__lead, .home-body, .band-head .lead { font-size: var(--fs-lead); line-height: 1.55; }
+main p, main li, main dd { line-height: 1.6; }
+
+/* Home hero: same statement, capped so it no longer dominates wide screens. */
+.hero .hero__statement { font-size: min(var(--fs-7), 9.5svh); }
+@media (min-width: 64em) and (max-height: 860px) { .hero .hero__statement { font-size: min(var(--fs-7), 9svh); } }
+
+/* Figures and display numbers. */
+.stat__value { font-size: var(--fs-stat-xl); }
+
+/* Numbered accordions (What's changing, Why teams bring us in): a list of statements, not headlines. */
+.shift summary { padding-block: clamp(14px, 1.6vw, 18px); }
+
+/* ---- Page heroes: spacing only. Colours, the ledger and the light ground are in v5-hero.css (Option A, "Light ledger").
+   One headline, one line of copy, one action. Breadcrumb and label recede; the image slot calms down. */
+.phero .phero__inner { padding-block: clamp(1.75rem, 1.25rem + 1.4vw, 2.5rem) clamp(2.25rem, 1.5rem + 1.6vw, 3rem); gap: clamp(1.75rem, 1rem + 4vw, 6rem); align-items: end; }
+.phero .crumbs { font-size: var(--fs-1); margin-bottom: clamp(1rem, .75rem + 1vw, 1.75rem); }
+.phero .kicker { font-size: var(--fs-1); letter-spacing: .01em; margin-bottom: .75rem; }
+.phero h1 { margin-bottom: 0; max-width: 20ch; }
+.phero .lead { max-width: 62ch; }
+.phero__actions { margin-top: clamp(1.5rem, 1rem + 1.2vw, 2.25rem); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+
+/* The buyer problem now introduces "Why teams bring us in". */
+.why__lede { color: var(--slate); font-size: var(--fs-lead); line-height: 1.55; max-width: 38ch; }
+/* The stage strip now sits under "How it runs", quieter. */
+#how .stage-strip { margin-block: 0 clamp(1.25rem, 1rem + 1vw, 2rem); font-size: var(--fs-2); }
+/* Refinements: muted breadcrumb (beats the earlier link colour), two-line industry headlines,
+   and no image slot in the hero on small screens (the copy and action lead there). */
+.org-hero h1 { max-width: 26ch; }

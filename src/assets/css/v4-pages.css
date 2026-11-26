@@ -1,3 +1,6 @@
+/* v4 page patterns, merged Nov 2026 from v4-services.css, v4-org.css and v4-proof.css in their original order:
+   services / EventOps / AI, then who we serve / industry / how we work / about, then case studies and home. */
+
 /* v4: service, EventOps and AI page patterns (owned by the services pass). */
 
 /* ---- hero ---------------------------------------------------------------- */
@@ -99,17 +102,13 @@
 .svc-note p { margin: 0; max-width: 80ch; }
 .svc-faq__vf { margin: 0; }
 
-
 /* EventOps: deliverables beyond the four formats. */
 .ev-extras { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); }
 .ev-extras .h-label { margin: 0; }
 .ev-extras .checks { margin: 0; }
 
 /* ---- /what-we-do/ index ---------------------------------------------------------- */
-.wwd-jump__list { list-style: none; padding: 0; margin: var(--sp-3) 0 0; display: grid; gap: 4px; }
-.wwd-jump__list a { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.14); font-weight: 600; text-decoration: none; }
-.wwd-jump__list li:last-child a { border-bottom: 0; }
-.wwd-jump__n { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-sm); background: rgba(255,255,255,.1); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-2); }
+
 .svx--v4 .offer { padding-block: var(--sp-section); }
 .wwd-list { display: grid; gap: var(--sp-6); }
 @media (min-width: 52em) { .wwd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7) var(--sp-8); } }
@@ -123,3 +122,100 @@
 .wwd-built__tile { display: grid; gap: var(--sp-3); align-content: start; }
 .wwd-built__tile h3 { margin: 0; }
 .wwd-built__tile p { margin: 0; color: var(--slate); }
+
+/* v4: who we serve, industry, how we work and about page patterns (owned by the org pass). */
+
+/* ---- hero without media: keep one left edge, no dead right column ---- */
+@media (min-width: 64em) { .org-hero--solo .phero__inner { grid-template-columns: minmax(0, 1fr); } }
+.org-hero--solo h1 { max-width: 24ch; }
+.org-hero--solo .lead { max-width: 60ch; }
+
+/* ---- shared compact case line ---- */
+.org-case { display: grid; gap: 2px; font-size: var(--fs-2); color: var(--slate); }
+.org-case__metric { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-5); line-height: 1.1; color: var(--blue-600); }
+.org-case a { font-weight: 600; color: var(--ink); }
+.org-case a:hover { color: var(--blue-600); }
+
+/* ---- who we serve: industry cards and role tiles ---- */
+.org-seg .seg-rich__intro { color: var(--slate); }
+.org-roles { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+@media (min-width: 48em) { .org-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.org-role { display: flex; flex-direction: column; gap: var(--sp-4); }
+.org-role__head { display: flex; gap: var(--sp-3); align-items: center; }
+.org-role__head h3 { font-size: var(--fs-4); line-height: 1.25; }
+.org-role__text { color: var(--slate); font-size: var(--fs-2); }
+.org-role__links { list-style: none; display: grid; gap: var(--sp-1); font-size: var(--fs-2); font-weight: 600; }
+.org-role__more { font-size: var(--fs-2); }
+.org-role__cta { margin-top: auto; padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+
+/* ---- industry: where we start, proof ---- */
+.org-start__card { display: grid; gap: var(--sp-3); align-content: start; }
+.org-start__card .icon-tile { justify-self: start; align-self: flex-start; }
+.org-start__card h3 { font-size: var(--fs-4); }
+.org-start__card p { color: var(--slate); }
+.org-proof__more { display: grid; gap: var(--sp-3); align-content: start; background: var(--bg-mist); }
+.org-proof__more p:not(.h-label) { color: var(--slate); font-size: var(--fs-2); }
+.org-empty { justify-items: center; }
+
+/* ---- how we work: one lifecycle, drawn once and written once ---- */
+/* The drawing is hidden below 64em (blueprint.css); hide its empty pin frame there too.
+   The stage list below it is the full text equivalent at every size. */
+@media (max-width: 63.99em) { .xp .xp__pin { display: none; } }
+.xp .xp__pin { padding-bottom: var(--sp-6); }
+
+/* ---- about: practice figures that fit their column ---- */
+.org-figs { display: grid; gap: var(--sp-4); align-content: start; padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-mist); }
+.org-figs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-4); }
+.org-figs__grid .stat { min-width: 0; }
+.org-figs__grid .stat__value { font-size: var(--fs-6); white-space: nowrap; }
+/* odd count: the last figure takes the full row, so no orphan */
+.org-figs__grid .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 22em) { .org-figs__grid { grid-template-columns: minmax(0, 1fr); } }
+.org-more { display: grid; gap: var(--sp-6); margin-top: var(--sp-7); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+@media (min-width: 52em) { .org-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); } }
+.org-more__col { display: grid; gap: var(--sp-4); align-content: start; }
+.org-more__col h3 { font-size: var(--fs-4); }
+
+/* ---- how we work: who runs your program (#team) ---- */
+
+.org-people__team { margin-top: var(--sp-5); }
+/* about: the practice roles replace the retired person slots (13 Oct 2026); one column of short lines */
+.org-people__roles { margin-top: var(--sp-5); max-width: 72ch; }
+.org-people__note { margin-top: var(--sp-4); max-width: 72ch; }
+
+/* v4: case studies, insights and home tweaks (owned by the proof pass). */
+
+/* Outcomes band on /case-studies/ (folded in from /case-studies/outcomes/) */
+.proof-outcomes__stats { margin-top: var(--sp-5); }
+.proof-outcomes__caveat { margin-top: var(--sp-4); max-width: 46rem; font-size: var(--fs-2); color: var(--muted); }
+.proof-outcomes__table { margin-top: var(--sp-5); }
+.proof-outcomes__table > summary { cursor: pointer; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: 600; color: var(--link); }
+.proof-outcomes__table > summary .icon, .proof-outcomes__table > summary svg { width: 18px; height: 18px; flex: none; }
+.proof-outcomes__table[open] > summary { margin-bottom: var(--sp-3); }
+.proof-outcomes__table .table td .vf { margin-left: 4px; }
+.proof-outcomes__method { margin-top: var(--sp-6); max-width: 46rem; }
+.proof-outcomes__method h3 { font-size: var(--fs-4); }
+
+/* Verify flags inline in case-study body lists and chips */
+.case__body .results .vf, .case__body .approach .vf, .case__body li > .vf, .case__aside .chips .vf, .method-note .vf { margin-left: 4px; vertical-align: middle; }
+
+/* Case pages: "What we delivered" list (case library build, 8 Oct 2026; the diagram slots were removed 13 Oct 2026) */
+.delivered { display: grid; gap: var(--sp-2); }
+
+/* Case pages: the one provenance link to the published indegene.com case, as a small text link (13 Oct 2026) */
+.case-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-2); margin-top: var(--sp-3); font-size: var(--fs-1); color: var(--muted); }
+.case-source a { font-weight: 400; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.case-source a:hover { color: var(--link); }
+.case-source__note { flex-basis: 100%; }
+/* About: the "More about Indegene" links column was removed (13 Oct 2026); footprint spans the row */
+@media (min-width: 52em) { .org-more.org-more--1 { grid-template-columns: minmax(0, 1fr); } }
+/* Footer: three columns once the parent-site column was removed (13 Oct 2026) */
+@media (min-width: 64em) { .footer .footer__cols.footer__cols--3 { grid-template-columns: 1.2fr 1fr 1fr; } }
+/* Case page: uploaded image (admin, wave 2) */
+.case-image { margin: 24px 0 0; }
+.case-image img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--bg-cloud); }
+/* Partner portal sign-in (/partner-access/) */
+.partner-signin { max-width: 36rem; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-white); }
+.partner-signin h2 { margin-top: 0; }
+@media (min-width: 37.5em) { .partner-signin__form .form__grid { grid-template-columns: 1fr; } }

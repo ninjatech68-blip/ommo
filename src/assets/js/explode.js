@@ -41,7 +41,7 @@
   var ctx = null, alive = false;
   function enter() {
     alive = true;
-    // The frame layout (v4-viewport.css) applies at once; the tweens and the pin follow when the page has settled.
+    // The frame layout (v4-platform.css, short screens) applies at once; the tweens and the pin follow when the page has settled.
     root.classList.add('is-animated');
     setStep(0);
     if (!ctx) ctx = gsap.context(build);
@@ -53,7 +53,7 @@
     root.classList.remove('is-animated');
     steps.forEach(function (s, i) { s.classList.toggle('is-on', i === steps.length - 1); });
   }
-  // The pinned frame fills the screen below the sticky header (v4-viewport.css), so it fits at any zoom.
+  // The pinned frame fills the screen below the sticky header (v4-platform.css, short screens), so it fits at any zoom.
   var setHdr = function () { if (!ctx) return; var hh = document.querySelector('.hdr'); document.documentElement.style.setProperty('--hdr-h', (hh ? hh.offsetHeight : 0) + 'px'); };
   window.addEventListener('resize', setHdr, { passive: true });
   function build() {
