@@ -72,6 +72,20 @@
 @media (min-width: 74em) {
   .offer__row[data-offer-ready] .offer__strip { display: grid; flex: 1 1 140px; min-height: 0; max-height: 220px; aspect-ratio: auto; margin-top: clamp(20px, 1.6vw, 28px); border-radius: var(--r-md); padding: var(--sp-4); overflow: hidden; }
   .offer__row[data-offer-ready] .offer__strip img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  /* Photo strip: the picture fills all the height left under the cards, down to the panel's bottom padding
+     (as on indegene.com), on navy so it never flashes white while loading. The image is pinned to the band,
+     so object-position chooses the crop. */
+  .offer__row[data-offer-ready] .offer__strip--photo { display: block; position: relative; flex: 1 1 140px; max-height: none; padding: 0; margin-inline: 0; margin-bottom: 0; background: var(--bg-midnight); }
+  .offer__row[data-offer-ready] .offer__strip--photo img { position: absolute; inset: 0; }
+  /* Crop focus: where each picture's subject sits. */
+  .offer__strip--operations img { object-position: 50% 75%; }
+  .offer__strip--strategy-activation img { object-position: 60% 78%; }
+  .offer__strip--marketing-media img { object-position: 70% 55%; }
+  .offer__strip--growth img { object-position: 60% 65%; }
+}
+/* Scroll mode sizes the open panel body to its content; with a photo it fills the panel, so the strip can grow. */
+@media (min-width: 64em) {
+  .offer__track[data-offer-scroll] .offer__item.is-open .offer__panel:has(.offer__strip--photo) { flex: 1 1 auto; min-height: 0; }
 }
 
 /* Every group readable on paper. */
@@ -112,7 +126,7 @@ span.offer__trigger:hover { background: transparent; }
   .offer__track[data-offer-scroll] .offer__frame { position: sticky; top: var(--offer-top, 88px); }
 }
 @media (min-width: 74em) {
-  .offer__row[data-offer-mode="click"] { min-height: clamp(540px, 44vw, 640px); }
+  .offer__row[data-offer-mode="click"] { min-height: clamp(540px, 48vw, 720px); }
 }
 
 /* ---- Calm motion (owner: "smooth and subtle"). Overrides the earlier, quicker settings.
@@ -184,10 +198,13 @@ span.offer__trigger:hover { background: transparent; }
 /* ============ scroll mode on short screens and the slide (folded from the old v4-viewport.css, final round) ============ */
 /* ---- Offer panels: the sticky frame shrinks with the screen; the photo strip gives way first. */
 @media (min-width: 64em) {
-  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(360px, calc(100svh - var(--offer-top, 88px) - 24px), 640px); }
+  .offer__track[data-offer-scroll] .offer__row[data-offer-ready] { height: clamp(360px, calc(100svh - var(--offer-top, 88px) - 24px), 760px); }
+}
+/* The photo strip stays on common laptop windows (about 1440x780) and gives way only on shorter screens. */
+@media (min-width: 64em) and (max-height: 700px) {
+  .offer__track[data-offer-scroll] .offer__strip { display: none; }
 }
 @media (min-width: 64em) and (max-height: 780px) {
-  .offer__track[data-offer-scroll] .offer__strip { display: none; }
   .offer__track[data-offer-scroll] .offer__item.is-open { padding: clamp(16px, 2.6svh, 28px); }
   .offer__track[data-offer-scroll] .offer__cards { margin-top: 12px; gap: 14px; }
   .offer-card { min-height: 0; }
@@ -247,3 +264,15 @@ span.offer__trigger:hover { background: transparent; }
 /* The pill overlay only takes clicks while its group is closed. On the open group it has faded out
    but still covered the panel, so every card inside was unclickable. */
 .offer__track[data-offer-scroll] .offer__item.is-open .offer__pill { pointer-events: none; }
+
+/* ---- Phones and tablets (< 64em, stacked groups) ----
+   Each group opens with its photo as a short banner under the title, so the stack is not a wall of
+   text; cards are compact, with the arrow at the right edge instead of on a row of its own. */
+@media (max-width: 63.99em) {
+  .offer__strip--photo { display: block; order: -1; position: relative; margin: 16px 0 0; aspect-ratio: 16 / 7; max-height: 260px; border-radius: var(--r-md); overflow: hidden; background: var(--bg-midnight); }
+  .offer__strip--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .offer__strip--photo + .offer__cards, .offer__panel .offer__cards { margin-top: 16px; }
+  .offer-card { min-height: 0; padding: 14px 48px 14px 16px; gap: 4px; }
+  .offer-card__arrow { position: absolute; right: 18px; top: 50%; margin-top: -8px; }
+  .offer-card:hover .offer-card__arrow, .offer-card:focus-visible .offer-card__arrow { transform: translateX(3px); }
+}
