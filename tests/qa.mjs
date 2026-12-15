@@ -57,7 +57,7 @@ const BROWSERS = {
 // overlay (the title button sits under it for keyboard and assistive tech); otherwise the button.
 const clickGroup = async (pg, i, dbl = false) => {
   const pill = await pg.$(`[data-offer] .offer__item:nth-of-type(${i + 1}) .offer__pill`);
-  const el = pill || (await pg.$('[data-offer] button.offer__trigger'))[i];
+  const el = pill || (await pg.$$('[data-offer] button.offer__trigger'))[i];
   const opts = pill ? { position: { x: 24, y: 140 } } : {};   // inside the visible pill strip (the panel beyond it is clipped)
   if (dbl) await el.dblclick(opts); else await el.click(opts);
 };

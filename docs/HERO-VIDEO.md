@@ -1,5 +1,11 @@
 # Home hero video
 
+> **15 Dec 2026: current video is Indegene's own hero clip** (`https://indegene-website-assets.s3.amazonaws.com/videos/hero-bg.mp4`, the indegene.com home hero: blue iris zooming into focus; 1280×720, 25 fps, 7.2 s, H.264 1.9 Mb/s). Chosen by the site owner.
+> - `hero.mp4` and `hero-1080.mp4` are the source file remuxed with `+faststart` (no re-encode); `hero.webm` and `hero-1080.webm` are VP9 2-pass at 1.9 Mb/s from it. `hero-poster.webp` is the last frame (the focused iris), so reduced-motion visitors see the finished image.
+> - It loops with a visible restart every 7.2 s, as on indegene.com (the clip is not a seamless loop).
+> - **Before launch:** confirm with Indegene brand that the clip's licence covers this site, and ask for a higher-resolution master (720p looks soft on large 2× screens).
+> - The sections below describe the previous video (v2) and the pipeline; loading and layout rules are unchanged.
+
 Source: `14471989_3840_2160_30fps.mp4` (supplied by the site owner; 4K, 20.02 s, 600 frames at 29.97 fps, 39 MB, H.264).
 The file name follows the Pexels download pattern. **Confirm the source and licence before launch** and record it in the image register.
 

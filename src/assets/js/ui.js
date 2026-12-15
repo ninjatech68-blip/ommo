@@ -207,7 +207,9 @@ onReady(function () {
 //           A title click scrolls to that group's place in the track, so state and scroll agree.
 //   click   >= 64em with reduced motion or a short viewport: single-open click accordion.
 //   stack   < 64em: every group open and stacked; titles stay plain headings.
+// SCROLL_MODE: set false to make desktop click-only (tried 15 Dec 2026; the owner kept scroll mode).
 onReady(function () {
+  var SCROLL_MODE = true;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 64em)');
   var tall = window.matchMedia('(min-height: 520px)');   // short laptop screens at 100% zoom included; the frame sizes to the screen (v4-platform.css, short screens)
@@ -557,7 +559,7 @@ onReady(function () {
     }
     root.addEventListener('focusin', function (e) { var c = e.target.closest && e.target.closest('.offer-card.is-armed'); if (c) c.classList.remove('is-armed'); });
 
-    function pickMode() { return !wide.matches ? 'stack' : (!reduce.matches && tall.matches && trackEl ? 'scroll' : 'click'); }
+    function pickMode() { return !wide.matches ? 'stack' : (SCROLL_MODE && !reduce.matches && tall.matches && trackEl ? 'scroll' : 'click'); }
     function applyMode() {
       var m = pickMode();
       if (m === mode) { if (m === 'scroll') { measure(); onScroll(); } return; }

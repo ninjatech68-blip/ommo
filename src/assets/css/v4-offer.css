@@ -132,18 +132,20 @@ span.offer__trigger:hover { background: transparent; }
 /* ---- Calm motion (owner: "smooth and subtle"). Overrides the earlier, quicker settings.
    One easing for every change; the width eases, colors crossfade, and text only fades
    (no slides), timed so content appears after the panel has mostly settled. */
-.offer { --offer-ease: cubic-bezier(.45, 0, .2, 1); --offer-dur: 760ms; }
+/* 15 Dec 2026: timing matched to indegene.com "What We Offer" (0.6s, fast start, soft landing). */
+/* On .offer__track too: the home page has the row without the .offer section wrapper. */
+.offer, .offer__track { --offer-ease: cubic-bezier(.22, 1, .36, 1); --offer-dur: 600ms; }
 @keyframes offer-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes offer-fade-in-b { from { opacity: 0; } to { opacity: 1; } }
-.offer__row[data-offer-ready] .offer__item.is-open .offer__panel { animation: offer-fade-in 520ms var(--offer-ease) 300ms both; }
+.offer__row[data-offer-ready] .offer__item.is-open .offer__panel { animation: offer-fade-in 260ms var(--offer-ease) 100ms both; }
 @media (min-width: 64em) {
   .offer__row[data-offer-ready] .offer__item {
     transition: flex-grow var(--offer-dur) var(--offer-ease), flex-basis var(--offer-dur) var(--offer-ease),
-                background-color 520ms var(--offer-ease), border-color 520ms var(--offer-ease), padding var(--offer-dur) var(--offer-ease);
+                background-color 400ms var(--offer-ease), border-color 400ms var(--offer-ease), padding var(--offer-dur) var(--offer-ease);
   }
   /* The header switches between rotated pill and panel title; fade it in rather than letting it jump. */
-  .offer__row[data-offer-ready] .offer__item.is-open.is-changing .offer__h { animation: offer-fade-in 420ms var(--offer-ease) 220ms both; }
-  .offer__row[data-offer-ready] .offer__item.is-changing:not(.is-open) .offer__h { animation: offer-fade-in-b 420ms var(--offer-ease) 220ms both; }
+  .offer__row[data-offer-ready] .offer__item.is-open.is-changing .offer__h { animation: offer-fade-in 240ms var(--offer-ease) 80ms both; }
+  .offer__row[data-offer-ready] .offer__item.is-changing:not(.is-open) .offer__h { animation: offer-fade-in-b 240ms var(--offer-ease) 80ms both; }
   .offer__trigger:hover { transition: background-color 240ms var(--offer-ease); }
 }
 /* Below 64em: cards arrive with a short, small fade only. */
