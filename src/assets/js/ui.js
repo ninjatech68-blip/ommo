@@ -173,7 +173,8 @@ onReady(function () {
     if (still.matches || lite) { showStill(); return; }
     // Pick the smallest file that stays sharp: the video box is ~54% of the viewport wide, so most
     // laptops need ≤ 1920 device px (the 1080p file, ~2 MB); larger high-density boxes get 1440p (~3.9 MB).
-    var devicePx = Math.round(window.innerWidth * 0.54 * (window.devicePixelRatio || 1));
+    var share = v.closest('.hero--center') ? 1 : 0.54;   // centred hero: the video spans the full width
+    var devicePx = Math.round(window.innerWidth * share * (window.devicePixelRatio || 1));
     var sd = devicePx <= 1920 && v.getAttribute('data-webm-sd');
     [[sd ? 'data-webm-sd' : 'data-webm', 'video/webm'], [sd ? 'data-mp4-sd' : 'data-mp4', 'video/mp4']].forEach(function (s) {
       var el = document.createElement('source'); el.src = v.getAttribute(s[0]); el.type = s[1]; v.appendChild(el);

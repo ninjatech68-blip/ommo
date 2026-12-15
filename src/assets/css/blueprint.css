@@ -148,6 +148,25 @@
 }
 @media (prefers-reduced-motion: reduce) { .hero__video { transition: none; } }
 
+/* ---- Centred hero (owner, 15 Dec 2026: "similar to indegene.com, centre aligned").
+   The copy sits centred over a full-width video; a navy vignette keeps the text on dark ground. */
+.hero--center .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.hero--center .hero__copy { justify-items: center; max-width: 920px; }
+.hero--center .hero__copy > * { justify-self: center; }
+.hero--center .lead { max-width: 60ch; margin-inline: auto; }
+.hero--center .actions { justify-content: center; }
+@media (min-width: 64em) {
+  .hero--center .hero__media { inset: 0; width: 100%;
+    -webkit-mask-image: radial-gradient(ellipse 75% 95% at 50% 50%, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 95% at 50% 50%, #000 45%, rgba(0,0,0,.6) 70%, transparent 100%); }
+  .hero--center .hero__video { object-position: 50% 32%; }   /* the iris' pupil sits behind the headline */
+  .hero--center .lead { text-shadow: 0 1px 12px rgba(7,9,29,.85); }
+  .hero--center .hero__video.is-ready { opacity: .9; }
+  /* Vignette behind the copy: darkest where the text is, clear toward the edges. */
+  .hero--center::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 44% 60% at 50% 54%, rgba(7,9,29,.78) 0%, rgba(7,9,29,.55) 50%, rgba(7,9,29,0) 100%); }
+}
+
 /* ==========================================================================
    How we work: the campaign assembly on diagram kit v2. Markup: motion.mjs + howWeWork (pages-org.mjs).
    Declutter round (docs/visual-rollout/hww-log.md): a light band (mist ground, the white kit frame),

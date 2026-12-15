@@ -37,7 +37,7 @@ export function home(c) {
     title: 'Campaign, event and media operations',
     description: 'Indegene runs omnichannel campaign, event and media operations for pharma, biotech and medtech, from strategy and activation to marketing operations.',
     body: html`
-<section class="hero hero--video" aria-labelledby="hero-h">
+<section class="hero hero--video hero--center" aria-labelledby="hero-h">
   <div class="hero__media" aria-hidden="true"><picture><source media="(min-width: 64em)" srcset="${c.media.heroPoster}" width="1280" height="720"><img class="hero__poster" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></picture><video class="hero__video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback data-hero-video data-webm="${c.media.heroWebm}" data-webm-sd="${c.media.heroWebmSd}" data-mp4-sd="${c.media.heroMp4Sd}" data-mp4="${c.media.heroMp4}"></video></div>
   <button type="button" class="hero__vbtn" data-hero-video-toggle hidden aria-label="Pause background video"><span class="hero__vbtn-i" aria-hidden="true"></span></button>
   <div class="container hero__inner">
