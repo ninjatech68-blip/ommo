@@ -156,9 +156,10 @@ onReady(function () {
   var wide = window.matchMedia('(min-width: 64em)');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var conn = navigator.connection || {};
-  // Slow links keep the poster (perf R1): data saver or 2G/3G. Not navigator.connection.downlink: a fresh Chrome profile
-  // reports ~1.5 Mbps on fast links, which would drop the video for most first visits.
-  var lite = conn.saveData || /(^|-)[23]g$/.test(conn.effectiveType || '');
+  // Slow links keep the poster (perf R1): data saver or 2G. Not navigator.connection.downlink: a fresh Chrome profile
+  // reports ~1.5 Mbps on fast links, which would drop the video for most first visits. Not '3g' either: Chrome reports
+  // '3g' whenever round trips pass ~270 ms, so a fast link behind a VPN or corporate proxy lost the video.
+  var lite = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
   var started = false, userPaused = false, inView = true;
 
   function label() { var on = !v.paused; btn.setAttribute('aria-label', on ? 'Pause background video' : 'Play background video'); btn.classList.toggle('is-paused', !on); }
