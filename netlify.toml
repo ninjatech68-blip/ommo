@@ -1,0 +1,8 @@
+# Netlify: static review copy of the site (no forms, admin or partner portal; noindex).
+# These settings override the Netlify UI. Full platform: Node 24 or Docker (see README).
+[build]
+  command = "node src/build.mjs --production --netlify-review"
+  publish = "review-netlify"
+
+[build.environment]
+  NODE_VERSION = "24.21.0"
