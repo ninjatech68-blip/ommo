@@ -202,7 +202,7 @@ export function servicesIndex(c) {
   </div>
 </section>
 
-<section class="band band--mist" id="all" aria-labelledby="all-h">
+<section class="band band--mist band--wide-only" id="all" aria-labelledby="all-h">
   <div class="container">
     ${bandHead({ kicker: 'All services', id: 'all-h', title: 'Every service in one line', split: true, lede: 'Each service runs inside your platforms and review process.' })}
     <div class="wwd-list">${groups.map((g) => html`

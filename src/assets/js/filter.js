@@ -35,6 +35,27 @@ onReady(function () {
     var q = new URLSearchParams(f).toString();
     history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
     if (fromUser) OMMO.track('case_filter', Object.assign({ results: shown }, f));
+    if (activeEl) activeEl.textContent = active ? ' (' + active + ')' : '';
+  }
+
+  // Phones and tablets: the filters fold behind one button so the first results show on the first
+  // screens; they start open when a shared link already sets a filter. Wider screens always show them.
+  var toggle = $('[data-filter-toggle]');
+  var activeEl = toggle && $('[data-filter-active]', toggle);
+  var narrow = window.matchMedia('(max-width: 63.99em)');
+  function setOpen(on) { form.hidden = !on; toggle.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function fit() {
+    if (!toggle) return;
+    toggle.hidden = !narrow.matches;
+    if (!narrow.matches) { form.hidden = false; return; }
+    setOpen(selects.some(function (s) { return s.value; }));
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var on = form.hidden; setOpen(on);
+      if (on) selects[0].focus();
+    });
+    if (narrow.addEventListener) narrow.addEventListener('change', fit);
   }
   form.addEventListener('change', function () { apply(true); });
   form.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -42,4 +63,5 @@ onReady(function () {
     b.addEventListener('click', function (e) { e.preventDefault(); selects.forEach(function (s) { s.value = ''; }); apply(true); selects[0].focus(); });
   });
   apply(false);
+  fit();
 });

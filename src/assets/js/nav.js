@@ -100,15 +100,27 @@ onReady(function () {
     unobscureTimer = setTimeout(function () { unobscure(t); unobscureTimer = setTimeout(function () { unobscure(t); }, 450); }, 450);
   });
 
-  // Sticky mobile CTA appears once the hero's own CTAs have scrolled away.
+  // Sticky mobile CTA appears once the hero's own CTAs have scrolled away, and steps aside while a
+  // call-to-action band of the page is on screen, so the same button never shows twice.
   var sticky = $('[data-sticky-cta]');
   var hero = $('.hero .actions') || $('.phero');
   if (sticky && hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      var show = !entries[0].isIntersecting;
+    var heroGone = false, bandsOn = [];
+    var setSticky = function () {
+      var show = heroGone && !bandsOn.length;
       sticky.classList.toggle('is-visible', show);
       // Lets CSS reserve the bar's height (scroll-padding) so it never covers a focused control.
       document.documentElement.classList.toggle('has-sticky-cta', show);
-    }).observe(hero);
+    };
+    new IntersectionObserver(function (entries) { heroGone = !entries[0].isIntersecting; setSticky(); }).observe(hero);
+    var bandIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var i = bandsOn.indexOf(e.target);
+        if (e.isIntersecting && i === -1) bandsOn.push(e.target);
+        else if (!e.isIntersecting && i > -1) bandsOn.splice(i, 1);
+      });
+      setSticky();
+    });
+    $$('.cta-band').forEach(function (b) { bandIO.observe(b); });
   }
 });

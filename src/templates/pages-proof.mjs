@@ -123,7 +123,8 @@ ${phero([{ label: 'Home', href: '/' }, { label: 'Case studies' }], 'Insights & p
 <section class="band" aria-labelledby="lib-h">
   <div class="container">
     <h2 id="lib-h" class="visually-hidden">Case-study library</h2>
-    <form class="filters" data-case-filter role="search" aria-label="Filter case studies">
+    <button type="button" class="btn btn--secondary filters-toggle" data-filter-toggle aria-controls="case-filters" aria-expanded="true" hidden>Filter case studies<span data-filter-active></span></button>
+    <form class="filters" id="case-filters" data-case-filter role="search" aria-label="Filter case studies">
       ${select('service', 'Service used', serviceOptions(c), 'All services')}
       ${select('therapy', 'Therapy area', therapy.map((x) => [x, x]), 'All therapy areas')}
       ${select('stage', 'Lifecycle stage', stages.map((x) => [x, x]), 'All stages')}

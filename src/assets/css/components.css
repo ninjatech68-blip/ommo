@@ -456,3 +456,28 @@ html:not(.show-flags) .vf { display: none; }
   .hero__media:has(.hero__video.is-ready) .hero__poster { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__poster { transition: none; } }
+
+/* ---- Phones and tablets (< 64em): mobile review, 15 Dec 2026 ---- */
+@media (max-width: 63.99em) {
+  /* A band that repeats content shown above it (What we do: "Every service in one line"). */
+  .band--wide-only { display: none; }
+  /* Case studies: one button opens the filters, so results start on the first screens. */
+  .filters-toggle { width: 100%; justify-content: center; margin-bottom: var(--sp-4); }
+  .filters-toggle[aria-expanded="true"] { margin-bottom: var(--sp-3); }
+  /* Tap targets of at least 44px without moving anything: inline links take padding (it does not
+     change the line box); inline-flex links take padding and the same negative margin. */
+  .crumbs a { padding-block: 14px; }
+  .ledger dt a { padding-block: 13px; }
+  .footer__col ul { gap: 0; }
+  .footer__col a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+  td a { padding-block: 12px; }
+  .footer__legal a, .footer__legal .link-btn { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .link-arrow { padding-block: 9px; margin-block: -9px; }
+  a.tag { position: relative; }
+  a.tag::after { content: ""; position: absolute; inset: -8px 0; }
+  .jump a { padding-block: 12px; }
+  .svc-rel ul { row-gap: 0; }
+  .svc-rel li a { min-height: 44px; }
+  .org-role__links { gap: 0; }
+  .org-role__links li a { display: inline-flex; align-items: center; min-height: 44px; }
+}
